@@ -1,0 +1,116 @@
+n=24 m0=2 leading blanks of the long hand:
+n=25 m0=2 leading blanks of the long hand:
+n=26 m0=2 leading blanks of the long hand:
+n=27 m0=2 leading blanks of the long hand:
+n=28 m0=2 leading blanks of the long hand: 2:6294
+n=29 m0=2 leading blanks of the long hand: 2:49968
+n=30 m0=2 leading blanks of the long hand: 2:183336
+n=31 m0=2 leading blanks of the long hand: 2:410696
+n=32 m0=2 leading blanks of the long hand: 2:627272
+n=33 m0=2 leading blanks of the long hand: 2:691717 5:436
+n=34 m0=2 leading blanks of the long hand: 2:568899 5:2980 8:6514
+n=35 m0=2 leading blanks of the long hand: 2:361606 5:5114 8:51408
+n=36 m0=2 leading blanks of the long hand: 2:191063 5:19078 8:187820
+n=37 m0=2 leading blanks of the long hand: 2:66945 5:15714 8:419878
+n=38 m0=2 leading blanks of the long hand: 2:22119 5:32818 8:641432
+n=39 m0=2 leading blanks of the long hand: 2:6805 5:20402 8:708956
+n=40 m0=2 leading blanks of the long hand: 2:2377 5:37028 8:585720
+n=41 m0=2 leading blanks of the long hand: 2:810 5:9764 8:369506
+n=42 m0=2 leading blanks of the long hand: 2:506 5:28414 8:181922
+n=43 m0=2 leading blanks of the long hand: 2:116 5:1570 8:72052
+n=44 m0=2 leading blanks of the long hand: 2:119 5:7892 8:24802
+n=45 m0=2 leading blanks of the long hand: 2:30 5:94 8:6824 17:840
+n=46 m0=2 leading blanks of the long hand: 2:35 5:614 8:3092 14:15 17:5810 20:6294
+n=47 m0=2 leading blanks of the long hand: 2:16 8:519 14:60 17:13458 20:49968
+n=48 m0=2 leading blanks of the long hand: 2:6 5:104 8:1709 14:643 17:29004 20:183336
+n=49 m0=2 leading blanks of the long hand: 5:160 8:937 14:739 17:25783 20:410696
+n=50 m0=2 leading blanks of the long hand: 5:386 8:3634 14:2310 17:43926 20:627284
+n=51 m0=2 leading blanks of the long hand: 5:224 8:2196 14:1253 17:37459 20:691696
+n=52 m0=2 leading blanks of the long hand: 5:266 8:4416 14:2176 17:50032 20:568738
+n=24 first 6 cards (x = court):
+n=25 first 6 cards (x = court):
+n=26 first 6 cards (x = court):
+n=27 first 6 cards (x = court):
+n=28 first 6 cards (x = court): --x--x:996 --x-xx:5298
+n=29 first 6 cards (x = court): --x--x:7872 --x-x-:17180 --x-xx:24916
+n=30 first 6 cards (x = court): --x--x:28910 --x-x-:102770 --x-xx:51656
+n=31 first 6 cards (x = court): --x--x:65102 --x-x-:284904 --x-xx:60690
+n=32 first 6 cards (x = court): --x--x:100535 --x-x-:482971 --x-xx:43766
+n=33 first 6 cards (x = court): -----x:436 --x--x:113061 --x-x-:558868 --x-xx:19788
+n=34 first 6 cards (x = court): ------:6514 -----x:2980 --x---:15 --x--x:95900 --x-x-:467362 --x-xx:5622
+n=35 first 6 cards (x = court): ------:51408 -----x:5114 --x---:36 --x--x:62694 --x-x-:297766 --x-xx:1110
+n=36 first 6 cards (x = court): ------:187820 -----x:19078 --x---:243 --x--x:32189 --x-x-:158237 --x-xx:394
+n=37 first 6 cards (x = court): ------:419878 -----x:15714 --x---:618 --x--x:13317 --x-x-:52672 --x-xx:338
+n=38 first 6 cards (x = court): ------:641432 -----x:32818 --x---:1014 --x--x:4569 --x-x-:16310 --x-xx:226
+n=39 first 6 cards (x = court): ------:708956 -----x:20402 --x---:1182 --x--x:1299 --x-x-:4240 --x-xx:84
+n=40 first 6 cards (x = court): ------:585720 -----x:37028 --x---:1058 --x--x:289 --x-x-:986 --x-xx:44
+n=41 first 6 cards (x = court): ------:369506 -----x:9764 --x---:694 --x--x:48 --x-x-:68
+n=42 first 6 cards (x = court): ------:181922 -----x:28414 --x---:338 --x--x:5 --x-x-:123 --x-xx:40
+n=43 first 6 cards (x = court): ------:72052 -----x:1570 --x---:106 --x--x:2 --x-xx:8
+n=44 first 6 cards (x = court): ------:24802 -----x:7892 --x---:18 --x--x:4 --x-x-:85 --x-xx:12
+n=45 first 6 cards (x = court): ------:7664 -----x:94 --x--x:6 --x-x-:16 --x-xx:8
+n=46 first 6 cards (x = court): ------:15211 -----x:614 --x--x:6 --x-x-:29
+n=47 first 6 cards (x = court): ------:64005 --x--x:4 --x-x-:12
+n=48 first 6 cards (x = court): ------:214692 -----x:104 --x--x:2 --x-x-:4
+n=49 first 6 cards (x = court): ------:438155 -----x:160
+n=50 first 6 cards (x = court): ------:677154 -----x:386
+n=51 first 6 cards (x = court): ------:732604 -----x:224
+n=52 first 6 cards (x = court): ------:625362 -----x:266
+n=24 m0 histogram: 8:10
+n=25 m0 histogram: 8:10
+n=26 m0 histogram: 8:10 9:10
+n=27 m0 histogram: 9:10
+n=28 m0 histogram: 2:6294 10:10
+n=29 m0 histogram: 2:49968
+n=30 m0 histogram: 2:183336
+n=31 m0 histogram: 2:410696
+n=32 m0 histogram: 2:627272
+n=33 m0 histogram: 2:692153 8:7258
+n=34 m0 histogram: 2:578393 3:198 4:14 8:22352 9:2896
+n=35 m0 histogram: 2:418128 3:20 4:10 8:18568 9:10154
+n=36 m0 histogram: 2:397961 3:564 4:529 5:4824 9:13918
+n=37 m0 histogram: 2:502537 3:20 4:20
+n=38 m0 histogram: 2:696369 3:135 4:319
+n=39 m0 histogram: 2:736163 4:10
+n=40 m0 histogram: 2:625125 3:24 4:77
+n=41 m0 histogram: 2:380080
+n=42 m0 histogram: 2:210842
+n=43 m0 histogram: 2:73738
+n=44 m0 histogram: 2:32813
+n=45 m0 histogram: 2:7788
+n=46 m0 histogram: 2:15860
+n=47 m0 histogram: 2:64021
+n=48 m0 histogram: 2:214802
+n=49 m0 histogram: 2:438315
+n=50 m0 histogram: 2:677540
+n=51 m0 histogram: 2:732828
+n=52 m0 histogram: 2:625628
+n=24 cycles 10 | follower tail J 10 Q 0 K 0 A 0 | leader tail J 0 Q 10 K 0 A 0 | leader not bigger 0
+n=25 cycles 10 | follower tail J 10 Q 0 K 0 A 0 | leader tail J 0 Q 10 K 0 A 0 | leader not bigger 0
+n=26 cycles 20 | follower tail J 20 Q 0 K 0 A 0 | leader tail J 0 Q 20 K 0 A 0 | leader not bigger 0
+n=27 cycles 10 | follower tail J 10 Q 0 K 0 A 0 | leader tail J 0 Q 10 K 0 A 0 | leader not bigger 0
+n=28 cycles 6304 | follower tail J 6304 Q 0 K 0 A 0 | leader tail J 6294 Q 10 K 0 A 0 | leader not bigger 0
+n=29 cycles 49968 | follower tail J 49968 Q 0 K 0 A 0 | leader tail J 49968 Q 0 K 0 A 0 | leader not bigger 0
+n=30 cycles 183336 | follower tail J 183336 Q 0 K 0 A 0 | leader tail J 183336 Q 0 K 0 A 0 | leader not bigger 0
+n=31 cycles 410696 | follower tail J 410696 Q 0 K 0 A 0 | leader tail J 410696 Q 0 K 0 A 0 | leader not bigger 0
+n=32 cycles 627272 | follower tail J 627272 Q 0 K 0 A 0 | leader tail J 627272 Q 0 K 0 A 0 | leader not bigger 0
+n=33 cycles 699411 | follower tail J 699411 Q 0 K 0 A 0 | leader tail J 699411 Q 0 K 0 A 0 | leader not bigger 0
+n=34 cycles 603853 | follower tail J 603853 Q 0 K 0 A 0 | leader tail J 603853 Q 0 K 0 A 0 | leader not bigger 0
+n=35 cycles 446880 | follower tail J 446880 Q 0 K 0 A 0 | leader tail J 446880 Q 0 K 0 A 0 | leader not bigger 0
+n=36 cycles 417796 | follower tail J 417796 Q 0 K 0 A 0 | leader tail J 417796 Q 0 K 0 A 0 | leader not bigger 0
+n=37 cycles 502577 | follower tail J 502577 Q 0 K 0 A 0 | leader tail J 502577 Q 0 K 0 A 0 | leader not bigger 0
+n=38 cycles 696823 | follower tail J 696823 Q 0 K 0 A 0 | leader tail J 696823 Q 0 K 0 A 0 | leader not bigger 0
+n=39 cycles 736173 | follower tail J 736173 Q 0 K 0 A 0 | leader tail J 736173 Q 0 K 0 A 0 | leader not bigger 0
+n=40 cycles 625226 | follower tail J 625226 Q 0 K 0 A 0 | leader tail J 625226 Q 0 K 0 A 0 | leader not bigger 0
+n=41 cycles 380080 | follower tail J 380080 Q 0 K 0 A 0 | leader tail J 380080 Q 0 K 0 A 0 | leader not bigger 0
+n=42 cycles 210842 | follower tail J 210842 Q 0 K 0 A 0 | leader tail J 210842 Q 0 K 0 A 0 | leader not bigger 0
+n=43 cycles 73738 | follower tail J 73738 Q 0 K 0 A 0 | leader tail J 73738 Q 0 K 0 A 0 | leader not bigger 0
+n=44 cycles 32813 | follower tail J 32813 Q 0 K 0 A 0 | leader tail J 32813 Q 0 K 0 A 0 | leader not bigger 0
+n=45 cycles 7788 | follower tail J 7788 Q 0 K 0 A 0 | leader tail J 7788 Q 0 K 0 A 0 | leader not bigger 0
+n=46 cycles 15860 | follower tail J 15860 Q 0 K 0 A 0 | leader tail J 15860 Q 0 K 0 A 0 | leader not bigger 0
+n=47 cycles 64021 | follower tail J 64021 Q 0 K 0 A 0 | leader tail J 64021 Q 0 K 0 A 0 | leader not bigger 0
+n=48 cycles 214802 | follower tail J 214802 Q 0 K 0 A 0 | leader tail J 214802 Q 0 K 0 A 0 | leader not bigger 0
+n=49 cycles 438315 | follower tail J 438315 Q 0 K 0 A 0 | leader tail J 438315 Q 0 K 0 A 0 | leader not bigger 0
+n=50 cycles 677540 | follower tail J 677540 Q 0 K 0 A 0 | leader tail J 677540 Q 0 K 0 A 0 | leader not bigger 0
+n=51 cycles 732828 | follower tail J 732828 Q 0 K 0 A 0 | leader tail J 732828 Q 0 K 0 A 0 | leader not bigger 0
+n=52 cycles 625628 | follower tail J 625628 Q 0 K 0 A 0 | leader tail J 625628 Q 0 K 0 A 0 | leader not bigger 0

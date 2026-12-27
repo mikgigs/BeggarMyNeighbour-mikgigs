@@ -1,0 +1,4 @@
+# block words (bits letters, newfinds.words) of cycles found 2026-11-20/21 that are not in
+# code/gpu_bmn/plan/mol8.txt, mol10.txt or results/words/*.json.
+# bits letters  sources(tag:size)
+100111 JJJHJJ c3_43_44:43,c3_43_44:44

@@ -1,0 +1,3 @@
+2026-11-23 10:58:52 AAAAQQQQ all wide=False: 2 frames, 9 new patterns, 3 filled words, box 3.686e+04
+2026-11-23 10:58:52 18 cycles; 13 new skeletons; new patterns: Counter({'*AQAQAQ/Q': 2, '****QQQ/Q': 1})
+2026-11-23 10:58:52 reach of new skeletons: Counter({'pred-no': 9, 'deal': 4}); with deals: [(36, '**Q**QQ/Q'), (36, '**QQ**Q/Q'), (40, '****QQQ/Q')]

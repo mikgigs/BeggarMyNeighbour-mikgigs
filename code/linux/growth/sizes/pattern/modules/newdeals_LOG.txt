@@ -1,0 +1,12 @@
+12:11:29 5339 new cycles
+12:11:39 500/5339, reachable 7, new deals 52, ETA 1.6 min
+12:11:39 1000/5339, reachable 8, new deals 988, ETA 0.7 min
+12:11:39 1500/5339, reachable 8, new deals 988, ETA 0.4 min
+12:11:39 2000/5339, reachable 8, new deals 988, ETA 0.3 min
+12:11:39 2500/5339, reachable 8, new deals 988, ETA 0.2 min
+12:11:39 3000/5339, reachable 8, new deals 988, ETA 0.1 min
+12:11:39 3500/5339, reachable 8, new deals 988, ETA 0.1 min
+12:11:39 4000/5339, reachable 16, new deals 988, ETA 0.1 min
+12:11:39 4500/5339, reachable 20, new deals 988, ETA 0.0 min
+12:11:39 5000/5339, reachable 20, new deals 988, ETA 0.0 min
+12:13:38 gaps {0: 3, 3: 12, 4: 49, 5: 22, 6: 4, 7: 101, 8: 651, 9: 4497}; rewinds cut 1; reachable by size {30: 3, 32: 4, 36: 3, 48: 12}; NEW DEALS 14104 by size {30: 24, 32: 28, 36: 14052}

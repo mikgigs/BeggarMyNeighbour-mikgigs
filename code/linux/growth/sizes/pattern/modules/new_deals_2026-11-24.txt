@@ -1,0 +1,4 @@
+# WITHDRAWN 2026-11-25: all 14,104 deals that were in this file had a wrong court count (5 Q and 3 K).
+# Cause: the 8 processes of jgenf_run.py wrote into one shared output file; spliced lines passed the format check,
+# and 10 cycles of irregular packs (3 at 30, 4 at 32, 3 at 36) were rewound. Nothing valid was lost; the master
+# lists are not affected (collect_linux_deals.py keeps regular packs only; master c4_n36 checked: 0 irregular).

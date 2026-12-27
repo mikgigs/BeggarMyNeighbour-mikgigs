@@ -1,0 +1,27 @@
+# Results
+
+All deals are written `P/Q`: hand of the player who moves first, then the other hand, top card first. `-` is a blank (a
+non-court card); `J`, `Q`, `K`, `A` are courts with penalties 1, 2, 3, 4.
+
+| Path | Contents |
+|---|---|
+| `decks/cN_nZZ.txt.gz` | infinite decks with N copies of each court and ZZ cards. Columns: `courts size score deck source_file` |
+| `standard_pack/` | `deals_52_all.txt`, the 8,064 infinite equal deals; `deals_cycle_A.txt` to `deals_cycle_D.txt` |
+| `cycles/` | cycles mined from the known decks |
+| `words/` | block words of known cycles (`code/gpu_bmn/plan/mol8.txt` and `mol10.txt` are the solver dictionaries) |
+| `reduced_packs/` | infinite deals for packs with fewer court ranks |
+| `longest_games/` | the 100,000 longest finite games found: `turns tricks deck` |
+| `ak_families/` | tests of whether swapping Kings and Aces preserves infiniteness |
+| `reachability/`, `prefix_pruning/` | backward-play data and pruning measurements |
+
+The decks are split and compressed to stay under GitHub's file size limit. To rebuild the single master list that the
+programs read:
+
+```
+bash results/rebuild_master.sh
+```
+
+The list holds 17,496,657 decks (2026-11-23: +52,451 full-pack deals, source `bank_linux_20261123`); 17,444,206 on 2026-11-20 and 4,696,724 on 2026-11-11. The independent
+replay (`code/gpu_bmn/plan/indep_replay.py`) covers the 2026-11-11 list; decks added since then have been checked by the
+project's own replay at merge, not yet by the independent program. Some sizes list only part of a family, so a file's line count is not the
+total known for that size; `docs/known_counts.md` has the counts.

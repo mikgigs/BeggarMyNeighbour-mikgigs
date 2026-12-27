@@ -1,0 +1,25 @@
+11-30 12:59 3-each census: 1461 words from 22 frames; bank 3831 cycles; sizes [44]
+11-30 13:33 n=44: 1461 jobs, 4.159e+12 placements, GPU 2054 s; search cycles 122 from 18 words
+11-30 13:33 n=44: expansion: 122 GPU cycles -> 22 real cycles; GPU cycles without a real filling 112; fillings that did not loop 0 (must be 0); 0 s
+11-30 13:33 !! n=44 INFINITE DEALS: cycle -----------------KA-J-/Q-K---Q-KAQJ-----A--J- (25 tricks) reaches 29 equal deals
+11-30 13:33 !! n=44 INFINITE DEALS: cycle -----------------KA-J-/Q-K---Q-KAQJ--A-----J- (25 tricks) reaches 25 equal deals
+11-30 13:33 !! n=44 INFINITE DEALS: cycle -----------------Q-A-J-/KQ----AQ-K-AJ-----KJ- (48 tricks) reaches 44 equal deals
+11-30 13:33 !! n=44 INFINITE DEALS: cycle -----------------Q-A-J-/KQ----AQ-K-AJ--K---J- (48 tricks) reaches 46 equal deals
+11-30 13:33 !! n=44 INFINITE DEALS: cycle -----------K---Q-A-J-/KQ----AQ-A-KJ--------J- (48 tricks) reaches 40 equal deals
+11-30 13:33 !! n=44 INFINITE DEALS: cycle -----------Q----KA-J-/Q-K---A-KAQ-J--------J- (48 tricks) reaches 52 equal deals
+11-30 13:33 n=44: real cycles 22 (bank-known 10, NEW 12); rewound: equal deals 236, capped 0
+11-30 13:33 finished [44], 2057 s
+11-30 13:33 3-each census: 1461 words from 22 frames; bank 3831 cycles; sizes [42, 50]
+11-30 13:58 n=42: 1461 jobs, 2.195e+12 placements, GPU 1485 s; search cycles 146 from 13 words
+11-30 13:58 n=42: expansion: 146 GPU cycles -> 0 real cycles; GPU cycles without a real filling 146; fillings that did not loop 0 (must be 0); 0 s
+11-30 13:58 n=42: real cycles 0 (bank-known 0, NEW 0); rewound: equal deals 0, capped 0
+11-30 14:44 n=50: 1461 jobs, 2.322e+13 placements, GPU 2791 s; search cycles 59 from 17 words
+11-30 14:44 n=50: expansion: 59 GPU cycles -> 48 real cycles; GPU cycles without a real filling 55; fillings that did not loop 0 (must be 0); 0 s
+11-30 14:44 n=50: real cycles 48 (bank-known 24, NEW 24); rewound: equal deals 0, capped 0
+11-30 14:44 finished [42, 50], 4280 s
+12-01 02:41 3-each census: 1461 words from 13 frames (wide False); bank 3867 cycles; sizes [40]
+12-01 02:56 n=40: 1461 jobs, 1.113e+12 placements, GPU 851 s; search cycles 96 from 24 words
+12-01 02:56 n=40: expansion: 96 GPU cycles -> 9 real cycles; GPU cycles without a real filling 92; fillings that did not loop 0 (must be 0); 0 s
+12-01 02:56 !! n=40 INFINITE DEALS: cycle -----------K---Q-A-J-/KQ----AQ-A-K--J--J- (44 tricks) reaches 16 equal deals
+12-01 02:56 n=40: real cycles 9 (bank-known 9, NEW 0); rewound: equal deals 16, capped 0
+12-01 02:56 finished [40], 854 s

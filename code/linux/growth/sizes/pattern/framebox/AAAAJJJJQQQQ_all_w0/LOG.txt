@@ -1,0 +1,4 @@
+2026-11-23 10:58:34 frames left for the GPU (box too large here): ******J|_|_/J 2.1e+07, **J|_|_/J 1.8e+09
+2026-11-23 10:58:34 AAAAJJJJQQQQ all wide=False: 4 frames, 98 new patterns, 26 filled words, box 8.087e+05
+2026-11-23 10:58:36 48 cycles; 12 new skeletons; new patterns: Counter()
+2026-11-23 10:58:36 reach of new skeletons: Counter({'no': 12}); with deals: []

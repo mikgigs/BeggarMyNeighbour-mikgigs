@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use the lists, programs or results of this repository, please cite the paper whose result you use (the grammar and the census: paper 2; periodic blocks: paper 3; otherwise paper 1), and give the repository URL."
+title: "Infinite games of Beggar-My-Neighbour: lists, programs and checkers"
+authors:
+  - family-names: Georgiev
+    given-names: Mihail
+    orcid: "https://orcid.org/0000-0002-9063-4730"
+repository-code: "https://github.com/mikgigs/BeggarMyNeighbour-mikgigs"
+license: MIT
+type: software
+preferred-citation:
+  type: article
+  title: "Infinite games of Beggar-My-Neighbor: searching loops instead of deals"
+  authors:
+    - family-names: Georgiev
+      given-names: Mihail
+      orcid: "https://orcid.org/0000-0002-9063-4730"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25635177"
+  url: "https://doi.org/10.5281/zenodo.25635177"
+references:
+  - type: article
+    title: "A generative grammar for infinite games of Beggar-My-Neighbour: pattern families, skeletons, cycles and equal deals"
+    authors:
+      - family-names: Georgiev
+        given-names: Mihail
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.25693402"
+  - type: article
+    title: "Infinite games of Beggar-My-Neighbour from periodic blocks: a combination theorem"
+    authors:
+      - family-names: Georgiev
+        given-names: Mihail
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.25693775"

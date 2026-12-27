@@ -1,0 +1,47 @@
+GPU census rebuilt: 129 patterns, 12926 skeletons, 7959643 cycles. Our lists: 102 patterns.
+In the census, not in our lists: 31
+frame	pattern	sizes	skeletons	cycles	reachable_cycles
+(not 3 Jack blocks in hand 1)	***********J/*JJJ	35	1	2896	0
+(not 3 Jack blocks in hand 1)	*********JJ/*J**J	35	1	3474	0
+**J|_|_K/K*J	**JAAAAJQQQJK/K*J	48,50,52	8	8	0
+**J|_|_K/K*J	**JAAAJQAQQJK/K*J	46,48,50	8	8	0
+**J|_|_K/K*J	**JAKAAJQQQJK/K*J	46,48,50	8	16	0
+**J|_|_K/K*J	**JQAQQJAAAJK/K*J	46,48,50	8	8	0
+**J|_|_K/K*J	**JQQQJAAAAJK/K*J	48,50,52	8	8	0
+**J|_|_K/K*J	**JQQQJAKAAJK/K*J	46,48,50	8	16	0
+**J|_|_Q/Q*J	**J**JQ*Q**JQ/Q*J	40,42,44,46	12	20	0
+**J|_|_Q/Q*J	**JQ*Q**J**JQ/Q*J	40,42,44	6	11	0
+**K**J|_|_K/KJ	**K**J**JAAAJK/KJ	46,48,50,52	58	90	0
+**K**J|_|_K/KJ	**K**J**JQQQJK/KJ	48,50,52	52	52	0
+**K**J|_|_K/KJ	**K**JAAAAJKJK/KJ	46,48,50,52	16	16	0
+**K**J|_|_K/KJ	**K**JAAAAJQJK/KJ	48,50,52	15	15	0
+**K**J|_|_K/KJ	**K**JAAAJ**JK/KJ	46,48,50,52	58	90	0
+**K**J|_|_K/KJ	**K**JAJAKAAJK/KJ	48,50,52	15	15	0
+**K**J|_|_K/KJ	**K**JAJKAAAJK/KJ	48,50,52	15	15	0
+**K**J|_|_K/KJ	**K**JAKAAJAJK/KJ	48,50,52	30	30	0
+**K**J|_|_K/KJ	**K**JAKAAJQJK/KJ	46,48,50,52	20	20	0
+**K**J|_|_K/KJ	**K**JKJAAAAJK/KJ	46,48,50,52	16	16	0
+**K**J|_|_K/KJ	**K**JKJAQQQJK/KJ	46,48,50,52	20	36	0
+**K**J|_|_K/KJ	**K**JKJQAQQJK/KJ	46,48,50,52	20	36	0
+**K**J|_|_K/KJ	**K**JQAQQJKJK/KJ	46,48,50,52	40	72	0
+**K**J|_|_K/KJ	**K**JQAQQJQJK/KJ	48,50,52	52	98	0
+**K**J|_|_K/KJ	**K**JQJAAAAJK/KJ	48,50,52	15	15	0
+**K**J|_|_K/KJ	**K**JQJAKAAJK/KJ	46,48,50,52	16	16	0
+**K**J|_|_K/KJ	**K**JQJAQQQJK/KJ	48,50,52	26	49	0
+**K**J|_|_K/KJ	**K**JQJKAAAJK/KJ	46,48,50	4	4	0
+**K**J|_|_K/KJ	**K**JQJQAQQJK/KJ	48,50,52	26	49	0
+**K**J|_|_K/KJ	**K**JQQQJ**JK/KJ	48,50,52	52	52	0
+*QJ|_|_/**Q*JQ	*QJ***J*QJ/**Q*JQ	24,25,26,27,28	6	60	40
+
+In our lists, not in the census: 4
+*J|_|_AA/**J	*J**JA***AJAA/**J	36,38,40
+*J|_|_KK/**J	*J**JK***KJKK/**J	36,38,40
+(not 3 Jack blocks in hand 1)	*J*A*AA/**J**JA*J	38
+(not 3 Jack blocks in hand 1)	*J*K*KK/**J**JK*J	36
+
+new patterns per frame
+20	**K**J|_|_K/KJ
+6	**J|_|_K/K*J
+2	(not 3 Jack blocks in hand 1)
+2	**J|_|_Q/Q*J
+1	*QJ|_|_/**Q*JQ

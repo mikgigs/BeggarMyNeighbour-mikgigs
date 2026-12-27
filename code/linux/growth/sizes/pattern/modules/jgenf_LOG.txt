@@ -1,0 +1,14 @@
+11:59:47 fronts by size {30: 4166, 32: 7758, 34: 7161, 36: 4484, 38: 1262, 40: 932, 42: 1413, 44: 1004, 46: 211, 48: 49, 50: 36, 52: 44}; 30000 games per front
+11:59:58 fronts by size {30: 4166, 32: 7758, 34: 7161, 36: 4484, 38: 1262, 40: 932, 42: 1413, 44: 1004, 46: 211, 48: 49, 50: 36, 52: 44}; 30000 games per front
+11:59:59 n=52: 44 fronts, cards all fixed 652936, still running 0; 0.0 min
+11:59:59 n=50: 36 fronts, cards all fixed 503096, still running 0; 0.0 min
+11:59:59 n=48: 49 fronts, cards all fixed 678808, still running 0; 0.0 min
+12:00:00 n=46: 211 fronts, cards all fixed 3198940, still running 0; 0.0 min
+12:00:04 n=44: 1004 fronts, cards all fixed 15263910, still running 5; 0.1 min
+12:00:10 n=42: 1413 fronts, cards all fixed 20639548, still running 12; 0.2 min
+12:00:13 n=40: 932 fronts, cards all fixed 13010944, still running 26; 0.2 min
+12:00:16 n=38: 1262 fronts, cards all fixed 15537407, still running 104; 0.3 min
+12:00:29 n=36: 4484 fronts, cards all fixed 62444530, still running 14050; 0.5 min
+12:00:43 n=34: 7161 fronts, cards all fixed 68534455, still running 2537; 0.7 min
+12:00:56 n=32: 7758 fronts, cards all fixed 63192286, still running 4685; 1.0 min
+12:01:02 n=30: 4166 fronts, cards all fixed 27045296, still running 4025; 1.1 min

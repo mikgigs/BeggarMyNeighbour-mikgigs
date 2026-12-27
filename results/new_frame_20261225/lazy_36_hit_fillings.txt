@@ -1,0 +1,10 @@
+12 deals, 0 finite, 0 s, thread-keys 8
+--A-A-A-A-J-/K-K-Q-K-J--Q-Q-K-J--Q-J- 1320 1
+--A-A-A-A-Q-K-Q-K-J-/J--J--K-Q-K-Q-J- 1320 1
+--A-A-A-A-Q-Q-J--K-Q-J--K-K-Q-J-/K-J- 1320 1
+--A-A-A-J-/J--A-K-K-K-Q-J--K-Q-Q-Q-J- 1320 1
+--A-A-A-J-/J--K-A-Q-Q-Q-K-K-K-J--Q-J- 1320 1
+--A-A-A-J-/J--K-K-Q-Q-Q-A-K-K-J--Q-J- 1320 1
+---AA-A--KJ--J-/K-Q----Q--A-Q-QK-JKJ- 84 3
+---AA-K--AJ--J-/K-Q----Q--A-Q-QK-JKJ- 84 3
+TOTAL deals 12 finite 0 distinct cycles 8, 0.0 s

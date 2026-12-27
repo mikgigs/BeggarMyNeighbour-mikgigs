@@ -1,0 +1,59 @@
+# Infinite equal deals: the three numbers (2026-11-25 21:45)
+
+Updated 2026-12-08: full pack 44 = 486 cycles (+6 reachable cycles from census v19 44), 220 layouts (+32), 8,848 deals (+160, source `census_v19_44_20261208`). Full pack 48: +6 deals of the cycle `-----------K---Q-A-J-/KQ-Q-AQ-A-AJ-----KJ--K---J-` found by a reachability run on 2026-11-25 and not counted before (source `reach14_20261125`): 1,464 deals, 140 layouts, 185 cycles. Cycles at 38, 40 and 48 recounted: every equal deal in `results/decks` played to its cycle; all those cycles are `yes` in the bank (38: 2,014, 40: 342, 48: 185; were 1,934, 302, 149). Full pack 46: +52 deals from the GPU census v20 at 46 (8 reachable new cycles, source `census_v20_46_20261208`): 1,338 deals, 150 layouts, 167 cycles. 3 each, 38: +32 deals of the new cycle `-----------Q----KA-J-/Q-K---A-KAQ-J--J-` found by the 3-each census (lazycensus22c3, QALL; source `census_c3_v22_38_20261208`): 1,536 deals, 126 layouts, 74 cycles. Full pack 36 not recounted (bank `yes` 44,134; the table says 44,094).
+
+cycles = reachable cycles in the bank; layouts = Jack-and-blank layouts (Q, K, A as H; a Jack-only class counts once); rank-blind = layouts where every Q/K/A order loops; deals = infinite equal deals by the paper's rule (exact). 'listed' = lines in the master (rank-blind members are partly listed; not a count).
+
+| courts | size | cycles | layouts | rank-blind layouts | deals | listed in master |
+|---|---|---|---|---|---|---|
+| 1 | 18 | 1 | 14 | 0 | 14 | 14 |
+| 1 | 30 | 6 | 72 | 0 | 72 | 72 |
+| 1 | 32 | 2 | 4 | 0 | 4 | 4 |
+| 1 | 34 | 1 | 41 | 0 | 41 | 41 |
+| 1 | 36 | 3 | 77 | 0 | 77 | 77 |
+| 1 | 38 | 1 | 69 | 0 | 69 | 69 |
+| 1 | 40 | 1 | 35 | 0 | 35 | 35 |
+| 1 | 42 | 4 | 284 | 0 | 284 | 284 |
+| 1 | 44 | 6 | 120 | 0 | 120 | 120 |
+| 1 | 46 | 2 | 136 | 0 | 136 | 136 |
+| 1 | 48 | 1 | 75 | 0 | 75 | 75 |
+| 1 | 50 | 7 | 191 | 0 | 191 | 191 |
+| 1 | 52 | 5 | 240 | 0 | 240 | 240 |
+| 2 | 14 | 18 | 14 | 14 | 1,260 | 1,260 |
+| 2 | 16 | 168 | 188 | 126 | 11,928 | 11,928 |
+| 2 | 18 | 82 | 242 | 25 | 4,308 | 4,308 |
+| 2 | 24 | 1 | 36 | 0 | 36 | 36 |
+| 2 | 28 | 1 | 46 | 0 | 46 | 46 |
+| 2 | 38 | 1 | 59 | 0 | 59 | 59 |
+| 2 | 44 | 1 | 52 | 0 | 52 | 52 |
+| 2 | 46 | 1 | 27 | 0 | 27 | 27 |
+| 2 | 48 | 2 | 160 | 0 | 160 | 160 |
+| 2 | 50 | 2 | 95 | 0 | 95 | 95 |
+| 3 | 24 | 288 | 32 | 32 | 53,760 | 53,760 |
+| 3 | 26 | 856 | 119 | 78 | 131,860 | 131,860 |
+| 3 | 28 | 4 | 37 | 0 | 740 | 740 |
+| 3 | 30 | 9 | 96 | 0 | 473 | 473 |
+| 3 | 32 | 86 | 313 | 0 | 4,396 | 4,396 |
+| 3 | 34 | 205 | 481 | 0 | 7,207 | 7,207 |
+| 3 | 36 | 201 | 406 | 0 | 5,676 | 5,676 |
+| 3 | 38 | 74 | 126 | 0 | 1,536 | 1,536 |
+| 3 | 40 | 1 | 4 | 0 | 16 | 16 |
+| 3 | 44 | 6 | 124 | 0 | 238 | 238 |
+| 3 | 46 | 5 | 85 | 0 | 144 | 144 |
+| 3 | 48 | 2 | 18 | 0 | 18 | 18 |
+| 3 | 52 | 26 | 109 | 0 | 2,180 | 2,180 |
+| 4 | 24 | 10 | 10 | 0 | 700 | 700 |
+| 4 | 26 | 20 | 67 | 0 | 4,690 | 4,690 |
+| 4 | 28 | 6,304 | 17 | 4 | 139,510 | 139,510 |
+| 4 | 30 | 173,770 | 60 | 50 | 1,781,500 | 1,781,500 |
+| 4 | 32 | 393,322 | 372 | 60 | 3,049,970 | 3,049,970 |
+| 4 | 34 | 176,657 | 1,588 | 218 | 8,768,902 | 3,081,472 |
+| 4 | 36 | 44,094 | 4,732 | 3,430 | 118,955,148 | 37,936,077 |
+| 4 | 38 | 2,014 | 693 | 0 | 38,353 | 38,353 |
+| 4 | 40 | 342 | 275 | 0 | 14,215 | 14,215 |
+| 4 | 42 | 448 | 125 | 0 | 12,765 | 12,765 |
+| 4 | 44 | 486 | 220 | 0 | 8,848 | 8,848 |
+| 4 | 46 | 167 | 150 | 0 | 1,338 | 1,338 |
+| 4 | 48 | 185 | 140 | 0 | 1,464 | 1,464 |
+| 4 | 50 | 138 | 33 | 0 | 2,385 | 2,385 |
+| 4 | 52 | 258 | 302 | 0 | 8,064 | 8,064 |

@@ -1,0 +1,2 @@
+# lift JJJKKKAAA_41 -> full 3-court pack (3 blanks -> Q); 74 bank cycles, 2275 positions
+# done: 0 full-pack cycles, 252 s

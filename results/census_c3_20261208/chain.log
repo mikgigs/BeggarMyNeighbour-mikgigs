@@ -1,0 +1,11 @@
+12-08 14:58:45 22c3 44 done: TOTAL n=44 positions 127298573319 cycles 22 smaller 127298573297 end 0 cap 0
+12-08 14:59:37 v23c3 40 = CPU census (leaves, cycles)
+12-08 15:02:50 v23c3 44 = CPU census (leaves, cycles)
+12-08 15:02:50 v23c3 44 list = 22c3 44 list (J4 checked at 44)
+12-08 15:28:40 v23c3 50 done: TOTAL n=50 positions 149619527054 cycles 192 smaller 149619526862 end 0 cap 0 | size 50 bank: 192 C lines, 192 distinct cycles (0 not returning), 48 in the bank, 144 NOT in the bank  size 50 rewinds: 144 new cycles, equal deals 0 (n50/reach.txt, deals.txt) 
+12-08 16:20:10 v23c3 52 done: TOTAL n=52 positions 259938155897 cycles 426 smaller 259938155471 end 0 cap 0 | size 52 bank: 426 C lines, 426 distinct cycles (0 not returning), 26 in the bank, 400 NOT in the bank  size 52 rewinds: 400 new cycles, equal deals 0 (n52/reach.txt, deals.txt) 
+12-08 16:20:39 smallest-hand check of the master done (m0_master.txt)
+12-08 20:46:24 22c3 50 done: TOTAL n=50 positions 1095192670282 cycles 192 smaller 1095192670090 end 0 cap 0
+12-08 22:34:59 22c3 48 done: TOTAL n=48 positions 562402415335 cycles 42 smaller 562402415293 end 0 cap 0
+12-08 23:20:55 22c3 46 done: TOTAL n=46 positions 275148194080 cycles 43 smaller 275148194037 end 0 cap 0
+12-08 23:20:55 chain3 finished

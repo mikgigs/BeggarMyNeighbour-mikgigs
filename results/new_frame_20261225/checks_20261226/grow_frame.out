@@ -1,0 +1,11 @@
+bank: 9,482,988 full-pack cycles
+start: 4 cycles known, 8 expansions to do, 3 procs
+up from n=34 (---AA-AKJ--J-/K-Q----Q--A-Q-QK-JKJ-): 7,182 candidates, 0 new full-pack cycles, 0 already in the bank, 0 s; todo 7
+up from n=34 (---AA-KAJ--J-/K-Q----Q--A-Q-QK-JKJ-): 7,182 candidates, 0 new full-pack cycles, 0 already in the bank, 0 s; todo 6
+up from n=36 (---AA-K--AJ--J-/K-Q----Q--A-Q-QK-JKJ-): 7,182 candidates, 0 new full-pack cycles, 0 already in the bank, 0 s; todo 5
+up from n=36 (---AA-A--KJ--J-/K-Q----Q--A-Q-QK-JKJ-): 7,182 candidates, 0 new full-pack cycles, 0 already in the bank, 0 s; todo 4
+down from n=34 (---AA-AKJ--J-/K-Q----Q--A-Q-QK-JKJ-): 2,484 candidates, 0 new full-pack cycles, 0 already in the bank, 0 s; todo 3
+down from n=34 (---AA-KAJ--J-/K-Q----Q--A-Q-QK-JKJ-): 2,484 candidates, 0 new full-pack cycles, 0 already in the bank, 0 s; todo 2
+down from n=36 (---AA-K--AJ--J-/K-Q----Q--A-Q-QK-JKJ-): 2,988 candidates, 0 new full-pack cycles, 0 already in the bank, 0 s; todo 1
+down from n=36 (---AA-A--KJ--J-/K-Q----Q--A-Q-QK-JKJ-): 2,988 candidates, 0 new full-pack cycles, 0 already in the bank, 0 s; todo 0
+finished; cycles known by size: 34: 2, 36: 2

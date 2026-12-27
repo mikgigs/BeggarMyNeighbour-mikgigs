@@ -1,0 +1,4 @@
+2026-11-23 10:58:36 frames left for the GPU (box too large here): **Q|_|_/Q 2.7e+08
+2026-11-23 10:58:36 AAAAKKKKQQQQ all wide=False: 5 frames, 225 new patterns, 69 filled words, box 9.001e+06
+2026-11-23 10:58:52 2410 cycles; 234 new skeletons; new patterns: Counter({'**QKQ**QK/K*Q': 2, '**Q**QKQK/K*Q': 2})
+2026-11-23 10:58:52 reach of new skeletons: Counter({'pred-no': 196, 'deal': 34, 'no': 4}); with deals: [(32, '******Q**QQ/Q'), (32, '******QQ**Q/Q'), (34, '******Q**QQ/Q'), (34, '******QQ**Q/Q')]

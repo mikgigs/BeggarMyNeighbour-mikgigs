@@ -1,0 +1,27 @@
+c n: families tested | complete (all infinite) | partial | partial with representative FINITE
+c=3 n=28: 37 families | 37 | 0 | 0
+c=3 n=30: 419 families | 0 | 419 | 381
+c=3 n=32: 3000 families (capped at 3000) | 63 | 2937 | 2645
+c=3 n=34: 2808 families | 230 | 2578 | 2218
+c=3 n=36: 1026 families | 234 | 792 | 677
+c=3 n=38: 118 families | 72 | 46 | 44
+c=3 n=40: 4 families | 0 | 4 | 3
+c=3 n=44: 111 families | 0 | 111 | 102
+c=3 n=46: 85 families | 0 | 85 | 76
+c=3 n=48: 18 families | 0 | 18 | 18
+c=3 n=52: 2180 families | 0 | 2180 | 2015
+c=4 n=24: 10 families | 10 | 0 | 0
+c=4 n=26: 67 families | 67 | 0 | 0
+c=4 n=28: 1993 families | 1993 | 0 | 0
+c=4 n=30: 3000 families (capped at 3000) | 3000 | 0 | 0
+c=4 n=32: 3000 families (capped at 3000) | 3000 | 0 | 0
+c=4 n=34: 3000 families (capped at 3000) | 3000 | 0 | 0
+c=4 n=36: 3000 families (capped at 3000) | 2790 | 210 | 210
+c=4 n=38: 801 families | 8 | 793 | 793
+c=4 n=40: 2469 families | 0 | 2469 | 2457
+c=4 n=42: 1957 families | 0 | 1957 | 1861
+c=4 n=44: 1252 families | 0 | 1252 | 1185
+c=4 n=46: 534 families | 0 | 534 | 527
+c=4 n=48: 600 families | 0 | 600 | 554
+c=4 n=50: 315 families | 0 | 315 | 315
+c=4 n=52: 2714 families | 1 | 2713 | 2692

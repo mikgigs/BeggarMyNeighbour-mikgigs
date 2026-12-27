@@ -1,0 +1,324 @@
+/* lazycensus5 = lazycensus4 (lazy cards, mid-trick cut, leader cut) + LAZY RANKS.
+   A revealed card is blank, J or H (a Q/K/A whose rank is not yet fixed, with a lower bound lb on its penalty, start 2).
+   Its rank is fixed only when the rules ask "is its penalty paid in full?" (paid == lb: yes -> rank of penalty lb;
+   no -> lb+1) or a string comparison needs it. A leaf counts every completion: every rank assignment to the open H
+   courts that respects the bounds and the remaining 4 Q / 4 K / 4 A, times the orders of the unrevealed cards.
+   Build: gcc -O3 -march=native -fopenmp -o lazycensus5 lazycensus5.c     Usage: lazycensus5 N */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <omp.h>
+typedef unsigned long long u64;
+#define CAP 200000
+static int pen(char c) { return c == 'J' ? 1 : c == 'Q' ? 2 : c == 'K' ? 3 : c == 'A' ? 4 : 0; }
+static const char RBYPEN[5] = {0, 'J', 'Q', 'K', 'A'};
+typedef struct { unsigned char c[64]; int h, n; } Hand;
+/* counts: nB, nJ unrevealed blanks / Jacks; rQ rK rA = Q/K/A not yet FIXED (unrevealed or open H); u[2..4] open H by lb */
+typedef struct { Hand H[2]; int p; long t; unsigned char val[64], lb[64]; int nB, rJ, rQ, rK, rA, u[5]; } St;
+typedef struct { u64 pos, cyc, sml, end, cap; } Cnt;
+static u64 C[64][64];
+static double tm0[64], cm0[64]; static int M0MAX = 99; static int PREFIX = 0; static int QSHORT = 1; static int MIDCUT = 1, LEADCUT = 1, CC = 4, J0CUT = 0, ONLYJJ = 0, A3CUT = 0;
+static inline unsigned char pop(Hand *x) { unsigned char v = x->c[x->h]; x->h = (x->h + 1) & 63; x->n--; return v; }
+static inline void push(Hand *x, unsigned char v) { x->c[(x->h + x->n) & 63] = v; x->n++; }
+static inline int res(const St *s, unsigned char tk) { return tk < 128 ? tk : s->val[tk - 128]; }   /* 0 unknown, 'H' open */
+static inline int feasible(const St *s) {
+    if (s->rJ < 0 || s->rQ < 0 || s->rK < 0 || s->rA < 0) return 0;
+    int a = s->u[4], b = a + s->u[3], c = b + s->u[2], d = c + s->u[1];
+    if (a > s->rA) return 0; if (b > s->rK + s->rA) return 0; if (c > s->rQ + s->rK + s->rA) return 0;
+    if (d > s->rJ + s->rQ + s->rK + s->rA) return 0; return 1;
+}
+static u64 mult5(int a, int b, int c, int d, int e) { int t = a; u64 w = 1; t += b; w *= C[t][b]; t += c; w *= C[t][c]; t += d; w *= C[t][d]; t += e; w *= C[t][e]; return w; }
+static u64 weight_raw(const St *s) {   /* completions: rank assignments of the open courts x orders of the unrevealed cards */
+    int u1 = s->u[1], u2 = s->u[2], u3 = s->u[3], u4 = s->u[4];
+    if (!u1 && !u2 && !u3 && !u4) return mult5(s->nB, s->rJ, s->rQ, s->rK, s->rA);
+    u64 w = 0; int A0 = s->rA - u4; if (A0 < 0) return 0;
+    for (int k3 = 0; k3 <= u3; k3++) { int K1 = s->rK - k3, A1 = A0 - (u3 - k3); if (K1 < 0 || A1 < 0) continue;
+      for (int q2 = 0; q2 <= u2; q2++) for (int k2 = 0; k2 + q2 <= u2; k2++) { int a2 = u2 - q2 - k2;
+        int Q2 = s->rQ - q2, K2 = K1 - k2, A2 = A1 - a2; if (Q2 < 0 || K2 < 0 || A2 < 0) continue;
+        u64 c23 = C[u3][k3] * C[u2][q2] * C[u2 - q2][k2];
+        for (int j1 = 0; j1 <= u1 && j1 <= s->rJ; j1++) for (int q1 = 0; q1 + j1 <= u1 && q1 <= Q2; q1++) for (int k1 = 0; k1 + q1 + j1 <= u1 && k1 <= K2; k1++) {
+            int a1 = u1 - j1 - q1 - k1; if (a1 > A2) continue;
+            w += c23 * C[u1][j1] * C[u1 - j1][q1] * C[u1 - j1 - q1][k1] * mult5(s->nB, s->rJ - j1, Q2 - q1, K2 - k1, A2 - a1); } } }
+    return w;
+}
+/* per-thread cache of weights, keyed by the counters only */
+#define WC_BITS 20
+static __thread u64 *wc_key, *wc_val;
+static u64 weight(const St *s) {
+    u64 key = 1 + ((u64)s->nB | (u64)s->rJ << 6 | (u64)s->rQ << 9 | (u64)s->rK << 12 | (u64)s->rA << 15
+              | (u64)s->u[1] << 18 | (u64)s->u[2] << 23 | (u64)s->u[3] << 28 | (u64)s->u[4] << 33);
+    if (!wc_key) { wc_key = calloc(1UL << WC_BITS, 8); wc_val = calloc(1UL << WC_BITS, 8); }
+    u64 h = (key * 0x9E3779B97F4A7C15ULL) >> (64 - WC_BITS);
+    if (wc_key[h] == key) return wc_val[h];
+    u64 w = weight_raw(s); wc_key[h] = key; wc_val[h] = w; return w;
+}
+typedef struct { int N, m0, a, ls; unsigned char start[72]; Cnt cnt; char *cyc; size_t cycn, cyccap; } Job;
+/* v16 JSEQ (J0 class): every hand at the start is a pile remainder + whole piles, and in the J0 class a Jack in a pile is
+   always "J -" at the pile end; so in each start hand every Jack is directly followed by a blank. Lazy tokens 0..a-1 are
+   hand 0 (then its tail court), a..ls-1 hand 1 (then its tail court). */
+static int JSEQ = 0;
+static inline int nxt(const Job *j, int k) { int e = k < j->a ? j->a : j->ls; return k + 1 < e ? k + 1 : -1; }
+static inline int prv(const Job *j, int k) { int b = k < j->a ? 0 : j->a; return k > b ? k - 1 : -1; }
+static inline int jbad(const Job *j, const St *s, int k) { int q = nxt(j, k); if (q < 0) return 1; int v = s->val[q]; return v && v != '-'; }
+/* v17 JRUN (class, from the bank: every full-pack m0 = 2 J0-free canonical cycle 28-52): in the long hand (hand 0) the
+   run of blanks after a Jack, up to the next court or the tail court, has length 2 mod 3 (2, 5, 8; 2 only below 44).
+   jrun_fix: for the court at i (a Jack, or an open court that may still be a Jack), if its run is complete and not
+   2 mod 3: a Jack -> 1 (leaf), an open court -> not a Jack (lb 2; 2 if that is infeasible, else 0). */
+static int JRUN = 0, JALL = 0;
+static int jrun_fix(const Job *j, St *s, int i) {
+    if (i < 0 || i >= j->a) return 0;
+    int v = s->val[i]; if (!(v == 'J' || (v == 'H' && s->lb[i] == 1))) return 0;
+    int e = i + 1, b = 0; while (e < j->a && s->val[e] == '-') { e++; b++; }
+    if (e < j->a && s->val[e] == 0) return 0;                     /* run not complete yet */
+    if (b % 3 == 2) return 0;
+    if (v == 'J') return 1;
+    s->lb[i] = 2; s->u[1]--; s->u[2]++; return feasible(s) ? 0 : 2;
+}
+static inline int backcourt(const Job *j, const St *s, int k) {   /* the court whose run card k (hand 0) extends or ends */
+    if (k >= j->a) return -1; int i = k - 1; while (i >= 0 && s->val[i] == '-') i--; return (i < 0 || s->val[i] == 0) ? -1 : i; }
+/* v20 JCC (class; bank 28-52: every hand at every trick boundary of every full-pack m0 = 2 J0-free cycle): no
+   "J - - C C" (a Jack, two blanks, two courts in a row). In the long hand: tokens 0..a-1, then its tail court and
+   blanks (start[a..]). jcc_fix(i): if i (a Jack, or an open court that may be one) starts the pattern -> 1 (leaf) for a
+   Jack; an open court is not a Jack (lb 2; 2 if infeasible). */
+static int JCC = 0;
+static inline int getv(const Job *j, const St *s, int i) { if (i < j->a) return s->val[i]; unsigned char c = j->start[i]; return c == '/' ? 0 : c; }
+static inline int iscourt(int v) { return v && v != '-'; }
+static int jcc_fix(const Job *j, St *s, int i) {
+    if (i < 0 || i >= j->a) return 0;
+    int v = s->val[i]; if (!(v == 'J' || (v == 'H' && s->lb[i] == 1))) return 0;
+    if (getv(j, s, i + 1) != '-' || getv(j, s, i + 2) != '-' || !iscourt(getv(j, s, i + 3)) || !iscourt(getv(j, s, i + 4))) return 0;
+    if (v == 'J') return 1;
+    s->lb[i] = 2; s->u[1]--; s->u[2]++; return feasible(s) ? 0 : 2;
+}
+static int NOW = 0;
+#define leaf(j, s, k) leaf_(j, s, k, __LINE__)
+static int DUMP = 0; static void leaf_(Job *j, const St *s, int kind, int line) {
+    if (DUMP && kind == 1) { int nr = 0; for (int i = 0; i < j->a; i++) nr += s->val[i] != 0;
+        if (nr == j->a) { static __thread unsigned long ctr = 0; if (++ctr % DUMP == 0) { char w[72]; for (int i = 0; i < j->a; i++) { int v = s->val[i]; w[i] = (v == 'H') ? 'C' : v; } w[j->a] = 0;
+            fprintf(stderr, "D %d %ld %s\n", line, s->t, w); } } }
+    u64 w = (NOW && kind != 2) ? 1 : weight(s); j->cnt.pos += w;
+    if (kind == 0) j->cnt.end += w; else if (kind == 1) j->cnt.sml += w; else if (kind == 3) j->cnt.cap += w;
+    else {
+        j->cnt.cyc += w; char line[80]; int k = 0; line[k++] = 'C'; line[k++] = ' ';
+        for (int i = 0; i <= j->N; i++) { unsigned char tk = j->start[i]; int r = tk == '/' ? '/' : res(s, tk); line[k++] = r ? r : '?'; }
+        line[k++] = '\n'; line[k] = 0;
+        if (j->cycn + k + 1 > j->cyccap) { j->cyccap = j->cyccap * 2 + 4096; j->cyc = realloc(j->cyc, j->cyccap); }
+        memcpy(j->cyc + j->cycn, line, k + 1); j->cycn += k;
+    }
+}
+/* No replay: the search state includes the trick in progress, and every branch resumes where it split.
+   phase 0: start a trick; 1: inside the trick; 3: after the trick (checks and comparison, repeatable). */
+typedef struct { St s; unsigned char pile[64]; int ph, np, battle, paid, p, curk, curpen, sz0, sz1, pl0, pl1; } TS;
+static void run(Job *j, TS *T);
+/* v19: the last branch of a choice point reuses the caller's state in place (the caller never reads it again). */
+static void br_reveal(Job *j, TS *T, int k, int play) {
+    St *v = &T->s;
+    int canH = v->rJ + v->rQ + v->rK + v->rA > v->u[1] + v->u[2] + v->u[3] + v->u[4];
+    if (v->nB) {
+        TS tmp, *y; if (canH) { tmp = *T; y = &tmp; } else y = T;
+        y->s.val[k] = '-'; y->s.nB--;
+        int r = JRUN ? jrun_fix(j, &y->s, backcourt(j, &y->s, k)) : 0;
+        if (r == 1) leaf(j, &y->s, 1); else if (r == 0) run(j, y); }
+    if (canH) {
+        /* v16: the card about to be played answers a known Jack at once: a court here is a J0 leaf, counted without play */
+        if (play && J0CUT && T->battle && T->paid == 0 && (T->curk < 0 ? T->curpen == 1 : v->val[T->curk] == 'J')) {
+            v->u[1]++; if (feasible(v)) leaf(j, v, 1); return; }
+        TS *y = T; y->s.val[k] = 'H'; y->s.lb[k] = 1; y->s.u[1]++;
+        if (JSEQ) { int pq = prv(j, k), q = nxt(j, k);
+            if (pq >= 0 && y->s.val[pq] == 'J') { if (feasible(&y->s)) leaf(j, &y->s, 1); return; }          /* after a Jack: blank only */
+            if (pq >= 0 && y->s.val[pq] == 'H' && y->s.lb[pq] == 1) { y->s.lb[pq] = 2; y->s.u[1]--; y->s.u[2]++; }  /* a court before it: not a Jack */
+            if (q < 0 || (y->s.val[q] && y->s.val[q] != '-')) { y->s.lb[k] = 2; y->s.u[1]--; y->s.u[2]++; } }   /* a court after it */
+        if (!feasible(&y->s)) return;
+        if (JRUN) { int r = jrun_fix(j, &y->s, backcourt(j, &y->s, k)); if (r == 1) { leaf(j, &y->s, 1); return; } if (r == 2) return;
+            if (jrun_fix(j, &y->s, k) == 2) return; }
+        if (JCC && k < j->a) for (int i = k - 4; i <= k - 3; i++) { int r = jcc_fix(j, &y->s, i); if (r == 1) { leaf(j, &y->s, 1); return; } if (r == 2) return; }
+        run(j, y); }
+}
+static void setrank(St *y, int k, int pe) { y->u[y->lb[k]]--; char r = RBYPEN[pe]; y->val[k] = r;
+    if (r == 'J') y->rJ--; else if (r == 'Q') y->rQ--; else if (r == 'K') y->rK--; else y->rA--; }
+static void br_fix(Job *j, TS *T, int k) {
+    for (int pe = T->s.lb[k]; pe <= 4; pe++) { TS tmp, *y; if (pe < 4) { tmp = *T; y = &tmp; } else y = T;
+        setrank(&y->s, k, pe); if (feasible(&y->s)) { if ((JSEQ && pe == 1 && jbad(j, &y->s, k)) || (JRUN && pe == 1 && jrun_fix(j, &y->s, k) == 1) || (JCC && pe == 1 && jcc_fix(j, &y->s, k) == 1)) leaf(j, &y->s, 1); else run(j, y); } }
+}
+static void run(Job *j, TS *T) {
+    St *s = &T->s; unsigned char cur[72];
+    for (;;) {
+        if (T->ph == 0) { T->np = 0; T->battle = 0; T->paid = 0; T->p = s->p; T->curk = -1; T->curpen = 0;
+            T->sz0 = s->H[0].n; T->sz1 = s->H[1].n; T->pl0 = 0; T->pl1 = 0; T->ph = 1; }
+        if (T->ph == 1) {
+            int done = 0;
+            while (!done) {
+                int p = T->p; Hand *h = &s->H[p]; if (!h->n) { leaf(j, s, 0); return; }   /* a hand ran out */
+                int pl0 = T->pl0 + (p == 0), pl1 = T->pl1 + (p == 1);
+                if (MIDCUT && T->sz0 - pl0 < j->m0 && T->sz1 - pl1 < j->m0) { leaf(j, s, 1); return; }
+                unsigned char tk = h->c[h->h]; int c = res(s, tk);
+                if (!c) { br_reveal(j, T, tk - 128, 1); return; }
+                if (A3CUT && c != '-' && T->battle && T->paid == 3) {   /* an Ace answered by a court after 3 blanks */
+                    int isA = T->curk < 0 ? T->curpen == 4 : (s->val[T->curk] == 'A' || (s->val[T->curk] == 'H' && s->lb[T->curk] == 4));
+                    if (isA) {
+                        if (c == 'A') { leaf(j, s, 1); return; }
+                        if (c == 'H') { int k = tk - 128;                 /* the answer must not be an Ace: fix it J/Q/K */
+                            for (int pe = s->lb[k]; pe <= 3; pe++) { TS y = *T; setrank(&y.s, k, pe); if (feasible(&y.s)) run(j, &y); }
+                            return; }
+                    }
+                }
+                pop(h); T->pl0 = pl0; T->pl1 = pl1; T->pile[T->np++] = tk;
+                if (c == '-') {
+                    if (!T->battle) { T->p ^= 1; continue; }
+                    T->paid++;
+                    if (T->curpen) { if (T->paid == T->curpen) done = 1; continue; }
+                    int k = T->curk, cv = s->val[k];
+                    if (cv != 'H') { T->curpen = pen((char)cv); if (T->paid == T->curpen) done = 1; continue; }
+                    if (T->paid == s->lb[k]) {                       /* is the penalty paid in full? */
+                        int l = s->lb[k];
+                        { TS y = *T; setrank(&y.s, k, l); y.curpen = l;
+                          if (feasible(&y.s)) {
+                              int la = T->p ? T->sz1 - T->pl1 : T->sz0 - T->pl0;   /* payer loses */
+                              if ((JSEQ && l == 1 && jbad(j, &y.s, k)) || (JRUN && l == 1 && jrun_fix(j, &y.s, k) == 1) || (JCC && l == 1 && jcc_fix(j, &y.s, k) == 1)) leaf(j, &y.s, 1);
+                              else if (QSHORT && la < j->m0) leaf(j, &y.s, la == 0 ? 0 : 1);
+                              else { y.ph = 2; run(j, &y); } } }
+                        if (l < 4) { s->u[l]--; s->u[l + 1]++; s->lb[k] = l + 1; if (feasible(s)) run(j, T); }   /* v19: in place */
+                        return;
+                    }
+                    continue;
+                }
+                if (J0CUT && T->battle && T->paid == 0) {            /* the previous court was answered at once: not a Jack */
+                    if (T->curk < 0) { if (T->curpen == 1) { leaf(j, s, 1); return; } }
+                    else { int pk = T->curk; if (s->val[pk] == 'J') { leaf(j, s, 1); return; }
+                        if (s->val[pk] == 'H' && s->lb[pk] == 1) { s->lb[pk] = 2; s->u[1]--; s->u[2]++;
+                            if (!feasible(s)) return; } }
+                }
+                T->battle = 1; T->paid = 0; T->p ^= 1;
+                if (c == 'H') { T->curk = tk - 128; T->curpen = 0; } else { T->curk = -1; T->curpen = pen((char)c); }
+            }
+            T->ph = 2;
+        }
+        if (T->ph == 2) {                                            /* the trick is over: the pile goes to the winner */
+            int p = T->p ^ 1;
+            if (JALL) {   /* v18 (class): a hand ending "J -" gets a pile that starts with 1 mod 3 blanks (the Jack run is 2 mod 3) */
+                Hand *w = &s->H[p];
+                if (w->n >= 2) {
+                    int v1 = res(s, w->c[(w->h + w->n - 1) & 63]), v2 = res(s, w->c[(w->h + w->n - 2) & 63]);
+                    if (v1 == '-' && v2 == 'J') {
+                        int b = 0; while (b < T->np && res(s, T->pile[b]) == '-') b++;
+                        if (b % 3 != 1) { leaf(j, s, 1); return; }
+                        if (JCC && b == 1 && T->np > 2 && iscourt(res(s, T->pile[2]))) { leaf(j, s, 1); return; } } } }   /* v20: no "J - - C C" */
+            for (int i = 0; i < T->np; i++) push(&s->H[p], T->pile[i]); s->p = p; s->t++; T->ph = 3;
+        }
+        /* ph 3: checks after the trick */
+        if (!s->H[0].n || !s->H[1].n) { leaf(j, s, 0); return; }
+        int m = s->H[0].n < s->H[1].n ? s->H[0].n : s->H[1].n;
+        if (m < j->m0) { leaf(j, s, 1); return; }
+        if (m == j->m0) {
+            int k = 0, p = s->p; const Hand *a = &s->H[p], *b = &s->H[p ^ 1];
+            for (int i = 0; i < a->n; i++) cur[k++] = a->c[(a->h + i) & 63];
+            cur[k++] = '/';
+            for (int i = 0; i < b->n; i++) cur[k++] = b->c[(b->h + i) & 63];
+            int r = 0;
+            for (int i = 0; i <= j->N; i++) {
+                unsigned char x = cur[i], y = j->start[i];
+                if (x == y) continue;
+                int vx = x == '/' ? '/' : res(s, x), vy = y == '/' ? '/' : res(s, y);
+                if (!vx) { br_reveal(j, T, x - 128, 0); return; }
+                if (!vy) { br_reveal(j, T, y - 128, 0); return; }
+                if (vx == 'H' || vy == 'H') {
+                    int other = vx == 'H' ? vy : vx;
+                    if (vx == 'H' && vy == 'H') { br_fix(j, T, x - 128); return; }
+                    if (other == '-' || other == '/') { r = vx == 'H' ? 1 : -1; break; }
+                    br_fix(j, T, (vx == 'H' ? x : y) - 128); return;
+                }
+                if (vx != vy) { r = vx < vy ? -1 : 1; break; }
+            }
+            if (r == 0) {
+                for (int i = 0; i <= j->N; i++) { unsigned char y = j->start[i]; if (y < 128) continue;
+                    int v = s->val[y - 128]; if (!v) { br_reveal(j, T, y - 128, 0); return; } if (v == 'H') { br_fix(j, T, y - 128); return; } }
+                leaf(j, s, 2); return;
+            }
+            if (r < 0) { leaf(j, s, 1); return; }
+        }
+        if (s->t > CAP) { leaf(j, s, 3); return; }
+        T->ph = 0;
+    }
+}
+static void dfs(Job *j, St *s) { TS T; T.s = *s; T.ph = 0; run(j, &T); }
+int main(int argc, char **argv) {
+    int n = atoi(argv[1]); MIDCUT = getenv("NOMIDCUT") == NULL; QSHORT = getenv("NOQSHORT") == NULL; if (getenv("COURTS")) CC = atoi(getenv("COURTS")); LEADCUT = getenv("NOLEADCUT") == NULL;
+    J0CUT = getenv("J0CUT") != NULL; JSEQ = J0CUT && getenv("JSEQ") != NULL; JRUN = JSEQ && getenv("JRUN") != NULL; JALL = J0CUT && getenv("JALL") != NULL; JCC = JRUN && getenv("JCC") != NULL; fprintf(stderr, "JCC %d\n", JCC); fprintf(stderr, "JALL %d\n", JALL); fprintf(stderr, "JRUN %d\n", JRUN); ONLYJJ = getenv("ONLYJJ") != NULL; A3CUT = getenv("A3CUT") != NULL; PREFIX = getenv("PREFIX") ? atoi(getenv("PREFIX")) : 0; if (getenv("M0MAX")) M0MAX = atoi(getenv("M0MAX"));
+    fprintf(stderr, "class cuts: J0CUT %d ONLYJJ %d (not proved; cut positions are counted as 'smaller')\n", J0CUT, ONLYJJ);
+    for (int i = 0; i < 64; i++) { C[i][0] = 1; for (int k = 1; k <= i; k++) C[i][k] = C[i - 1][k - 1] + (k < i ? C[i - 1][k] : 0); }
+    const char courts[4] = {'J', 'Q', 'K', 'A'}; const char F3[2] = {'-', 'H'};
+    NOW = getenv("NOWEIGHT") != NULL; DUMP = getenv("DUMP") ? atoi(getenv("DUMP")) : 0;
+    int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0;
+    size_t jcap = 1 << 16; int (*jobs)[6] = malloc(jcap * sizeof *jobs); int nj = 0;
+    for (int x = 0; x < 4; x++) for (int y = 0; y < 4; y++) {
+        if (ONLYJJ && (x || y)) continue;
+        int bl = n - 4 * CC - pen(courts[x]) - pen(courts[y]); if (bl < 0) continue;
+        int ls = n - 2 - pen(courts[x]) - pen(courts[y]);
+        for (int a = 0; a <= ls; a++) {
+            int h0 = a + 1 + pen(courts[x]), h1 = ls - a + 1 + pen(courts[y]), m0 = h0 < h1 ? h0 : h1;
+            if (m0 > M0MAX) continue;                                   /* class switch: skipped, not counted */
+            int K0 = (LEADCUT && h0 <= h1) ? (a > 0) : (a < SPLITK ? a : SPLITK); if (K0 < 1 && a > 0) K0 = 1;
+            for (int f0 = (a > 0 ? 0 : -1); f0 < (a > 0 ? (1 << K0) : 0); f0++) for (int f1 = (a < ls ? 0 : -1); f1 < (a < ls ? 2 : 0); f1++) {
+                if (PREFIX && f0 >= 0 && h0 > h1) { int r = 0; while (r < K0 && !((f0 >> r) & 1)) r++;
+                    if (r < K0 && (r < 2 || (PREFIX != 9 && r % 3 != 2))) continue;     /* PREFIX=9: only r >= 2 */          /* first court inside the preset: r is known */
+                    if (r == K0 && K0 < 2) continue;
+                    if (PREFIX >= 2 && PREFIX != 9 && r < K0) { int r2 = 0, i = r + 1; while (i < K0 && !((f0 >> i) & 1)) { r2++; i++; }
+                        if (i < K0) { static const char *ok2[21] = {[2] = "1235", [5] = "012", [8] = "1248", [14] = "1", [17] = "01", [20] = "2"};
+                            int good = 0; const char *o = r < 21 ? ok2[r] : 0;
+                            if (r == 8 && (r2 == 9 || r2 == 10)) good = 1;
+                            if (o) for (; *o; o++) if (*o - '0' == r2) good = 1;
+                            if (!good) continue; } } }
+                if ((size_t)nj == jcap) { jcap *= 2; jobs = realloc(jobs, jcap * sizeof *jobs); }
+                jobs[nj][0] = x; jobs[nj][1] = y; jobs[nj][2] = a; jobs[nj][3] = f0; jobs[nj][4] = f1; jobs[nj][5] = K0; nj++; }
+        }
+    }
+    static Cnt tot[4][4]; static char *cycall[4][4]; static size_t cyclen[4][4];
+    double t0 = omp_get_wtime(); int doneJ = 0; double Wd = 0; int skipped = 0; double W = 0; (void)W;
+    fprintf(stderr, "size %d: %d units\n", n, nj);
+    #pragma omp parallel for schedule(dynamic, 1)
+    for (int q = 0; q < nj; q++) {
+        int x = jobs[q][0], y = jobs[q][1], a = jobs[q][2], f0 = jobs[q][3], f1 = jobs[q][4], K0 = jobs[q][5]; char c1 = courts[x], c2 = courts[y];
+        St s; memset(&s, 0, sizeof s);
+        s.nB = n - 4 * CC - pen(c1) - pen(c2); s.rJ = CC - (c1 == 'J') - (c2 == 'J');
+        s.rQ = CC - (c1 == 'Q') - (c2 == 'Q'); s.rK = CC - (c1 == 'K') - (c2 == 'K'); s.rA = CC - (c1 == 'A') - (c2 == 'A');
+        int ls = s.nB + s.rJ + s.rQ + s.rK + s.rA;
+        Job j; memset(&j, 0, sizeof j); j.N = n; j.a = a; j.ls = ls; int k = 0;
+        for (int i = 0; i < a; i++) { push(&s.H[0], 128 + i); j.start[k++] = 128 + i; }
+        push(&s.H[0], c1); j.start[k++] = c1; for (int i = 0; i < pen(c1); i++) { push(&s.H[0], '-'); j.start[k++] = '-'; }
+        j.start[k++] = '/';
+        for (int i = a; i < ls; i++) { push(&s.H[1], 128 + i); j.start[k++] = 128 + i; }
+        push(&s.H[1], c2); j.start[k++] = c2; for (int i = 0; i < pen(c2); i++) { push(&s.H[1], '-'); j.start[k++] = '-'; }
+        int ok = 1;
+        if (f0 >= 0) for (int i = 0; i < K0; i++) { char v = F3[(f0 >> i) & 1]; s.val[i] = v;
+            if (v == '-') { if (!s.nB--) ok = 0; } else { s.lb[i] = 1; s.u[1]++; if (!feasible(&s)) ok = 0; } }
+        if (f1 >= 0) { char v = F3[f1]; s.val[a] = v;
+            if (v == '-') { if (!s.nB--) ok = 0; } else { s.lb[a] = 1; s.u[1]++; if (!feasible(&s)) ok = 0; } }
+        if (s.nB < 0) ok = 0;
+        if (JSEQ) for (int i = 0; i < ls; i++) if (s.val[i] == 'H' && s.lb[i] == 1) { int q = nxt(&j, i);   /* preset courts before a court: not Jacks */
+            if (q < 0 || (s.val[q] && s.val[q] != '-')) { s.lb[i] = 2; s.u[1]--; s.u[2]++; if (!feasible(&s)) ok = 0; } }
+        if (JRUN && ok) for (int i = 0; i < a; i++) if (jrun_fix(&j, &s, i)) ok = 0;   /* preset courts: run rule */
+        if (JCC && ok) for (int i = 0; i < a; i++) if (jcc_fix(&j, &s, i)) ok = 0;
+        j.m0 = s.H[0].n < s.H[1].n ? s.H[0].n : s.H[1].n;
+        double tu0 = omp_get_wtime();
+        u64 w0 = ok ? weight(&s) : 0;
+        if (ok) { if (LEADCUT && s.H[0].n <= s.H[1].n) leaf(&j, &s, 1); else dfs(&j, &s); }
+        #pragma omp critical
+        {
+            Cnt *T = &tot[x][y]; T->pos += j.cnt.pos; T->cyc += j.cnt.cyc; T->sml += j.cnt.sml; T->end += j.cnt.end; T->cap += j.cnt.cap;
+            if (j.cycn) { cycall[x][y] = realloc(cycall[x][y], cyclen[x][y] + j.cycn + 1); memcpy(cycall[x][y] + cyclen[x][y], j.cyc, j.cycn + 1); cyclen[x][y] += j.cycn; }
+            doneJ++; Wd += (double)w0; if (!ok) skipped++; tm0[j.m0] += omp_get_wtime() - tu0; cm0[j.m0] += j.cnt.cyc;
+            if (doneJ % (nj / 20 + 1) == 0 || doneJ == nj) { fprintf(stderr, "%d/%d units, positions %.4e, %.0f s\n", doneJ, nj, Wd, omp_get_wtime() - t0); fflush(stderr); }
+        }
+        free(j.cyc);
+    }
+    for (int m = 0; m < 64; m++) if (tm0[m] > 0.01) fprintf(stderr, "m0=%d thread-time %.1f s cycles %.0f\n", m, tm0[m], cm0[m]);
+    Cnt all = {0};
+    for (int x = 0; x < 4; x++) for (int y = 0; y < 4; y++) {
+        Cnt *T = &tot[x][y]; if (!T->pos) continue;
+        printf("U %c%c %llu %llu %llu %llu %llu\n", courts[x], courts[y], T->pos, T->cyc, T->sml, T->end, T->cap);
+        if (cyclen[x][y]) fputs(cycall[x][y], stdout);
+        all.pos += T->pos; all.cyc += T->cyc; all.sml += T->sml; all.end += T->end; all.cap += T->cap;
+    }
+    printf("TOTAL n=%d positions %llu cycles %llu smaller %llu end %llu cap %llu; %.1f s\n", n, all.pos, all.cyc, all.sml, all.end, all.cap, omp_get_wtime() - t0);
+    return 0;
+}

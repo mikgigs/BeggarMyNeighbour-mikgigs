@@ -1,0 +1,24 @@
+# 2026-11-30 12:53 complete backward rewinding of bank cycles at the OPEN gap cells (gap_proofs_open.py)
+# pack                 n  cycles proven unreachable reach a deal capped
+  AAAAJJJJKKKK        50     367                367            0      0
+  AAAAJJJJKKKK        52     118                118            0      0
+  AAAAJJJJQQQQ        32     581                581            0      0
+  AAAAJJJJQQQQ        34     434                434            0      0
+  AAAAJJJJQQQQ        44     896                896            0      0
+  AAAAJJJJQQQQ        46     586                586            0      0
+  AAAAKKKKQQQQ        42     250                250            0      0
+  AAAAKKKKQQQQ        48     463                463            0      0
+  AAAAKKKKQQQQ        50     131                131            0      0
+  AAAAKKKKQQQQ        52       9                  9            0      0
+  AAAJJJKKK           48       0                  0            0      0
+  AAAJJJKKKQQQ        42       0                  0            0      0
+  AAAJJJKKKQQQ        50      24                 24            0      0
+  AAAJJJQQQ           46      16                 16            0      0
+  AAAKKKQQQ           46       0                  0            0      0
+  AAAKKKQQQ           48       0                  0            0      0
+  JJJJKKKKQQQQ        32     567                567            0      0
+  JJJJKKKKQQQQ        44    1068               1068            0      0
+  JJJJKKKKQQQQ        50       0                  0            0      0
+  JJJJKKKKQQQQ        52      14                 14            0      0
+  JJJKKKQQQ           46      10                 10            0      0
+  JJJKKKQQQ           48       4                  4            0      0

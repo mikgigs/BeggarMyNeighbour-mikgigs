@@ -1,0 +1,63 @@
+2026-11-22 09:28:19 seed: 145 3-Jack deal cycles (88 at 50, 57 at 48)
+2026-11-22 09:28:28 round 1: candidates 342, new 3-Jack cycles 86, reach {'deal': 86}, sizes {50: 86}
+2026-11-22 09:28:32 round 2: candidates 164, new 3-Jack cycles 0, reach {}, sizes {}
+2026-11-22 09:28:50 3-Jack pack: 231 cycles {'deal': 231}; J+blank inserted into 174 3-Jack deal cycles at 50 -> 0 new full-pack 52-card cycles, reach {}
+2026-11-22 09:28:53 done
+2026-11-22 09:30:18 36: 44094 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 09:33:16 36: 3-Jack cycles at 34: 4794, reach {'deal': 4794}
+2026-11-22 09:34:10 36: closure round 1: new 3-Jack cycles 17526, reach {'deal': 16301, 'no': 1225}
+2026-11-22 09:35:34 36: closure round 2: new 3-Jack cycles 9178, reach {'deal': 7944, 'no': 1234}
+2026-11-22 09:36:07 36: closure round 3: new 3-Jack cycles 773, reach {'deal': 400, 'no': 373}
+2026-11-22 09:36:11 36: closure round 4: new 3-Jack cycles 9, reach {'no': 9}
+2026-11-22 09:37:48 36 cards: 44094 full-pack deal cycles -> 3-Jack pack at 34: 32280 cycles {'deal': 29439, 'no': 2841}; J+blank back into 29439 3-Jack deal cycles -> 0 NEW full-pack 36-card cycles, reach {}
+2026-11-22 09:37:52 34: 176657 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 09:40:45 34: 3-Jack cycles at 32: 97022, reach {'deal': 97022}
+2026-11-22 09:48:40 34: closure round 1: new 3-Jack cycles 77301, reach {'deal': 77000, 'no': 301}
+2026-11-22 09:53:41 34: closure round 2: new 3-Jack cycles 3520, reach {'deal': 3206, 'no': 314}
+2026-11-22 09:53:54 34: closure round 3: new 3-Jack cycles 8, reach {'no': 8}
+2026-11-22 10:01:26 34 cards: 176657 full-pack deal cycles -> 3-Jack pack at 32: 177851 cycles {'deal': 177228, 'no': 623}; J+blank back into 177228 3-Jack deal cycles -> 0 NEW full-pack 34-card cycles, reach {}
+2026-11-22 10:01:30 jack_detour2 done
+2026-11-22 11:17:19 50: 138 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 11:17:21 50: 3-Jack cycles at 48: 12, reach {'deal': 12}
+2026-11-22 11:17:31 50: closure round 1: new 3-Jack cycles 43, reach {'deal': 43}
+2026-11-22 11:17:38 50: closure round 2: new 3-Jack cycles 0, reach {}
+2026-11-22 11:18:06 50 cards: 138 full-pack deal cycles -> 3-Jack pack at 48: 55 cycles {'deal': 55}; J+blank back into 55 3-Jack deal cycles -> 0 NEW full-pack 50-card cycles, reach {}
+2026-11-22 11:18:11 48: 131 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 11:18:11 48: 3-Jack cycles at 46: 0, reach {}
+2026-11-22 11:18:27 48 cards: 131 full-pack deal cycles -> 3-Jack pack at 46: 0 cycles {}; J+blank back into 0 3-Jack deal cycles -> 0 NEW full-pack 48-card cycles, reach {}
+2026-11-22 11:18:31 46: 159 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 11:18:32 46: 3-Jack cycles at 44: 26, reach {'deal': 26}
+2026-11-22 11:18:42 46: closure round 1: new 3-Jack cycles 5, reach {'deal': 5}
+2026-11-22 11:18:48 46: closure round 2: new 3-Jack cycles 0, reach {}
+2026-11-22 11:18:59 46 cards: 159 full-pack deal cycles -> 3-Jack pack at 44: 31 cycles {'deal': 31}; J+blank back into 31 3-Jack deal cycles -> 0 NEW full-pack 46-card cycles, reach {}
+2026-11-22 11:19:03 44: 480 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 11:19:07 44: 3-Jack cycles at 42: 122, reach {'deal': 122}
+2026-11-22 11:19:20 44: closure round 1: new 3-Jack cycles 44, reach {'deal': 44}
+2026-11-22 11:19:28 44: closure round 2: new 3-Jack cycles 0, reach {}
+2026-11-22 11:19:41 44 cards: 480 full-pack deal cycles -> 3-Jack pack at 42: 166 cycles {'deal': 166}; J+blank back into 166 3-Jack deal cycles -> 0 NEW full-pack 44-card cycles, reach {}
+2026-11-22 11:19:45 42: 448 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 11:19:48 42: 3-Jack cycles at 40: 139, reach {'deal': 139}
+2026-11-22 11:20:02 42: closure round 1: new 3-Jack cycles 118, reach {'deal': 118}
+2026-11-22 11:20:14 42: closure round 2: new 3-Jack cycles 0, reach {}
+2026-11-22 11:20:40 42 cards: 448 full-pack deal cycles -> 3-Jack pack at 40: 257 cycles {'deal': 257}; J+blank back into 257 3-Jack deal cycles -> 0 NEW full-pack 42-card cycles, reach {}
+2026-11-22 11:20:45 40: 302 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 11:20:48 40: 3-Jack cycles at 38: 96, reach {'deal': 96}
+2026-11-22 11:20:58 40: closure round 1: new 3-Jack cycles 91, reach {'deal': 91}
+2026-11-22 11:21:06 40: closure round 2: new 3-Jack cycles 0, reach {}
+2026-11-22 11:21:39 40 cards: 302 full-pack deal cycles -> 3-Jack pack at 38: 187 cycles {'deal': 187}; J+blank back into 187 3-Jack deal cycles -> 0 NEW full-pack 40-card cycles, reach {}
+2026-11-22 11:21:44 38: 1934 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 11:21:47 38: 3-Jack cycles at 36: 121, reach {'deal': 121}
+2026-11-22 11:21:57 38: closure round 1: new 3-Jack cycles 87, reach {'deal': 87}
+2026-11-22 11:22:04 38: closure round 2: new 3-Jack cycles 0, reach {}
+2026-11-22 11:22:38 38 cards: 1934 full-pack deal cycles -> 3-Jack pack at 36: 208 cycles {'deal': 208}; J+blank back into 208 3-Jack deal cycles -> 0 NEW full-pack 38-card cycles, reach {}
+2026-11-22 11:22:44 30: 173770 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 11:28:03 30: 3-Jack cycles at 28: 129034, reach {'deal': 129034}
+2026-11-22 11:37:58 30: closure round 1: new 3-Jack cycles 76314, reach {'deal': 76314}
+2026-11-22 11:42:25 30: closure round 2: new 3-Jack cycles 0, reach {}
+2026-11-22 11:50:22 30 cards: 173770 full-pack deal cycles -> 3-Jack pack at 28: 205348 cycles {'deal': 205348}; J+blank back into 205348 3-Jack deal cycles -> 0 NEW full-pack 30-card cycles, reach {}
+2026-11-22 11:50:29 32: 393322 full-pack deal cycles; deleting J + 1 blank
+2026-11-22 12:05:35 32: 3-Jack cycles at 30: 286551, reach {'deal': 286551}
+2026-11-22 12:27:53 32: closure round 1: new 3-Jack cycles 59297, reach {'deal': 59272, 'no': 25}
+2026-11-22 12:32:27 32: closure round 2: new 3-Jack cycles 0, reach {}
+2026-11-22 12:49:04 32 cards: 393322 full-pack deal cycles -> 3-Jack pack at 30: 345848 cycles {'deal': 345823, 'no': 25}; J+blank back into 345823 3-Jack deal cycles -> 0 NEW full-pack 32-card cycles, reach {}
+2026-11-22 12:49:22 jack_detour2 done

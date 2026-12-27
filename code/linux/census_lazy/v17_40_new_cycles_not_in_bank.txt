@@ -1,0 +1,21 @@
+# key tricks input_position: cycles NOT in the bank
+----QA-J-/QKK-J--J--K-KJ--A-A---Q-A---Q-- 36 --A-A---Q-A---Q---Q--A-QKK-J--J--K-KJ-/J-
+----QK-J-/QKK-J--J--A-KJ--A-A---Q-A---Q-- 24 --A-A---Q-A---Q---Q--K-QKK-J--J--A-KJ-/J-
+----QA-J-/QKK-J--K-KJ--J--A-A---Q-A---Q-- 36 --A-A---Q-A---Q---Q--A-QKK-J--K-KJ--J-/J-
+----QK-J-/QKK-J--A-KJ--J--A-A---Q-A---Q-- 24 --A-A---Q-A---Q---Q--K-QKK-J--A-KJ--J-/J-
+----QA-J-/QKKJ--J--K-K-J--A-A---Q-A---Q-- 36 --A-A---Q-A---Q---Q--A-QKKJ--J--K-K-J-/J-
+----QK-J-/QKKJ--J--A-K-J--A-A---Q-A---Q-- 24 --A-A---Q-A---Q---Q--K-QKKJ--J--A-K-J-/J-
+----QA-J-/QKKJ--K-K-J--J--A-A---Q-A---Q-- 36 --A-A---Q-A---Q---Q--A-QKKJ--K-K-J--J-/J-
+----QK-J-/QKKJ--A-K-J--J--A-A---Q-A---Q-- 24 --A-A---Q-A---Q---Q--K-QKKJ--A-K-J--J-/J-
+-----J-/KJ--A-A---Q-A---Q---QK-K-QKAJ--J- 69 -----KJ--A-A---Q-A---Q---QK-K-QKAJ--J-/J-
+-----J-/KJ--A-A---Q-A---Q---QK-K-QAKJ--J- 69 -----KJ--A-A---Q-A---Q---QK-K-QAKJ--J-/J-
+-----J-/KJ--A-A---Q-A---Q---QK-A-QKKJ--J- 69 -----KJ--A-A---Q-A---Q---QK-A-QKKJ--J-/J-
+-----J-/KJ--A-A---Q-A---Q---QA-K-QKKJ--J- 69 -----KJ--A-A---Q-A---Q---QA-K-QKKJ--J-/J-
+-----J-/KJ--A-A---Q-A---Q---QAK-QKK-J--J- 23 -----KJ--A-A---Q-A---Q---QAK-QKK-J--J-/J-
+-----J-/KJ--A-A---Q-A---Q---QKA-QKK-J--J- 69 -----KJ--A-A---Q-A---Q---QKA-QKK-J--J-/J-
+-----J-/KJ--J--A-A---Q-A---Q---QK-K-QKAJ- 69 -----KJ--J--A-A---Q-A---Q---QK-K-QKAJ-/J-
+-----J-/KJ--J--A-A---Q-A---Q---QK-K-QAKJ- 69 -----KJ--J--A-A---Q-A---Q---QK-K-QAKJ-/J-
+-----J-/KJ--J--A-A---Q-A---Q---QK-A-QKKJ- 69 -----KJ--J--A-A---Q-A---Q---QK-A-QKKJ-/J-
+-----J-/KJ--J--A-A---Q-A---Q---QA-K-QKKJ- 69 -----KJ--J--A-A---Q-A---Q---QA-K-QKKJ-/J-
+-----J-/KJ--J--A-A---Q-A---Q---QAK-QKK-J- 23 -----KJ--J--A-A---Q-A---Q---QAK-QKK-J-/J-
+-----J-/KJ--J--A-A---Q-A---Q---QKA-QKK-J- 69 -----KJ--J--A-A---Q-A---Q---QKA-QKK-J-/J-

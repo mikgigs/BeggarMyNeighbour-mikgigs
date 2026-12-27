@@ -1,0 +1,25 @@
+Full-pack cycles: label: cycles, of which the CYCLE violates the A/K condition
+  3_JQKA_28: 4 cycles, 0 violate
+  3_JQKA_30: 9 cycles, 9 violate
+  3_JQKA_32: 86 cycles, 60 violate
+  3_JQKA_34: 204 cycles, 80 violate
+  3_JQKA_36: 201 cycles, 35 violate
+  3_JQKA_38: 73 cycles, 5 violate
+  3_JQKA_40: 1 cycles, 1 violate
+  3_JQKA_44: 5 cycles, 5 violate
+  3_JQKA_46: 5 cycles, 5 violate
+  3_JQKA_48: 2 cycles, 2 violate
+  3_JQKA_52: 26 cycles, 26 violate
+  4_JQKA_36: 2594 cycles, 0 violate
+  4_JQKA_38: 2014 cycles, 1844 violate
+  4_JQKA_40: 342 cycles, 342 violate
+  4_JQKA_42: 448 cycles, 448 violate
+  4_JQKA_44: 486 cycles, 486 violate
+  4_JQKA_46: 167 cycles, 167 violate
+  4_JQKA_48: 185 cycles, 185 violate
+  4_JQKA_50: 138 cycles, 138 violate
+  4_JQKA_52: 270 cycles, 269 violate
+c=4 n=24: {'deals': 700, 'cycle violates': 0, 'transient violates': 0, 'clean (whole game obeys)': 700}; distinct cycles 10, violating cycles 0
+c=4 n=26: {'deals': 4690, 'cycle violates': 0, 'transient violates': 0, 'clean (whole game obeys)': 4690}; distinct cycles 20, violating cycles 0
+c=4 n=28: {'deals': 31378, 'cycle violates': 0, 'transient violates': 0, 'clean (whole game obeys)': 31378}; distinct cycles 1385, violating cycles 0
+c=4 n=30: {'deals': 100489, 'cycle violates': 0, 'transient violates': 0, 'clean (whole game obeys)': 100489}; distinct cycles 12506, violating cycles 0

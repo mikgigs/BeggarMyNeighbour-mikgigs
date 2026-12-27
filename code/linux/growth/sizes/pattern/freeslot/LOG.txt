@@ -1,0 +1,5 @@
+2026-11-23 10:30:05 246 new free-slot patterns in 4 frames: Counter({'*QJ|_|_QKQK/K*J': 635, '*AJ|_|_KKAK/K*J': 353, '**J|_|_KQ*KQ/Q*J': 210, '**J|_|_KQQ*KQ/Q*J': 25})
+2026-11-23 10:30:05 dry run: box 7.574e+06 vectors
+2026-11-23 10:30:15 246 new free-slot patterns in 4 frames: Counter({'*QJ|_|_QKQK/K*J': 635, '*AJ|_|_KKAK/K*J': 353, '**J|_|_KQ*KQ/Q*J': 210, '**J|_|_KQQ*KQ/Q*J': 25})
+2026-11-23 10:30:25 {'cycles': 527} cycles; 22 new skeletons: Counter({'**JQJ**JKQ*KQ/Q*J': 6, '**J**JQJKQ*KQ/Q*J': 6, '**J**JAJKQ*KQ/Q*J': 4, '**JAJ**JKQ*KQ/Q*J': 4, '**JKJKJKQQ*KQ/Q*J': 2})
+2026-11-23 10:30:25 reach of new skeletons: Counter({'no': 21, 'deal': 1})

@@ -1,0 +1,3 @@
+2026-11-23 10:31:04 1 input cycles in 1 (pack, size) groups; known keys 205021
+2026-11-23 10:31:04 1 skeletons among the input cycles, 1 not in the bank census -> filling them
+2026-11-23 10:31:04 fill_new: 1 new skeletons filled; new cycles by reach {}

@@ -1,0 +1,7 @@
+# 4,289,845 distinct cycles generated from periodic segments (2026-12-10), not in the main or bridge bank
+# 4,218,353 after 2026-12-10 third batch: 72,990 reachable moved to the main bank, 38,126 set no (rewinds), +1498 from longer segments
+# 4,058,225 after 2026-12-10 fourth batch: 160,244 reachable moved to the main bank, 1,511,423 set no (rewinds, complete), +116 from the 110 new segments
+# 4,058,210 after 2026-12-11: 15 reachable (18 candidates) moved to the main bank
+bank_00.txt.gz 1500000 n=9..31
+bank_01.txt.gz 1500000 n=31..43
+bank_02.txt.gz 1058210 n=43..52

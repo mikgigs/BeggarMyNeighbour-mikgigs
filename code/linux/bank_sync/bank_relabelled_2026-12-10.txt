@@ -1,0 +1,14 @@
+# key pack n tricks reach : bank cycles whose label changed from unknown on 2026-12-10
+--J-/Q-J- JJQ 8 4 yes
+--Q-QJ-/QJ- JJQQQ 10 2 yes
+--Q-Q-J-/Q-J- JJQQQ 12 2 yes
+--J-/J--Q-QJ--Q-QJ- JJJJQQQQ 18 8 no
+--J-/J--K-K--J--K-KJ- JJJJKKKK 20 8 no
+--J-/J--K-K-J--K-K-J- JJJJKKKK 20 8 no
+--J-/J--K-KJ--K-K--J- JJJJKKKK 20 8 no
+--J-/J--K-K--J--K-K--J- JJJJKKKK 22 8 no
+-----J-/KJ-----KJ--K-K-J- JJJJKKKK 24 20 no
+--------J--Q-Q-J--Q-Q-J-/J- JJJJQQQQ 26 9 no
+--------------Q-Q-J--J--Q-Q-J-/J- JJJJQQQQ 32 30 no
+-----------------KJ-----KJ--K-K-J-/J- JJJJKKKK 36 67 no
+-----------------KJ--K-K-J-----KJ-/J- JJJJKKKK 36 67 no

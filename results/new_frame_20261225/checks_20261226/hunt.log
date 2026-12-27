@@ -1,0 +1,6 @@
+12-26 12:27 word H-H-J--J-: 7354 cycles, 7354 in the bank, 0 NEW
+12-26 12:27 start H-J--H-J- (4 threads)
+12-26 13:45 end H-J--H-J- rc 0: m0=9 thread-time 18765.1 s cycles 5160
+12-26 13:45 word H-J--H-J-: 5160 cycles, 5160 in the bank, 0 NEW
+12-26 13:45 start HJ- (4 threads)
+12-26 18:32 HJ- stopped after 4 h 50 min (engine printed no progress); chain stopped; no .done

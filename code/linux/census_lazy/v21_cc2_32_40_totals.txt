@@ -1,0 +1,11 @@
+# v21 = v20 + CC2=3 (+ AVX2 compare), 8 threads, JCC JALL JRUN JSEQ J0CUT M0MAX=2 PREFIX=2 SPLITK=14 NOWEIGHT=1 CC2=3; cycle lists identical to v18 at 32-40
+v21 TOTAL n=32 positions 11231276 cycles 627272 smaller 10604004 end 0 cap 0
+v21 TOTAL n=34 positions 76062730 cycles 578393 smaller 75484337 end 0 cap 0
+v21 TOTAL n=36 positions 458863702 cycles 397961 smaller 458465741 end 0 cap 0
+v21 TOTAL n=38 positions 2422471120 cycles 696369 smaller 2421774751 end 0 cap 0
+v21 TOTAL n=36 positions 458863702 cycles 397961 smaller 458465741 end 0 cap 0; 6.9 s
+v21 TOTAL n=40 positions 11327831948 cycles 625145 smaller 11327206803 end 0 cap 0; 161.9 s
+v21 TOTAL n=38 positions 2422471120 cycles 696369 smaller 2421774751 end 0 cap 0; 33.5 s
+# single thread n=34: v20 10.2 s; CC2=1 8.7 s; CC2=2 9.8 s; CC2=3 8.6 s (positions 96,665,721 -> 76,062,730)
+# 8 threads back to back: 36 v20 8.1 s / v21 6.9 s; 38 v20 39.3 s / v21 33.5 s; 40 v21 161.9 s (v20 199.7 s, earlier run)
+# bank check of candidates (patcheck.c, 28-52, canonical long hand / any hand any boundary) at 52: --CCCC 12/12, C------ 5875/625636, C-C---- 2628/323623, -CC---- 1366/215014, CC----C 390/440, CC---CC 274/1442; --CC-CC 0/0 at every size 28-52

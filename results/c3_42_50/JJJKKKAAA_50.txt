@@ -1,0 +1,33 @@
+Lift JJJKKKAAA_50 -> full 3-court pack (3 blanks -> Q), 2026-11-20 23:34
+source cycles 3, positions 98, placements per position about 10,660
+master: 0 decks at 3 courts 50
+  positions 4/98, full-pack cycles so far 0 (5 s)
+  positions 8/98, full-pack cycles so far 0 (5 s)
+  positions 12/98, full-pack cycles so far 0 (6 s)
+  positions 16/98, full-pack cycles so far 0 (6 s)
+  positions 20/98, full-pack cycles so far 0 (7 s)
+  positions 24/98, full-pack cycles so far 0 (7 s)
+  positions 28/98, full-pack cycles so far 0 (8 s)
+  positions 32/98, full-pack cycles so far 0 (8 s)
+  positions 36/98, full-pack cycles so far 0 (8 s)
+  positions 40/98, full-pack cycles so far 0 (9 s)
+  positions 44/98, full-pack cycles so far 0 (9 s)
+  positions 48/98, full-pack cycles so far 0 (10 s)
+  positions 52/98, full-pack cycles so far 0 (10 s)
+  positions 56/98, full-pack cycles so far 0 (11 s)
+  positions 60/98, full-pack cycles so far 0 (11 s)
+  positions 64/98, full-pack cycles so far 0 (12 s)
+  positions 68/98, full-pack cycles so far 0 (12 s)
+  positions 72/98, full-pack cycles so far 0 (12 s)
+  positions 76/98, full-pack cycles so far 0 (13 s)
+  positions 80/98, full-pack cycles so far 0 (13 s)
+  positions 84/98, full-pack cycles so far 0 (14 s)
+  positions 88/98, full-pack cycles so far 0 (14 s)
+  positions 92/98, full-pack cycles so far 0 (15 s)
+  positions 96/98, full-pack cycles so far 0 (15 s)
+  positions 98/98, full-pack cycles so far 0 (15 s)
+
+full-pack cycles found: 0
+
+equal deals reaching the lifted cycles: 0, not in the master: 0
+done in 15 s

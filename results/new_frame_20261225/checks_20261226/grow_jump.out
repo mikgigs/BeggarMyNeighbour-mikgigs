@@ -1,0 +1,4 @@
+jump +4 from n=34 (---AA-AKJ--J-/K-Q----Q--A-Q-QK-JKJ-): 132,132 candidates, {'dies': 132132}, 2 s
+jump +4 from n=34 (---AA-KAJ--J-/K-Q----Q--A-Q-QK-JKJ-): 132,132 candidates, {'dies': 132132}, 2 s
+jump +4 from n=36 (---AA-K--AJ--J-/K-Q----Q--A-Q-QK-JKJ-): 132,132 candidates, {'dies': 132132}, 2 s
+jump +4 from n=36 (---AA-A--KJ--J-/K-Q----Q--A-Q-QK-JKJ-): 132,132 candidates, {'dies': 132132}, 3 s

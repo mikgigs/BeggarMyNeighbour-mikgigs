@@ -1,0 +1,25 @@
+== any: 221 new minimal never-occurring patterns (not implied by JSEQ/JRUN/JCC/CC2)
+  len  6:    3  e.g. --CCCJ  C--CCC  CCC--C
+  len  7:   14  e.g. --C-CCJ  --CCC--  --CCC-J  --CCCCC  J-----J  J--C--J  J--C--C  C----CJ  C--CC-C  C-C----  CC-----  CC----J
+  len  8:   35  e.g. -----CCJ  -----CCC  ----CCCC  ---C--CC  --C-C-CJ  --CC----  --CC---C  --CC--CJ  --CC--CC  --CC-C--  --CC-C-J  --CCC-CJ
+  len  9:   71  e.g. -----C-CJ  -----CC--  -----CC-C  ----C--CJ  ---J--C-J  ---C---CJ  ---C-CC-J  --C--C--C  --C--C-C-  --C--C-CJ  --C--CC--  --C-CC--J
+  len 10:   98  e.g. ------C--J  ------C--C  ----C--C--  ----C--C-C  ----C-J--J  ----C-C--J  ---C-----J  ---C-----C  ---C---C-J  ---C--C---  ---C-C---J  ---C-C-C-J
+== pre: 279 new minimal never-occurring patterns (not implied by JSEQ/JRUN/JCC/CC2)
+  len  4:    2  e.g. --CC  -CCJ
+  len  5:    4  e.g. -J--J  -C--J  -C--C  CCCCJ
+  len  6:   17  e.g. ----CJ  --C--C  -C---J  -C-CCJ  -CC---  -CC--J  -CC-CJ  -CC-CC  -CCC--  -CCCCJ  C---CJ  C-CCCJ
+  len  7:   36  e.g. ----CCJ  ----CCC  ---C--C  --CJ--J  -J--C-J  -C-----  -C----J  -C---CJ  -C---CC  -C-C-CJ  -C-C-CC  -C-CCCJ
+  len  8:   52  e.g. -------J  ------CC  -----J--  ----C--J  ----C--C  ----C-CJ  ----CC--  ---C-C--  --C---CJ  --C---CC  --C-CC--  --C-CCCC
+  len  9:   77  e.g. -------CJ  -------CC  ----C---J  ----C-J--  ----C-C-J  ----C-CC-  ---C-J--J  ---C-C-CC  ---C-CC--  ---C-CCCC  --J--J---  --C---C-J
+  len 10:   91  e.g. --------CJ  --------CC  -------C-J  -----C----  -----C---J  -----C-C--  -----C-C-C  -----C-CCC  ----C-----  ----C----J  ----C---C-  ----C-C-C-
+== suf: 39 new minimal never-occurring patterns (not implied by JSEQ/JRUN/JCC/CC2)
+  len  1:    2  e.g. J  C
+  len  2:    1  e.g. C-
+  len  3:    1  e.g. J--
+  len  4:    1  e.g. J---
+  len  5:    3  e.g. -----  J----  CCC--
+  len  6:    4  e.g. --CC--  CC----  CC-C--  CCC---
+  len  7:    6  e.g. --C-C--  --CC---  C--C---  CC--C--  CC-C---  CC-CC--
+  len  8:    4  e.g. --C--C--  CC---C--  CC-C-C--  CC-CC---
+  len  9:    9  e.g. --C-C-C--  J-----C--  J--C-C---  C--C-C---  C--C-CC--  C-C-CC---  CC-C--C--  CC-C-C---  CC-C-CC--
+  len 10:    8  e.g. C---C-C---  C---C-CC--  C--C---C--  C--C-CC---  C-C-C--C--  C-C-C-C---  CC-C---C--  CC-C-C-C--

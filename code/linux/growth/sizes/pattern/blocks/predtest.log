@@ -1,0 +1,15 @@
+15:59:44 control **J******JKJQ/Q*J      n=36: 1 cycles; patterns {'**J******JKJQ/Q*J (known)': 1}; 32 s
+15:59:52 pred    **J******JKJA/A*J      n=36: 0 cycles; patterns {}; 8 s
+16:00:16 pred    **J******JKJA/A*J      n=38: 0 cycles; patterns {}; 23 s
+16:00:51 control **JKJ******JQ/Q*J      n=36: 1 cycles; patterns {'**JKJ******JQ/Q*J (known)': 1}; 36 s
+16:01:00 pred    **JKJ******JA/A*J      n=36: 0 cycles; patterns {}; 9 s
+16:01:27 pred    **JKJ******JA/A*J      n=38: 0 cycles; patterns {}; 27 s
+16:02:49 control **J******JQJQ/Q*J      n=38: 3 cycles; patterns {'**J******JQJQ/Q*J (known)': 3}; 82 s
+16:03:13 pred    **J******JAJA/A*J      n=38: 0 cycles; patterns {}; 24 s
+16:04:10 pred    **J******JAJA/A*J      n=40: 0 cycles; patterns {}; 57 s
+16:05:45 control **JQJ******JQ/Q*J      n=38: 3 cycles; patterns {'**JQJ******JQ/Q*J (known)': 3}; 94 s
+16:06:12 pred    **JAJ******JA/A*J      n=38: 0 cycles; patterns {}; 27 s
+16:07:23 pred    **JAJ******JA/A*J      n=40: 0 cycles; patterns {}; 71 s
+16:07:52 control **Q**JJJKQ/*K*Q*J      n=34: 1 cycles; patterns {'**Q**JJJKQ/*K*Q*J (known)': 1}; 30 s
+16:08:07 pred    **K**JJJQK/*Q*K*J      n=34: 0 cycles; patterns {}; 15 s
+16:08:55 pred    **K**JJJQK/*Q*K*J      n=36: 0 cycles; patterns {}; 48 s

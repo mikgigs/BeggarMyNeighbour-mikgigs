@@ -1,0 +1,12 @@
+# 9,568,509 distinct cycles: the rebuild of 2026-12-10 + complete rewinds of its 1,841 even-size unknown cycles (1,137 no, 704 yes), exported 2026-12-10
+# 9,572,335 distinct cycles after 2026-12-10 (second batch): + 3,810 reachable cycles of reduced packs (equal deals verified) + 16 full-pack odd-size cycles, from the segment generator
+# 9,645,397 distinct cycles after 2026-12-10 third batch: + 72,990 reachable generated cycles (complete rewinds, moved from the generated bank) + 72 from longer segments
+# 9,805,694 distinct cycles after 2026-12-10 fourth batch: + 160,244 reachable generated cycles (rewinds of all 1,671,667 unknown + the 553; moved from the generated bank) + 53 from the 110 new segments at 20 blanks (5 yes with deals, 48 full-pack odd)
+# 9,805,709 distinct cycles after 2026-12-11 (fifth batch): + 15 reachable generated cycles (rewinds of the 18 candidates)
+bank_00.txt.gz 1500000 n=6..33
+bank_01.txt.gz 1500000 n=33..35
+bank_02.txt.gz 1500000 n=35..38
+bank_03.txt.gz 1500000 n=38..40
+bank_04.txt.gz 1500000 n=40..49
+bank_05.txt.gz 1500000 n=49..51
+bank_06.txt.gz 805709 n=51..68

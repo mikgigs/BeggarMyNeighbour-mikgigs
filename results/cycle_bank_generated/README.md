@@ -1,0 +1,13 @@
+# Bank of generated cycles (2026-12-10)
+
+4,289,845 cycles made by the segment generator (segment combination theorem, `code/linux/segments/README.md`):
+periodic segments recombined into the 333 packs with 2-4 Jacks (each court rank <= 4, not the full pack), sizes <= 52,
+that are in neither the main bank (`results/cycle_bank/`) nor the near-full-pack bank (`results/cycle_bank_bridge/`).
+Details: `results/segments_recombined_20261210/README.md`. Kept apart so the main bank keeps its packs; the 3,810
+generated cycles proved reachable went into the main bank instead.
+
+Same format as the main bank: `key pack n tricks reach`, sorted by size, pack, key; `INDEX.txt` gives the parts.
+Labels: odd 2,507,698; no 21 (every equal deal of that pack and size enumerated, `results/reduced_packs/`);
+unknown 1,782,126. Of the unknown, 111,116 are within 1-3 cards of balance (likely reachable; rewind list
+`code/linux/bank_sync/generated_candidates_gap1to3_2026-12-10.txt.gz`). Regenerate: `recomb_all_packs.py` there
+(about 1 min to generate + 1 min to play on 4 threads).

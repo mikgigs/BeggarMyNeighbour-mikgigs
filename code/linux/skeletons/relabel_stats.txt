@@ -1,0 +1,2 @@
+{'skeletons': 1592, 'relabelled deals': 1925612, 'replayed infinite': 40807, 'already listed': 1462319, 'not replayed (sample only)': 1884805, 'NEW': 3948, 'in a Jack-only pattern': 459345}
+NEW by pack/size: {('AAAAJJJJKKKKQQQQ', 34): 2238, ('AAAAJJJJKKKKQQQQ', 36): 1386, ('AAAAJJJJKKKKQQQQ', 32): 93, ('AAAAJJJJQQQQ', 28): 69, ('AAAAJJJJKKKK', 28): 69, ('JJJJKKKKQQQQ', 28): 27, ('AAAJJJKKK', 42): 22, ('AAAJJJKKK', 38): 20, ('AAAJJJKKK', 32): 13, ('AAAJJJKKK', 30): 11}

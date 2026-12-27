@@ -1,0 +1,25 @@
+Full pack, smallest hand >= 3: cycles by the word of the smallest hand (bank, 2026-12-26; 34 = uncut census so far).
+Rank-blind class = the word with Q/K/A written H. Shares of all m0 >= 3 cycles at that size.
+
+n = 34: 25,456 cycles, 17 words, 5 rank-blind classes
+  by smallest-hand length: 3 cards 194 (0.8%), 4 cards 14 (0.1%), 8 cards 22,352 (87.8%), 9 cards 2,896 (11.4%)
+  H-HJ--J-    16,560  65.1%   (A-AJ--J- 6,992, Q-AJ--J- 4,049, K-AJ--J- 4,049, A-KJ--J- 832, Q-KJ--J- 313, K-KJ--J- 302, A-QJ--J- 12, K-QJ--J- 11)
+  HJ--H-J-     5,792  22.8%   (AJ--A-J- 4,556, AJ--K-J- 1,216, AJ--Q-J- 20)
+  H-J--H-J-    2,896  11.4%   (A-J--A-J- 2,278, A-J--K-J- 608, A-J--Q-J- 10)
+  HJ-            194   0.8%   (AJ- 192, QJ- 2)
+  H-J-            14   0.1%   (A-J- 14)
+
+n = 36: 19,872 cycles, 15 words, 5 rank-blind classes
+  by smallest-hand length: 3 cards 566 (2.8%), 4 cards 520 (2.6%), 5 cards 4,868 (24.5%), 9 cards 13,918 (70.0%)
+  H-H-J--J-    7,626  38.4%   (A-A-J--J- 4,708, Q-A-J--J- 1,454, K-A-J--J- 1,454, A-K-J--J- 10)
+  H-J--H-J-    6,292  31.7%   (A-J--A-J- 4,688, A-J--K-J- 1,280, K-J--A-J- 240, A-J--Q-J- 62, K-J--Q-J- 14, K-J--K-J- 8)
+  J--J-        4,868  24.5%   (J--J- 4,868)
+  HJ-            566   2.8%   (AJ- 554, KJ- 10, QJ- 2)
+  H-J-           520   2.6%   (A-J- 520)
+
+New-frame cycles (12-25): smallest hand QJ- (class HJ-), 2 at 34, 2 at 36; lost by J0CUT; kept by CC2 and J0LEAD (unit 692, unit692/).
+
+Caveat (12-26): the word here is the lexicographically smallest smallest-hand word over the cycle's minimum states
+(map_smallest.py). The census counts a cycle once, at its canonical start, which can carry a different word. Example:
+437 bank cycles labelled A-A-J--J- also have minimum states such as J--A-Q-J-, so a FOLLOW hunt of H-H-J--J- does not
+return them (hunt36_missing.py). The class sizes here are therefore not the sizes of the FOLLOW census classes.

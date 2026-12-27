@@ -1,0 +1,26 @@
+26 cards: bank 20, new cycles 0, reach {}, 5 s
+27 cards: bank 10, new cycles 0, reach {}, 5 s
+28 cards: bank 6304, new cycles 0, reach {}, 6 s
+29 cards: bank 49968, new cycles 0, reach {}, 11 s
+30 cards: bank 183336, new cycles 0, reach {}, 24 s
+31 cards: bank 410696, new cycles 0, reach {}, 46 s
+32 cards: bank 627261, new cycles 8, reach {'deal': 8}, 71 s
+33 cards: bank 695071, new cycles 3953, reach {'odd': 3953}, 77 s
+34 cards: bank 586863, new cycles 14048, reach {'no': 304, 'deal': 13744}, 142 s
+35 cards: bank 420795, new cycles 21897, reach {'odd': 21897}, 59 s
+37 cards: bank 484844, new cycles 11801, reach {'odd': 11801}, 66 s
+38 cards: bank 660281, new cycles 14838, reach {'no': 14838}, 122 s
+39 cards: bank 712085, new cycles 12780, reach {'odd': 12780}, 103 s
+40 cards: bank 585012, new cycles 8549, reach {'no': 8549}, 114 s
+41 cards: bank 368748, new cycles 4875, reach {'odd': 4875}, 66 s
+42 cards: bank 181630, new cycles 2286, reach {'no': 2286}, 45 s
+43 cards: bank 72098, new cycles 841, reach {'odd': 841}, 21 s
+44 cards: bank 24015, new cycles 235, reach {'no': 235}, 13 s
+45 cards: bank 6865, new cycles 349, reach {'odd': 349}, 8 s
+46 cards: bank 8209, new cycles 1822, reach {'no': 1822}, 14 s
+47 cards: bank 51291, new cycles 5012, reach {'odd': 5012}, 16 s
+48 cards: bank 186978, new cycles 8020, reach {'no': 8020}, 69 s
+49 cards: bank 420914, new cycles 9133, reach {'odd': 9133}, 87 s
+50 cards: bank 647020, new cycles 9253, reach {'no': 9253}, 186 s
+51 cards: bank 717959, new cycles 9788, reach {'odd': 9788}, 182 s
+52 cards: bank 593468, new cycles 0, reach {}, 174 s

@@ -1,0 +1,12 @@
+12-15 04:26:32 start cpu: size 34, 6685560 units, free ranges [[0, 6685560]], claims of others []
+12-15 16:24:05 start gpu: size 34, 6685560 units, free ranges [[0, 5774640]], claims of others [(5774640, 5775140)]
+12-16 03:17:09 start gpu: size 34, 6685560 units, free ranges [[285420, 5489905]], claims of others [(5489905, 5490377)]
+12-16 03:17:09 start cpu: size 34, 6685560 units, free ranges [[285420, 5490377]], claims of others []
+12-16 08:46:59 start cpu: size 34, 6685560 units, free ranges [[286840, 5490377]], claims of others []
+12-18 08:53:45 start gpu: size 34, 6685560 units, free ranges [[286840, 4552059]], claims of others [(4552059, 4552559)]
+12-19 11:48:41 start gpu: size 34, 6685560 units, free ranges [[295375, 4079559]], claims of others [(4079559, 4080059)]
+12-27 09:55:36 size 34 gpu: worker ends, 684415 s
+12-27 09:59:29 size 34 MERGED: cycles 25,456, leaves 120,066,651,197,674; piece time GPU 718060 s, CPU 1022495 s
+12-27 09:59:46 size 34 bank: 25456 C lines, 25456 distinct cycles (0 not returning), 25456 in the bank, 0 NOT in the bank 
+12-27 09:59:46 size 34 split run finished
+12-27 09:59:46 size 34 cpu: worker ends, 954767 s

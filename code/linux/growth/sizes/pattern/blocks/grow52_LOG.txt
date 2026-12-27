@@ -1,0 +1,36 @@
+14:55:04 672455 cycles at 50 (of 672455); bank at 52: 624172; batches of 20,000
+14:56:46 20000/672455: cycles at 52 this batch 46520, new to the bank so far 0, ETA 56 min
+14:58:37 40000/672455: cycles at 52 this batch 40911, new to the bank so far 0, ETA 56 min
+15:00:09 60000/672455: cycles at 52 this batch 50633, new to the bank so far 0, ETA 52 min
+15:01:09 80000/672455: cycles at 52 this batch 36696, new to the bank so far 0, ETA 45 min
+15:02:24 100000/672455: cycles at 52 this batch 56465, new to the bank so far 0, ETA 42 min
+15:04:01 120000/672455: cycles at 52 this batch 52772, new to the bank so far 0, ETA 41 min
+15:05:37 140000/672455: cycles at 52 this batch 51450, new to the bank so far 0, ETA 40 min
+15:06:49 160000/672455: cycles at 52 this batch 39228, new to the bank so far 0, ETA 38 min
+15:08:09 180000/672455: cycles at 52 this batch 54919, new to the bank so far 0, ETA 36 min
+15:09:09 200000/672455: cycles at 52 this batch 35899, new to the bank so far 0, ETA 33 min
+15:10:31 220000/672455: cycles at 52 this batch 55195, new to the bank so far 0, ETA 32 min
+15:11:41 240000/672455: cycles at 52 this batch 58749, new to the bank so far 0, ETA 30 min
+15:12:38 260000/672455: cycles at 52 this batch 24820, new to the bank so far 0, ETA 28 min
+15:13:51 280000/672455: cycles at 52 this batch 28939, new to the bank so far 0, ETA 26 min
+15:14:51 300000/672455: cycles at 52 this batch 30767, new to the bank so far 0, ETA 25 min
+15:16:09 320000/672455: cycles at 52 this batch 43890, new to the bank so far 0, ETA 23 min
+15:17:32 340000/672455: cycles at 52 this batch 65641, new to the bank so far 0, ETA 22 min
+15:19:14 360000/672455: cycles at 52 this batch 63275, new to the bank so far 0, ETA 21 min
+15:20:31 380000/672455: cycles at 52 this batch 33742, new to the bank so far 0, ETA 20 min
+15:21:44 400000/672455: cycles at 52 this batch 36316, new to the bank so far 0, ETA 18 min
+15:23:00 420000/672455: cycles at 52 this batch 41295, new to the bank so far 0, ETA 17 min
+15:24:22 440000/672455: cycles at 52 this batch 54534, new to the bank so far 0, ETA 15 min
+15:25:22 460000/672455: cycles at 52 this batch 22646, new to the bank so far 0, ETA 14 min
+15:26:38 480000/672455: cycles at 52 this batch 38364, new to the bank so far 0, ETA 13 min
+15:27:43 500000/672455: cycles at 52 this batch 28287, new to the bank so far 0, ETA 11 min
+15:29:01 520000/672455: cycles at 52 this batch 34468, new to the bank so far 0, ETA 10 min
+15:30:26 540000/672455: cycles at 52 this batch 43870, new to the bank so far 0, ETA 9 min
+15:32:00 560000/672455: cycles at 52 this batch 63796, new to the bank so far 0, ETA 7 min
+15:33:22 580000/672455: cycles at 52 this batch 31340, new to the bank so far 0, ETA 6 min
+15:34:40 600000/672455: cycles at 52 this batch 24957, new to the bank so far 0, ETA 5 min
+15:36:25 620000/672455: cycles at 52 this batch 48440, new to the bank so far 0, ETA 3 min
+15:38:13 640000/672455: cycles at 52 this batch 42355, new to the bank so far 9, ETA 2 min
+15:38:59 660000/672455: cycles at 52 this batch 20676, new to the bank so far 69, ETA 1 min
+15:39:09 672455/672455: cycles at 52 this batch 17357, new to the bank so far 529, ETA 0 min
+15:39:11 done: 529 cycles new to the bank; patterns Counter({'known': 529}); NEW []; 44.1 min

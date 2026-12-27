@@ -1,0 +1,5 @@
+11-30 20:02 3-each census: 20559 words from 180 frames (wide True); bank 3867 cycles; sizes [42]
+12-01 02:41 n=42: 20559 jobs, 2.420e+13 placements, GPU 23960 s; search cycles 772 from 436 words
+12-01 02:41 n=42: expansion: 772 GPU cycles -> 0 real cycles; GPU cycles without a real filling 772; fillings that did not loop 0 (must be 0); 2 s
+12-01 02:41 n=42: real cycles 0 (bank-known 0, NEW 0); rewound: equal deals 0, capped 0
+12-01 02:41 finished [42], 23964 s

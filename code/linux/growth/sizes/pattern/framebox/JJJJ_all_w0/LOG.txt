@@ -1,0 +1,2 @@
+2026-11-23 10:58:53 JJJJ all wide=False: 1 frames, 0 new patterns, 0 filled words, box 0.000e+00
+2026-11-23 10:58:53 nothing to do or box too large

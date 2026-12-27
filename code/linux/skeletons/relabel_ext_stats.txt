@@ -1,0 +1,2 @@
+{'certified skeletons': 1897, 'relabelled deals': 46179, 'already listed': 46163, 'NEW': 16}
+NEW by pack/size: {('AAAJJJKKK', 36): 8, ('AAAKKKQQQ', 38): 4, ('AAAKKKQQQ', 36): 3, ('JJJKKKQQQ', 30): 1}

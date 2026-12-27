@@ -1,0 +1,11 @@
+# 3 courts (J, Q, K, A x 3): cycles not in the bank export of 2026-11-20. key tricks reach
+# 43 cards: one skeleton **-K**J--------------Q-Q-J--------K---/-K-J- (free A, A, A, Q, each paid <= 1 blank), its 4 placements; found by run42f.py (GPU frames, 25 free cards)
+--------------Q-Q-J--------K----KQA-KAAJ-/J- 33 odd
+--------------Q-Q-J--------K----KAA-KQAJ-/J- 33 odd
+--------------Q-Q-J--------K----KAA-KAQJ-/J- 33 odd
+--------------Q-Q-J--------K----KAQ-KAAJ-/J- 33 odd
+# 44 cards: the same family plus one blank (every one-blank insertion tried); complete rewinds to 22/22, no equal deal
+--------------Q-Q-J--------K----KQ-A-KAAJ-/J- 33 no
+--------------Q-Q-J--------K----KQA-K-AAJ-/J- 33 no
+--------------Q-Q-J--------K----KQA-KA-AJ-/J- 33 no
+--------------Q-Q-J--------K----KQA-KAA-J-/J- 33 no

@@ -1,0 +1,11 @@
+*.exe
+*.obj
+*.o
+*.pyc
+__pycache__/
+scratch/
+code/ALL_INFINITE_DECKS_MASTER.txt
+contribute/output/
+*.aux
+# reassembled from parts by assemble_parts.py / .sh (over GitHub's 100 MB limit)
+results/decks/c4_n36.txt.gz

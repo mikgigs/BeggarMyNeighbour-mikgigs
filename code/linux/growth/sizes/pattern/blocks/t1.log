@@ -1,0 +1,17 @@
+08:10:47 1072117 cycles to check (624172 at 52)
+08:10:51 100000/1072117, ETA 0.6 min
+08:11:20 200000/1072117, ETA 2.4 min
+08:11:49 300000/1072117, ETA 2.7 min
+08:15:28 400000/1072117, ETA 7.9 min
+08:21:50 500000/1072117, ETA 12.6 min
+08:28:13 600000/1072117, ETA 13.7 min
+08:34:30 700000/1072117, ETA 12.6 min
+08:40:47 800000/1072117, ETA 10.2 min
+08:47:04 900000/1072117, ETA 6.9 min
+08:53:20 1000000/1072117, ETA 3.1 min
+08:55:52 result [(('2nd ends J', False), 60), (('2nd ends J', True), 1072057), (('free J', 0), 1072117), (('split', (1, 3)), 314), (('split', (2, 2)), 3181), (('split', (3, 1)), 1068622)]
+08:55:52 exceptions n=24 freeJ=0 2nd-ends-J=False: 10 cycles, patterns [('*QJ***J*QJ/**Q*JQ', 10)]
+08:55:52 exceptions n=25 freeJ=0 2nd-ends-J=False: 10 cycles, patterns [('*QJ***J*QJ/**Q*JQ', 10)]
+08:55:52 exceptions n=26 freeJ=0 2nd-ends-J=False: 20 cycles, patterns [('*QJ***J*QJ/**Q*JQ', 20)]
+08:55:52 exceptions n=27 freeJ=0 2nd-ends-J=False: 10 cycles, patterns [('*QJ***J*QJ/**Q*JQ', 10)]
+08:55:52 exceptions n=28 freeJ=0 2nd-ends-J=False: 10 cycles, patterns [('*QJ***J*QJ/**Q*JQ', 10)]

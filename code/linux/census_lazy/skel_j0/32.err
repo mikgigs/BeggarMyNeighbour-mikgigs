@@ -1,0 +1,41 @@
+CC2 0
+JCC 0
+JALL 0
+JRUN 0
+class cuts: J0CUT 0 ONLYJJ 0 (not proved; cut positions are counted as 'smaller')
+SKEL AJQ**Q*J|Q / ***J*Q|J
+size 32: 442422 units
+22122/442422 units, positions 2.7942e+14, 0 s
+44244/442422 units, positions 2.7943e+14, 0 s
+66366/442422 units, positions 2.7944e+14, 0 s
+88488/442422 units, positions 2.7947e+14, 0 s
+110610/442422 units, positions 2.7951e+14, 0 s
+132732/442422 units, positions 2.7955e+14, 0 s
+154854/442422 units, positions 2.7961e+14, 0 s
+176976/442422 units, positions 2.7966e+14, 0 s
+199098/442422 units, positions 2.7970e+14, 0 s
+221220/442422 units, positions 2.7976e+14, 0 s
+243342/442422 units, positions 2.7979e+14, 1 s
+265464/442422 units, positions 2.7981e+14, 1 s
+287586/442422 units, positions 2.7981e+14, 1 s
+309708/442422 units, positions 2.7981e+14, 1 s
+331830/442422 units, positions 2.7981e+14, 1 s
+353952/442422 units, positions 2.7981e+14, 1 s
+376074/442422 units, positions 2.7981e+14, 1 s
+398196/442422 units, positions 2.7981e+14, 1 s
+420318/442422 units, positions 2.7981e+14, 1 s
+442422/442422 units, positions 2.7991e+14, 1 s
+m0=2 thread-time 0.0 s cycles 0
+m0=3 thread-time 0.0 s cycles 0
+m0=4 thread-time 0.0 s cycles 0
+m0=5 thread-time 0.0 s cycles 0
+m0=6 thread-time 0.0 s cycles 0
+m0=7 thread-time 0.0 s cycles 0
+m0=8 thread-time 0.2 s cycles 0
+m0=9 thread-time 0.5 s cycles 0
+m0=10 thread-time 0.5 s cycles 0
+m0=11 thread-time 0.4 s cycles 0
+m0=12 thread-time 0.3 s cycles 0
+m0=13 thread-time 0.1 s cycles 0
+m0=14 thread-time 0.0 s cycles 0
+m0=15 thread-time 0.0 s cycles 0

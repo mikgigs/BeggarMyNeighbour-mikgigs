@@ -1,0 +1,9 @@
+2026-11-23 10:12:48 start: 9456 census cycles (1592 reachable), 10609 known skeletons
+2026-11-23 10:13:00 canonical positions: 9456
+2026-11-23 10:13:12 slot round 1: 8939 exchanges, 8929 cycles, 0 new skeletons
+2026-11-23 10:13:13 ladder round 1: 1431 moves, 111 cycles, 10 new skeletons
+2026-11-23 10:13:14 ladder round 2: 25 moves, 25 cycles, 4 new skeletons
+2026-11-23 10:13:19 ladder round 3: 14 moves, 14 cycles, 2 new skeletons
+2026-11-23 10:13:21 ladder round 4: 4 moves, 4 cycles, 2 new skeletons
+2026-11-23 10:13:21 18 new skeletons; rewinding one cycle of each
+2026-11-23 10:13:23 done: new skeletons by move and reach {('ladder', 'deal'): 15, ('ladder', 'no'): 3}; skeletons with equal deals 15

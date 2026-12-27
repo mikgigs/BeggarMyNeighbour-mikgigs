@@ -1,0 +1,13 @@
+2026-11-22 18:31:52 round 1: 78 active patterns -> 794 candidate words ({'perm': 794})
+2026-11-22 18:33:25 round 1: new skeletons 131 by operator {'perm': 131}, by size {46: 1, 48: 14, 50: 47, 52: 69}; NEW patterns 1; pool 79 patterns
+2026-11-22 18:33:25 done
+2026-11-22 18:35:21 round 1: 78 active patterns -> 16258 candidate words ({'cross': 1792, 'perm': 643, 'swap': 13823})
+2026-11-22 18:38:16 round 1: new skeletons 426 by operator {'cross': 299, 'perm': 127}, by size {34: 1, 36: 6, 38: 23, 40: 52, 42: 66, 44: 49, 46: 34, 48: 34, 50: 61, 52: 100}; NEW patterns 3; pool 81 patterns
+2026-11-22 18:38:16 round 2: 16 active patterns -> 3782 candidate words ({'perm': 173, 'cross': 474, 'swap': 3135})
+2026-11-22 18:38:59 round 2: new skeletons 144 by operator {'perm': 80, 'cross': 64}, by size {34: 1, 36: 6, 38: 19, 40: 32, 42: 36, 44: 28, 46: 6, 48: 1, 50: 10, 52: 5}; NEW patterns 0; pool 81 patterns
+2026-11-22 18:38:59 round 3: 4 active patterns -> 1058 candidate words ({'perm': 60, 'cross': 151, 'swap': 847})
+2026-11-22 18:39:14 round 3: new skeletons 38 by operator {'perm': 28, 'cross': 10}, by size {36: 2, 38: 8, 40: 6, 44: 3, 46: 3, 48: 1, 50: 10, 52: 5}; NEW patterns 0; pool 81 patterns
+2026-11-22 18:39:14 round 4: 4 active patterns -> 1060 candidate words ({'perm': 60, 'cross': 153, 'swap': 847})
+2026-11-22 18:39:35 round 4: new skeletons 0 by operator {}, by size {}; NEW patterns 0; pool 81 patterns
+2026-11-22 18:39:35 closure reached
+2026-11-22 18:39:35 done

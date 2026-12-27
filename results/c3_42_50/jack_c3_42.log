@@ -1,0 +1,5 @@
+size 42 courts 3: 2432785715360 arrangements (11058116888 masks x 220 rank orders, of 11058116888 masks x 369600); max run -1, family 0, level 1; searching [0, 2432785715360), cap 20000 turns, output gpu_bmn/plan/c3_42_regime/jack_c3_42.infinite.txt
+rules check: 200000 random games match the reference
+level rules check: 200000 random games match the reference
+DONE [0, 2432785715360) in 375.9 s = 6.472B games/s, 55.5B cards/s, mean 8.6 turns: 0 infinite (written to gpu_bmn/plan/c3_42_regime/jack_c3_42.infinite.txt), 0 long finite past cap, 0 dropped, 0 incomplete families
+exit 0

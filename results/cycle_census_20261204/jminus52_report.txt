@@ -1,0 +1,29 @@
+
+12-04 12:47 J- at 52, full pack: 200,000 probes per lead and method, 12 processes; all 50-card orders = 3.5486e+19 per lead
+deal,  J- side leads: alive after all 50 cards 29,296 of 200,000 = 1.465e-01 (+- 7.9e-04) -> live leaves 5.198e+18 (+- 2.8e+16); alive after 5/10/20/30/40: 4.86e-01 3.46e-01 2.45e-01 1.97e-01 1.67e-01; 1 s
+deal,  50-card side leads: alive after all 50 cards 41,776 of 200,000 = 2.089e-01 (+- 9.1e-04) -> live leaves 7.412e+18 (+- 3.2e+16); alive after 5/10/20/30/40: 6.64e-01 4.65e-01 3.34e-01 2.73e-01 2.35e-01; 1 s
+knuth, J- side leads: live leaves 2.556e+15 (+- 2.2e+15), lazy nodes in all 4.813e+16; probes alive after 5/10/20/30/40/50 cards: 3.96e-02 8.52e-03 2.12e-03 1.68e-03 1.67e-03 1.67e-03; 0 s
+   live nodes by depth (5,10,...,50): 1.24e+02 7.81e+04 5.96e+07 3.51e+10 5.52e+12 4.65e+14 2.55e+15 2.56e+15 2.56e+15 2.56e+15
+knuth, 50-card side leads: live leaves 2.729e+15 (+- 1.1e+15), lazy nodes in all 5.306e+16; probes alive after 5/10/20/30/40/50 cards: 1.80e-01 3.54e-02 8.98e-03 7.70e-03 7.70e-03 7.70e-03; 0 s
+   live nodes by depth (5,10,...,50): 5.61e+02 3.12e+05 2.01e+08 9.85e+10 1.33e+13 9.59e+14 2.63e+15 2.73e+15 2.73e+15 2.73e+15
+12-04 12:47 done
+
+12-04 12:55 cuts for J- at 52: 20,000 random orders per lead, 12 processes
+J- side leads: base alive 2,830 of 20,000 = 0.1415 -> 5.021e+18 positions; kept by tail 0.127 (7.9x), by min2 1.000 (1.0x), by both 0.127 (7.9x) -> 6.387e+17; whole game Jack-only 0.00e+00; first Q/K/A paid 2 blanks after 10.0 of 50 cards on average; 0 s
+50-card side leads: base alive 4,157 of 20,000 = 0.2079 -> 7.376e+18 positions; kept by tail 0.130 (7.7x), by min2 1.000 (1.0x), by both 0.130 (7.7x) -> 9.581e+17; whole game Jack-only 0.00e+00; first Q/K/A paid 2 blanks after 10.0 of 50 cards on average; 0 s
+12-04 12:55 done
+
+12-04 12:56 cuts for J- at 52: 200,000 random orders per lead, 12 processes
+J- side leads: base alive 28,832 of 200,000 = 0.1442 -> 5.116e+18 positions; kept by tail 0.132 (7.6x), by min2 1.000 (1.0x), by both 0.132 (7.6x) -> 6.742e+17; whole game Jack-only 0.00e+00; first Q/K/A paid 2 blanks after 10.0 of 50 cards on average; 1 s
+50-card side leads: base alive 41,244 of 200,000 = 0.2062 -> 7.318e+18 positions; kept by tail 0.131 (7.6x), by min2 1.000 (1.0x), by both 0.131 (7.6x) -> 9.613e+17; whole game Jack-only 0.00e+00; first Q/K/A paid 2 blanks after 9.9 of 50 cards on average; 1 s
+12-04 12:56 done
+
+12-05 05:42 cut 'J- side never above K cards' at 52: 2,000,000 random orders per lead, 12 processes
+J- side leads: base (alive after 50 + tail) 37,874 of 2,000,000 -> 6.720e+17 positions; K=12: kept 321 (118x) -> 5.70e+15, broken after 18.5 cards; K=15: kept 2,251 (17x) -> 3.99e+16, broken after 23.3 cards; K=18: kept 7,146 (5x) -> 1.27e+17, broken after 28.9 cards; K=20: kept 11,591 (3x) -> 2.06e+17, broken after 31.9 cards; K=23: kept 18,483 (2x) -> 3.28e+17, broken after 35.2 cards; K=26: kept 24,612 (2x) -> 4.37e+17, broken after 37.8 cards; 2 s
+50-card side leads: base (alive after 50 + tail) 53,621 of 2,000,000 -> 9.514e+17 positions; K=12: kept 334 (161x) -> 5.93e+15, broken after 16.8 cards; K=15: kept 3,072 (17x) -> 5.45e+16, broken after 23.5 cards; K=18: kept 9,230 (6x) -> 1.64e+17, broken after 28.1 cards; K=20: kept 14,749 (4x) -> 2.62e+17, broken after 30.7 cards; K=23: kept 23,990 (2x) -> 4.26e+17, broken after 34.0 cards; K=26: kept 32,793 (2x) -> 5.82e+17, broken after 36.8 cards; 2 s
+12-05 05:43 done
+
+12-05 06:36 cut 'no Jack answered at once (J0)' at 52: 4,000,000 random orders per lead, 12 processes
+J- side leads: base (alive after 50 + tail) 75,747 -> 6.720e+17; kept by the J0 cut 7,500 (10x) -> 6.654e+16; first J0 after 8.0 cards on average; 4 s
+50-card side leads: base (alive after 50 + tail) 106,754 -> 9.471e+17; kept by the J0 cut 9,854 (11x) -> 8.742e+16; first J0 after 9.5 cards on average; 4 s
+12-05 06:36 done

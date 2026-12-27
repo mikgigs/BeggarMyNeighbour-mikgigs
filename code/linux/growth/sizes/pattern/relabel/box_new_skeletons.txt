@@ -1,0 +1,16 @@
+AAAAJJJJKKKKQQQQ	36	-*-J--*-*J--K-**-*-KJ--K-K---/--*-*J-	*J**JK***KJKK/**J	-A-J--A-AJ--K-AQ-Q-KJ--K-K---/--Q-QJ-	deal	--A---AJ--Q-KQ-K-KK-J----A-QJ--Q-AJ-
+AAAAJJJJKKKKQQQQ	36	-*-J--*-K*-K-K---/--*-*J--*-*J--K-*J-	*J*K*KK/**J**JK*J	-AJ--A-AJ--K-AQ-Q-KJ--K-K---/--Q-Q-J-	deal	--K-K-----A--J--A-AJ--K-AJQ-QJ--K-QQ
+AAAAJJJJKKKKQQQQ	36	-*J--*-*J--A-**-*-AJ--A-A----/--*-*J-	*J**JA***AJAA/**J	-KJ--K-KJ--A-KQ-Q-AJ--A-A----/--Q-QJ-	deal	--A-A------K-J--K-KJ--A-KJQ-QJ--A-QQ
+AAAAJJJJKKKKQQQQ	36	-*J--*-*J--K-*-*-*-KJ--K-K---/--*-*J-	*J**JK***KJKK/**J	-AJ--A-AJ--K-A-Q-Q-KJ--K-K---/--Q-QJ-	deal	-J---A-AJ--Q-AJ--KQ--AJ--Q-K-Q-K-K--
+AAAAJJJJKKKKQQQQ	38	-*-J--*-*-J--A-**-*-AJ--A-A----/--*-*J-	*J**JA***AJAA/**J	-K-J--K-KJ--A-KQ-Q-A-J--A-A----/--Q-QJ-	deal	--AQ-A-A------K-KJ-J--Q-K-J--A-KJ--Q-Q
+AAAAJJJJKKKKQQQQ	38	-*-J--*-*-J--K-**-*-K-J--K-K---/--*-*J-	*J**JK***KJKK/**J	-A-J--A-A-J--K-AQ-Q-K-J--K-K---/--Q-QJ-	deal	--A--AJ--Q-KQ-K-K--K-J---A-Q-J--Q-A-J-
+AAAAJJJJKKKKQQQQ	38	-*-J--*-*-J--K-**-*-KJ--K-K---/--*-*-J-	*J**JK***KJKK/**J	-A-J--A-AJ--K-AQ-Q-K-J--K-K---/--Q-Q-J-	deal	--A---A-J--Q-KQ-K-KK-J----A-Q-J--Q-AJ-
+AAAAJJJJKKKKQQQQ	38	-*-J--*-*-J--K-*-*-*-KJ--K-K---/--*-*J-	*J**JK***KJKK/**J	-A-J--A-AJ--K-A-Q-Q-K-J--K-K---/--Q-QJ-	deal	--A---AJ--Q-K-Q-K-KK-J----A-Q-J--Q-AJ-
+AAAAJJJJKKKKQQQQ	38	-*-J--*-*J--A-**-*-AJ--A-A----/--*-*-J-	*J**JA***AJAA/**J	-K-J--K-KJ--A-KQ-Q-AJ--A-A----/--Q-Q-J-	deal	---K-J--K-AQ-A-A---J---Q-KJ--K-QJ--A-Q
+AAAAJJJJKKKKQQQQ	38	-*-J--*-*J--A-*-*-*-AJ--A-A----/--*-*J-	*J**JA***AJAA/**J	-K-J--K-KJ--A-K-Q-Q-AJ--A-A----/--Q-QJ-	deal	---KJ--K-A-Q-A-A---J---Q-KJ--K-QJ--A-Q
+AAAAJJJJKKKKQQQQ	38	-*-J--*-*J--K-*-*-*-KJ--K-K---/--*-*-J-	*J**JK***KJKK/**J	-A-J--A-AJ--K-A-Q-Q-KJ--K-K---/--Q-Q-J-	deal	---A-J--A-K-Q-K-K--J---Q-AJ--A-QJ--K-Q
+AAAAJJJJKKKKQQQQ	38	-*-J--*-A-*-A-A----/--*-*J--*-*J--A-*J-	*J*A*AA/**J**JA*J	-KJ--K-KJ--A-K-Q-Q-AJ--A-A----/--Q-Q-J-	deal	--A-A------K--J--K-KJ--A-KJQ-QJ--A-Q-Q
+AAAAJJJJKKKKQQQQ	40	-*-J--*-*-J--A-**-*-A-J--A-A----/--*-*-J-	*J**JA***AJAA/**J	-K-J--K-K-J--A-KQ-Q-A-J--A-A----/--Q-Q-J-	deal	--AQ-A-A------K-K-J-J--Q-K-J--A-K-J--Q-Q
+AAAAJJJJKKKKQQQQ	40	-*-J--*-*-J--A-*-*-*-A-J--A-A----/--*-*J-	*J**JA***AJAA/**J	-K-J--K-K-J--A-K-Q-Q-A-J--A-A----/--Q-QJ-	deal	--A-Q-A-A------K-KJ-J--Q-K-J--A-K-J--Q-Q
+AAAAJJJJKKKKQQQQ	40	-*-J--*-*-J--A-*-*-*-AJ--A-A----/--*-*-J-	*J**JA***AJAA/**J	-K-J--K-KJ--A-K-Q-Q-A-J--A-A----/--Q-Q-J-	deal	---K-J--K-A-Q-A-A---J---Q-K-J--K-QJ--A-Q
+AAAAJJJJKKKKQQQQ	40	-*-J--*-*-J--K-*-*-*-K-J--K-K---/--*-*-J-	*J**JK***KJKK/**J	-A-J--A-A-J--K-A-Q-Q-K-J--K-K---/--Q-Q-J-	deal	--A---A-J--Q-K-Q-K-KK-J----A-Q-J--Q-A-J-

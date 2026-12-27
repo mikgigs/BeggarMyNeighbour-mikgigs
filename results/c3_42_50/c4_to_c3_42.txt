@@ -1,0 +1,2 @@
+# drop one J,Q,K,A at 4 courts 42 -> 3 courts 42; 544 known-reach + 1500 random unknown cycles, 4 processes
+# done: 37,079,040 games, 0 3-court cycles, 232 s

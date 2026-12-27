@@ -1,0 +1,3 @@
+# key pack n tricks reach deal  (growth chain: 2 blanks inserted into a new 42-card cycle; verified by loop_of; not in the bank nor in earlier new files)
+-----A--A-J-/A--A---J--K-K--J--Q-Q-K-Q-K-Q-J- AAAAJJJJKKKKQQQQ 44 36 no -
+-----A--A-J-/A--A---J--Q-Q-K-Q-K-Q-J--K-K--J- AAAAJJJJKKKKQQQQ 44 36 no -

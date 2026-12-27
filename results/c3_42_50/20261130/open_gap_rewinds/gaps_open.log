@@ -1,0 +1,70 @@
+read gpu_bmn/plan/cycle_bank.jsonl: 5538 open-cell cycles so far, 3 s
+read gpu_bmn/plan/cycle_bank_inbox.jsonl: 5538 open-cell cycles so far, 8 s
+5538 bank cycles at the open cells, 4846 already rewound, 692 to do, cap 2,000,000
+  to do: AAAAJJJJKKKK 52: 84
+  to do: AAAAJJJJQQQQ 44: 40
+  to do: AAAAJJJJQQQQ 46: 74
+  to do: AAAAKKKKQQQQ 48: 358
+  to do: AAAAKKKKQQQQ 50: 92
+  to do: AAAAKKKKQQQQ 52: 6
+  to do: AAAJJJKKKQQQ 50: 24
+  to do: JJJJKKKKQQQQ 52: 14
+  12:53 20/692 rewound, 0 s
+  12:53 40/692 rewound, 0 s
+  12:53 60/692 rewound, 1 s
+  12:53 80/692 rewound, 1 s
+  12:53 100/692 rewound, 1 s
+  12:53 120/692 rewound, 1 s
+  12:53 140/692 rewound, 2 s
+  12:53 160/692 rewound, 3 s
+  12:53 180/692 rewound, 3 s
+  12:53 200/692 rewound, 4 s
+  12:53 220/692 rewound, 5 s
+  12:53 240/692 rewound, 6 s
+  12:53 260/692 rewound, 6 s
+  12:53 280/692 rewound, 7 s
+  12:53 300/692 rewound, 8 s
+  12:53 320/692 rewound, 9 s
+  12:53 340/692 rewound, 9 s
+  12:53 360/692 rewound, 10 s
+  12:53 380/692 rewound, 11 s
+  12:53 400/692 rewound, 12 s
+  12:53 420/692 rewound, 12 s
+  12:53 440/692 rewound, 14 s
+  12:53 460/692 rewound, 15 s
+  12:53 480/692 rewound, 15 s
+  12:53 500/692 rewound, 16 s
+  12:53 520/692 rewound, 17 s
+  12:53 540/692 rewound, 17 s
+  12:53 560/692 rewound, 18 s
+  12:53 580/692 rewound, 19 s
+  12:53 600/692 rewound, 19 s
+  12:53 620/692 rewound, 20 s
+  12:53 640/692 rewound, 21 s
+  12:53 660/692 rewound, 22 s
+  12:53 680/692 rewound, 23 s
+  12:53 692/692 rewound, 23 s
+# 2026-11-30 12:53 complete backward rewinding of bank cycles at the OPEN gap cells (gap_proofs_open.py)
+# pack                 n  cycles proven unreachable reach a deal capped
+  AAAAJJJJKKKK        50     367                367            0      0
+  AAAAJJJJKKKK        52     118                118            0      0
+  AAAAJJJJQQQQ        32     581                581            0      0
+  AAAAJJJJQQQQ        34     434                434            0      0
+  AAAAJJJJQQQQ        44     896                896            0      0
+  AAAAJJJJQQQQ        46     586                586            0      0
+  AAAAKKKKQQQQ        42     250                250            0      0
+  AAAAKKKKQQQQ        48     463                463            0      0
+  AAAAKKKKQQQQ        50     131                131            0      0
+  AAAAKKKKQQQQ        52       9                  9            0      0
+  AAAJJJKKK           48       0                  0            0      0
+  AAAJJJKKKQQQ        42       0                  0            0      0
+  AAAJJJKKKQQQ        50      24                 24            0      0
+  AAAJJJQQQ           46      16                 16            0      0
+  AAAKKKQQQ           46       0                  0            0      0
+  AAAKKKQQQ           48       0                  0            0      0
+  JJJJKKKKQQQQ        32     567                567            0      0
+  JJJJKKKKQQQQ        44    1068               1068            0      0
+  JJJJKKKKQQQQ        50       0                  0            0      0
+  JJJJKKKKQQQQ        52      14                 14            0      0
+  JJJKKKQQQ           46      10                 10            0      0
+  JJJKKKQQQ           48       4                  4            0      0

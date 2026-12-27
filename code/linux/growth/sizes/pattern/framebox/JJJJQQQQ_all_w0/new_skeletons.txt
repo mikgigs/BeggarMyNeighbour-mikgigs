@@ -1,0 +1,5 @@
+JJJJQQQQ	18	--*-*J--*-*J--J-/J-	**J**JJ/J	--Q-QJ--Q-QJ--J-/J-	no	-
+JJJJQQQQ	26	--*-*-J--*-*-J--------J-/J-	**J**JJ/J	--Q-Q-J--Q-Q-J--------J-/J-	no	-
+JJJJQQQQ	32	--*-*-J--------------Q-Q-J--J-/J-	**JQQJJ/J	--Q-Q-J--------------Q-Q-J--J-/J-	no	-
+JJJJQQQQ	38	--*-*-J--------------Q-Q-J--------J-/J-	**JQQJJ/J	--Q-Q-J--------------Q-Q-J--------J-/J-	no	-
+JJJJQQQQ	38	--*-*-J--------J--------------Q-Q-J-/J-	**JJQQJ/J	--Q-Q-J--------J--------------Q-Q-J-/J-	no	-

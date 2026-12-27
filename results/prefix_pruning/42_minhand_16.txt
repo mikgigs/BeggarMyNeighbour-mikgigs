@@ -1,0 +1,5 @@
+N=42 pack=JJJQQQKKKAAA mode=minhand depth=16
+  Q--  / J-    : positions 8.78e+12, provably dead 78.78%, left 1.86e+12 (undecided at depth 16: 21.22%; 22142450 tree nodes, 45 s)
+  Q--  / Q--   : positions 4.27e+12, provably dead 79.70%, left 8.67e+11 (undecided at depth 16: 20.30%; 16489207 tree nodes, 100 s)
+  Q--  / K---  : positions 4.63e+12, provably dead 80.68%, left 8.94e+11 (undecided at depth 16: 19.32%; 24280538 tree nodes, 182 s)
+  Q--  / A---- : positions 3.3e+12, provably dead 81.73%, left 6.04e+11 (undecided at depth 16: 18.27%; 24441938 tree nodes, 249 s)

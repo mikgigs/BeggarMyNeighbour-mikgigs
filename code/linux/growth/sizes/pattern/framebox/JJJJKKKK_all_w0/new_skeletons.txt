@@ -1,0 +1,13 @@
+JJJJKKKK	20	--*-*-*-*-J--J--J-/J-	****JJJ/J	--K-K-J--K-J--K-J-/J-	deal	---J--K-K-JK-J--J--K
+JJJJKKKK	20	--*-*--J--*-*J--J-/J-	**J**JJ/J	--K-K--J--K-KJ--J-/J-	no	-
+JJJJKKKK	20	--*-*--J--J--*-*J-/J-	**JJ**J/J	--K-K--J--J--K-KJ-/J-	no	-
+JJJJKKKK	20	--*-*-J--*-*-J--J-/J-	**J**JJ/J	--K-K-J--J--K-K-J-/J-	no	-
+JJJJKKKK	22	--*-*--J--*-*--J--J-/J-	**J**JJ/J	--K-K--J--J--K-K--J-/J-	no	-
+JJJJKKKK	22	--*-J-/K-J--K-J--K---J-	*J/KJKJKJ	--K-K-J--K-J--K---J-/J-	deal	--K-K-J----K-J--J--KJ-
+JJJJKKKK	24	--*-*-J-----KJ-----KJ-/J-	**JKJKJ/J	--K-K-J--K---J--K---J-/J-	no	-
+JJJJKKKK	36	--*-*-J-----------------KJ-----KJ-/J-	**JKJKJ/J	--K-K-J--------------K---J--K---J-/J-	no	-
+JJJJKKKK	36	--*-*-J-----KJ-----------------KJ-/J-	**JKJKJ/J	--K-K-J--K---J--------------K---J-/J-	no	-
+JJJJKKKK	38	--*-*--J--*-*J--------------------J-/J-	**J**JJ/J	--K-K--J--K-KJ--------------------J-/J-	no	-
+JJJJKKKK	38	--*-*--J--------------------J--*-*J-/J-	**JJ**J/J	--K-K--J--------------------J--K-KJ-/J-	no	-
+JJJJKKKK	38	--*-*-J--*-*-J--------------------J-/J-	**J**JJ/J	--K-K-J--------------------J--K-K-J-/J-	no	-
+JJJJKKKK	48	--*-*-J-----------------KJ-----------------KJ-/J-	**JKJKJ/J	--K-K-J--------------K---J--------------K---J-/J-	pred-no	-

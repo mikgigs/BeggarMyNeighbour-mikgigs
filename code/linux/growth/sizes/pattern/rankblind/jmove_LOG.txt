@@ -1,0 +1,11 @@
+18:12:18 6843 skeletons of 17 rank-blind patterns; 231531 Jack-moved skeletons; 694593 games
+18:12:18 part 8/64: distinct cycles 139
+18:12:18 part 16/64: distinct cycles 269
+18:12:18 part 24/64: distinct cycles 422
+18:12:18 part 32/64: distinct cycles 515
+18:12:18 part 40/64: distinct cycles 616
+18:12:18 part 48/64: distinct cycles 713
+18:12:18 part 56/64: distinct cycles 822
+18:12:19 part 64/64: distinct cycles 932
+18:12:19 932 distinct cycles; by size {28: 6, 29: 6, 30: 33, 31: 37, 32: 84, 33: 54, 34: 71, 35: 50, 36: 498, 37: 5, 38: 22, 40: 12, 41: 1, 42: 6, 46: 3, 48: 12, 50: 18, 52: 14}
+18:12:23 932 classified; 18 patterns hit; known 18; NEW 0; 0.1 min

@@ -1,0 +1,6 @@
+N=50 pack=JJJQQQKKKAAA mode=junction depth=12
+  J-   / J-    : positions 6.85e+13, provably dead 47.66%, left 3.58e+13 (undecided at depth 12: 52.34%; 1574934 tree nodes, 3 s)
+  J-   / Q--   : positions 8.04e+13, provably dead 48.50%, left 4.14e+13 (undecided at depth 12: 51.50%; 2276677 tree nodes, 7 s)
+  J-   / K---  : positions 6.25e+13, provably dead 49.14%, left 3.18e+13 (undecided at depth 12: 50.86%; 2288654 tree nodes, 11 s)
+  J-   / A---- : positions 4.83e+13, provably dead 49.96%, left 2.42e+13 (undecided at depth 12: 50.04%; 2289876 tree nodes, 15 s)
+TOTAL positions 2.597e+14 -> 1.332e+14 after pruning (48.7% removed)

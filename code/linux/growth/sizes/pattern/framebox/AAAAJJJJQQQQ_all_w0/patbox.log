@@ -1,0 +1,27 @@
+word 0 AAJJQQAJQ/QAJ: box 31104, new cycles 0 (total 0) 0s
+word 1 AAJQJQAJQ/QAJ: box 31104, new cycles 4 (total 4) 0s
+word 2 AAJQQJAJQ/QAJ: box 31104, new cycles 4 (total 8) 0s
+word 3 AAJQQAJJQ/QAJ: box 31104, new cycles 0 (total 8) 0s
+word 4 AAJJQAQJQ/QAJ: box 31104, new cycles 0 (total 8) 0s
+word 5 AAJQJAQJQ/QAJ: box 31104, new cycles 4 (total 12) 1s
+word 6 AAJQAJQJQ/QAJ: box 31104, new cycles 4 (total 16) 1s
+word 7 AAJQAQJJQ/QAJ: box 31104, new cycles 0 (total 16) 1s
+word 8 AAJJQAAJQ/QQJ: box 31104, new cycles 0 (total 16) 1s
+word 9 AAJQJAAJQ/QQJ: box 31104, new cycles 4 (total 20) 1s
+word 10 AAJQAJAJQ/QQJ: box 31104, new cycles 4 (total 24) 1s
+word 11 AAJQAAJJQ/QQJ: box 31104, new cycles 0 (total 24) 1s
+word 12 AAJJAQQJQ/QAJ: box 31104, new cycles 0 (total 24) 1s
+word 13 AAJAJQQJQ/QAJ: box 31104, new cycles 4 (total 28) 1s
+word 14 AAJAQJQJQ/QAJ: box 31104, new cycles 4 (total 32) 1s
+word 15 AAJAQQJJQ/QAJ: box 31104, new cycles 0 (total 32) 1s
+word 16 AAJJAQAJQ/QQJ: box 31104, new cycles 0 (total 32) 1s
+word 17 AAJAJQAJQ/QQJ: box 31104, new cycles 4 (total 36) 1s
+word 18 AAJAQJAJQ/QQJ: box 31104, new cycles 0 (total 36) 1s
+word 19 AAJAQAJJQ/QQJ: box 31104, new cycles 0 (total 36) 1s
+word 20 AAJJAAQJQ/QQJ: box 31104, new cycles 0 (total 36) 1s
+word 21 AAJAJAQJQ/QQJ: box 31104, new cycles 0 (total 36) 1s
+word 22 AAJAAJQJQ/QQJ: box 31104, new cycles 4 (total 40) 1s
+word 23 AAJAAQJJQ/QQJ: box 31104, new cycles 0 (total 40) 1s
+word 24 AQJAJAAJQ/QQJ: box 31104, new cycles 4 (total 44) 1s
+word 25 AQJAAJAJQ/QQJ: box 31104, new cycles 4 (total 48) 2s
+done: 26 words, 48 cycles

@@ -1,0 +1,1 @@
+lazym N=26 words 216: hits 0; nodes 470085828, full games 80170149, early deaths 17362176, loops with unread parts 0; time 301.1 s

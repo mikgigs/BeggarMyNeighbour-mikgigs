@@ -1,0 +1,12 @@
+2026-11-22 09:10 52 cards: 24 deal skeletons, valid fillings 868, not a cycle 0, distinct cycles 258 (bank 258, earlier new 0, NEW 0), NEW reach {}
+2026-11-22 09:12 36 cards: 255 deal skeletons, valid fillings 390992, not a cycle 0, distinct cycles 44094 (bank 21363, earlier new 22731, NEW 0), NEW reach {}
+2026-11-22 09:12 34 cards: 285 deal skeletons, valid fillings 473676, not a cycle 0, distinct cycles 176657 (bank 162883, earlier new 13774, NEW 0), NEW reach {}
+2026-11-22 09:12 32 cards: 82 deal skeletons, valid fillings 717535, not a cycle 0, distinct cycles 393322 (bank 393311, earlier new 11, NEW 0), NEW reach {}
+2026-11-22 11:16 50 cards: 5 deal skeletons, valid fillings 390, not a cycle 0, distinct cycles 138 (bank 138, earlier new 0, NEW 0), NEW reach {}
+2026-11-22 11:16 48 cards: 16 deal skeletons, valid fillings 204, not a cycle 0, distinct cycles 131 (bank 131, earlier new 0, NEW 0), NEW reach {}
+2026-11-22 11:16 46 cards: 29 deal skeletons, valid fillings 289, not a cycle 0, distinct cycles 159 (bank 159, earlier new 0, NEW 0), NEW reach {}
+2026-11-22 11:16 44 cards: 30 deal skeletons, valid fillings 1446, not a cycle 0, distinct cycles 480 (bank 480, earlier new 0, NEW 0), NEW reach {}
+2026-11-22 11:16 42 cards: 16 deal skeletons, valid fillings 1560, not a cycle 0, distinct cycles 448 (bank 448, earlier new 0, NEW 0), NEW reach {}
+2026-11-22 11:16 40 cards: 27 deal skeletons, valid fillings 935, not a cycle 0, distinct cycles 302 (bank 302, earlier new 0, NEW 0), NEW reach {}
+2026-11-22 11:16 38 cards: 74 deal skeletons, valid fillings 2763, not a cycle 0, distinct cycles 1934 (bank 1934, earlier new 0, NEW 0), NEW reach {}
+2026-11-22 11:17 30 cards: 11 deal skeletons, valid fillings 321650, not a cycle 0, distinct cycles 173770 (bank 173770, earlier new 0, NEW 0), NEW reach {}

@@ -1,0 +1,3 @@
+18:52:28 133 known patterns, box 2.648e+05
+18:52:59 7876 cycles; 48 NEW skeletons; by size {38: 1, 44: 1, 48: 29, 50: 14, 52: 3}
+18:52:59 new skeletons: {'far': 48}; NEW DEALS 0 by size {}

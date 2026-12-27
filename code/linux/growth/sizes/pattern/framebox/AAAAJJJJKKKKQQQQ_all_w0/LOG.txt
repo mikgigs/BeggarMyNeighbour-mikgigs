@@ -1,0 +1,6 @@
+2026-11-23 10:41:02 AAAAJJJJKKKKQQQQ all wide=False: 19 frames, 322860 new patterns, 31520 filled words, box 1.071e+14
+2026-11-23 10:41:02 nothing to do or box too large
+2026-11-23 10:43:52 frames left for the GPU (box too large here): ******J|_|_/J 4.0e+13, **J|_|_Q/Q*J 3.4e+13, **J|_|_K/K*J 3.4e+13, **K**J|_|_K/KJ 1.3e+10, *J|_|_QQ/**J 8.8e+09
+2026-11-23 10:43:52 AAAAJJJJKKKKQQQQ all wide=False: 19 frames, 3455 new patterns, 832 filled words, box 1.635e+07
+2026-11-23 10:44:12 1417 cycles; 19 new skeletons; new patterns: Counter({'**JKJAJKQQ*KQ/Q*J': 4, '**JAJKJKQQ*KQ/Q*J': 4, '**J**JKJQK*QK/K*J': 4, '**JKJ**JQK*QK/K*J': 4, '**JAJAJKQQ*KQ/Q*J': 2})
+2026-11-23 10:44:12 reach of new skeletons: Counter({'no': 15, 'deal': 4}); with deals: [(48, '**J**JKJQK*QK/K*J'), (48, '**JKJ**JQK*QK/K*J')]

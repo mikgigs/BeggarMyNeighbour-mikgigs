@@ -1,0 +1,24 @@
+UNITS 1472 0 1472
+U JJ 165055768764 15 165055768749 0 0
+C --------A----AAJ--Q-KK-QKQJ-/J-
+C --------A----AAJ--Q-QK-QKKJ-/J-
+C --------A----AAJ--K-KK-QQQJ-/J-
+C --------A----AAJ--K-QK-QKQJ-/J-
+C --------A----AAJ--K-KQ-KQQJ-/J-
+C --------A----AAJ--K-QK-KQQJ-/J-
+C --------K----KAQ-KQQJ--A-AJ-/J-
+C --------K----KAA-KQQJ--A-QJ-/J-
+C --------K----KQA-KQQJ--A-AJ-/J-
+C --------K----KAA-KAQJ--Q-QJ-/J-
+C --------K----KQA-KAQJ--A-QJ-/J-
+C --------K----KQA-KAAJ--Q-QJ-/J-
+C --------Q-AQ-QJ--K---A-KAKJ-/J-
+C --------A-KAA-J--K---Q-KQQJ-/J-
+C --------A-KAAJ--K---Q-KQQ-J-/J-
+U JQ 82372752000 0 82372752000 0 0
+U JK 49423651200 0 49423651200 0 0
+U JA 28830463200 0 28830463200 0 0
+U QJ 61603631776 0 61603631776 0 0
+U KJ 37025345289 0 37025345289 0 0
+U AJ 21621706682 0 21621706682 0 0
+TOTAL n=30 positions 445933318911 cycles 15 smaller 445933318896 end 0 cap 0; 4.0 s

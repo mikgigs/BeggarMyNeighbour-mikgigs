@@ -1,0 +1,57 @@
+# key pack n tricks reach deal : fourth batch 2026-12-10: 110 new segments of the exact list <= 20 blanks; main bank only (the yes of the generated rewinds are moved into the export too, not listed here)
+-----------K-AQ-A-J-/KQ-Q-AQ-A-K--J--J- AAAAJJJKKKQQQQ 38 120 yes --------A-K-QQ-A-J-/KQ----AQ-A-K--J--J-
+-----------K-KQ-A-J-/KQ-Q-AQ-A-A--J--J- AAAAJJJKKKQQQQ 38 30 yes --------K-K-QQ-A-J-/KQ----AQ-A-A--J--J-
+-----------K-AQ-A-J-/KQ-Q-AQ-K-K--J--J- AAAJJJKKKKQQQQ 38 120 yes --------A-K-QQ-A-J-/KQ----AQ-K-K--J--J-
+-----------K-AQ-A-J-/KQ-Q-KQ-A-K--J--J- AAAJJJKKKKQQQQ 38 60 yes --------A-K-QQ-A-J-/KQ----KQ-A-K--J--J-
+-----------K-KQ-A-J-/KQ-Q-AQ-A-K--J--J- AAAJJJKKKKQQQQ 38 120 yes --------K-K-QQ-A-J-/KQ----AQ-A-K--J--J-
+-----------K-AQ-A-J-/KQ-Q-AQ-A-KJ-----KJ--J- AAAAJJJJKKKKQQQQ 43 162 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-KJ--J-----KJ- AAAAJJJJKKKKQQQQ 43 162 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-KJ--J--K---J- AAAAJJJJKKKKQQQQ 43 162 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-KJ--K---J--J- AAAAJJJJKKKKQQQQ 43 162 odd -
+-----------K-KQ-A-J-/KQ-Q-AQ-A-AJ-----KJ--J- AAAAJJJJKKKKQQQQ 43 81 odd -
+-----------K-KQ-A-J-/KQ-Q-AQ-A-AJ--J-----KJ- AAAAJJJJKKKKQQQQ 43 81 odd -
+-----J-/KJ--A-A---Q-A---Q---QA-K-Q-K-K-J--J- AAAAJJJJKKKKQQQQ 43 23 odd -
+-----J-/KJ--A-A---Q-A---Q---QA-K-Q-KK--J--J- AAAAJJJJKKKKQQQQ 43 69 odd -
+-----J-/KJ--A-A---Q-A---Q---QK-A-Q-K-K-J--J- AAAAJJJJKKKKQQQQ 43 69 odd -
+-----J-/KJ--A-A---Q-A---Q---QK-A-Q-KK--J--J- AAAAJJJJKKKKQQQQ 43 69 odd -
+-----J-/KJ--A-A---Q-A---Q---QK-A-QK-K--J--J- AAAAJJJJKKKKQQQQ 43 69 odd -
+-----J-/KJ--A-A---Q-A---Q---QK-K-Q-KA--J--J- AAAAJJJJKKKKQQQQ 43 69 odd -
+-----J-/KJ--J--A-A---Q-A---Q---QA-K-Q-K-K-J- AAAAJJJJKKKKQQQQ 43 23 odd -
+-----J-/KJ--J--A-A---Q-A---Q---QA-K-Q-KK--J- AAAAJJJJKKKKQQQQ 43 69 odd -
+-----J-/KJ--J--A-A---Q-A---Q---QK-A-Q-K-K-J- AAAAJJJJKKKKQQQQ 43 69 odd -
+-----J-/KJ--J--A-A---Q-A---Q---QK-A-Q-KK--J- AAAAJJJJKKKKQQQQ 43 69 odd -
+-----J-/KJ--J--A-A---Q-A---Q---QK-A-QK-K--J- AAAAJJJJKKKKQQQQ 43 69 odd -
+-----J-/KJ--J--A-A---Q-A---Q---QK-K-Q-KA--J- AAAAJJJJKKKKQQQQ 43 69 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-K--J-----KJ--J- AAAAJJJJKKKKQQQQ 45 162 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-K--J--J-----KJ- AAAAJJJJKKKKQQQQ 45 162 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-K--J--J--K---J- AAAAJJJJKKKKQQQQ 45 162 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-K--J--K---J--J- AAAAJJJJKKKKQQQQ 45 162 odd -
+-----------K-KQ-A-J-/KQ-Q-AQ-A-A--J-----KJ--J- AAAAJJJJKKKKQQQQ 45 81 odd -
+-----------K-KQ-A-J-/KQ-Q-AQ-A-A--J--J-----KJ- AAAAJJJJKKKKQQQQ 45 81 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-KJ--------J-----KJ- AAAAJJJJKKKKQQQQ 49 174 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-KJ--------J--K---J- AAAAJJJJKKKKQQQQ 49 174 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-KJ-----KJ--------J- AAAAJJJJKKKKQQQQ 49 174 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-KJ--K---J--------J- AAAAJJJJKKKKQQQQ 49 174 odd -
+-----------K-KQ-A-J-/KQ-Q-AQ-A-AJ--------J-----KJ- AAAAJJJJKKKKQQQQ 49 87 odd -
+-----------K-KQ-A-J-/KQ-Q-AQ-A-AJ-----KJ--------J- AAAAJJJJKKKKQQQQ 49 87 odd -
+--------J-----KJ--A-A---Q-A---Q---QA-K-Q-K-K-J-/J- AAAAJJJJKKKKQQQQ 49 25 odd -
+--------J-----KJ--A-A---Q-A---Q---QA-K-Q-KK--J-/J- AAAAJJJJKKKKQQQQ 49 75 odd -
+--------J-----KJ--A-A---Q-A---Q---QK-A-Q-K-K-J-/J- AAAAJJJJKKKKQQQQ 49 75 odd -
+--------J-----KJ--A-A---Q-A---Q---QK-A-Q-KK--J-/J- AAAAJJJJKKKKQQQQ 49 75 odd -
+--------J-----KJ--A-A---Q-A---Q---QK-A-QK-K--J-/J- AAAAJJJJKKKKQQQQ 49 75 odd -
+--------J-----KJ--A-A---Q-A---Q---QK-K-Q-KA--J-/J- AAAAJJJJKKKKQQQQ 49 75 odd -
+--------J--A-A---Q-A---Q---QA-K-Q-K-K-J-----KJ-/J- AAAAJJJJKKKKQQQQ 49 25 odd -
+--------J--A-A---Q-A---Q---QA-K-Q-KK--J-----KJ-/J- AAAAJJJJKKKKQQQQ 49 75 odd -
+--------J--A-A---Q-A---Q---QK-A-Q-K-K-J-----KJ-/J- AAAAJJJJKKKKQQQQ 49 75 odd -
+--------J--A-A---Q-A---Q---QK-A-Q-KK--J-----KJ-/J- AAAAJJJJKKKKQQQQ 49 75 odd -
+--------J--A-A---Q-A---Q---QK-A-QK-K--J-----KJ-/J- AAAAJJJJKKKKQQQQ 49 75 odd -
+--------J--A-A---Q-A---Q---QK-K-Q-KA--J-----KJ-/J- AAAAJJJJKKKKQQQQ 49 75 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-K--J--------J-----KJ- AAAAJJJJKKKKQQQQ 51 174 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-K--J--------J--K---J- AAAAJJJJKKKKQQQQ 51 174 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-K--J-----KJ--------J- AAAAJJJJKKKKQQQQ 51 174 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-K--J--K---J--------J- AAAAJJJJKKKKQQQQ 51 174 odd -
+-----------K-KQ-A-J-/KQ-Q-AQ-A-A--J--------J-----KJ- AAAAJJJJKKKKQQQQ 51 87 odd -
+-----------K-KQ-A-J-/KQ-Q-AQ-A-A--J-----KJ--------J- AAAAJJJJKKKKQQQQ 51 87 odd -
+-----------K-AQ-A-J-/KQ-Q-AQ-A-KJ-----KJ- AAAAJJJKKKKQQQQ 40 138 yes --------Q-K---Q-K-J-/KQ-A-AQ-A-AJ--K---J- (bridge bank)
+-----------K-AQ-A-J-/KQ-Q-AQ-A-KJ--K---J- AAAAJJJKKKKQQQQ 40 138 yes --------Q-K---Q-K-J-/KQ-A-AQ-A-AJ-----KJ- (bridge bank)
+-----------K-KQ-A-J-/KQ-Q-AQ-A-AJ-----KJ- AAAAJJJKKKKQQQQ 40 69 yes --------Q-K---Q-A-J-/KQ-K-AQ-A-AJ--K---J- (bridge bank)

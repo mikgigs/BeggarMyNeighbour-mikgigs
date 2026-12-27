@@ -1,0 +1,9 @@
+# key pack n tricks reach deal  (one move from a bank cycle; verified by loop_of; not in the 2026-11-20 bank)
+--------A-KKAQ-J-/KAKQAQQJ--J--J- AAAAJJJJKKKKQQQQ 32 33 deal --A-J--------A-KJKQ-KAKQAQQJ--J-
+--------A-KQAK-J-/KAKQAQQJ--J--J- AAAAJJJJKKKKQQQQ 32 132 deal --A-J--------A-KJQK-KAKQAQQJ--J-
+--------A-KQAK-J-/KAQKAQQJ--J--J- AAAAJJJJKKKKQQQQ 32 132 deal --A-J--------A-KJQK-KAQKAQQJ--J-
+--------A-KQAK-J-/KAQQAKQJ--J--J- AAAAJJJJKKKKQQQQ 32 66 deal --A-J--------A-KJQK-KAQQAKQJ--J-
+--------K-KKAA-J-/KAQQAQQJ--J--J- AAAAJJJJKKKKQQQQ 32 132 deal --A-J--------K-KJKA-KAQQAQQJ--J-
+--------K-KQAA-J-/KAQKAQQJ--J--J- AAAAJJJJKKKKQQQQ 32 132 deal --A-J--------K-KJQA-KAQKAQQJ--J-
+--------K-KQAA-J-/KAQQAKQJ--J--J- AAAAJJJJKKKKQQQQ 32 132 deal --A-J--------K-KJQA-KAQQAKQJ--J-
+--------K-KQAA-J-/KAQQAQKJ--J--J- AAAAJJJJKKKKQQQQ 32 132 deal --A-J--------K-KJQA-KAQQAQKJ--J-

@@ -1,0 +1,7 @@
+22:50 36 cards r1partial: candidates 30966, new cycles 4968, reach {'no': 2844, 'deal': 2124}
+23:37 36 cards dealclosure1: candidates 23100, new cycles 65, reach {'deal': 65}
+23:40 34 cards dealclosure1: candidates 13774, new cycles 30, reach {'deal': 30}
+23:41 32 cards dealclosure1: candidates 11, new cycles 3, reach {'deal': 3}
+23:41 36 cards dealclosure2: candidates 949, new cycles 0, reach {}
+23:41 34 cards dealclosure2: candidates 76, new cycles 0, reach {}
+23:42 32 cards dealclosure2: candidates 8, new cycles 0, reach {}

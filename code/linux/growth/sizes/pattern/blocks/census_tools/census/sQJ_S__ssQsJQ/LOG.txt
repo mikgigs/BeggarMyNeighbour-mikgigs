@@ -1,0 +1,161 @@
+11-27 11:11:00 frame *QJ|_|_/**Q*JQ: 3876 words x sizes [24, 26, 28] = 11628 jobs; done 0; to run now 216 (estimate sample)
+11-27 11:11:00 4/216 jobs, 0.0 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 11:11:00 8/216 jobs, 0.0 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 11:11:00 12/216 jobs, 0.0 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 11:11:00 16/216 jobs, 0.0 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 11:11:00 20/216 jobs, 0.0 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 11:11:00 24/216 jobs, 0.0 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 11:11:00 28/216 jobs, 0.0 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 11:11:00 32/216 jobs, 0.0 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 11:11:00 36/216 jobs, 0.0 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 11:11:00 40/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 1}; NEW {}
+11-27 11:11:00 44/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 1}; NEW {}
+11-27 11:11:00 48/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 1}; NEW {}
+11-27 11:11:00 52/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 1}; NEW {}
+11-27 11:11:00 56/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 1}; NEW {}
+11-27 11:11:00 60/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 64/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 68/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 72/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 76/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 80/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 84/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 88/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 92/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 96/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 100/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 104/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 108/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 2}; NEW {}
+11-27 11:11:00 112/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 8}; NEW {}
+11-27 11:11:00 116/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 8}; NEW {}
+11-27 11:11:00 120/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 8}; NEW {}
+11-27 11:11:00 124/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 8}; NEW {}
+11-27 11:11:00 128/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 8}; NEW {}
+11-27 11:11:00 132/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 8}; NEW {}
+11-27 11:11:00 136/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 8}; NEW {}
+11-27 11:11:00 140/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:00 144/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:01 148/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:01 152/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:01 156/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:01 160/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:02 164/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:02 168/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:02 172/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:02 176/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:02 180/216 jobs, 0.0 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 14}; NEW {}
+11-27 11:11:03 184/216 jobs, 0.1 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 15}; NEW {}
+11-27 11:11:03 188/216 jobs, 0.1 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 15}; NEW {}
+11-27 11:11:03 192/216 jobs, 0.1 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 16}; NEW {}
+11-27 11:11:03 196/216 jobs, 0.1 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 16}; NEW {}
+11-27 11:11:03 200/216 jobs, 0.1 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 16}; NEW {}
+11-27 11:11:03 204/216 jobs, 0.1 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 16}; NEW {}
+11-27 11:11:04 208/216 jobs, 0.1 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 16}; NEW {}
+11-27 11:11:04 212/216 jobs, 0.1 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 16}; NEW {}
+11-27 11:11:04 216/216 jobs, 0.1 min, ETA 0.0 min; patterns known {'*QJ***J*QJ/**Q*JQ': 16}; NEW {}
+11-27 11:11:04 size 24: mean 0.02 s/job (max 0.0); full size 3876 jobs -> 0.00 h on 24 workers
+11-27 11:11:04 size 26: mean 0.14 s/job (max 0.3); full size 3876 jobs -> 0.01 h on 24 workers
+11-27 11:11:04 size 28: mean 1.15 s/job (max 2.0); full size 3876 jobs -> 0.05 h on 24 workers
+11-27 17:30:18 frame *QJ|_|_/**Q*JQ: 3876 words x sizes [24, 26, 28] = 11628 jobs; done 0; to run now 11628
+11-27 17:30:18 232/11628 jobs, 0.0 min, ETA 0.7 min; patterns known {}; NEW {}
+11-27 17:30:19 464/11628 jobs, 0.0 min, ETA 0.7 min; patterns known {}; NEW {}
+11-27 17:30:20 696/11628 jobs, 0.0 min, ETA 0.6 min; patterns known {}; NEW {}
+11-27 17:30:20 928/11628 jobs, 0.0 min, ETA 0.5 min; patterns known {}; NEW {}
+11-27 17:30:20 1160/11628 jobs, 0.0 min, ETA 0.4 min; patterns known {}; NEW {}
+11-27 17:30:20 1392/11628 jobs, 0.0 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 17:30:20 1624/11628 jobs, 0.0 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 17:30:20 1856/11628 jobs, 0.0 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 17:30:20 2088/11628 jobs, 0.0 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 6}; NEW {}
+11-27 17:30:20 2320/11628 jobs, 0.0 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 39}; NEW {}
+11-27 17:30:20 2552/11628 jobs, 0.0 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 75}; NEW {}
+11-27 17:30:20 2784/11628 jobs, 0.0 min, ETA 0.1 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:20 3016/11628 jobs, 0.0 min, ETA 0.1 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:20 3248/11628 jobs, 0.0 min, ETA 0.1 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:20 3480/11628 jobs, 0.0 min, ETA 0.1 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:20 3712/11628 jobs, 0.0 min, ETA 0.1 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:21 3944/11628 jobs, 0.0 min, ETA 0.1 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:22 4176/11628 jobs, 0.1 min, ETA 0.1 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:23 4408/11628 jobs, 0.1 min, ETA 0.1 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:24 4640/11628 jobs, 0.1 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:25 4872/11628 jobs, 0.1 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:26 5104/11628 jobs, 0.1 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:27 5336/11628 jobs, 0.2 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:28 5568/11628 jobs, 0.2 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:29 5800/11628 jobs, 0.2 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 81}; NEW {}
+11-27 17:30:30 6032/11628 jobs, 0.2 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 189}; NEW {}
+11-27 17:30:31 6264/11628 jobs, 0.2 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 393}; NEW {}
+11-27 17:30:32 6496/11628 jobs, 0.2 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:30:33 6728/11628 jobs, 0.3 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:30:34 6960/11628 jobs, 0.3 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:30:35 7192/11628 jobs, 0.3 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:30:36 7424/11628 jobs, 0.3 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:30:37 7656/11628 jobs, 0.3 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:30:43 7888/11628 jobs, 0.4 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:30:52 8120/11628 jobs, 0.6 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:31:01 8352/11628 jobs, 0.7 min, ETA 0.3 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:31:10 8584/11628 jobs, 0.9 min, ETA 0.3 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:31:20 8816/11628 jobs, 1.0 min, ETA 0.3 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:31:31 9048/11628 jobs, 1.2 min, ETA 0.3 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:31:41 9280/11628 jobs, 1.4 min, ETA 0.4 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:31:52 9512/11628 jobs, 1.6 min, ETA 0.3 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:32:02 9744/11628 jobs, 1.7 min, ETA 0.3 min; patterns known {'*QJ***J*QJ/**Q*JQ': 567}; NEW {}
+11-27 17:32:13 9976/11628 jobs, 1.9 min, ETA 0.3 min; patterns known {'*QJ***J*QJ/**Q*JQ': 594}; NEW {}
+11-27 17:32:23 10208/11628 jobs, 2.1 min, ETA 0.3 min; patterns known {'*QJ***J*QJ/**Q*JQ': 626}; NEW {}
+11-27 17:32:34 10440/11628 jobs, 2.3 min, ETA 0.3 min; patterns known {'*QJ***J*QJ/**Q*JQ': 648}; NEW {}
+11-27 17:32:44 10672/11628 jobs, 2.4 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 648}; NEW {}
+11-27 17:32:55 10904/11628 jobs, 2.6 min, ETA 0.2 min; patterns known {'*QJ***J*QJ/**Q*JQ': 648}; NEW {}
+11-27 23:30:00 frame *QJ|_|_/**Q*JQ: 3876 words x sizes [24, 26, 28] = 11628 jobs; done 10946; to run now 682
+11-27 23:30:00 13/682 jobs, 0.0 min, ETA 0.6 min; patterns known {}; NEW {}
+11-27 23:30:01 26/682 jobs, 0.0 min, ETA 0.4 min; patterns known {}; NEW {}
+11-27 23:30:01 39/682 jobs, 0.0 min, ETA 0.4 min; patterns known {}; NEW {}
+11-27 23:30:02 52/682 jobs, 0.0 min, ETA 0.4 min; patterns known {}; NEW {}
+11-27 23:30:02 65/682 jobs, 0.0 min, ETA 0.4 min; patterns known {}; NEW {}
+11-27 23:30:02 78/682 jobs, 0.0 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 23:30:03 91/682 jobs, 0.1 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 23:30:03 104/682 jobs, 0.1 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 23:30:03 117/682 jobs, 0.1 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 23:30:04 130/682 jobs, 0.1 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 23:30:04 143/682 jobs, 0.1 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 23:30:05 156/682 jobs, 0.1 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 23:30:05 169/682 jobs, 0.1 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 23:30:05 182/682 jobs, 0.1 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 23:30:06 195/682 jobs, 0.1 min, ETA 0.3 min; patterns known {}; NEW {}
+11-27 23:30:06 208/682 jobs, 0.1 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:07 221/682 jobs, 0.1 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:07 234/682 jobs, 0.1 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:07 247/682 jobs, 0.1 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:08 260/682 jobs, 0.1 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:08 273/682 jobs, 0.1 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:08 286/682 jobs, 0.1 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:09 299/682 jobs, 0.2 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:09 312/682 jobs, 0.2 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:09 325/682 jobs, 0.2 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:10 338/682 jobs, 0.2 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:10 351/682 jobs, 0.2 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:10 364/682 jobs, 0.2 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:11 377/682 jobs, 0.2 min, ETA 0.2 min; patterns known {}; NEW {}
+11-27 23:30:11 390/682 jobs, 0.2 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:12 403/682 jobs, 0.2 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:12 416/682 jobs, 0.2 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:12 429/682 jobs, 0.2 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:13 442/682 jobs, 0.2 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:13 455/682 jobs, 0.2 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:13 468/682 jobs, 0.2 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:14 481/682 jobs, 0.2 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:14 494/682 jobs, 0.2 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:14 507/682 jobs, 0.2 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:15 520/682 jobs, 0.3 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:15 533/682 jobs, 0.3 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:15 546/682 jobs, 0.3 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:16 559/682 jobs, 0.3 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:16 572/682 jobs, 0.3 min, ETA 0.1 min; patterns known {}; NEW {}
+11-27 23:30:17 585/682 jobs, 0.3 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 23:30:17 598/682 jobs, 0.3 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 23:30:17 611/682 jobs, 0.3 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 23:30:18 624/682 jobs, 0.3 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 23:30:18 637/682 jobs, 0.3 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 23:30:18 650/682 jobs, 0.3 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 23:30:19 663/682 jobs, 0.3 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 23:30:19 676/682 jobs, 0.3 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 23:30:19 682/682 jobs, 0.3 min, ETA 0.0 min; patterns known {}; NEW {}
+11-27 23:30:19 size 28: mean 0.57 s/job (max 0.9); full size 3876 jobs -> 0.03 h on 20 workers

@@ -1,0 +1,10 @@
+sizes: {28: 4, 30: 50, 32: 60, 34: 218, 36: 3430}
+28 -> 30: back: 48/50 of the 30-layouts come from an 28-layout | forward: 314 candidates, 48 are layouts (precision 15.29%), recall 48/50
+30 -> 32: back: 60/60 of the 32-layouts come from an 30-layout | forward: 2,833 candidates, 60 are layouts (precision 2.12%), recall 60/60
+32 -> 34: back: 0/218 of the 34-layouts come from an 32-layout | forward: 3,510 candidates, 0 are layouts (precision 0.00%), recall 0/218
+34 -> 36: back: 105/3430 of the 36-layouts come from an 34-layout | forward: 17,224 candidates, 105 are layouts (precision 0.61%), recall 105/3430
+variant: 2 blanks anywhere in the whole deck, split again in the middle
+28 -> 30: 612 candidates, 48 layouts (precision 7.84%), recall 48/50
+30 -> 32: 5,410 candidates, 60 layouts (precision 1.11%), recall 60/60
+32 -> 34: 6,640 candidates, 0 layouts (precision 0.00%), recall 0/218
+34 -> 36: 32,746 candidates, 107 layouts (precision 0.33%), recall 107/3430

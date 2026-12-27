@@ -1,0 +1,163 @@
+# census uncut [M0MIN=3 M0MAX=40 J0CUT=1 JSEQ=1 JRUN=1 JALL=1 JCC=1 CC2=3 SPLITK=14 NOWEIGHT=1] size 40, 16651 pieces, GPU 0 s + CPU 6011 s
+U AA 5206689051 0 5173437947 33251104 0
+U AJ 23034340088 0 23034029353 310735 0
+U AK 14520043651 0 14382818006 137225645 0
+U AQ 31534620757 0 31180777046 353843711 0
+U JA 18634554995 0 18456984863 177570132 0
+U JJ 194939629383 145 194939629238 0 0
+U JK 70358689846 0 69516151189 842538657 0
+U JQ 188703807570 0 186284206366 2419601204 0
+U KA 10877296418 0 10805988568 71307850 0
+U KJ 47263954413 0 47263418867 535546 0
+U KK 26798362615 0 26574192116 224170499 0
+U KQ 62331912261 0 61678376753 653535508 0
+U QA 19117707061 0 18990878272 126828789 0
+U QJ 86519742230 0 86519428466 313764 0
+U QK 50743706957 0 50298812671 444894286 0
+U QQ 88816585643 0 87925763757 890821886 0
+C --Q-A-Q-A-A-K-J--Q-A-K-Q-K-K-----J-/J--J-
+C --Q-A-Q-A-Q-K-J--Q-A-K-A-K-K-----J-/J--J-
+C --Q-A-Q-A-A-K-J--Q-Q-K-A-K-K-----J-/J--J-
+C --Q-A-Q-A-A-K-J--A-Q-K-Q-K-K-----J-/J--J-
+C --Q-A-Q-A-Q-K-J--A-Q-K-A-K-K-----J-/J--J-
+C --A-Q-Q-A-A-K-J--Q-A-K-Q-K-K-----J-/J--J-
+C --A-A-Q-Q-A-K-J--Q-A-K-Q-K-K-----J-/J--J-
+C --A-A-Q-A-Q-K-J--Q-A-K-Q-K-K-----J-/J--J-
+C --A-A-Q-A-A-K-J--Q-Q-K-Q-K-K-----J-/J--J-
+C --A-A-Q-Q-A-K-J--A-Q-K-Q-K-K-----J-/J--J-
+C --A-A-Q-A-Q-K-J--A-Q-K-Q-K-K-----J-/J--J-
+C --A-A-Q-Q-Q-K-J--A-Q-K-A-K-K-----J-/J--J-
+C --A-A-Q-A-Q-K-J--Q-Q-K-A-K-K-----J-/J--J-
+C --A-Q-A-A-A-K-J--Q-Q-K-Q-K-K-----J-/J--J-
+C --A-A-A-Q-Q-K-J--Q-A-K-Q-K-K-----J-/J--J-
+C --A-A-A-Q-A-K-J--Q-Q-K-Q-K-K-----J-/J--J-
+C --A-A-A-A-Q-K-J--Q-Q-K-Q-K-K-----J-/J--J-
+C --A-A-A-Q-Q-K-J--A-Q-K-Q-K-K-----J-/J--J-
+C --Q-K-Q-K-K-A-J--Q-K-A-Q-AA------J-/J--J-
+C --Q-K-Q-K-Q-A-J--Q-K-A-K-AA------J-/J--J-
+C --Q-K-Q-K-K-A-J--Q-Q-A-K-AA------J-/J--J-
+C --Q-K-Q-K-K-A-J--K-Q-A-Q-AA------J-/J--J-
+C --Q-K-Q-K-Q-A-J--K-Q-A-K-AA------J-/J--J-
+C --K-Q-Q-K-K-A-J--Q-K-A-Q-AA------J-/J--J-
+C --K-K-Q-Q-K-A-J--Q-K-A-Q-AA------J-/J--J-
+C --K-K-Q-K-Q-A-J--Q-K-A-Q-AA------J-/J--J-
+C --K-K-Q-K-K-A-J--Q-Q-A-Q-AA------J-/J--J-
+C --K-K-Q-Q-K-A-J--K-Q-A-Q-AA------J-/J--J-
+C --K-K-Q-K-Q-A-J--K-Q-A-Q-AA------J-/J--J-
+C --K-K-Q-Q-Q-A-J--K-Q-A-K-AA------J-/J--J-
+C --K-K-Q-K-Q-A-J--Q-Q-A-K-AA------J-/J--J-
+C --K-Q-K-K-K-A-J--Q-Q-A-Q-AA------J-/J--J-
+C --K-K-K-Q-Q-A-J--Q-K-A-Q-AA------J-/J--J-
+C --K-K-K-Q-K-A-J--Q-Q-A-Q-AA------J-/J--J-
+C --K-K-K-K-Q-A-J--Q-Q-A-Q-AA------J-/J--J-
+C --K-K-K-Q-Q-A-J--K-Q-A-Q-AA------J-/J--J-
+C --K-Q-Q-K-K-A-J--Q-K-A-QA-A------J-/J--J-
+C --K-K-Q-Q-K-A-J--Q-K-A-QA-A------J-/J--J-
+C --K-K-Q-K-Q-A-J--Q-K-A-QA-A------J-/J--J-
+C --K-K-Q-K-K-A-J--Q-Q-A-QA-A------J-/J--J-
+C --K-K-Q-Q-K-A-J--K-Q-A-QA-A------J-/J--J-
+C --K-K-Q-K-Q-A-J--K-Q-A-QA-A------J-/J--J-
+C --K-K-Q-Q-Q-A-J--K-Q-A-KA-A------J-/J--J-
+C --K-K-Q-K-Q-A-J--Q-Q-A-KA-A------J-/J--J-
+C --A-K--J--Q----A-K-Q-A-Q-Q-J--K-A-J-/K-J-
+C --A-K--J--Q----K-K-Q-A-Q-Q-J--K-A-J-/A-J-
+C --A-K--J--Q----A-K-Q-K-Q-Q-J--K-A-J-/A-J-
+C --A-A--J--Q----A-K-Q-A-Q-Q-J--K-K-J-/K-J-
+C --A-A--J--Q----A-A-Q-K-Q-Q-J--K-K-J-/K-J-
+C --A-A--J--Q----K-K-Q-A-Q-Q-J--K-A-J-/K-J-
+C --A-A--J--Q----A-K-Q-K-Q-Q-J--K-A-J-/K-J-
+C --A-A--J--Q----K-A-Q-K-Q-Q-J--K-A-J-/K-J-
+C --A-A--J--Q----A-K-Q-K-Q-Q-J--K-K-J-/A-J-
+C --A-K--J--Q----A-K-Q-A-Q-Q-J--A-K-J-/K-J-
+C --A-A--J--Q----K-K-Q-A-Q-Q-J--A-K-J-/K-J-
+C --A-A--J--Q----A-K-Q-K-Q-Q-J--A-K-J-/K-J-
+C --A-A--J--Q----K-A-Q-K-Q-Q-J--A-K-J-/K-J-
+C --A-A--J--Q----K-K-Q-K-Q-Q-J--A-A-J-/K-J-
+C --A-KK-K-A-J--A-A------K-Q-J--Q-Q-J-/Q-J-
+C --A-KK-K-A-J--A-A------Q-Q-J--Q-K-J-/Q-J-
+C --A-KQ-K-A-J--A-A------K-Q-J--Q-K-J-/Q-J-
+C --A-KK-K-A-J--A-A------Q-Q-J--Q-Q-J-/K-J-
+C --A-KQ-K-A-J--A-A------K-Q-J--Q-Q-J-/K-J-
+C --A-KK-Q-A-J--A-A------K-Q-J--K-Q-J-/Q-J-
+C --A-KQ-K-A-J--A-A------K-Q-J--K-Q-J-/Q-J-
+C --A-KK-K-A-J--A-A------Q-K-J--Q-Q-J-/Q-J-
+C --A-KQ-K-A-J--A-A------K-K-J--Q-Q-J-/Q-J-
+C --A-KQ-K-A-J--A-A------Q-K-J--Q-K-J-/Q-J-
+C --A-K--J--K-K--J--Q----A-A-Q-A-Q-QJ-/K-J-
+C --A-A--J--K-K--J--Q----A-K-Q-A-Q-QJ-/K-J-
+C --A-A--J--K-K--J--Q----K-A-Q-A-Q-QJ-/K-J-
+C --A-A--J--K-K--J--Q----A-A-Q-K-Q-QJ-/K-J-
+C --A-A--J--K-A--J--Q----K-K-Q-A-Q-QJ-/K-J-
+C --A-A--J--K-A--J--Q----A-K-Q-K-Q-QJ-/K-J-
+C --A-K--J--K-K-J--Q----A-A-Q-A-Q-Q-J-/K-J-
+C --A-A--J--K-K-J--Q----A-K-Q-A-Q-Q-J-/K-J-
+C --A-A--J--K-K-J--Q----K-A-Q-A-Q-Q-J-/K-J-
+C --A-A--J--K-K-J--Q----A-A-Q-K-Q-Q-J-/K-J-
+C --A-A--J--K-A-J--Q----K-K-Q-A-Q-Q-J-/K-J-
+C --A-A--J--K-A-J--Q----A-K-Q-K-Q-Q-J-/K-J-
+C --A-K--J--A-K--J--Q----A-K-Q-A-Q-QJ-/K-J-
+C --A-K--J--A-K--J--Q----K-K-Q-A-Q-QJ-/A-J-
+C --A-K--J--A-K--J--Q----A-K-Q-K-Q-QJ-/A-J-
+C --A-K--J--A-K-J--Q----A-K-Q-A-Q-Q-J-/K-J-
+C --A-K--J--A-K-J--Q----K-K-Q-A-Q-Q-J-/A-J-
+C --A-K--J--A-K-J--Q----A-K-Q-K-Q-Q-J-/A-J-
+C --A-A--J--A-K--J--Q----K-K-Q-A-Q-QJ-/K-J-
+C --A-A--J--A-K--J--Q----A-K-Q-K-Q-QJ-/K-J-
+C --A-A--J--A-K--J--Q----K-A-Q-K-Q-QJ-/K-J-
+C --A-A--J--A-K--J--Q----K-K-Q-K-Q-QJ-/A-J-
+C --A-A--J--A-K--J--Q----Q-K-KQ-Q-K-J-/A-J-
+C --A-A--J--A-K--J--K---Q-A-Q-Q-K-Q-J-/K-J-
+C --A-A--J--A-K--J--K---Q-K-Q-Q-K-Q-J-/A-J-
+C --A-A--J--A-K-J--Q----K-K-Q-A-Q-Q-J-/K-J-
+C --A-A--J--A-K-J--Q----A-K-Q-K-Q-Q-J-/K-J-
+C --A-A--J--A-K-J--Q----K-A-Q-K-Q-Q-J-/K-J-
+C --A-A--J--A-K-J--Q----K-K-Q-K-Q-Q-J-/A-J-
+C --A-A--J--A-A--J--Q----K-K-Q-K-Q-QJ-/K-J-
+C --A-A--J--A-A--J--Q----Q-K-KQ-Q-K-J-/K-J-
+C --A-A--J--A-A--J--K---Q-K-Q-Q-K-Q-J-/K-J-
+C --A-A--J--A-A-J--Q----K-K-Q-K-Q-Q-J-/K-J-
+C --A-K-K-K-A-J--A-A------K-Q-J--Q-QJ-/Q-J-
+C --A-K-K-K-A-J--A-A------Q-Q-J--Q-KJ-/Q-J-
+C --A-K-Q-K-A-J--A-A------K-Q-J--Q-KJ-/Q-J-
+C --A-K-K-K-A-J--A-A------Q-Q-J--Q-QJ-/K-J-
+C --A-K-Q-K-A-J--A-A------K-Q-J--Q-QJ-/K-J-
+C --A-K-K-Q-A-J--A-A------K-Q-J--K-QJ-/Q-J-
+C --A-K-Q-K-A-J--A-A------K-Q-J--K-QJ-/Q-J-
+C --A-K-K-K-A-J--A-A------Q-K-J--Q-QJ-/Q-J-
+C --A-K-Q-K-A-J--A-A------K-K-J--Q-QJ-/Q-J-
+C --A-K-Q-K-A-J--A-A------Q-K-J--Q-KJ-/Q-J-
+C --A-A-J--K-A-A-Q-K-J--K-K-----Q-Q-J-/Q-J-
+C --A-A-J--K-Q-A-Q-K-J--K-K-----A-Q-J-/Q-J-
+C --A-A-J--K-A-Q-Q-K-J--K-K-----A-Q-J-/Q-J-
+C --A-A-J--K-Q-A-Q-K-J--K-K-----Q-Q-J-/A-J-
+C --A-A-J--K-A-Q-Q-K-J--K-K-----Q-Q-J-/A-J-
+C --A-Q-J--K-A-A-A-K-J--K-K-----Q-Q-J-/Q-J-
+C --A-A-J--K-Q-A-A-K-J--K-K-----Q-Q-J-/Q-J-
+C --A-A-J--K-A-Q-A-K-J--K-K-----Q-Q-J-/Q-J-
+C --A-A-J--K-Q-Q-A-K-J--K-K-----A-Q-J-/Q-J-
+C --A-A-J--K-Q-Q-A-K-J--K-K-----Q-Q-J-/A-J-
+C --A-K--J--K-K--J--Q----A-A-Q-A-Q-Q-J-/KJ-
+C --A-A--J--K-K--J--Q----A-K-Q-A-Q-Q-J-/KJ-
+C --A-A--J--K-K--J--Q----K-A-Q-A-Q-Q-J-/KJ-
+C --A-A--J--K-K--J--Q----A-A-Q-K-Q-Q-J-/KJ-
+C --A-A--J--K-A--J--Q----K-K-Q-A-Q-Q-J-/KJ-
+C --A-A--J--K-A--J--Q----A-K-Q-K-Q-Q-J-/KJ-
+C --A-K--J--A-K--J--Q----A-K-Q-A-Q-Q-J-/KJ-
+C --A-K--J--A-K--J--Q----K-K-Q-A-Q-Q-J-/AJ-
+C --A-K--J--A-K--J--Q----A-K-Q-K-Q-Q-J-/AJ-
+C --A-A--J--A-K--J--Q----K-K-Q-A-Q-Q-J-/KJ-
+C --A-A--J--A-K--J--Q----A-K-Q-K-Q-Q-J-/KJ-
+C --A-A--J--A-K--J--Q----K-A-Q-K-Q-Q-J-/KJ-
+C --A-A--J--A-K--J--Q----K-K-Q-K-Q-Q-J-/AJ-
+C --A-A--J--A-A--J--Q----K-K-Q-K-Q-Q-J-/KJ-
+C --A-K-K-K-A-J--A-A------K-Q-J--Q-Q-J-/QJ-
+C --A-K-K-K-A-J--A-A------Q-Q-J--Q-K-J-/QJ-
+C --A-K-Q-K-A-J--A-A------K-Q-J--Q-K-J-/QJ-
+C --A-K-K-K-A-J--A-A------Q-Q-J--Q-Q-J-/KJ-
+C --A-K-Q-K-A-J--A-A------K-Q-J--Q-Q-J-/KJ-
+C --A-K-K-Q-A-J--A-A------K-Q-J--K-Q-J-/QJ-
+C --A-K-Q-K-A-J--A-A------K-Q-J--K-Q-J-/QJ-
+C --A-K-K-K-A-J--A-A------Q-K-J--Q-Q-J-/QJ-
+C --A-K-Q-K-A-J--A-A------K-K-J--Q-Q-J-/QJ-
+C --A-K-Q-K-A-J--A-A------Q-K-J--Q-K-J-/QJ-
+TOTAL n=40 positions 939401642939 cycles 145 smaller 933024893478 end 6376749316 cap 0

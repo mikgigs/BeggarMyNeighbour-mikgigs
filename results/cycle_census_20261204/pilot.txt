@@ -1,0 +1,7 @@
+
+12-04 13:04 cycle census pilot, full pack 4 each, 2,000,000 random positions per size, 12 processes
+size 24: all positions 1.067e+15; kept by tail 10,132 of 2,000,000 = 0.0051 -> 5.404e+12; alive at full reveal 0.016 of those -> 8.641e+10; tricks per kept position 1.4; decided: smaller 4,537, end 5,595, cap 0, CYCLE 0; GPU days at 1.1e9 kept positions/s: 0.06; 1 s
+size 26: all positions 8.374e+15; kept by tail 14,061 of 2,000,000 = 0.0070 -> 5.888e+13; alive at full reveal 0.028 of those -> 1.654e+12; tricks per kept position 1.6; decided: smaller 7,736, end 6,325, cap 0, CYCLE 0; GPU days at 1.1e9 kept positions/s: 0.62; 1 s
+size 28: all positions 5.180e+16; kept by tail 17,764 of 2,000,000 = 0.0089 -> 4.601e+14; alive at full reveal 0.045 of those -> 2.072e+13; tricks per kept position 1.8; decided: smaller 11,421, end 6,343, cap 0, CYCLE 0; GPU days at 1.1e9 kept positions/s: 4.84; 1 s
+size 30: all positions 2.660e+17; kept by tail 21,157 of 2,000,000 = 0.0106 -> 2.813e+15; alive at full reveal 0.055 of those -> 1.537e+14; tricks per kept position 2.0; decided: smaller 14,838, end 6,319, cap 0, CYCLE 0; GPU days at 1.1e9 kept positions/s: 29.60; 1 s
+12-04 13:04 done

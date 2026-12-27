@@ -1,0 +1,98 @@
+2026-11-22 10:04:40 52: 258 full-pack deal cycles -> out moves into 6 packs: AAAAAJJJJKKKKQQQ:786, AAAAJJJJKKKKKQQQ:522, AAAAAJJJJKKKQQQQ:316, AAAJJJJKKKKQQQQQ:242, AAAJJJJKKKKKQQQQ:204, AAAAJJJJKKKQQQQQ:192
+2026-11-22 10:05:12 52: AAAAAJJJJKKKKQQQ: 396 bridged cycles, closure -> 404; back to full pack: 0 new full-pack cycles
+2026-11-22 10:05:42 52: AAAAJJJJKKKKKQQQ: 286 bridged cycles, closure -> 292; back to full pack: 0 new full-pack cycles
+2026-11-22 10:06:07 52: AAAAAJJJJKKKQQQQ: 232 bridged cycles, closure -> 232; back to full pack: 0 new full-pack cycles
+2026-11-22 10:06:29 52: AAAJJJJKKKKQQQQQ: 114 bridged cycles, closure -> 114; back to full pack: 0 new full-pack cycles
+2026-11-22 10:06:52 52: AAAJJJJKKKKKQQQQ: 122 bridged cycles, closure -> 122; back to full pack: 0 new full-pack cycles
+2026-11-22 10:07:14 52: AAAAJJJJKKKQQQQQ: 136 bridged cycles, closure -> 136; back to full pack: 0 new full-pack cycles
+2026-11-22 10:07:14 52 cards: 258 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 10:08:12 36: 44094 full-pack deal cycles -> out moves into 6 packs: AAAAAJJJJKKKKQQQ:147615, AAAAAJJJJKKKQQQQ:142915, AAAJJJJKKKKQQQQQ:137514, AAAJJJJKKKKKQQQQ:137016, AAAAJJJJKKKKKQQQ:48536, AAAAJJJJKKKQQQQQ:45345
+2026-11-22 10:15:55 36: AAAAAJJJJKKKKQQQ: 48458 bridged cycles, closure -> 244013; back to full pack: 722 new full-pack cycles
+2026-11-22 10:24:47 36: AAAAAJJJJKKKQQQQ: 46006 bridged cycles, closure -> 183339; back to full pack: 0 new full-pack cycles
+2026-11-22 10:36:38 36: AAAJJJJKKKKQQQQQ: 31591 bridged cycles, closure -> 64874; back to full pack: 0 new full-pack cycles
+2026-11-22 10:44:51 36: AAAJJJJKKKKKQQQQ: 31575 bridged cycles, closure -> 101519; back to full pack: 0 new full-pack cycles
+2026-11-22 10:50:47 36: AAAAJJJJKKKKKQQQ: 38222 bridged cycles, closure -> 209278; back to full pack: 0 new full-pack cycles
+2026-11-22 10:58:20 36: AAAAJJJJKKKQQQQQ: 34837 bridged cycles, closure -> 91287; back to full pack: 0 new full-pack cycles
+2026-11-22 10:58:21 36 cards: 44094 deal cycles, 6 bridge packs; NEW full-pack cycles 722, reach {'no': 722}
+2026-11-22 10:58:34 34: 176657 full-pack deal cycles -> out moves into 6 packs: AAAAAJJJJKKKKQQQ:411543, AAAJJJJKKKKKQQQQ:400470, AAAAAJJJJKKKQQQQ:394206, AAAAJJJJKKKKKQQQ:292610, AAAJJJJKKKKQQQQQ:181170, AAAAJJJJKKKQQQQQ:93863
+2026-11-22 11:15:40 34: AAAAAJJJJKKKKQQQ: 264780 bridged cycles, closure -> 671834; back to full pack: 0 new full-pack cycles
+2026-11-22 12:12:24 34: AAAJJJJKKKKKQQQQ: 138811 bridged cycles, closure -> 469786; back to full pack: 0 new full-pack cycles
+2026-11-22 13:09:11 34: AAAAAJJJJKKKQQQQ: 155388 bridged cycles, closure -> 501956; back to full pack: 0 new full-pack cycles
+2026-11-22 13:24:09 34: AAAAJJJJKKKKKQQQ: 252385 bridged cycles, closure -> 653926; back to full pack: 0 new full-pack cycles
+2026-11-22 13:49:44 34: AAAJJJJKKKKQQQQQ: 76074 bridged cycles, closure -> 318838; back to full pack: 0 new full-pack cycles
+2026-11-22 14:15:04 34: AAAAJJJJKKKQQQQQ: 79545 bridged cycles, closure -> 327407; back to full pack: 0 new full-pack cycles
+2026-11-22 14:15:04 34 cards: 176657 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 14:15:37 bridge done
+2026-11-22 14:16:28 50: 138 full-pack deal cycles -> out moves into 6 packs: AAAAJJJJKKKQQQQQ:218, AAAAAJJJJKKKQQQQ:192, AAAJJJJKKKKQQQQQ:186, AAAAAJJJJKKKKQQQ:156, AAAAJJJJKKKKKQQQ:93, AAAJJJJKKKKKQQQQ:93
+2026-11-22 14:16:50 50: AAAAJJJJKKKQQQQQ: 176 bridged cycles, closure -> 176; back to full pack: 0 new full-pack cycles
+2026-11-22 14:17:13 50: AAAAAJJJJKKKQQQQ: 138 bridged cycles, closure -> 138; back to full pack: 0 new full-pack cycles
+2026-11-22 14:17:35 50: AAAJJJJKKKKQQQQQ: 122 bridged cycles, closure -> 122; back to full pack: 0 new full-pack cycles
+2026-11-22 14:17:57 50: AAAAAJJJJKKKKQQQ: 82 bridged cycles, closure -> 82; back to full pack: 0 new full-pack cycles
+2026-11-22 14:18:19 50: AAAAJJJJKKKKKQQQ: 61 bridged cycles, closure -> 61; back to full pack: 0 new full-pack cycles
+2026-11-22 14:18:40 50: AAAJJJJKKKKKQQQQ: 73 bridged cycles, closure -> 73; back to full pack: 0 new full-pack cycles
+2026-11-22 14:18:40 50 cards: 138 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 14:18:44 48: 131 full-pack deal cycles -> out moves into 6 packs: AAAJJJJKKKKQQQQQ:336, AAAJJJJKKKKKQQQQ:334, AAAAJJJJKKKKKQQQ:142, AAAAAJJJJKKKKQQQ:104, AAAAJJJJKKKQQQQQ:62, AAAAAJJJJKKKQQQQ:39
+2026-11-22 14:18:56 48: AAAJJJJKKKKQQQQQ: 215 bridged cycles, closure -> 215; back to full pack: 0 new full-pack cycles
+2026-11-22 14:19:09 48: AAAJJJJKKKKKQQQQ: 241 bridged cycles, closure -> 241; back to full pack: 0 new full-pack cycles
+2026-11-22 14:19:22 48: AAAAJJJJKKKKKQQQ: 128 bridged cycles, closure -> 160; back to full pack: 0 new full-pack cycles
+2026-11-22 14:19:33 48: AAAAAJJJJKKKKQQQ: 71 bridged cycles, closure -> 71; back to full pack: 0 new full-pack cycles
+2026-11-22 14:19:43 48: AAAAJJJJKKKQQQQQ: 60 bridged cycles, closure -> 60; back to full pack: 0 new full-pack cycles
+2026-11-22 14:19:53 48: AAAAAJJJJKKKQQQQ: 27 bridged cycles, closure -> 27; back to full pack: 0 new full-pack cycles
+2026-11-22 14:19:53 48 cards: 131 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 14:19:57 46: 159 full-pack deal cycles -> out moves into 6 packs: AAAAAJJJJKKKQQQQ:398, AAAAJJJJKKKKKQQQ:284, AAAAAJJJJKKKKQQQ:236, AAAJJJJKKKKKQQQQ:192, AAAJJJJKKKKQQQQQ:74, AAAAJJJJKKKQQQQQ:48
+2026-11-22 14:20:09 46: AAAAAJJJJKKKQQQQ: 146 bridged cycles, closure -> 194; back to full pack: 0 new full-pack cycles
+2026-11-22 14:20:20 46: AAAAJJJJKKKKKQQQ: 264 bridged cycles, closure -> 308; back to full pack: 0 new full-pack cycles
+2026-11-22 14:20:34 46: AAAAAJJJJKKKKQQQ: 216 bridged cycles, closure -> 388; back to full pack: 0 new full-pack cycles
+2026-11-22 14:20:43 46: AAAJJJJKKKKKQQQQ: 123 bridged cycles, closure -> 129; back to full pack: 0 new full-pack cycles
+2026-11-22 14:20:52 46: AAAJJJJKKKKQQQQQ: 61 bridged cycles, closure -> 67; back to full pack: 0 new full-pack cycles
+2026-11-22 14:21:00 46: AAAAJJJJKKKQQQQQ: 40 bridged cycles, closure -> 62; back to full pack: 0 new full-pack cycles
+2026-11-22 14:21:00 46 cards: 159 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 14:21:04 44: 480 full-pack deal cycles -> out moves into 6 packs: AAAAAJJJJKKKQQQQ:1318, AAAJJJJKKKKKQQQQ:752, AAAJJJJKKKKQQQQQ:750, AAAAJJJJKKKQQQQQ:748, AAAAAJJJJKKKKQQQ:684, AAAAJJJJKKKKKQQQ:380
+2026-11-22 14:21:23 44: AAAAAJJJJKKKQQQQ: 582 bridged cycles, closure -> 582; back to full pack: 0 new full-pack cycles
+2026-11-22 14:21:35 44: AAAJJJJKKKKKQQQQ: 304 bridged cycles, closure -> 304; back to full pack: 0 new full-pack cycles
+2026-11-22 14:21:50 44: AAAJJJJKKKKQQQQQ: 372 bridged cycles, closure -> 372; back to full pack: 0 new full-pack cycles
+2026-11-22 14:22:07 44: AAAAJJJJKKKQQQQQ: 448 bridged cycles, closure -> 448; back to full pack: 0 new full-pack cycles
+2026-11-22 14:22:24 44: AAAAAJJJJKKKKQQQ: 424 bridged cycles, closure -> 484; back to full pack: 0 new full-pack cycles
+2026-11-22 14:22:37 44: AAAAJJJJKKKKKQQQ: 298 bridged cycles, closure -> 310; back to full pack: 0 new full-pack cycles
+2026-11-22 14:22:37 44 cards: 480 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 14:22:40 42: 448 full-pack deal cycles -> out moves into 6 packs: AAAJJJJKKKKQQQQQ:912, AAAAAJJJJKKKQQQQ:812, AAAJJJJKKKKKQQQQ:778, AAAAAJJJJKKKKQQQ:744, AAAAJJJJKKKQQQQQ:586, AAAAJJJJKKKKKQQQ:446
+2026-11-22 14:22:57 42: AAAJJJJKKKKQQQQQ: 452 bridged cycles, closure -> 452; back to full pack: 0 new full-pack cycles
+2026-11-22 14:23:13 42: AAAAAJJJJKKKQQQQ: 416 bridged cycles, closure -> 416; back to full pack: 0 new full-pack cycles
+2026-11-22 14:23:28 42: AAAJJJJKKKKKQQQQ: 346 bridged cycles, closure -> 346; back to full pack: 0 new full-pack cycles
+2026-11-22 14:23:46 42: AAAAAJJJJKKKKQQQ: 364 bridged cycles, closure -> 408; back to full pack: 0 new full-pack cycles
+2026-11-22 14:24:02 42: AAAAJJJJKKKQQQQQ: 412 bridged cycles, closure -> 412; back to full pack: 0 new full-pack cycles
+2026-11-22 14:24:18 42: AAAAJJJJKKKKKQQQ: 276 bridged cycles, closure -> 314; back to full pack: 0 new full-pack cycles
+2026-11-22 14:24:18 42 cards: 448 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 14:24:21 40: 302 full-pack deal cycles -> out moves into 6 packs: AAAAAJJJJKKKKQQQ:908, AAAAAJJJJKKKQQQQ:587, AAAAJJJJKKKKKQQQ:586, AAAJJJJKKKKQQQQQ:258, AAAJJJJKKKKKQQQQ:255, AAAAJJJJKKKQQQQQ:240
+2026-11-22 14:24:48 40: AAAAAJJJJKKKKQQQ: 471 bridged cycles, closure -> 565; back to full pack: 0 new full-pack cycles
+2026-11-22 14:25:16 40: AAAAAJJJJKKKQQQQ: 339 bridged cycles, closure -> 2450; back to full pack: 0 new full-pack cycles
+2026-11-22 14:25:41 40: AAAAJJJJKKKKKQQQ: 349 bridged cycles, closure -> 377; back to full pack: 0 new full-pack cycles
+2026-11-22 14:26:00 40: AAAJJJJKKKKQQQQQ: 102 bridged cycles, closure -> 105; back to full pack: 0 new full-pack cycles
+2026-11-22 14:26:21 40: AAAJJJJKKKKKQQQQ: 123 bridged cycles, closure -> 126; back to full pack: 0 new full-pack cycles
+2026-11-22 14:26:48 40: AAAAJJJJKKKQQQQQ: 184 bridged cycles, closure -> 4212; back to full pack: 0 new full-pack cycles
+2026-11-22 14:26:48 40 cards: 302 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 14:26:51 38: 1934 full-pack deal cycles -> out moves into 6 packs: AAAAAJJJJKKKQQQQ:2418, AAAAJJJJKKKQQQQQ:1974, AAAJJJJKKKKQQQQQ:1659, AAAAAJJJJKKKKQQQ:1568, AAAJJJJKKKKKQQQQ:1388, AAAAJJJJKKKKKQQQ:1250
+2026-11-22 14:28:11 38: AAAAAJJJJKKKQQQQ: 2045 bridged cycles, closure -> 14715; back to full pack: 0 new full-pack cycles
+2026-11-22 14:29:43 38: AAAAJJJJKKKQQQQQ: 1822 bridged cycles, closure -> 13540; back to full pack: 0 new full-pack cycles
+2026-11-22 14:31:00 38: AAAJJJJKKKKQQQQQ: 1462 bridged cycles, closure -> 11044; back to full pack: 0 new full-pack cycles
+2026-11-22 14:32:08 38: AAAAAJJJJKKKKQQQ: 1372 bridged cycles, closure -> 16896; back to full pack: 0 new full-pack cycles
+2026-11-22 14:33:01 38: AAAJJJJKKKKKQQQQ: 1148 bridged cycles, closure -> 5800; back to full pack: 0 new full-pack cycles
+2026-11-22 14:33:56 38: AAAAJJJJKKKKKQQQ: 1167 bridged cycles, closure -> 10309; back to full pack: 0 new full-pack cycles
+2026-11-22 14:33:56 38 cards: 1934 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 14:34:04 30: 173770 full-pack deal cycles -> out moves into 6 packs: AAAJJJJKKKKQQQQQ:404630, AAAJJJJKKKKKQQQQ:378302, AAAAAJJJJKKKKQQQ:377815, AAAAAJJJJKKKQQQQ:358063, AAAAJJJJKKKKKQQQ:194531, AAAAJJJJKKKQQQQQ:189272
+2026-11-22 14:44:35 30: AAAJJJJKKKKQQQQQ: 137626 bridged cycles, closure -> 144394; back to full pack: 0 new full-pack cycles
+2026-11-22 14:54:54 30: AAAJJJJKKKKKQQQQ: 139814 bridged cycles, closure -> 147522; back to full pack: 0 new full-pack cycles
+2026-11-22 15:05:34 30: AAAAAJJJJKKKKQQQ: 143236 bridged cycles, closure -> 152212; back to full pack: 0 new full-pack cycles
+2026-11-22 15:15:32 30: AAAAAJJJJKKKQQQQ: 139814 bridged cycles, closure -> 147522; back to full pack: 0 new full-pack cycles
+2026-11-22 15:26:17 30: AAAAJJJJKKKKKQQQ: 143236 bridged cycles, closure -> 152212; back to full pack: 0 new full-pack cycles
+2026-11-22 15:36:05 30: AAAAJJJJKKKQQQQQ: 137626 bridged cycles, closure -> 144394; back to full pack: 0 new full-pack cycles
+2026-11-22 15:36:05 30 cards: 173770 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 15:36:23 32: 393322 full-pack deal cycles -> out moves into 6 packs: AAAAAJJJJKKKKQQQ:853675, AAAJJJJKKKKKQQQQ:848672, AAAAAJJJJKKKQQQQ:807106, AAAJJJJKKKKQQQQQ:733347, AAAAJJJJKKKKKQQQ:510684, AAAAJJJJKKKQQQQQ:361996
+2026-11-22 15:49:32 32: AAAAAJJJJKKKKQQQ: 399970 bridged cycles, closure -> 603331; back to full pack: 0 new full-pack cycles
+2026-11-22 16:15:57 32: AAAJJJJKKKKKQQQQ: 316239 bridged cycles, closure -> 503411; back to full pack: 0 new full-pack cycles
+2026-11-22 16:42:16 32: AAAAAJJJJKKKQQQQ: 318836 bridged cycles, closure -> 508530; back to full pack: 0 new full-pack cycles
+2026-11-22 17:18:45 32: AAAJJJJKKKKQQQQQ: 264954 bridged cycles, closure -> 435306; back to full pack: 0 new full-pack cycles
+2026-11-22 17:31:13 32: AAAAJJJJKKKKKQQQ: 397948 bridged cycles, closure -> 601096; back to full pack: 0 new full-pack cycles
+2026-11-22 18:10:18 32: AAAAJJJJKKKQQQQQ: 265531 bridged cycles, closure -> 436875; back to full pack: 0 new full-pack cycles
+2026-11-22 18:10:18 32 cards: 393322 deal cycles, 6 bridge packs; NEW full-pack cycles 0, reach {}
+2026-11-22 18:10:42 bridge done

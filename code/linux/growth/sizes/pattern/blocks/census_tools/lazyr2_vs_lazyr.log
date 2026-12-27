@@ -1,0 +1,12 @@
+17:51:12 44 **J**JKQ*KQ/Q*J old hits 4; nodes 4597895418, rank branches 3167194264, deaths 1147352359, loops with unread gaps 0, capped 0, gap cuts 0; 348.8 s
+17:52:42 44 **J**JKQ*KQ/Q*J new hits 4; nodes 1117301874, rank branches 683285126, deaths 299121982, loops with unread gaps 0, capped 0, gap cuts 161464844; 90.4 s
+== 44 **J**JKQ*KQ/Q*J: hits 4 -> 4 SAME; time 348.8 -> 90.4 s (x3.9)
+17:56:25 42 **J******JKJK/K*J old hits 0; nodes 2914382245, rank branches 1914694121, deaths 593263281, loops with unread gaps 0, capped 0, gap cuts 0; 223.3 s
+17:56:54 42 **J******JKJK/K*J new hits 0; nodes 387543364, rank branches 255462583, deaths 88678119, loops with unread gaps 0, capped 0, gap cuts 19639119; 28.7 s
+== 42 **J******JKJK/K*J: hits 0 -> 0 SAME; time 223.3 -> 28.7 s (x7.8)
+17:57:13 36 **J******JKJK/K*J old hits 70; nodes 214827800, rank branches 129028258, deaths 39006435, loops with unread gaps 0, capped 0, gap cuts 0; 18.5 s
+17:57:19 36 **J******JKJK/K*J new hits 70; nodes 81905465, rank branches 47682096, deaths 14862506, loops with unread gaps 0, capped 0, gap cuts 2491222; 6.7 s
+== 36 **J******JKJK/K*J: hits 70 -> 70 SAME; time 18.5 -> 6.7 s (x2.8)
+17:57:41 36 **A**JJJKA/*K*A*J old hits 5; nodes 259587778, rank branches 119893342, deaths 49604652, loops with unread gaps 0, capped 0, gap cuts 0; 22.0 s
+17:57:49 36 **A**JJJKA/*K*A*J new hits 5; nodes 88038211, rank branches 39456393, deaths 17741063, loops with unread gaps 0, capped 0, gap cuts 1465422; 7.4 s
+== 36 **A**JJJKA/*K*A*J: hits 5 -> 5 SAME; time 22.0 -> 7.4 s (x3.0)

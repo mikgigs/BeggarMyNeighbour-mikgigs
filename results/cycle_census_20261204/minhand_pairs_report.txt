@@ -1,0 +1,24 @@
+
+12-05 05:41 AAAAJJJJKKKKQQQQ sizes [24, 26, 28, 30, 32]: 816,942 bank cycles
+size 24 reach=yes: 10 cycles; lo [(8, 10)]; hi min/median/max 11/11/11 (half 12); hi<=10 0.000, hi<=15 1.000; rev (other player's own cards dealt until it reaches hi) min/median/max 5/5/5
+   (lo, hi) top: (8, 11):10
+size 26 reach=yes: 20 cycles; lo [(8, 10), (9, 10)]; hi min/median/max 11/11/11 (half 13); hi<=10 0.000, hi<=15 1.000; rev (other player's own cards dealt until it reaches hi) min/median/max 6/17/17
+   (lo, hi) top: (8, 11):10, (9, 11):10
+size 28 reach=yes: 6,304 cycles; lo [(2, 6294), (10, 10)]; hi min/median/max 12/19/19 (half 14); hi<=10 0.000, hi<=15 0.002; rev (other player's own cards dealt until it reaches hi) min/median/max 6/7/7
+   (lo, hi) top: (2, 19):6294, (10, 12):10
+size 30 reach=no: 9,566 cycles; lo [(2, 9566)]; hi min/median/max 21/21/21 (half 15); hi<=10 0.000, hi<=15 0.000; rev (other player's own cards dealt until it reaches hi) min/median/max 7/7/7
+   (lo, hi) top: (2, 21):9566
+size 30 reach=yes: 173,770 cycles; lo [(2, 173770)]; hi min/median/max 19/20/20 (half 15); hi<=10 0.000, hi<=15 0.000; rev (other player's own cards dealt until it reaches hi) min/median/max 8/8/9
+   (lo, hi) top: (2, 20):168210, (2, 19):5560
+size 32 reach=no: 233,950 cycles; lo [(2, 233950)]; hi min/median/max 22/22/23 (half 16); hi<=10 0.000, hi<=15 0.000; rev (other player's own cards dealt until it reaches hi) min/median/max 7/8/8
+   (lo, hi) top: (2, 22):233456, (2, 23):494
+size 32 reach=yes: 393,322 cycles; lo [(2, 393322)]; hi min/median/max 15/22/22 (half 16); hi<=10 0.000, hi<=15 0.000; rev (other player's own cards dealt until it reaches hi) min/median/max 8/8/15
+   (lo, hi) top: (2, 22):271220, (2, 21):121390, (2, 20):700, (2, 15):12
+12-05 05:41 done, 13 s
+
+12-05 05:42 AAAAJJJJKKKKQQQQ sizes [52]: 625,628 bank cycles
+size 52 reach=no: 625,370 cycles; lo [(2, 625370)]; hi min/median/max 29/39/40 (half 26); hi<=10 0.000, hi<=15 0.000; rev (other player's own cards dealt until it reaches hi) min/median/max 10/11/21
+   (lo, hi) top: (2, 39):620704, (2, 40):4076, (2, 31):292, (2, 29):200, (2, 32):50, (2, 30):25, (2, 33):23
+size 52 reach=yes: 258 cycles; lo [(2, 258)]; hi min/median/max 30/34/34 (half 26); hi<=10 0.000, hi<=15 0.000; rev (other player's own cards dealt until it reaches hi) min/median/max 16/16/20
+   (lo, hi) top: (2, 34):242, (2, 30):16
+12-05 05:42 done, 11 s

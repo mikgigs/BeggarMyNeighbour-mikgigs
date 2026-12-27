@@ -1,0 +1,197 @@
+# 8 patterns, 4 at 52
+**J******JAJK/K*J	35-42	w=7
+**J******JAJQ/Q*J	38-46	w=7
+**J******JKJQ/Q*J	36-52	w=7
+**J******JQJK/K*J	34-52	w=7
+**JAJ******JK/K*J	35-42	w=7
+**JAJ******JQ/Q*J	38-46	w=7
+**JKJ******JQ/Q*J	36-52	w=7
+**JQJ******JK/K*J	34-52	w=7
+# 6 patterns, 0 at 52
+***********J*JJ/J	35-36	w=4
+***********J/*JJJ	35-35	w=4
+***********J/JJ*J	36-36	w=4
+***********JJ*J/J	36-36	w=4
+***********JJ/*JJ	36-36	w=4
+***********JJJ/*J	36-36	w=4
+# 4 patterns, 0 at 52
+******J**JAAAAJ/J	35-44	w=8
+******J**JQQQQJ/J	36-48	w=8
+******JAAAAJ**J/J	35-44	w=8
+******JQQQQJ**J/J	36-48	w=8
+# 4 patterns, 0 at 52
+******J**JAKAAJ/J	34-43	w=8
+******J**JQAQQJ/J	35-46	w=8
+******JAKAAJ**J/J	34-43	w=8
+******JQAQQJ**J/J	35-46	w=8
+# 4 patterns, 4 at 52
+**J******JKJK/K*J	33-52	w=7
+**J******JQJQ/Q*J	38-52	w=7
+**JKJ******JK/K*J	33-52	w=7
+**JQJ******JQ/Q*J	38-52	w=7
+# 4 patterns, 4 at 52
+**J**JAJKQ*KQ/Q*J	50-52	w=10
+**J**JAJQK*QK/K*J	49-52	w=10
+**JAJ**JKQ*KQ/Q*J	50-52	w=10
+**JAJ**JQK*QK/K*J	49-52	w=10
+# 4 patterns, 0 at 52
+**J**JK*K**JK/K*J	34-36	w=8
+**J**JQ*Q**JQ/Q*J	40-46	w=8
+**JK*K**J**JK/K*J	34-36	w=8
+**JQ*Q**J**JQ/Q*J	40-44	w=8
+# 4 patterns, 4 at 52
+**J**JKJKQ*KQ/Q*J	48-52	w=10
+**J**JQJQK*QK/K*J	48-52	w=10
+**JKJ**JKQ*KQ/Q*J	48-52	w=10
+**JQJ**JQK*QK/K*J	48-52	w=10
+# 4 patterns, 2 at 52
+**J**JKJQK*QK/K*J	48-50	w=10
+**J**JQJKQ*KQ/Q*J	50-52	w=10
+**JKJ**JQK*QK/K*J	48-50	w=10
+**JQJ**JKQ*KQ/Q*J	50-52	w=10
+# 4 patterns, 4 at 52
+**JAAAAJQQQJK/K*J	48-52	w=13
+**JAAAJQQQQJK/K*J	47-52	w=13
+**JQQQJAAAAJK/K*J	48-52	w=13
+**JQQQQJAAAJK/K*J	48-52	w=13
+# 4 patterns, 4 at 52
+**K**J**JAAAJK/KJ	46-52	w=10
+**K**J**JQQQJK/KJ	48-52	w=10
+**K**JAAAJ**JK/KJ	46-52	w=10
+**K**JQQQJ**JK/KJ	48-52	w=10
+# 4 patterns, 4 at 52
+**K**JAAAAJKJK/KJ	46-52	w=12
+**K**JKJAAAAJK/KJ	46-52	w=12
+**K**JKJQQQQJK/KJ	48-52	w=12
+**K**JQQQQJKJK/KJ	47-52	w=12
+# 4 patterns, 4 at 52
+**K**JAAAAJQJK/KJ	48-52	w=12
+**K**JAJQQQQJK/KJ	49-52	w=12
+**K**JQJAAAAJK/KJ	48-52	w=12
+**K**JQQQQJAJK/KJ	50-52	w=12
+# 3 patterns, 3 at 52
+**A**JJJKA/*K*A*J	32-52	w=9
+**A**JJJQA/*Q*A*J	35-52	w=9
+**Q**JJJKQ/*K*Q*J	34-52	w=9
+# 3 patterns, 0 at 52
+*J**JA***AJAA/**J	36-40	w=8
+*J**JK***KJKK/**J	36-40	w=8
+*J**JQ***QJQQ/**J	34-38	w=8
+# 3 patterns, 0 at 52
+*J*A*AA/**J**JA*J	38-38	w=8
+*J*K*KK/**J**JK*J	36-36	w=8
+*J*Q*QQ/**J**JQ*J	35-36	w=8
+# 2 patterns, 0 at 52
+************JJ/JJ	36-36	w=4
+************JJJ/J	36-36	w=4
+# 2 patterns, 2 at 52
+******J******JJ/J	28-52	w=4
+******JJ******J/J	29-52	w=4
+# 2 patterns, 2 at 52
+******JAAAAJQQJ/J	48-52	w=10
+******JQQJAAAAJ/J	48-52	w=10
+# 2 patterns, 2 at 52
+******JAAAJQQQJ/J	48-52	w=10
+******JQQQJAAAJ/J	47-52	w=10
+# 2 patterns, 2 at 52
+******JAKAAJQQJ/J	47-52	w=10
+******JQQJAKAAJ/J	48-52	w=10
+# 2 patterns, 2 at 52
+**J**JJKQQ*KQ/Q*J	43-52	w=10
+**JJ**JKQQ*KQ/Q*J	43-52	w=10
+# 2 patterns, 0 at 52
+**J**JQ*Q**JK/K*J	36-42	w=8
+**JQ*Q**J**JK/K*J	36-42	w=8
+# 2 patterns, 0 at 52
+**J**Q*QQQJJK/K*J	36-46	w=10
+**JJ**Q*QQQJK/K*J	36-46	w=10
+# 2 patterns, 0 at 52
+**JAAAJQAQQJK/K*J	46-50	w=13
+**JQAQQJAAAJK/K*J	46-50	w=13
+# 2 patterns, 2 at 52
+**JAJKJKQQ*KQ/Q*J	50-52	w=12
+**JKJAJKQQ*KQ/Q*J	50-52	w=12
+# 2 patterns, 0 at 52
+**JAKAAJQQQJK/K*J	46-50	w=13
+**JQQQJAKAAJK/K*J	46-50	w=13
+# 2 patterns, 2 at 52
+**JQ*Q**JQQJK/K*J	50-52	w=10
+**JQQJQ*Q**JK/K*J	50-52	w=10
+# 2 patterns, 2 at 52
+**K**JAJAKAAJK/KJ	48-52	w=12
+**K**JAKAAJAJK/KJ	48-52	w=12
+# 2 patterns, 2 at 52
+**K**JAJQAQQJK/KJ	48-52	w=12
+**K**JQAQQJAJK/KJ	48-52	w=12
+# 2 patterns, 2 at 52
+**K**JAKAAJQJK/KJ	46-52	w=12
+**K**JQJAKAAJK/KJ	46-52	w=12
+# 2 patterns, 2 at 52
+**K**JJQ*Q**JK/KJ	42-52	w=9
+**K**JQ*Q**JJK/KJ	42-52	w=9
+# 2 patterns, 2 at 52
+**K**JKJQAQQJK/KJ	46-52	w=12
+**K**JQAQQJKJK/KJ	46-52	w=12
+# 2 patterns, 2 at 52
+**K**JQAQQJQJK/KJ	48-52	w=12
+**K**JQJQAQQJK/KJ	48-52	w=12
+# 2 patterns, 2 at 52
+*AJAQQQJJKKAK/K*J	52-52	w=14
+*AJJAQQQJKKAK/K*J	52-52	w=14
+# 2 patterns, 2 at 52
+*AJJQAQQJKKAK/K*J	52-52	w=14
+*AJQAQQJJKKAK/K*J	52-52	w=14
+# 2 patterns, 2 at 52
+*AJJQQQQJKKAK/K*J	52-52	w=14
+*AJQQQQJJKKAK/K*J	52-52	w=14
+# 2 patterns, 2 at 52
+*QJAKAAJJQKQK/K*J	52-52	w=14
+*QJJAKAAJQKQK/K*J	52-52	w=14
+# 2 patterns, 2 at 52
+*QJJKAAAJQKQK/K*J	52-52	w=14
+*QJKAAAJJQKQK/K*J	52-52	w=14
+# 2 patterns, 0 at 52
+*KKJ**J**JK/**K*J	38-38	w=8
+*QQJ**J**JQ/**Q*J	38-38	w=8
+# 1 patterns, 0 at 52
+*********J*J/**JJ	34-36	w=4
+# 1 patterns, 0 at 52
+*********J*J/*J*J	36-36	w=4
+# 1 patterns, 0 at 52
+*********JJ/*J**J	35-35	w=4
+# 1 patterns, 0 at 52
+********J**J/J**J	33-36	w=4
+# 1 patterns, 0 at 52
+******J***J/*J**J	35-36	w=4
+# 1 patterns, 0 at 52
+******J**J/***J*J	34-34	w=4
+# 1 patterns, 0 at 52
+***J****J/J*****J	33-35	w=4
+# 1 patterns, 1 at 52
+**JAJAJKQQ*KQ/Q*J	52-52	w=12
+# 1 patterns, 0 at 52
+**JKJKJKQQ*KQ/Q*J	48-50	w=12
+# 1 patterns, 0 at 52
+**JQQJK*K**JK/K*J	---	w=10
+# 1 patterns, 1 at 52
+**K**JAJAQQQJK/KJ	48-52	w=12
+# 1 patterns, 1 at 52
+**K**JAJKAAAJK/KJ	48-52	w=12
+# 1 patterns, 1 at 52
+**K**JKJAQQQJK/KJ	46-52	w=12
+# 1 patterns, 1 at 52
+**K**JQJAQQQJK/KJ	48-52	w=12
+# 1 patterns, 0 at 52
+**K**JQJKAAAJK/KJ	46-50	w=12
+# 1 patterns, 0 at 52
+*AJ**J**JKKAK/K*J	45-50	w=10
+# 1 patterns, 1 at 52
+*AJ**J**JKQAQ/Q*J	49-52	w=10
+# 1 patterns, 0 at 52
+*JJJ*********Q/*J	33-36	w=5
+# 1 patterns, 0 at 52
+*QJ***J*QJ/**Q*JQ	24-28	w=8
+# 1 patterns, 1 at 52
+*QJ**J**JQKQK/K*J	47-52	w=10
+# 1 patterns, 0 at 52
+*QKJ**J**JK/**Q*J	34-38	w=8

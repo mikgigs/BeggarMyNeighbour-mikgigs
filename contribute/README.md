@@ -1,0 +1,28 @@
+# Donating computing power
+
+The searches are split into independent, resumable jobs, so a machine of any size can take a piece.
+
+## How to take part
+
+1. Pick a size from `../docs/open_sizes_map.md`.
+2. Open an issue saying which size or job range you are taking, so that work is not repeated.
+3. Run it. For block-solver jobs, build `code/gpu_bmn/solve_blocks_t.cpp` and use `run_chunk.sh`:
+
+   ```
+   bash contribute/run_chunk.sh SIZE WORDS MIN_HAND FIRST_JOB LAST_JOB THREADS
+   bash contribute/run_chunk.sh 52 code/gpu_bmn/plan/mol8.txt 18 0 300000 8
+   ```
+
+   Keep chunks to about 300,000 jobs. Each job is limited to 10 minutes; jobs over the limit are listed in
+   `*.deferred` and should be reported with the results.
+4. Rewind any cycles found to equal deals with `code/gpu_bmn/rewind_full.py`.
+5. Check the deals, one per line in the form `P/Q`:
+
+   ```
+   python contribute/check_deals.py my_deals.txt
+   ```
+
+6. Send the deals, the log and the job range in a pull request.
+
+A result enters the shared lists only after this replay check: the deal is played until a position repeats, which proves that
+the game never ends.

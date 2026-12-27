@@ -1,0 +1,6 @@
+2026-11-22 19:02:09 round 1: 81 active patterns -> 2678 candidate words ({'perm': 688, 'cross': 1990})
+2026-11-22 19:04:25 round 1: new skeletons 2 by operator {'cross': 2}, by size {46: 2}; NEW patterns 0; pool 81 patterns
+2026-11-22 19:04:25 round 2: 2 active patterns -> 147 candidate words ({'perm': 30, 'cross': 117})
+2026-11-22 19:04:47 round 2: new skeletons 0 by operator {}, by size {}; NEW patterns 0; pool 81 patterns
+2026-11-22 19:04:47 closure reached
+2026-11-22 19:04:47 done

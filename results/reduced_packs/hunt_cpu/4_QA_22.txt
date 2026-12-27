@@ -1,0 +1,14 @@
+-AQA----AA-/-Q--QQ-----
+A---AQA----/AQ--QQ-----
+-AQ---QQ---/A---AQ-A---
+-A---AQ-A--/-AQ---QQ---
+AA---AQQ---/----AQ--Q--
+-Q--QQ-----/AQA----AA--
+-----AQ---Q/AA---AQ-Q--
+--AQ----QQ-/-A---AQ--A-
+Q---AA---AQ/--Q-----AQ-
+--A---AQ--A/--AQ----QQ-
+AQ--QQ-----/---AQA----A
+-AA---AQ-Q-/-----AQ---Q
+--Q---QQ---/-AQ-A----AA
+Q------AQ--/---AA---AQQ

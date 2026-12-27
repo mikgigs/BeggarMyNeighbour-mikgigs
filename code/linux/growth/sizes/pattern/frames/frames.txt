@@ -1,0 +1,19 @@
+******J|_|_/J	16	******J|J **J|AAAAJ **J|AKAAJ **J|QAQQJ **J|QQQQJ AAAAJ|**J AAAAJ|QQJ AAAJ|QQQJ AKAAJ|**J AKAAJ|QQJ J|******J QAQQJ|**J QQJ|AAAAJ QQJ|AKAAJ QQQJ|AAAJ QQQQJ|**J
+**J|_|_K/K*J	16	******J|AJ ******J|KJ ******J|QJ **J|K*K**J **J|Q*Q**J **Q*QQQJ|J AAAJ|QQQQJ AJ|******J J|**Q*QQQJ K*K**J|**J KJ|******J Q*Q**J|**J Q*Q**J|QQJ QJ|******J QQJ|Q*Q**J QQQQJ|AAAJ
+**K**J|_|_K/KJ	9	AJ|AQQQJ AJ|QAQQJ AJ|QQQQJ J|Q*Q**J KJ|QQQQJ Q*Q**J|J QAQQJ|AJ QQQQJ|AJ QQQQJ|KJ
+*AJ|_|_KKAK/K*J	7	**J|**J AQQQJ|J J|AQQQJ J|QAQQJ J|QQQQJ QAQQJ|J QQQQJ|J
+**J|_|_Q/Q*J	6	******J|AJ ******J|KJ ******J|QJ AJ|******J KJ|******J QJ|******J
+*QJ|_|_QKQK/K*J	5	**J|**J AKAAJ|J J|AKAAJ J|KAAAJ KAAAJ|J
+**J|_|_QK*QK/K*J	4	**J|AJ **J|QJ AJ|**J QJ|**J
+**J|_|_KQQ*KQ/Q*J	2	**J|J J|**J
+**J|_|_KQ*KQ/Q*J	2	**J|KJ KJ|**J
+***********J|_|_/J	2	*J|J J|*J
+**A**J|_|_QA/*Q*A*J	1	J|J
+**A**J|_|_KA/*K*A*J	1	J|J
+**Q**J|_|_KQ/*K*Q*J	1	J|J
+*AJ|_|_KQAQ/Q*J	1	**J|**J
+*J|_|_QQ/**J	1	**J|Q***QJ
+*J|_|_*********Q/*J	1	J|J
+************J|_|_/J	1	J|J
+***********J|_|_/*J	1	J|J
+*QKJ|_|_K/**Q*J	1	**J|**J

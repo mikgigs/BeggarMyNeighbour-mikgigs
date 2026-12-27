@@ -1,0 +1,7 @@
+-----------Q----KA-J-/Q-K---A-KAA---J--K-Q-J-----Q-J- AAAAJJJJKKKKQQQQ 52 31
+-----------Q----KA-J-/Q-K---A-KAA---J--K-Q-J--Q----J- AAAAJJJJKKKKQQQQ 52 31
+-----------Q----KA-J-/Q-K---A-KKQ-J--A-A---J-----Q-J- AAAAJJJJKKKKQQQQ 52 62
+-----------Q----KA-J-/Q-K---A-KKQ-J--A-A---J--Q----J- AAAAJJJJKKKKQQQQ 52 62
+-----------Q----KA-J-/Q-K---A-KQK-J--A-A---J-----Q-J- AAAAJJJJKKKKQQQQ 52 62
+-----------Q----KA-J-/Q-K---A-KQK-J--A-A---J--Q----J- AAAAJJJJKKKKQQQQ 52 62
+-----------Q----KA-J-/Q-K---K-KAQ-J--A-A---J--Q----J- AAAAJJJJKKKKQQQQ 52 62

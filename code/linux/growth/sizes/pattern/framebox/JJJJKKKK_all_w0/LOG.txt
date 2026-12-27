@@ -1,0 +1,3 @@
+2026-11-23 10:58:53 JJJJKKKK all wide=False: 1 frames, 9 new patterns, 3 filled words, box 1.966e+05
+2026-11-23 10:58:53 15 cycles; 13 new skeletons; new patterns: Counter({'****JJJ/J': 1, '*J/KJKJKJ': 1})
+2026-11-23 10:58:53 reach of new skeletons: Counter({'no': 10, 'deal': 2, 'pred-no': 1}); with deals: [(20, '****JJJ/J'), (22, '*J/KJKJKJ')]

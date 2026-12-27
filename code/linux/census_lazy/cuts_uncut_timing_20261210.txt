@@ -1,0 +1,13 @@
+# lazycensus22f, full pack, smallest hand m0 >= 3, 4 threads (2026-12-10). Flags common to all:
+# M0MIN=3 M0MAX=40 J0CUT=1 JSEQ=1 JRUN=1 JALL=1 JCC=1 CC2=3 SPLITK=14 NOWEIGHT=1
+# all = + PRE3=1 GRAM=2 TAILJ=1 ; gram = + GRAM=2 (no TAILJ, no PRE3) ; none = no TAILJ, GRAM, PRE3
+# thread-seconds (sum of the per-m0 thread-time lines); cycle lists compared line for line (C lines, sorted)
+# size  all     gram    none     cycles  lists
+  34    6.4     42.5    714      25454   all = gram = none
+  36    35.7    211.3   3773.2   19870   all = gram = none
+  38    169.1   998.5   -        543     all = gram
+# growth per +2: all x5.6, x4.7; gram x5.0, x4.7; none x5.3
+# earlier (v22f_m0ge3_cuts_vs_ref.txt): reference 21f (no cuts) = cut runs at 30-38; m0 >= 10 uncut = cut at 40/42.
+# Estimates for 20 threads: 40 uncut ~1.5 h, 42 uncut ~7 h, 44 gram ~1.5 h, 44 uncut ~1-2 days.
+# TAILJ is not a game law: real packs with m0 >= 3 cycles whose smallest hand ends Q--/K---/... ->
+# code/linux/segments/anchors/tailj_counterexamples.txt (none in the full pack).

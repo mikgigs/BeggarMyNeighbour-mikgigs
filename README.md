@@ -1,0 +1,206 @@
+# Infinite games of Beggar-My-Neighbour
+
+[![Paper 1 DOI](https://img.shields.io/badge/paper%201-10.5281%2Fzenodo.25635177-blue)](https://doi.org/10.5281/zenodo.25635177)
+[![Paper 2 DOI](https://img.shields.io/badge/paper%202-10.5281%2Fzenodo.25693402-blue)](https://doi.org/10.5281/zenodo.25693402)
+[![Paper 3 DOI](https://img.shields.io/badge/paper%203-10.5281%2Fzenodo.25693775-blue)](https://doi.org/10.5281/zenodo.25693775)
+![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C310%2C572-257de0)
+![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-22%2C531%2C184-257de0)
+![Packs](https://img.shields.io/badge/packs%20studied-384-257de0)
+![Volunteers wanted](https://img.shields.io/badge/volunteers-wanted-orange)
+
+> **Can a game of Beggar-My-Neighbour go on forever?** Yes, and not only once.
+> This repository finds infinite games in bulk. It gives the lists, the programs that made them, and a checker you can run
+> yourself.
+
+## The goal
+
+Beggar-My-Neighbour is a two-player card game with no choices: the deal decides everything. John H. Conway asked whether
+every game must end. Casella et al. answered him in 2024 with one deal that never ends.
+
+We want to go further and **map every infinite game**:
+
+- find all the loops (cycles) a game can fall into, for the standard 52-card pack and for any other pack;
+- find every deal that reaches each loop;
+- explain them all with a small **grammar** that generates the loops instead of searching for them.
+
+Our search does not play deals at random. We search for the loops themselves, then play each loop backwards to the deals that
+reach it. All of this ran as light background jobs on two consumer PCs.
+
+## The cycle bank in numbers
+
+| | |
+|---|---:|
+| Infinite decks in the master list, over all packs | **46,310,572** |
+| Distinct cycles in the cycle bank | **22,531,184** |
+| Packs covered (pack size, courts and ranks) | **384** |
+| Standard pack, 26 cards each: infinite deals | **8,064** |
+| Cycles those deals enter | **258** |
+| Full-pack census, 24 to 52 cards: infinite deals | **132,957,058** |
+| … cycles found exhaustively | **4,940,341** |
+| … reduced to skeletons → patterns → frames | **9,165 → 179 → 32** |
+| Exhaustive searches of reduced packs | **66** |
+
+### From millions of deals to a grammar of 32 frames
+
+![From deals to a grammar](docs/readme/hierarchy.png)
+
+Each level of the hierarchy compresses the one above it. The 179 patterns and their 32 frames generate every cycle of
+the full pack in the census.
+
+### Infinite deals by pack size
+
+![Infinite deals by pack size](docs/readme/deals_by_size.png)
+
+### Every cycle, by pack size
+
+![Cycles by pack size](docs/readme/cycles_by_size.png)
+
+### The 100,000 longest finite games
+
+![The 100,000 longest finite games](docs/readme/longest_games.png)
+
+| | Cards | Tricks | Deck (first player's 26 cards / second player's 26) |
+|---|---:|---:|---|
+| Highest entry, the world record (R. Nessler) | **8,344** | 1,164 | `---AJ--Q---------QAKQJJ-QK/-----A----KJ-K--------A---` |
+| Lowest entry, no. 100,000 | **3,308** | 457 | `--A------KQA-J---K-Q----A-/A------J-QJ----J---K--QK--` |
+
+The full list is [`results/longest_games/top100k_turns_tricks_deck.txt`](results/longest_games/top100k_turns_tricks_deck.txt).
+It includes the known historical records. **Anyone can improve it:** a game longer than 3,308 cards enters the list (see
+[Volunteers wanted](#-volunteers-wanted)).
+
+## Highlights
+
+- 🃏 **8,064** infinite deals for the standard pack with equal hands, in **258** cycles of 31, 39, 52, 62, 78 and 156 tricks.
+- 🔁 An exhaustive census of cycles for every even pack size from 24 to 52 cards.
+- 🧬 A **generative grammar**: frames → patterns → skeletons → cycles → deals.
+- 🧱 A **combination theorem**: long cycles are built by joining short periodic blocks.
+- ✅ Every listed deck has been replayed by an independent checker written from the rules alone.
+
+## Papers
+
+The PDFs are also in [`papers/`](papers/).
+
+1. M. Georgiev, *Infinite games of Beggar-My-Neighbor: searching loops instead of deals*, preprint, Zenodo, 2026.
+   [doi:10.5281/zenodo.25635177](https://doi.org/10.5281/zenodo.25635177) ·
+   [PDF](papers/Georgiev_BMN_searching_loops_instead_of_deals_preprint.pdf)
+2. M. Georgiev, *A generative grammar for infinite games of Beggar-My-Neighbour: pattern families, skeletons, cycles and equal deals*, preprint, Zenodo, 2026.
+   [doi:10.5281/zenodo.25693402](https://doi.org/10.5281/zenodo.25693402) ·
+   [PDF](papers/Georgiev_BMN_generative_grammar_preprint.pdf)
+3. M. Georgiev, *Infinite games of Beggar-My-Neighbour from periodic blocks: a combination theorem*, preprint, Zenodo, 2026.
+   [doi:10.5281/zenodo.25693775](https://doi.org/10.5281/zenodo.25693775) ·
+   [PDF](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)
+
+## Check a result yourself
+
+No trust needed: a deal is proved infinite by playing it until a position repeats. Python is all you need.
+
+```bash
+python code/verify_deals.py results/standard_pack/deals_52_all.txt        # standard pack, equal hands
+python contribute/check_deals.py results/standard_pack/deals_cycle_B.txt  # any pack
+```
+
+## 🙋 Volunteers wanted
+
+**We are looking for volunteers with heavy computing power**, such as large GPUs, many-core CPUs or cluster time, to help
+with searches that are too big for a consumer PC. The searches split into independent, resumable pieces, and every result is
+checked by replay before it enters the lists.
+
+**Open tasks** ([full list with sizes and instructions](contribute/TASKS.md)):
+
+| Task | Pieces | Size of the work |
+|---|---|---|
+| Complete searches of reduced packs (two or three court ranks) | 101 searches in **13,150 chunks** (about 158,000 GPU-hours) | about 12 GPU-hours per chunk on an RTX 5070 Ti |
+| Longer games for the top 100,000 list | open-ended | any machine; one game over 3,308 cards counts |
+
+Every search plays every equal deal of its pack. It gives an exact count of the infinite deals and the longest finite game,
+and it splits into ranges that any number of machines can share. Open an issue to claim a range, or write to
+**mikgigs@gmail.com**. The general contributor guide is in [`contribute/README.md`](contribute/README.md).
+
+## Find your way around
+
+| Folder | What you will find |
+|---|---|
+| [`results/`](results/) | the verified lists of infinite decks, the cycle banks, census results, words and longest games |
+| [`code/`](code/) | the search programs and the checkers ([`code/linux/`](code/linux/), [`code/windows/`](code/windows/), [`code/gpu_bmn/`](code/gpu_bmn/)) |
+| [`papers/`](papers/) | the PDFs of the three papers |
+| [`docs/`](docs/) | [known counts](docs/known_counts.md), the [map of open sizes](docs/open_sizes_map.md), the [extension draft](docs/extension/EXTENSION_DRAFT.md), the plot script |
+| [`contribute/`](contribute/) | how to donate computing power |
+
+## Links
+
+**Other repositories**
+
+- [matthewmayer/beggarmypython](https://github.com/matthewmayer/beggarmypython), Python search for long games by M. Mayer
+- [Stypox/beggar-my-neighbour](https://github.com/Stypox/beggar-my-neighbour), an evolutionary search in C++ by F. Giovanazzi
+- [tristan-f-r/beggar-my-neighbour](https://github.com/tristan-f-r/beggar-my-neighbour), the Rust program our fast engine started from
+
+**Dedicated pages**
+
+- [Known historical Beggar-My-Neighbour records](https://www.richardpmann.com/beggar-my-neighbour-records.html), R. Mann
+- [stypox.org](https://stypox.org/), the home page of F. Giovanazzi
+- [A non-terminating game of Beggar-My-Neighbor](https://arxiv.org/abs/2403.13855) on arXiv
+- [The dynamical landscape of Beggar-My-Neighbour](https://arxiv.org/abs/2602.23406) on arXiv
+- [Beggar-My-Neighbour on Wikipedia](https://en.wikipedia.org/wiki/Beggar-my-neighbour)
+
+## References
+
+1. N. Andorno, G. Cernoia, S. Duiz, A. Michelangeli, *The dynamical landscape of Beggar-My-Neighbour: ultra-long matches,
+   loops, and infinite matches*, [arXiv:2602.23406](https://arxiv.org/abs/2602.23406), 2026.
+2. J. D. Beasley, *The Mathematics of Games*, Oxford University Press, 1989.
+3. B. Casella, P. M. Anderson, M. Kleber, R. P. Mann, R. Nessler, W. Rucklidge, S. G. Williams, N. Wu, *A non-terminating
+   game of Beggar-My-Neighbor*, The American Mathematical Monthly 132 (2025), 978–994;
+   [arXiv:2403.13855](https://arxiv.org/abs/2403.13855).
+4. J. H. Conway, *Re: Impatience*, email to the math-fun mailing list, March 1998, as cited in [3].
+5. M. Georgiev, *Infinite games of Beggar-My-Neighbor: searching loops instead of deals*, preprint, Zenodo, 2026,
+   [doi:10.5281/zenodo.25635177](https://doi.org/10.5281/zenodo.25635177).
+6. M. Georgiev, *A generative grammar for infinite games of Beggar-My-Neighbour: pattern families, skeletons, cycles and
+   equal deals*, preprint, Zenodo, 2026, [doi:10.5281/zenodo.25693402](https://doi.org/10.5281/zenodo.25693402).
+7. M. Georgiev, *Infinite games of Beggar-My-Neighbour from periodic blocks: a combination theorem*, preprint, Zenodo, 2026,
+   [doi:10.5281/zenodo.25693775](https://doi.org/10.5281/zenodo.25693775).
+8. E. L. Lakshtanov, A. I. Aleksenko, *Finiteness in the Beggar-My-Neighbor card game*, Large Systems 49 (2013), 163–166.
+9. C. Long, *"Beggar your neighbor" has infinite loops — maybe*, post to rec.puzzles, 1991, as cited in [3].
+10. C. Long, *The results of the Beggar Your Neighbor contest*, post to rec.puzzles, 1991, as cited in [3].
+11. R. Mann, *Known historical Beggar-My-Neighbour records*,
+   <https://www.richardpmann.com/beggar-my-neighbour-records.html>.
+12. M. M. Paulhus, *Beggar my neighbour*, The American Mathematical Monthly 106 (1999), 162–165.
+13. M. Z. Spivey, *Cycles in War*, Integers 10 (2010), 747–764.
+
+## Citing this work
+
+Please cite the paper whose result you use: paper 2 for the grammar and the census, paper 3 for periodic blocks, and
+paper 1 otherwise. For the lists and programs, also give the repository URL. GitHub's *Cite this repository* button
+(from [`CITATION.cff`](CITATION.cff)) gives paper 1.
+
+```bibtex
+@misc{georgiev2026bmn,
+  author    = {Georgiev, Mihail},
+  title     = {Infinite games of Beggar-My-Neighbor: searching loops instead of deals},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25635177},
+  url       = {https://doi.org/10.5281/zenodo.25635177}
+}
+
+@misc{georgiev2026bmngrammar,
+  author    = {Georgiev, Mihail},
+  title     = {A generative grammar for infinite games of Beggar-My-Neighbour: pattern families, skeletons, cycles and equal deals},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25693402},
+  url       = {https://doi.org/10.5281/zenodo.25693402}
+}
+
+@misc{georgiev2026bmnblocks,
+  author    = {Georgiev, Mihail},
+  title     = {Infinite games of Beggar-My-Neighbour from periodic blocks: a combination theorem},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25693775},
+  url       = {https://doi.org/10.5281/zenodo.25693775}
+}
+```
+
+## Licence
+
+- Code: [MIT](LICENSE).
+- Data, figures and papers: [CC BY 4.0](LICENSE-DATA.md).

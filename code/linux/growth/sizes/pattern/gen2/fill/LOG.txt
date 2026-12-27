@@ -1,0 +1,5 @@
+2026-11-22 19:07:19 2 input cycles in 1 (pack, size) groups; known keys 8211
+2026-11-22 19:07:19 2 skeletons among the input cycles, 2 not in the bank census -> filling them
+2026-11-22 19:07:19 AAAAJJJJKKKKQQQQ 46: skeleton with 1 input cycles (?): fillings 12, NEW cycles 4, rewound {'no': 3}
+2026-11-22 19:07:20 AAAAJJJJKKKKQQQQ 46: skeleton with 1 input cycles (?): fillings 12, NEW cycles 4, rewound {'no': 3}
+2026-11-22 19:07:20 fill_new: 2 new skeletons filled; new cycles by reach {'no': 6, '?*': 2}

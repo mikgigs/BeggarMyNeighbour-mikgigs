@@ -1,0 +1,6 @@
+2026-11-23 10:50:08 frames left for the GPU (box too large here): **J|_|_KQQ*KQ/Q*J 1.0e+12, *QJ|_|_QKQK/K*J 1.1e+13, *AJ|_|_KKAK/K*J 4.3e+12, **J|_|_KQ*KQ/Q*J 4.2e+12
+2026-11-23 10:50:08 AAAAJJJJKKKKQQQQ reach wide=True: 4 frames, 0 new patterns, 0 filled words, box 0.000e+00
+2026-11-23 10:50:08 nothing to do or box too large
+2026-11-23 10:50:15 frames left for the GPU (box too large here): **J|_|_KQQ*KQ/Q*J 4.2e+11, *QJ|_|_QKQK/K*J 4.7e+12, *AJ|_|_KKAK/K*J 1.9e+12, **J|_|_KQ*KQ/Q*J 1.7e+12
+2026-11-23 10:50:15 AAAAJJJJKKKKQQQQ reach wide=True: 4 frames, 0 new patterns, 0 filled words, box 0.000e+00
+2026-11-23 10:50:15 nothing to do or box too large

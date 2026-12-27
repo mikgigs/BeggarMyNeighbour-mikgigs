@@ -1,0 +1,5 @@
+12-14 22:32:06 size 30 cpu: worker ends, 8187 s
+12-14 22:32:11 size 30 MERGED: cycles 0, leaves 893,153,639,597; piece time GPU 7341 s, CPU 7617 s
+12-14 22:32:31 size 30 bank: 0 C lines, 0 distinct cycles (1 not returning), 0 in the bank, 0 NOT in the bank 
+12-14 22:32:31 size 30 split run finished
+12-14 22:32:31 size 30 gpu: worker ends, 8434 s

@@ -1,0 +1,16 @@
+--------J--A-A---Q-A---Q---QAK-QKKJ-----KJ-/J- 25
+--------J--A-A---Q-A---Q---QKA-QKKJ-----KJ-/J- 75
+-----J-/KJ--A-A---Q-A---Q---QAK-QKKJ--J- 23
+--------J-----KJ--A-A---Q-A---Q---QAK-QKKJ-/J- 25
+-----J-/KJ--A-A---Q-A---Q---QKA-QKKJ--J- 69
+--------J-----KJ--A-A---Q-A---Q---QKA-QKKJ-/J- 75
+-----J-/KJ--J--A-A---Q-A---Q---QAK-QKKJ- 23
+-----J-/KJ--J--A-A---Q-A---Q---QKA-QKKJ- 69
+-----------------KJ--A-A---Q-A---Q---QAK-QKKJ--J-/J- 38
+-----------------KJ--A-A---Q-A---Q---QKA-QKKJ--J-/J- 38
+-----------------KJ--A-A---Q-A---Q---QKK-QAKJ--J-/J- 38
+-----------------KJ--A-A---Q-A---Q---QKK-QKAJ--J-/J- 38
+-----------------KJ--J--A-A---Q-A---Q---QAK-QKKJ-/J- 38
+-----------------KJ--J--A-A---Q-A---Q---QKA-QKKJ-/J- 38
+-----------------KJ--J--A-A---Q-A---Q---QKK-QAKJ-/J- 38
+-----------------KJ--J--A-A---Q-A---Q---QKK-QKAJ-/J- 38

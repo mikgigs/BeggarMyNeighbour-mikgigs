@@ -1,0 +1,23 @@
+class cuts: J0CUT 1 ONLYJJ 0 (not proved; cut positions are counted as 'smaller')
+size 36: 16392 units
+820/16392 units, positions 1.8738e+15, 392 s
+1640/16392 units, positions 2.2056e+15, 680 s
+2460/16392 units, positions 2.5064e+15, 913 s
+3280/16392 units, positions 2.7843e+15, 1106 s
+4100/16392 units, positions 5.0239e+15, 1192 s
+4920/16392 units, positions 5.2953e+15, 1477 s
+5740/16392 units, positions 5.5424e+15, 1692 s
+6560/16392 units, positions 5.7694e+15, 1850 s
+7380/16392 units, positions 5.9847e+15, 1988 s
+8200/16392 units, positions 6.1395e+15, 2055 s
+9020/16392 units, positions 6.2776e+15, 2172 s
+9840/16392 units, positions 6.4116e+15, 2262 s
+10660/16392 units, positions 6.5368e+15, 2336 s
+11480/16392 units, positions 6.6587e+15, 2400 s
+12300/16392 units, positions 6.7512e+15, 2434 s
+13120/16392 units, positions 6.8190e+15, 2477 s
+13940/16392 units, positions 6.8894e+15, 2512 s
+14760/16392 units, positions 6.9565e+15, 2541 s
+15580/16392 units, positions 7.0234e+15, 2567 s
+16392/16392 units, positions 7.0777e+15, 2582 s
+m0=2 thread-time 20655.2 s cycles 397961

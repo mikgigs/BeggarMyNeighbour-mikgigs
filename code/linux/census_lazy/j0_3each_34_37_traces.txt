@@ -1,0 +1,243 @@
+== -----QA-KK---/-J---QA-----JJQKA---- n=34 m0=5 period=20 reach=yes
+   1 L0                          -----QA-KK--- / -J---QA-----JJQKA----                | ---J-            
+   2 L1                             --QA-KK--- / ---QA-----JJQKA-------J-             | -----QQAA-K---   
+   3 L0                     K--------QQAA-K--- / --JJQKA-------J-                     | K--J-            
+   4 L1                       -------QQAA-K--- / JQKA-------J-K--J-                   | J-               
+   5 L1                        ------QQAA-K--- / QKA-------J-K--J-J-                  | Q--              
+   6 L1                          ----QQAA-K--- / KA-------J-K--J-J-Q--                | K---             
+   7 L1                             -QQAA-K--- / A-------J-K--J-J-Q--K---             | A-Q--            
+   8 L0                          QAA-K---A-Q-- / -----J-K--J-J-Q--K---                | Q--              
+   9 L0                        AA-K---A-Q--Q-- / ---J-K--J-J-Q--K---                  | A---JA-K-K--J-   J0
+  10 L1                             --A-Q--Q-- / -J-Q--K---A---JA-K-K--J-             | --J-             
+  11 L1                               A-Q--Q-- / -Q--K---A---JA-K-K--J---J-           | -AQ-Q--          
+  12 L0                           --Q---AQ-Q-- / K---A---JA-K-K--J---J-               | -K-Q--           
+  13 L0                        ---AQ-Q---K-Q-- / -A---JA-K-K--J---J-                  | ---A-A---JQA-Q-K--- J0
+  14 L1 *                                K-Q-- / -K--J---J----A-A---JQA-Q-K---        | -KK-Q--          
+  15 L0                              ---KK-Q-- / J---J----A-A---JQA-Q-K---            | -J-              
+  16 L1                                -KK-Q-- / ---J----A-A---JQA-Q-K----J-          | ---K-JK---       J0
+  17 L0                         -Q-----K-JK--- / -A-A---JQA-Q-K----J-                 | --QA----         
+  18 L1                               -K-JK--- / -A---JQA-Q-K----J---QA----           | --AK---          
+  19 L0                          -JK-----AK--- / JQA-Q-K----J---QA----                | -JJQKA----       J0
+  20 L1                                 -AK--- / -Q-K----J---QA-----JJQKA----         | --QA-KK---       
+== -----------K---Q-A-J-/KQ---JAQ-A-KJ- n=35 m0=2 period=36 reach=odd
+   1 L0                  -----------K---Q-A-J- / KQ---JAQ-A-KJ-                       | -K---            
+   2 L1                      -------K---Q-A-J- / Q---JAQ-A-KJ--K---                   | Q--              
+   3 L1                        -----K---Q-A-J- / ---JAQ-A-KJ--K---Q--                 | ------J-         
+   4 L1                            -K---Q-A-J- / AQ-A-KJ--K---Q--------J-             | A-KQ--           
+   5 L1                                -Q-A-J- / -A-KJ--K---Q--------J-A-KQ--         | --AQ-K-AJ-       
+   6 L1 *                                   J- / --K---Q--------J-A-KQ----AQ-K-AJ-    | -J-              
+   7 L0                                   --J- / K---Q--------J-A-KQ----AQ-K-AJ-      | -K-J-            
+   8 L0                                 --K-J- / --Q--------J-A-KQ----AQ-K-AJ-        | ----KQ-J-        
+   9 L0                             -----KQ-J- / -------J-A-KQ----AQ-K-AJ-            | ----------K--JQ-A-J- J0
+  10 L0                  -----------K--JQ-A-J- / KQ----AQ-K-AJ-                       | -K---            
+  11 L1                      -------K--JQ-A-J- / Q----AQ-K-AJ--K---                   | Q--              
+  12 L1                        -----K--JQ-A-J- / ----AQ-K-AJ--K---Q--                 | --------A-KQ--   
+  13 L1                                JQ-A-J- / -K-AJ--K---Q----------A-KQ--         | -JKQ-A-AJ-       J0
+  14 L1 *                                   J- / --K---Q----------A-KQ---JKQ-A-AJ-    | -J-              
+  15 L0                                   --J- / K---Q----------A-KQ---JKQ-A-AJ-      | -K-J-            
+  16 L0                                 --K-J- / --Q----------A-KQ---JKQ-A-AJ-        | ----KQ-J-        
+  17 L0                             -----KQ-J- / ---------A-KQ---JKQ-A-AJ-            | ----------K---   
+  18 L0                     Q-J-----------K--- / -A-KQ---JKQ-A-AJ-                    | Q-A-J-           
+  19 L0                  -----------K---Q-A-J- / KQ---JKQ-A-AJ-                       | -K---            
+  20 L1                      -------K---Q-A-J- / Q---JKQ-A-AJ--K---                   | Q--              
+  21 L1                        -----K---Q-A-J- / ---JKQ-A-AJ--K---Q--                 | ------J-         
+  22 L1                            -K---Q-A-J- / KQ-A-AJ--K---Q--------J-             | K-KQ--           
+  23 L1                                -Q-A-J- / -A-AJ--K---Q--------J-K-KQ--         | --AQ-A-AJ-       
+  24 L1 *                                   J- / --K---Q--------J-K-KQ----AQ-A-AJ-    | -J-              
+  25 L0                                   --J- / K---Q--------J-K-KQ----AQ-A-AJ-      | -K-J-            
+  26 L0                                 --K-J- / --Q--------J-K-KQ----AQ-A-AJ-        | ----KQ-J-        
+  27 L0                             -----KQ-J- / -------J-K-KQ----AQ-A-AJ-            | ----------K--JQ-K-J- J0
+  28 L0                  -----------K--JQ-K-J- / KQ----AQ-A-AJ-                       | -K---            
+  29 L1                      -------K--JQ-K-J- / Q----AQ-A-AJ--K---                   | Q--              
+  30 L1                        -----K--JQ-K-J- / ----AQ-A-AJ--K---Q--                 | --------A-KQ--   
+  31 L1                                JQ-K-J- / -A-AJ--K---Q----------A-KQ--         | -JAQ-A-KJ-       J0
+  32 L1 *                                   J- / --K---Q----------A-KQ---JAQ-A-KJ-    | -J-              
+  33 L0                                   --J- / K---Q----------A-KQ---JAQ-A-KJ-      | -K-J-            
+  34 L0                                 --K-J- / --Q----------A-KQ---JAQ-A-KJ-        | ----KQ-J-        
+  35 L0                             -----KQ-J- / ---------A-KQ---JAQ-A-KJ-            | ----------K---   
+  36 L0                     Q-J-----------K--- / -A-KQ---JAQ-A-KJ-                    | Q-A-J-           
+== -----------K---Q-A-J-/KQ---JAQ-K-AJ- n=35 m0=2 period=36 reach=odd
+   1 L0                  -----------K---Q-A-J- / KQ---JAQ-K-AJ-                       | -K---            
+   2 L1                      -------K---Q-A-J- / Q---JAQ-K-AJ--K---                   | Q--              
+   3 L1                        -----K---Q-A-J- / ---JAQ-K-AJ--K---Q--                 | ------J-         
+   4 L1                            -K---Q-A-J- / AQ-K-AJ--K---Q--------J-             | A-KQ--           
+   5 L1                                -Q-A-J- / -K-AJ--K---Q--------J-A-KQ--         | --KQ-A-AJ-       
+   6 L1 *                                   J- / --K---Q--------J-A-KQ----KQ-A-AJ-    | -J-              
+   7 L0                                   --J- / K---Q--------J-A-KQ----KQ-A-AJ-      | -K-J-            
+   8 L0                                 --K-J- / --Q--------J-A-KQ----KQ-A-AJ-        | ----KQ-J-        
+   9 L0                             -----KQ-J- / -------J-A-KQ----KQ-A-AJ-            | ----------K--JQ-A-J- J0
+  10 L0                  -----------K--JQ-A-J- / KQ----KQ-A-AJ-                       | -K---            
+  11 L1                      -------K--JQ-A-J- / Q----KQ-A-AJ--K---                   | Q--              
+  12 L1                        -----K--JQ-A-J- / ----KQ-A-AJ--K---Q--                 | --------K-KQ--   
+  13 L1                                JQ-A-J- / -A-AJ--K---Q----------K-KQ--         | -JAQ-A-AJ-       J0
+  14 L1 *                                   J- / --K---Q----------K-KQ---JAQ-A-AJ-    | -J-              
+  15 L0                                   --J- / K---Q----------K-KQ---JAQ-A-AJ-      | -K-J-            
+  16 L0                                 --K-J- / --Q----------K-KQ---JAQ-A-AJ-        | ----KQ-J-        
+  17 L0                             -----KQ-J- / ---------K-KQ---JAQ-A-AJ-            | ----------K---   
+  18 L0                     Q-J-----------K--- / -K-KQ---JAQ-A-AJ-                    | Q-K-J-           
+  19 L0                  -----------K---Q-K-J- / KQ---JAQ-A-AJ-                       | -K---            
+  20 L1                      -------K---Q-K-J- / Q---JAQ-A-AJ--K---                   | Q--              
+  21 L1                        -----K---Q-K-J- / ---JAQ-A-AJ--K---Q--                 | ------J-         
+  22 L1                            -K---Q-K-J- / AQ-A-AJ--K---Q--------J-             | A-KQ--           
+  23 L1                                -Q-K-J- / -A-AJ--K---Q--------J-A-KQ--         | --AQ-A-KJ-       
+  24 L1 *                                   J- / --K---Q--------J-A-KQ----AQ-A-KJ-    | -J-              
+  25 L0                                   --J- / K---Q--------J-A-KQ----AQ-A-KJ-      | -K-J-            
+  26 L0                                 --K-J- / --Q--------J-A-KQ----AQ-A-KJ-        | ----KQ-J-        
+  27 L0                             -----KQ-J- / -------J-A-KQ----AQ-A-KJ-            | ----------K--JQ-A-J- J0
+  28 L0                  -----------K--JQ-A-J- / KQ----AQ-A-KJ-                       | -K---            
+  29 L1                      -------K--JQ-A-J- / Q----AQ-A-KJ--K---                   | Q--              
+  30 L1                        -----K--JQ-A-J- / ----AQ-A-KJ--K---Q--                 | --------A-KQ--   
+  31 L1                                JQ-A-J- / -A-KJ--K---Q----------A-KQ--         | -JAQ-K-AJ-       J0
+  32 L1 *                                   J- / --K---Q----------A-KQ---JAQ-K-AJ-    | -J-              
+  33 L0                                   --J- / K---Q----------A-KQ---JAQ-K-AJ-      | -K-J-            
+  34 L0                                 --K-J- / --Q----------A-KQ---JAQ-K-AJ-        | ----KQ-J-        
+  35 L0                             -----KQ-J- / ---------A-KQ---JAQ-K-AJ-            | ----------K---   
+  36 L0                     Q-J-----------K--- / -A-KQ---JAQ-K-AJ-                    | Q-A-J-           
+== -----------K---Q-A-J-/KQ---JAQ-A-K-J- n=36 m0=2 period=36 reach=yes
+   1 L0                  -----------K---Q-A-J- / KQ---JAQ-A-K-J-                      | -K---            
+   2 L1                      -------K---Q-A-J- / Q---JAQ-A-K-J--K---                  | Q--              
+   3 L1                        -----K---Q-A-J- / ---JAQ-A-K-J--K---Q--                | ------J-         
+   4 L1                            -K---Q-A-J- / AQ-A-K-J--K---Q--------J-            | A-KQ--           
+   5 L1                                -Q-A-J- / -A-K-J--K---Q--------J-A-KQ--        | --AQ-K-A-J-      
+   6 L1 *                                   J- / --K---Q--------J-A-KQ----AQ-K-A-J-   | -J-              
+   7 L0                                   --J- / K---Q--------J-A-KQ----AQ-K-A-J-     | -K-J-            
+   8 L0                                 --K-J- / --Q--------J-A-KQ----AQ-K-A-J-       | ----KQ-J-        
+   9 L0                             -----KQ-J- / -------J-A-KQ----AQ-K-A-J-           | ----------K--JQ-A-J- J0
+  10 L0                  -----------K--JQ-A-J- / KQ----AQ-K-A-J-                      | -K---            
+  11 L1                      -------K--JQ-A-J- / Q----AQ-K-A-J--K---                  | Q--              
+  12 L1                        -----K--JQ-A-J- / ----AQ-K-A-J--K---Q--                | --------A-KQ--   
+  13 L1                                JQ-A-J- / -K-A-J--K---Q----------A-KQ--        | -JKQ-A-A-J-      J0
+  14 L1 *                                   J- / --K---Q----------A-KQ---JKQ-A-A-J-   | -J-              
+  15 L0                                   --J- / K---Q----------A-KQ---JKQ-A-A-J-     | -K-J-            
+  16 L0                                 --K-J- / --Q----------A-KQ---JKQ-A-A-J-       | ----KQ-J-        
+  17 L0                             -----KQ-J- / ---------A-KQ---JKQ-A-A-J-           | ----------K---   
+  18 L0                     Q-J-----------K--- / -A-KQ---JKQ-A-A-J-                   | Q-A-J-           
+  19 L0                  -----------K---Q-A-J- / KQ---JKQ-A-A-J-                      | -K---            
+  20 L1                      -------K---Q-A-J- / Q---JKQ-A-A-J--K---                  | Q--              
+  21 L1                        -----K---Q-A-J- / ---JKQ-A-A-J--K---Q--                | ------J-         
+  22 L1                            -K---Q-A-J- / KQ-A-A-J--K---Q--------J-            | K-KQ--           
+  23 L1                                -Q-A-J- / -A-A-J--K---Q--------J-K-KQ--        | --AQ-A-A-J-      
+  24 L1 *                                   J- / --K---Q--------J-K-KQ----AQ-A-A-J-   | -J-              
+  25 L0                                   --J- / K---Q--------J-K-KQ----AQ-A-A-J-     | -K-J-            
+  26 L0                                 --K-J- / --Q--------J-K-KQ----AQ-A-A-J-       | ----KQ-J-        
+  27 L0                             -----KQ-J- / -------J-K-KQ----AQ-A-A-J-           | ----------K--JQ-K-J- J0
+  28 L0                  -----------K--JQ-K-J- / KQ----AQ-A-A-J-                      | -K---            
+  29 L1                      -------K--JQ-K-J- / Q----AQ-A-A-J--K---                  | Q--              
+  30 L1                        -----K--JQ-K-J- / ----AQ-A-A-J--K---Q--                | --------A-KQ--   
+  31 L1                                JQ-K-J- / -A-A-J--K---Q----------A-KQ--        | -JAQ-A-K-J-      J0
+  32 L1 *                                   J- / --K---Q----------A-KQ---JAQ-A-K-J-   | -J-              
+  33 L0                                   --J- / K---Q----------A-KQ---JAQ-A-K-J-     | -K-J-            
+  34 L0                                 --K-J- / --Q----------A-KQ---JAQ-A-K-J-       | ----KQ-J-        
+  35 L0                             -----KQ-J- / ---------A-KQ---JAQ-A-K-J-           | ----------K---   
+  36 L0                     Q-J-----------K--- / -A-KQ---JAQ-A-K-J-                   | Q-A-J-           
+== -----------K---Q-A-J-/KQ---JAQ-K-A-J- n=36 m0=2 period=36 reach=yes
+   1 L0                  -----------K---Q-A-J- / KQ---JAQ-K-A-J-                      | -K---            
+   2 L1                      -------K---Q-A-J- / Q---JAQ-K-A-J--K---                  | Q--              
+   3 L1                        -----K---Q-A-J- / ---JAQ-K-A-J--K---Q--                | ------J-         
+   4 L1                            -K---Q-A-J- / AQ-K-A-J--K---Q--------J-            | A-KQ--           
+   5 L1                                -Q-A-J- / -K-A-J--K---Q--------J-A-KQ--        | --KQ-A-A-J-      
+   6 L1 *                                   J- / --K---Q--------J-A-KQ----KQ-A-A-J-   | -J-              
+   7 L0                                   --J- / K---Q--------J-A-KQ----KQ-A-A-J-     | -K-J-            
+   8 L0                                 --K-J- / --Q--------J-A-KQ----KQ-A-A-J-       | ----KQ-J-        
+   9 L0                             -----KQ-J- / -------J-A-KQ----KQ-A-A-J-           | ----------K--JQ-A-J- J0
+  10 L0                  -----------K--JQ-A-J- / KQ----KQ-A-A-J-                      | -K---            
+  11 L1                      -------K--JQ-A-J- / Q----KQ-A-A-J--K---                  | Q--              
+  12 L1                        -----K--JQ-A-J- / ----KQ-A-A-J--K---Q--                | --------K-KQ--   
+  13 L1                                JQ-A-J- / -A-A-J--K---Q----------K-KQ--        | -JAQ-A-A-J-      J0
+  14 L1 *                                   J- / --K---Q----------K-KQ---JAQ-A-A-J-   | -J-              
+  15 L0                                   --J- / K---Q----------K-KQ---JAQ-A-A-J-     | -K-J-            
+  16 L0                                 --K-J- / --Q----------K-KQ---JAQ-A-A-J-       | ----KQ-J-        
+  17 L0                             -----KQ-J- / ---------K-KQ---JAQ-A-A-J-           | ----------K---   
+  18 L0                     Q-J-----------K--- / -K-KQ---JAQ-A-A-J-                   | Q-K-J-           
+  19 L0                  -----------K---Q-K-J- / KQ---JAQ-A-A-J-                      | -K---            
+  20 L1                      -------K---Q-K-J- / Q---JAQ-A-A-J--K---                  | Q--              
+  21 L1                        -----K---Q-K-J- / ---JAQ-A-A-J--K---Q--                | ------J-         
+  22 L1                            -K---Q-K-J- / AQ-A-A-J--K---Q--------J-            | A-KQ--           
+  23 L1                                -Q-K-J- / -A-A-J--K---Q--------J-A-KQ--        | --AQ-A-K-J-      
+  24 L1 *                                   J- / --K---Q--------J-A-KQ----AQ-A-K-J-   | -J-              
+  25 L0                                   --J- / K---Q--------J-A-KQ----AQ-A-K-J-     | -K-J-            
+  26 L0                                 --K-J- / --Q--------J-A-KQ----AQ-A-K-J-       | ----KQ-J-        
+  27 L0                             -----KQ-J- / -------J-A-KQ----AQ-A-K-J-           | ----------K--JQ-A-J- J0
+  28 L0                  -----------K--JQ-A-J- / KQ----AQ-A-K-J-                      | -K---            
+  29 L1                      -------K--JQ-A-J- / Q----AQ-A-K-J--K---                  | Q--              
+  30 L1                        -----K--JQ-A-J- / ----AQ-A-K-J--K---Q--                | --------A-KQ--   
+  31 L1                                JQ-A-J- / -A-K-J--K---Q----------A-KQ--        | -JAQ-K-A-J-      J0
+  32 L1 *                                   J- / --K---Q----------A-KQ---JAQ-K-A-J-   | -J-              
+  33 L0                                   --J- / K---Q----------A-KQ---JAQ-K-A-J-     | -K-J-            
+  34 L0                                 --K-J- / --Q----------A-KQ---JAQ-K-A-J-       | ----KQ-J-        
+  35 L0                             -----KQ-J- / ---------A-KQ---JAQ-K-A-J-           | ----------K---   
+  36 L0                     Q-J-----------K--- / -A-KQ---JAQ-K-A-J-                   | Q-A-J-           
+== -----------K---Q-A-J-/KQ---JAQ-A-K--J- n=37 m0=2 period=36 reach=odd
+   1 L0                  -----------K---Q-A-J- / KQ---JAQ-A-K--J-                     | -K---            
+   2 L1                      -------K---Q-A-J- / Q---JAQ-A-K--J--K---                 | Q--              
+   3 L1                        -----K---Q-A-J- / ---JAQ-A-K--J--K---Q--               | ------J-         
+   4 L1                            -K---Q-A-J- / AQ-A-K--J--K---Q--------J-           | A-KQ--           
+   5 L1                                -Q-A-J- / -A-K--J--K---Q--------J-A-KQ--       | --AQ-K-A--J-     
+   6 L1 *                                   J- / --K---Q--------J-A-KQ----AQ-K-A--J-  | -J-              
+   7 L0                                   --J- / K---Q--------J-A-KQ----AQ-K-A--J-    | -K-J-            
+   8 L0                                 --K-J- / --Q--------J-A-KQ----AQ-K-A--J-      | ----KQ-J-        
+   9 L0                             -----KQ-J- / -------J-A-KQ----AQ-K-A--J-          | ----------K--JQ-A-J- J0
+  10 L0                  -----------K--JQ-A-J- / KQ----AQ-K-A--J-                     | -K---            
+  11 L1                      -------K--JQ-A-J- / Q----AQ-K-A--J--K---                 | Q--              
+  12 L1                        -----K--JQ-A-J- / ----AQ-K-A--J--K---Q--               | --------A-KQ--   
+  13 L1                                JQ-A-J- / -K-A--J--K---Q----------A-KQ--       | -JKQ-A-A--J-     J0
+  14 L1 *                                   J- / --K---Q----------A-KQ---JKQ-A-A--J-  | -J-              
+  15 L0                                   --J- / K---Q----------A-KQ---JKQ-A-A--J-    | -K-J-            
+  16 L0                                 --K-J- / --Q----------A-KQ---JKQ-A-A--J-      | ----KQ-J-        
+  17 L0                             -----KQ-J- / ---------A-KQ---JKQ-A-A--J-          | ----------K---   
+  18 L0                     Q-J-----------K--- / -A-KQ---JKQ-A-A--J-                  | Q-A-J-           
+  19 L0                  -----------K---Q-A-J- / KQ---JKQ-A-A--J-                     | -K---            
+  20 L1                      -------K---Q-A-J- / Q---JKQ-A-A--J--K---                 | Q--              
+  21 L1                        -----K---Q-A-J- / ---JKQ-A-A--J--K---Q--               | ------J-         
+  22 L1                            -K---Q-A-J- / KQ-A-A--J--K---Q--------J-           | K-KQ--           
+  23 L1                                -Q-A-J- / -A-A--J--K---Q--------J-K-KQ--       | --AQ-A-A--J-     
+  24 L1 *                                   J- / --K---Q--------J-K-KQ----AQ-A-A--J-  | -J-              
+  25 L0                                   --J- / K---Q--------J-K-KQ----AQ-A-A--J-    | -K-J-            
+  26 L0                                 --K-J- / --Q--------J-K-KQ----AQ-A-A--J-      | ----KQ-J-        
+  27 L0                             -----KQ-J- / -------J-K-KQ----AQ-A-A--J-          | ----------K--JQ-K-J- J0
+  28 L0                  -----------K--JQ-K-J- / KQ----AQ-A-A--J-                     | -K---            
+  29 L1                      -------K--JQ-K-J- / Q----AQ-A-A--J--K---                 | Q--              
+  30 L1                        -----K--JQ-K-J- / ----AQ-A-A--J--K---Q--               | --------A-KQ--   
+  31 L1                                JQ-K-J- / -A-A--J--K---Q----------A-KQ--       | -JAQ-A-K--J-     J0
+  32 L1 *                                   J- / --K---Q----------A-KQ---JAQ-A-K--J-  | -J-              
+  33 L0                                   --J- / K---Q----------A-KQ---JAQ-A-K--J-    | -K-J-            
+  34 L0                                 --K-J- / --Q----------A-KQ---JAQ-A-K--J-      | ----KQ-J-        
+  35 L0                             -----KQ-J- / ---------A-KQ---JAQ-A-K--J-          | ----------K---   
+  36 L0                     Q-J-----------K--- / -A-KQ---JAQ-A-K--J-                  | Q-A-J-           
+== -----------K---Q-A-J-/KQ---JAQ-K-A--J- n=37 m0=2 period=36 reach=odd
+   1 L0                  -----------K---Q-A-J- / KQ---JAQ-K-A--J-                     | -K---            
+   2 L1                      -------K---Q-A-J- / Q---JAQ-K-A--J--K---                 | Q--              
+   3 L1                        -----K---Q-A-J- / ---JAQ-K-A--J--K---Q--               | ------J-         
+   4 L1                            -K---Q-A-J- / AQ-K-A--J--K---Q--------J-           | A-KQ--           
+   5 L1                                -Q-A-J- / -K-A--J--K---Q--------J-A-KQ--       | --KQ-A-A--J-     
+   6 L1 *                                   J- / --K---Q--------J-A-KQ----KQ-A-A--J-  | -J-              
+   7 L0                                   --J- / K---Q--------J-A-KQ----KQ-A-A--J-    | -K-J-            
+   8 L0                                 --K-J- / --Q--------J-A-KQ----KQ-A-A--J-      | ----KQ-J-        
+   9 L0                             -----KQ-J- / -------J-A-KQ----KQ-A-A--J-          | ----------K--JQ-A-J- J0
+  10 L0                  -----------K--JQ-A-J- / KQ----KQ-A-A--J-                     | -K---            
+  11 L1                      -------K--JQ-A-J- / Q----KQ-A-A--J--K---                 | Q--              
+  12 L1                        -----K--JQ-A-J- / ----KQ-A-A--J--K---Q--               | --------K-KQ--   
+  13 L1                                JQ-A-J- / -A-A--J--K---Q----------K-KQ--       | -JAQ-A-A--J-     J0
+  14 L1 *                                   J- / --K---Q----------K-KQ---JAQ-A-A--J-  | -J-              
+  15 L0                                   --J- / K---Q----------K-KQ---JAQ-A-A--J-    | -K-J-            
+  16 L0                                 --K-J- / --Q----------K-KQ---JAQ-A-A--J-      | ----KQ-J-        
+  17 L0                             -----KQ-J- / ---------K-KQ---JAQ-A-A--J-          | ----------K---   
+  18 L0                     Q-J-----------K--- / -K-KQ---JAQ-A-A--J-                  | Q-K-J-           
+  19 L0                  -----------K---Q-K-J- / KQ---JAQ-A-A--J-                     | -K---            
+  20 L1                      -------K---Q-K-J- / Q---JAQ-A-A--J--K---                 | Q--              
+  21 L1                        -----K---Q-K-J- / ---JAQ-A-A--J--K---Q--               | ------J-         
+  22 L1                            -K---Q-K-J- / AQ-A-A--J--K---Q--------J-           | A-KQ--           
+  23 L1                                -Q-K-J- / -A-A--J--K---Q--------J-A-KQ--       | --AQ-A-K--J-     
+  24 L1 *                                   J- / --K---Q--------J-A-KQ----AQ-A-K--J-  | -J-              
+  25 L0                                   --J- / K---Q--------J-A-KQ----AQ-A-K--J-    | -K-J-            
+  26 L0                                 --K-J- / --Q--------J-A-KQ----AQ-A-K--J-      | ----KQ-J-        
+  27 L0                             -----KQ-J- / -------J-A-KQ----AQ-A-K--J-          | ----------K--JQ-A-J- J0
+  28 L0                  -----------K--JQ-A-J- / KQ----AQ-A-K--J-                     | -K---            
+  29 L1                      -------K--JQ-A-J- / Q----AQ-A-K--J--K---                 | Q--              
+  30 L1                        -----K--JQ-A-J- / ----AQ-A-K--J--K---Q--               | --------A-KQ--   
+  31 L1                                JQ-A-J- / -A-K--J--K---Q----------A-KQ--       | -JAQ-K-A--J-     J0
+  32 L1 *                                   J- / --K---Q----------A-KQ---JAQ-K-A--J-  | -J-              
+  33 L0                                   --J- / K---Q----------A-KQ---JAQ-K-A--J-    | -K-J-            
+  34 L0                                 --K-J- / --Q----------A-KQ---JAQ-K-A--J-      | ----KQ-J-        
+  35 L0                             -----KQ-J- / ---------A-KQ---JAQ-K-A--J-          | ----------K---   
+  36 L0                     Q-J-----------K--- / -A-KQ---JAQ-K-A--J-                  | Q-A-J-           

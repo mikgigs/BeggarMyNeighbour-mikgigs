@@ -1,0 +1,4 @@
+32 cards: 11 new cycles ({'deal': 11}), 1 distinct skeletons, 1 already in the bank census (113), 0 NEW skeletons (with a deal: 0); failed 0
+34 cards: 14078 new cycles ({'deal': 13774, 'no': 304}), 16 distinct skeletons, 16 already in the bank census (483), 0 NEW skeletons (with a deal: 0); failed 0
+36 cards: 31031 new cycles ({'deal': 22731, 'no': 8300}), 69 distinct skeletons, 56 already in the bank census (815), 13 NEW skeletons (with a deal: 0); failed 0
+52 cards: 17530 new cycles ({'no': 17530}), 287 distinct skeletons, 229 already in the bank census (1022), 58 NEW skeletons (with a deal: 0); failed 0

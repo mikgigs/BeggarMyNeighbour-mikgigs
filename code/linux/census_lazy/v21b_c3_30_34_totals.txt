@@ -1,0 +1,8 @@
+# 3 each (COURTS=3), lazycensus21b, 8 threads, J0CUT JSEQ M0MAX=2 SPLITK=14 NOWEIGHT=1 (no PREFIX/JRUN/JALL/CC2: they fail at 50 in the 3-each bank); lists identical to the gcensus c3 lists
+base TOTAL n=30 positions 214282930 cycles 15 smaller 214282915 end 0 cap 0; 4.6 s
+jcc TOTAL n=30 positions 149251113 cycles 15 smaller 149251098 end 0 cap 0; 3.6 s
+base TOTAL n=32 positions 1161758920 cycles 140 smaller 1161758780 end 0 cap 0; 28.6 s
+jcc TOTAL n=32 positions 816046620 cycles 140 smaller 816046480 end 0 cap 0; 22.0 s
+base TOTAL n=34 positions 5191515584 cycles 267 smaller 5191515317 end 0 cap 0; 148.7 s
+jcc TOTAL n=34 positions 3723365189 cycles 267 smaller 3723364922 end 0 cap 0; 118.4 s
+# bank 3 each (m0=2, J0-free), every hand every boundary 28-52: J--CC 0 everywhere; --CC-CC 14 cycles at 50; Jack run 2 mod 3 fails at 50 (48 of 48, run 4)

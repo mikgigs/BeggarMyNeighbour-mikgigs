@@ -1,0 +1,10 @@
+# 8,666,922 distinct cycles of near-full packs (bridge: one court changed to another rank; jack3: one Jack removed), 2026-12-10
+# 8,667,231 after 2026-12-10 third batch (+309 from longer segments)
+# 8,667,265 after 2026-12-10 fourth batch (+34 from the 110 new segments at 20 blanks: 3 yes, 31 unknown; 6 unknown set yes by the rewinds of the 553)
+# 8,667,265 after 2026-12-11: AAAAJJJKKKKQQQQ unknown rewound completely (bridge set yes 759111, bridge set no 3579)
+bank_00.txt.gz 1500000 n=28..32
+bank_01.txt.gz 1500000 n=32..32
+bank_02.txt.gz 1500000 n=32..32
+bank_03.txt.gz 1500000 n=32..34
+bank_04.txt.gz 1500000 n=34..34
+bank_05.txt.gz 1167265 n=34..52

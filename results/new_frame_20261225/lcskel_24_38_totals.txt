@@ -1,0 +1,10 @@
+19:30 n=24 TOTAL n=24 positions 29773 cycles 0 smaller 9290 end 20483 cap 0; 0.1 s
+19:30 n=26 TOTAL n=26 positions 153071 cycles 0 smaller 71140 end 81931 cap 0; 0.1 s
+19:30 n=28 TOTAL n=28 positions 1024715 cycles 0 smaller 506314 end 518401 cap 0; 0.2 s
+19:30 n=30 TOTAL n=30 positions 8244780 cycles 0 smaller 4200889 end 4043891 cap 0; 0.9 s
+19:30 n=32 TOTAL n=32 positions 61768547 cycles 0 smaller 33631634 end 28136913 cap 0; 7.2 s
+19:36 n=36 TOTAL n=36 positions 2052609736 cycles 2 smaller 1259715126 end 792894608 cap 0; 342.3 s
+20:07 n=38 TOTAL n=38 positions 9048697983 cycles 0 smaller 5806138026 end 3242559957 cap 0; 1857.7 s
+chain finished
+
+[exited with code 0]

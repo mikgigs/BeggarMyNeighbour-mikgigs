@@ -1,0 +1,12 @@
+class cuts: J0CUT 1 ONLYJJ 0 (not proved; cut positions are counted as 'smaller')
+size 34: 1728 units
+200/1728 units, positions 2.0482e+16, 0 s
+400/1728 units, positions 2.9607e+16, 0 s
+600/1728 units, positions 4.1322e+16, 0 s
+800/1728 units, positions 4.6417e+16, 0 s
+1000/1728 units, positions 5.2014e+16, 0 s
+1200/1728 units, positions 5.5157e+16, 0 s
+1400/1728 units, positions 5.7618e+16, 0 s
+1600/1728 units, positions 5.9539e+16, 37 s
+1728/1728 units, positions 6.0818e+16, 593 s
+m0=2 thread-time 2044.7 s cycles 578393

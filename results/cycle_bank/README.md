@@ -1,0 +1,86 @@
+# Cycle bank (export of 2026-11-20)
+
+Every known cycle, reachable or not: 9,510,791 distinct cycles, all packs and sizes (rebuild of 2026-11-23 with the labels of all complete rewinds). They come from
+`gpu_bmn/plan/cycle_bank.jsonl` and `cycle_bank_inbox.jsonl`, merged by `code/gpu_bmn/plan/export_cycle_bank.py`.
+
+| File | Contents |
+|---|---|
+| `bank_00.txt.gz` … `bank_06.txt.gz` | one cycle per line, sorted by size, pack, key; `INDEX.txt` gives the size range of each part |
+| `unreachable52_check_missing.txt` | the 317 cycles of `code/linux/skeletons/unreachable_closure_cycles_52.txt` that are NOT in this bank |
+
+Columns: `key pack n tricks reach`.
+
+- `key`: the smallest position on the cycle, with the hand of the player to move first: `P/Q`, top card first, `-` = blank.
+  Two positions on the same cycle give the same key.
+- `pack`: the courts, sorted (`AAAAJJJJKKKKQQQQ` = full pack, 4 each).
+- `n`: the number of cards.
+- `tricks`: tricks per period; `-` if the cycle is only known from the inbox.
+- `reach`: `yes` = an equal deal leads into it; `no` = rewind complete, no equal deal; `odd` = odd size; `unknown` =
+  not yet rewound completely.
+
+Rebuilt 2026-11-23: every complete rewind is now a bank label (full pack at 52: 258 yes, 623,483 no, 340 unknown). Earlier, re-exported 2026-11-20: 12,739 reach labels that were `unknown` in the bank are set from complete rewinds recorded
+in other files (gap proofs, closure runs, rewind runs): 12,277 become `no`, 462 become `yes` (all at sizes that already
+had deals, none at 52).
+
+16 cycles have more than 52 cards (literature and test entries); they are kept, not searched.
+
+2026-12-08: +282 full-pack cycles (42: 46 no; 44: 6 yes, 51 no; 46: 8 yes, 101 no; 48: 65 no; 50: 5 no), all with complete rewinds; list in `results/census20_20261208/bank_added_20261208.txt`.
+
+## Rebuild 2026-12-10: 9,568,509 cycles (+4,680, 13 relabelled)
+
+Every position string in the repo (`results/`, `code/` and working notes, plain and gzip files, bank excluded: 60.8 M
+distinct strings) was played to its cycle and named by the bank key (`code/linux/cyckeys.c`). Cycles not in
+the export of 2026-12-08 were added, with reach labels from proof only:
+- `yes`: an equal deal found anywhere in the repo leads into it (46.8 M equal deals played), or a complete rewind
+  found deals;
+- `no`: a complete rewind found none (`rewinds_*.txt`, `closure2_rewind_done.txt`, `v20k_*_not_in_bank_unreachable`,
+  `unreachable_closure_cycles_52.txt`, `fill_rewind/reach.txt`), or every equal deal of that pack and size was
+  enumerated (`results/reduced_packs/results_subsets.tsv`) and none reaches it;
+- `odd`: odd size; `unknown`: otherwise. Old labels were only changed from `unknown`; 0 conflicts.
+
+Added (list: `code/linux/bank_sync/bank_added_2026-12-10.txt`):
+
+| source | yes | no | unknown | odd |
+|---|---|---|---|---|
+| full pack, smallest hand >= 3 at 36-42 (`census20_20261208/m0ge3_*`, with deals) | 1,782 | | | |
+| full pack, KPAT census 44-52 (`v20k_*_not_in_bank_unreachable`, complete rewinds) | | 150 | | |
+| recombined periodic segments, smaller packs (`results/segments_recombined_20261210/`) | | 36 | 438 | 571 |
+| other repo files (smaller packs; the 69 odd include 48 full-pack cycles at odd sizes) | | 568 | 1,066 | 69 |
+
+Relabelled: 10 `unknown` -> `no`, 3 -> `yes` (`bank_sync/bank_relabelled_2026-12-10.txt`). Full pack 52: 258 yes,
+625,428 no, 0 unknown. Even-size `unknown` cycles: 1,841 (`bank_sync/bank_unknown_to_rewind_2026-12-10.txt`).
+
+NOT in this bank: 8,666,922 cycles of near-full packs (one court changed to another rank, `growth/sizes/bridge/`;
+one Jack removed, `growth/sizes/jack/`) - they have their own export, `results/cycle_bank_bridge/`.
+
+## Checking cycles against the bank
+
+```
+python code/gpu_bmn/plan/check_bank.py POSITIONS.txt OUT_PREFIX
+```
+
+`POSITIONS.txt` has one position `P/Q` per line, P to move. Extra columns and `#` lines are ignored.
+
+The checker plays each position to its cycle, names the cycle by the bank key and looks it up. It writes
+`OUT_PREFIX_missing.txt` (cycles not in the bank) and `OUT_PREFIX_found.txt` (with the bank's reach label).
+
+On the 8,074 unreachable 52-card cycles of the free-court closure, it takes 3 s and finds 7,757 in the bank (all still
+`unknown`; their complete rewinds make them `no`) and 317 missing: 234 of 41 tricks and 83 of 82 tricks.
+
+## Second batch 2026-12-10: 9,572,335 cycles (+3,826)
+The 1,841 unknown of the rebuild above (9,568,509) were rewound completely (704 yes, 1,137 no,
+`results/bank_unknown_rewinds_20261210/`). Added on top, from the segment generator
+(`results/segments_recombined_20261210/README.md`): **3,810 reachable cycles of reduced packs** (yes: each has an equal
+position on the cycle; that deal played from the start reaches it, 3,810 / 3,810; deals in
+`code/linux/bank_sync/bank_added_2026-12-10b.txt`) and 16 full-pack cycles at odd sizes 39/45/51 (odd).
+Labels now: yes 816,959; no 4,174,276; odd 4,580,537; unknown 563 (all at odd sizes).
+Other banks: near-full packs `results/cycle_bank_bridge/` (8,666,922); generated cycles `results/cycle_bank_generated/`
+(4,289,845).
+
+## Third batch 2026-12-10: 9,645,397 cycles (+73,062)
+- 72,990 reachable generated cycles: complete rewinds of the 111,116 near-balanced generated candidates
+  (`results/generated_rewinds_20261210/`, 2,816,255 deals, plain-sim checked), moved here from the generated bank.
+- 72 from longer segments (`results/segments_recombined_20261210/README.md`, third run): 32 reachable (deals in
+  `code/linux/bank_sync/bank_added_2026-12-10c.txt`), 40 full-pack cycles at odd sizes.
+Labels: yes 889,981; no 4,174,276; odd 4,580,577; unknown 563. Generated bank: 4,218,353 (38,126 set no from the
+rewinds); bridge bank: 8,667,231.

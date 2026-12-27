@@ -1,0 +1,4 @@
+# cyckeys.c (C) recount of full pack 36, 2026-12-08: OMP 8 threads, 1,374.8 s (zcat-bound)
+# deals listed in results/decks/c4_n36 (equal): 37,918,097, all infinite -> 39,742 distinct cycles, all bank "yes"
+# bank "yes" full pack 36: 44,134; infinite_counts table: 44,094. The deck file lists only part of 36 (rank-blind members partly listed), so the 36 count comes from the bank; the +40 needs the rank-blind records.
+# check at 44: 8,848 deals -> 486 cycles (480 yes + 6 new), same as words_reduced.py, < 1 s

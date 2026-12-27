@@ -1,0 +1,6 @@
+# key pack n tricks reach deal  (filling of a new skeleton; reach with * = predicted from the skeleton)
+-----------------Q-J--A-A---K-AKAJ--Q----K-Q-K-QJ-/J- AAAAJJJJKKKKQQQQ 52 41 ?* -
+-----------------Q-J--A-A---K-AKAJ--Q----K-Q-Q-KJ-/J- AAAAJJJJKKKKQQQQ 52 41 no -
+-----------------Q-J--A-A---K-AKAJ--Q----Q-Q-K-KJ-/J- AAAAJJJJKKKKQQQQ 52 41 ?* -
+-----------------Q-J--A-A---K-AQAJ--Q----K-Q-K-KJ-/J- AAAAJJJJKKKKQQQQ 52 41 no -
+-----------------Q-J--A-A---Q-AKAJ--Q----K-Q-K-KJ-/J- AAAAJJJJKKKKQQQQ 52 41 no -

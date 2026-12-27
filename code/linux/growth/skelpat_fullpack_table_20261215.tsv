@@ -1,0 +1,19 @@
+# skelpat.c + skelpat_table.py, 2026-12-15. Census input: the lists of both classes, except the m0 >= 3 class at 36-42 (no list kept);
+# the bank cycles missing from the census input at 36-42 are exactly that class: 19,870 / 543 / 145 / 1,590 (m0 checked), so 'all' = census of both classes.
+n	cycles_census	not_in_bank	skel_census	skel_all	skel_reached	pat_census	pat_all	pat_reached
+24	10	0	1	1	1	1	1	1
+26	20	0	2	2	2	1	1	1
+28	6304	0	2	2	2	2	2	2
+30	183336	0	14	14	11	2	2	2
+32	627272	0	113	113	82	3	3	3
+34	603847	0	493	493	285	20	20	12
+36	397961	0	847	882	261	33	49	32
+38	696369	0	778	812	86	31	41	20
+40	625145	0	1092	1103	33	35	41	9
+42	210888	0	1357	1358	17	42	43	4
+44	32894	0	784	784	32	47	47	6
+46	15981	0	303	303	32	69	69	7
+48	214889	0	443	443	23	94	94	9
+50	677587	0	1081	1081	5	100	100	2
+52	625686	0	1772	1772	24	95	95	12
+all	4918189		9082	9163	896	164	178	65

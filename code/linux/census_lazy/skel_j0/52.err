@@ -1,0 +1,51 @@
+CC2 0
+JCC 0
+JALL 0
+JRUN 0
+class cuts: J0CUT 0 ONLYJJ 0 (not proved; cut positions are counted as 'smaller')
+SKEL AJQ**Q*J|Q / ***J*Q|J
+size 52: 770142 units
+38508/770142 units, positions 1.6156e+19, 0 s
+77016/770142 units, positions 1.6188e+19, 3 s
+115524/770142 units, positions 1.6219e+19, 70 s
+154032/770142 units, positions 1.6248e+19, 472 s
+192540/770142 units, positions 1.6277e+19, 1624 s
+231048/770142 units, positions 1.6320e+19, 4713 s
+269556/770142 units, positions 1.6354e+19, 10247 s
+308064/770142 units, positions 1.6386e+19, 17825 s
+346572/770142 units, positions 1.6417e+19, 27213 s
+385080/770142 units, positions 1.6446e+19, 36472 s
+423588/770142 units, positions 1.6475e+19, 44810 s
+462096/770142 units, positions 1.6520e+19, 52876 s
+500604/770142 units, positions 1.6554e+19, 56564 s
+539112/770142 units, positions 1.6584e+19, 57859 s
+577620/770142 units, positions 1.6594e+19, 58210 s
+616128/770142 units, positions 1.6595e+19, 58220 s
+654636/770142 units, positions 1.6595e+19, 58220 s
+693144/770142 units, positions 1.6595e+19, 58220 s
+731652/770142 units, positions 1.6595e+19, 58220 s
+770142/770142 units, positions 1.6628e+19, 58233 s
+m0=2 thread-time 77.9 s cycles 0
+m0=3 thread-time 0.1 s cycles 0
+m0=4 thread-time 0.1 s cycles 0
+m0=5 thread-time 0.1 s cycles 0
+m0=6 thread-time 0.1 s cycles 0
+m0=7 thread-time 0.1 s cycles 0
+m0=8 thread-time 3836.4 s cycles 0
+m0=9 thread-time 17218.4 s cycles 0
+m0=10 thread-time 43717.1 s cycles 0
+m0=11 thread-time 80605.9 s cycles 0
+m0=12 thread-time 122480.9 s cycles 0
+m0=13 thread-time 158119.3 s cycles 0
+m0=14 thread-time 175351.6 s cycles 0
+m0=15 thread-time 167026.0 s cycles 0
+m0=16 thread-time 138742.3 s cycles 0
+m0=17 thread-time 105548.5 s cycles 0
+m0=18 thread-time 73389.8 s cycles 0
+m0=19 thread-time 45203.7 s cycles 0
+m0=20 thread-time 22694.3 s cycles 0
+m0=21 thread-time 8497.8 s cycles 0
+m0=22 thread-time 1882.0 s cycles 0
+m0=23 thread-time 123.5 s cycles 0
+m0=24 thread-time 0.3 s cycles 0
+m0=25 thread-time 0.2 s cycles 0

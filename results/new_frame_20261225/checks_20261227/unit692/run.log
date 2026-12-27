@@ -1,0 +1,8 @@
+12-26 19:13 start uncut
+12-26 19:13 start j0cut
+12-26 19:13 start cc2
+12-26 19:13 start j0lead
+12-26 19:13 end j0cut rc 0: TOTAL n=36 positions 25981473 cycles 0 smaller 25981473 end 0 cap 0; 3.1 s
+12-26 19:20 end j0lead rc 0: TOTAL n=36 positions 971670927 cycles 2 smaller 687580468 end 284090457 cap 0; 393.2 s
+12-26 20:24 end cc2 rc 0: TOTAL n=36 positions 6272622838 cycles 2 smaller 2635524857 end 3637097979 cap 0; 4243.9 s
+12-26 20:40 end uncut rc 0: TOTAL n=36 positions 7365810563 cycles 2 smaller 3092491794 end 4273318767 cap 0; 5195.7 s

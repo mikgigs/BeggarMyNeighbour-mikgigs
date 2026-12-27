@@ -1,0 +1,83 @@
+09:34:15 170679 engines (one per size and engine court word); PATTERNS known 134
+09:34:35 part 10/400: games 296264, distinct cycles 121339, ETA 13.9 min
+09:34:46 part 20/400: games 593017, distinct cycles 219457, ETA 10.2 min
+09:34:57 part 30/400: games 890139, distinct cycles 308838, ETA 8.8 min
+09:35:08 part 40/400: games 1187876, distinct cycles 390602, ETA 8.1 min
+09:35:24 part 50/400: games 1485006, distinct cycles 468346, ETA 8.2 min
+09:35:36 part 60/400: games 1782043, distinct cycles 540471, ETA 7.7 min
+09:35:49 part 70/400: games 2078407, distinct cycles 609725, ETA 7.4 min
+09:36:03 part 80/400: games 2375111, distinct cycles 676088, ETA 7.2 min
+09:36:19 part 90/400: games 2671274, distinct cycles 738554, ETA 7.1 min
+09:36:33 part 100/400: games 2967977, distinct cycles 798622, ETA 6.9 min
+09:36:48 part 110/400: games 3263822, distinct cycles 856109, ETA 6.7 min
+09:37:00 part 120/400: games 3560236, distinct cycles 910664, ETA 6.5 min
+09:37:15 part 130/400: games 3856394, distinct cycles 962847, ETA 6.2 min
+09:37:26 part 140/400: games 4152625, distinct cycles 1014324, ETA 6.0 min
+09:37:40 part 150/400: games 4449880, distinct cycles 1064186, ETA 5.7 min
+09:37:54 part 160/400: games 4746071, distinct cycles 1111530, ETA 5.5 min
+09:38:06 part 170/400: games 5042804, distinct cycles 1158635, ETA 5.2 min
+09:38:18 part 180/400: games 5339641, distinct cycles 1204342, ETA 5.0 min
+09:38:33 part 190/400: games 5636289, distinct cycles 1248540, ETA 4.8 min
+09:38:44 part 200/400: games 5933726, distinct cycles 1290635, ETA 4.5 min
+09:38:59 part 210/400: games 6231448, distinct cycles 1332097, ETA 4.3 min
+09:39:10 part 220/400: games 6529059, distinct cycles 1373068, ETA 4.0 min
+09:39:23 part 230/400: games 6826769, distinct cycles 1412032, ETA 3.8 min
+09:39:38 part 240/400: games 7123815, distinct cycles 1449841, ETA 3.6 min
+09:39:50 part 250/400: games 7421876, distinct cycles 1486824, ETA 3.4 min
+09:40:03 part 260/400: games 7720147, distinct cycles 1523700, ETA 3.1 min
+09:40:14 part 270/400: games 8017776, distinct cycles 1558994, ETA 2.9 min
+09:40:31 part 280/400: games 8315138, distinct cycles 1594019, ETA 2.7 min
+09:40:41 part 290/400: games 8613388, distinct cycles 1628193, ETA 2.4 min
+09:40:54 part 300/400: games 8909246, distinct cycles 1661091, ETA 2.2 min
+09:41:05 part 310/400: games 9205684, distinct cycles 1692580, ETA 2.0 min
+09:41:23 part 320/400: games 9501590, distinct cycles 1722818, ETA 1.8 min
+09:41:34 part 330/400: games 9798003, distinct cycles 1752522, ETA 1.6 min
+09:41:47 part 340/400: games 10095215, distinct cycles 1782109, ETA 1.3 min
+09:42:00 part 350/400: games 10391757, distinct cycles 1810575, ETA 1.1 min
+09:42:13 part 360/400: games 10687262, distinct cycles 1838616, ETA 0.9 min
+09:42:28 part 370/400: games 10984702, distinct cycles 1865788, ETA 0.7 min
+09:42:39 part 380/400: games 11281373, distinct cycles 1892224, ETA 0.4 min
+09:42:52 part 390/400: games 11576711, distinct cycles 1917057, ETA 0.2 min
+09:43:03 part 400/400: games 11872890, distinct cycles 1940950, ETA 0.0 min
+09:43:09 played 11872890; 1940950 distinct cycles; by size {30: 125194, 32: 222925, 34: 159156, 36: 232562, 38: 411917, 40: 322023, 42: 122682, 44: 12550, 46: 10422, 48: 62120, 50: 128165, 52: 131234}
+09:43:14 classifying 1940950 cycles
+09:43:15 50000/1940950, ETA 1.2 min
+09:43:17 100000/1940950, ETA 1.1 min
+09:43:19 150000/1940950, ETA 1.0 min
+09:43:20 200000/1940950, ETA 1.0 min
+09:43:22 250000/1940950, ETA 1.0 min
+09:43:24 300000/1940950, ETA 0.9 min
+09:43:26 350000/1940950, ETA 0.9 min
+09:43:28 400000/1940950, ETA 1.0 min
+09:43:30 450000/1940950, ETA 0.9 min
+09:43:32 500000/1940950, ETA 0.9 min
+09:43:41 550000/1940950, ETA 1.1 min
+09:43:51 600000/1940950, ETA 1.4 min
+09:44:01 650000/1940950, ETA 1.6 min
+09:45:42 700000/1940950, ETA 4.4 min
+09:45:57 750000/1940950, ETA 4.3 min
+09:46:07 800000/1940950, ETA 4.1 min
+09:46:17 850000/1940950, ETA 3.9 min
+09:46:27 900000/1940950, ETA 3.7 min
+09:46:37 950000/1940950, ETA 3.5 min
+09:46:48 1000000/1940950, ETA 3.4 min
+09:46:58 1050000/1940950, ETA 3.2 min
+09:47:08 1100000/1940950, ETA 3.0 min
+09:47:17 1150000/1940950, ETA 2.8 min
+09:47:27 1200000/1940950, ETA 2.6 min
+09:47:38 1250000/1940950, ETA 2.4 min
+09:47:48 1300000/1940950, ETA 2.3 min
+09:47:58 1350000/1940950, ETA 2.1 min
+09:48:08 1400000/1940950, ETA 1.9 min
+09:48:18 1450000/1940950, ETA 1.7 min
+09:48:29 1500000/1940950, ETA 1.5 min
+09:48:40 1550000/1940950, ETA 1.4 min
+09:48:50 1600000/1940950, ETA 1.2 min
+09:50:13 1650000/1940950, ETA 1.2 min
+09:51:46 1700000/1940950, ETA 1.2 min
+09:53:32 1750000/1940950, ETA 1.1 min
+09:55:13 1800000/1940950, ETA 0.9 min
+09:56:48 1850000/1940950, ETA 0.7 min
+09:58:36 1900000/1940950, ETA 0.3 min
+09:59:51 1940950 cycles with a skeleton; 105 court words; known patterns hit 99 of 134; NEW court words 0
+09:59:51 NEW by max size {}

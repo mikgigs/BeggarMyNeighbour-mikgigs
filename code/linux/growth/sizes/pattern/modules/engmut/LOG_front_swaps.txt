@@ -1,0 +1,46 @@
+10:30:22 170679 engines (one per size and engine court word); PATTERNS known 134
+10:30:24 part 10/400: games 61102, distinct cycles 5106, ETA 2.1 min
+10:30:26 part 20/400: games 121341, distinct cycles 9593, ETA 1.5 min
+10:30:27 part 30/400: games 182277, distinct cycles 14063, ETA 1.2 min
+10:30:28 part 40/400: games 242190, distinct cycles 17587, ETA 1.1 min
+10:30:29 part 50/400: games 302565, distinct cycles 20930, ETA 1.0 min
+10:30:31 part 60/400: games 363550, distinct cycles 24320, ETA 0.9 min
+10:30:32 part 70/400: games 424937, distinct cycles 27829, ETA 0.9 min
+10:30:34 part 80/400: games 485762, distinct cycles 30956, ETA 0.9 min
+10:30:35 part 90/400: games 547214, distinct cycles 33897, ETA 0.8 min
+10:30:37 part 100/400: games 608895, distinct cycles 36785, ETA 0.8 min
+10:30:39 part 110/400: games 669834, distinct cycles 39263, ETA 0.8 min
+10:30:40 part 120/400: games 730744, distinct cycles 41729, ETA 0.7 min
+10:30:42 part 130/400: games 791931, distinct cycles 44023, ETA 0.7 min
+10:30:43 part 140/400: games 853821, distinct cycles 46606, ETA 0.7 min
+10:30:45 part 150/400: games 914283, distinct cycles 48780, ETA 0.7 min
+10:30:47 part 160/400: games 975393, distinct cycles 51101, ETA 0.6 min
+10:30:48 part 170/400: games 1036567, distinct cycles 53359, ETA 0.6 min
+10:30:49 part 180/400: games 1097512, distinct cycles 55475, ETA 0.6 min
+10:30:51 part 190/400: games 1158550, distinct cycles 57865, ETA 0.5 min
+10:30:52 part 200/400: games 1219029, distinct cycles 59847, ETA 0.5 min
+10:30:53 part 210/400: games 1278718, distinct cycles 61647, ETA 0.5 min
+10:30:55 part 220/400: games 1338745, distinct cycles 63623, ETA 0.5 min
+10:30:56 part 230/400: games 1398492, distinct cycles 65379, ETA 0.4 min
+10:30:58 part 240/400: games 1459090, distinct cycles 67363, ETA 0.4 min
+10:30:59 part 250/400: games 1518544, distinct cycles 68852, ETA 0.4 min
+10:31:01 part 260/400: games 1577898, distinct cycles 70410, ETA 0.4 min
+10:31:02 part 270/400: games 1637853, distinct cycles 72135, ETA 0.3 min
+10:31:03 part 280/400: games 1697837, distinct cycles 73945, ETA 0.3 min
+10:31:04 part 290/400: games 1756779, distinct cycles 75547, ETA 0.3 min
+10:31:06 part 300/400: games 1817446, distinct cycles 77352, ETA 0.2 min
+10:31:08 part 310/400: games 1877771, distinct cycles 79374, ETA 0.2 min
+10:31:09 part 320/400: games 1938262, distinct cycles 81268, ETA 0.2 min
+10:31:10 part 330/400: games 1998127, distinct cycles 82968, ETA 0.2 min
+10:31:11 part 340/400: games 2057470, distinct cycles 84637, ETA 0.1 min
+10:31:13 part 350/400: games 2117694, distinct cycles 86507, ETA 0.1 min
+10:31:14 part 360/400: games 2178744, distinct cycles 88472, ETA 0.1 min
+10:31:16 part 370/400: games 2238634, distinct cycles 90206, ETA 0.1 min
+10:31:17 part 380/400: games 2298895, distinct cycles 91870, ETA 0.0 min
+10:31:19 part 390/400: games 2359503, distinct cycles 93606, ETA 0.0 min
+10:31:20 part 400/400: games 2420498, distinct cycles 95475, ETA 0.0 min
+10:31:20 played 2420498; 95475 distinct cycles; by size {30: 19613, 32: 18451, 34: 13627, 36: 30527, 38: 5984, 40: 3554, 42: 2462, 44: 648, 46: 265, 48: 80, 50: 151, 52: 113}
+10:31:20 classifying 95475 cycles
+10:31:22 50000/95475, ETA 0.0 min
+10:32:39 95475 cycles with a skeleton; 40 court words; known patterns hit 40 of 134; NEW court words 0
+10:32:39 NEW by max size {}

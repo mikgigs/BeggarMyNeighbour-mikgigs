@@ -1,0 +1,20 @@
+18:36:10 sanity, seen pairs: games 10000 infinite 10000
+18:37:15 part 1/16: games 177870, looping 176565
+18:37:19 part 2/16: games 366460, looping 363156
+18:37:21 part 3/16: games 554160, looping 549528
+18:37:23 part 4/16: games 753663, looping 747601
+18:37:35 part 5/16: games 934393, looping 927220
+18:37:43 part 6/16: games 1176054, looping 1167499
+18:38:26 part 7/16: games 1371109, looping 1361175
+18:38:32 part 8/16: games 1558928, looping 1547608
+18:38:33 part 9/16: games 1748487, looping 1735833
+18:38:33 part 10/16: games 1938950, looping 1925029
+18:39:05 part 11/16: games 2181944, looping 2166732
+18:39:14 part 12/16: games 2425654, looping 2409056
+18:39:38 part 13/16: games 2621581, looping 2602948
+18:39:41 part 14/16: games 2810163, looping 2790289
+18:45:57 part 15/16: games 4343842, looping 4320888
+18:46:11 part 16/16: games 5973355, looping 5948943
+18:47:22 5973355 unseen combinations played, 5948943 loop, 2973921 distinct cycles; by size {28: 6294, 30: 182417, 32: 625643, 34: 575145, 36: 342074, 38: 625562, 40: 549326, 42: 14254, 44: 2176, 46: 1552, 48: 13310, 50: 18758, 52: 17410}
+18:47:31 NOT IN THE BANK: 17023 cycles; by size {34: 868, 36: 668, 38: 6177, 40: 7799, 42: 1128, 44: 110, 46: 244, 48: 2, 50: 25, 52: 2}
+18:47:58 new cycles: gaps {3: 2, 4: 25, 5: 2, 7: 968, 8: 6426, 9: 9600}; reachable 2; NEW DEALS 0 by size {} ; 11.9 min

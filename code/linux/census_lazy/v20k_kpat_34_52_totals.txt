@@ -1,0 +1,32 @@
+# lazycensus20k (v20 + KPAT) vs plain v20, full pack, J- class (M0MAX=2), 8 threads, 2026-12-09
+# flags: J0CUT=1 JSEQ=1 JRUN=1 JALL=1 JCC=1 M0MAX=2 PREFIX=2 SPLITK=14 NOWEIGHT=1 (+ KPAT=1)
+# size  plain wall   plain lines      KPAT wall   KPAT lines    cycles   check
+  34  plain    1.46 s      96665721 lines  |  KPAT    0.58 s      8565468 lines  cycles 578393
+  36  plain    9.37 s     588992499 lines  |  KPAT    8.06 s     24696401 lines  cycles 397961
+  38  plain   44.01 s    3109468788 lines  |  KPAT    3.15 s     60686975 lines  cycles 696369
+  40  plain  203.31 s   14457040671 lines  |  KPAT    6.51 s    128313693 lines  cycles 625145
+  42  plain         -             - lines  |  KPAT   12.03 s    240284677 lines  cycles 210888
+  44  plain         -             - lines  |  KPAT   20.42 s    413430685 lines  cycles 32894
+  46  plain         -             - lines  |  KPAT   32.96 s    673478566 lines  cycles 15981
+  48  plain         -             - lines  |  KPAT   52.11 s   1065761224 lines  cycles 214889
+  50  plain         -             - lines  |  KPAT   82.12 s   1671121965 lines  cycles 677587
+  52  plain         -             - lines  |  KPAT  130.61 s   2629619289 lines  cycles 625686
+# 34-40: cycle lists identical to plain v20 (deal lines). 42: = bank (210,888). 44/46/48/50/52: whole bank found + 24/12/22/42/50 not in the bank,
+#   all unreachable (complete rewinds). 48: 214,889 = GPU v20 48; 50: 677,587 = GPU v20 50 (20,876 s).
+# wall times: 34 0.58 s (plain 1.46), 36 8.1 s (one slow unit = 6 s; plain 9.4), 38 3.15 s (plain 44.0), 40 6.51 s (plain 203.3),
+#   42 12.0 s, 44 20.4 s, 46 33.0 s, 48 52.1 s, 50 82.1 s, 52 130.6 s
+
+# CAUTION (out-of-sample test, 2026-12-09): the 237 patterns were mined from the bank INCLUDING 48-52.
+# Mined only from sizes <= 46 (243 patterns), the census at 48/50/52 LOSES 4 / 1 / 12 cycles; 3 of the 4 at 48 and all
+# 12 at 52 are REACHABLE (rare stretches like "--CCCC--" from court-led tricks, never seen in the smaller reachable cycles).
+# Keeping only patterns with expected count >= 10,000 (kcount.c + kexport2.py; 115 patterns) still loses 1 at 48, and is 5x slower.
+# => KPAT is exact on all known data and ~100x faster, but NOT a proof of completeness: a new reachable family with an
+#    unseen stretch would be cut. Use it for fast counting/screening; final completeness at a size needs the uncut census.
+# 3 each: too little data (about 4,900 class cycles <= 48). Patterns <= 10 / <= 8 learned from <= 48 find 0 of the 192 (50)
+#    and 426 (52) census cycles; length 6 is already broken at 50/52; length <= 5 adds nothing (2% fewer lines, slower).
+
+# 3 each, census WITHOUT learned cuts (lazycensus22f, COURTS=3, 8 threads, 2026-12-09):
+#   B = smallest hand >= 3 with the proven cuts only (J0CUT = class, JSEQ follows from it):
+#       30: 73.0 s, 0 cycles (580.7 thread s); 32: 362.3 s, 0 cycles (2,894.5 thread s); growth x5 per +2 -> 52 impossible
+#   A = everything (no J0CUT/JSEQ, all m0): 30 alone ~2 h (5% after 325 s); stopped
+# 52: identical to the v20 GPU census (results/census20_20261208/v20_52_cycles.txt.gz, 59,997 s): 625,686 = 625,686, 0 differences, the same 50 new

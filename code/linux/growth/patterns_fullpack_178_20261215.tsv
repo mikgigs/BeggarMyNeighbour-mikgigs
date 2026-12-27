@@ -1,0 +1,179 @@
+# Full-pack patterns from the census = bank (skelpat.c, 2026-12-15). pattern, sizes, sizes with an equal deal, old (one of the 88 of paper 2) / NEW, frame, slots
+*QJ***J*QJ/**Q*JQ	24,26,28	24,26,28	NEW	*QJ|_|_/**Q*JQ	***J *QJ
+******J******JJ/J	28,30,32,34,36,38,40,42,44,46,48,50,52	28,30,32,34,36,38	old	******J|_|_/J	******J J
+******JJ******J/J	30,32,34,36,38,40,42,44,46,48,50,52	30,32,34,36,38	old	******J|_|_/J	J ******J
+**A**JJJKA/*K*A*J	32,34,36,38,40,42,44,46,48,50,52	32,34,36,38,40,42,50,52	old	**A**J|_|_KA/*K*A*J	J J
+*********J*J/**JJ	34,36	34,36	old	-	-
+********J**J/J**J	34,36	34,36	old	-	-
+******J**J/***J*J	34	34	old	-	-
+******J**JAKAAJ/J	34,36,38,40,42	34,36,38	old	******J|_|_/J	**J AKAAJ
+******JAKAAJ**J/J	34,36,38,40,42	34,36,38	old	******J|_|_/J	AKAAJ **J
+***J****J/J*****J	34	34	old	-	-
+**J******JKJK/K*J	34,36,38,40,46,48,50,52	36	old	**J|_|_K/K*J	******J KJ
+**J******JQJK/K*J	34,36,38,40,42,44,46,48,50,52	-	old	**J|_|_K/K*J	******J QJ
+**J**JK*K**JK/K*J	34,36,38	-	old	**J|_|_K/K*J	**J K*K**J
+**JK*K**J**JK/K*J	34,36,38	-	old	**J|_|_K/K*J	K*K**J **J
+**JKJ******JK/K*J	34,36,38,40,46,48,50,52	36	old	**J|_|_K/K*J	KJ ******J
+**JQJ******JK/K*J	34,36,38,40,42,44,46,48,50,52	-	old	**J|_|_K/K*J	QJ ******J
+**Q**JJJKQ/*K*Q*J	34,36,38,40,42,44,46,48,50,52	34,36,38,40,42,44,52	old	**Q**J|_|_KQ/*K*Q*J	J J
+*J**JQ***QJQQ/**J	34,36,38	34,36,38	old	*J|_|_QQ/**J	**J Q***QJ
+*JJJ*********Q/*J	34,36	34,36	old	*J|_|_*********Q/*J	J J
+*KKJ**J**JK/**K*J	34,36,38	-	NEW	*KKJ|_|_K/**K*J	**J **J
+*QKJ**J**JK/**Q*J	34,36,38,40	-	old	*QKJ|_|_K/**Q*J	**J **J
+************JJ/JJ	36	36	old	-	-
+************JJJ/J	36	36	old	************J|_|_/J	J J
+***********J*JJ/J	36	36	old	***********J|_|_/J	*J J
+***********J/JJ*J	36	36	old	-	-
+***********JJ*J/J	36	36	old	***********J|_|_/J	J *J
+***********JJ/*JJ	36	36	old	-	-
+***********JJJ/*J	36	36	old	***********J|_|_/*J	J J
+*********J*J/*J*J	36	36	old	-	-
+******J***J/*J**J	36	36	old	-	-
+******J**JAAAAJ/J	36,38,40,42,44	36,38	old	******J|_|_/J	**J AAAAJ
+******J**JQAQQJ/J	36,38,40,42,44,46	36,38	old	******J|_|_/J	**J QAQQJ
+******J**JQQQQJ/J	36,38,40,42,44,46,48	38,40	old	******J|_|_/J	**J QQQQJ
+******JAAAAJ**J/J	36,38,40,42,44	36,38	old	******J|_|_/J	AAAAJ **J
+******JQAQQJ**J/J	36,38,40,42,44,46	36,38	old	******J|_|_/J	QAQQJ **J
+******JQQQQJ**J/J	36,38,40,42,44,46,48	38,40	old	******J|_|_/J	QQQQJ **J
+*****KJ**K*KKJ/JJ	36,38,40	36,38,40	NEW	-	-
+*****QJ**Q*QQJ/JJ	36,38	36,38	NEW	-	-
+**A**JJJQA/*Q*A*J	36,38,40,42,44,46,48,50,52	36,38,40,42,44,46	old	**A**J|_|_QA/*Q*A*J	J J
+**J******JAJK/K*J	36,38,40,42	-	old	**J|_|_K/K*J	******J AJ
+**J******JKJQ/Q*J	36,38,40,42,44,46,48,50,52	-	old	**J|_|_Q/Q*J	******J KJ
+**J**JQ*Q**JK/K*J	36,38,40,42	-	old	**J|_|_K/K*J	**J Q*Q**J
+**J**Q*QQQJJK/K*J	36,38,40,42,44,46	-	old	**J|_|_K/K*J	**Q*QQQJ J
+**JAJ******JK/K*J	36,38,40,42	-	old	**J|_|_K/K*J	AJ ******J
+**JJ**Q*QQQJK/K*J	36,38,40,42,44,46	-	old	**J|_|_K/K*J	J **Q*QQQJ
+**JKJ******JQ/Q*J	36,38,40,42,44,46,48,50,52	-	old	**J|_|_Q/Q*J	KJ ******J
+**JQ*Q**J**JK/K*J	36,38,40,42	-	old	**J|_|_K/K*J	Q*Q**J **J
+*J**JA***AJAA/**J	36,38,40	36,38,40	NEW	*J|_|_AA/**J	**J A***AJ
+*J**JK***KJKK/**J	36,38,40	36,38,40	NEW	*J|_|_KK/**J	**J K***KJ
+*J*K*KK/**J**JK*J	36	36	NEW	-	-
+*J*Q*QQ/**J**JQ*J	36	36	old	-	-
+*QQJ**J**JQ/**Q*J	36,38,40	-	NEW	*QQJ|_|_Q/**Q*J	**J **J
+*****AJ**A*AAJ/JJ	38,40	38,40	NEW	-	-
+**J******JAJQ/Q*J	38,40,42,44,46,48	-	old	**J|_|_Q/Q*J	******J AJ
+**J******JQJQ/Q*J	38,40,42,44,46,50,52	-	old	**J|_|_Q/Q*J	******J QJ
+**JAJ******JQ/Q*J	38,40,42,44,46,48	-	old	**J|_|_Q/Q*J	AJ ******J
+**JQJ******JQ/Q*J	38,40,42,44,46,50,52	-	old	**J|_|_Q/Q*J	QJ ******J
+*J*A*AA/**J**JA*J	38	38	NEW	-	-
+**J**JJ**Q*QQ/Q*J	40,42,46,48	-	NEW	**J|_|_**Q*QQ/Q*J	**J J
+**J**JQ*Q**JQ/Q*J	40,42,44,46	-	NEW	**J|_|_Q/Q*J	**J Q*Q**J
+**JJ**J**Q*QQ/Q*J	40,42,46,48	-	NEW	**J|_|_**Q*QQ/Q*J	J **J
+**JQ*Q**J**JQ/Q*J	40,42,44,46	-	NEW	**J|_|_Q/Q*J	Q*Q**J **J
+**Q**JJKJ**Q*Q/QJ	40,42,44,46,48,50,52	-	NEW	**Q**J|_|_**Q*Q/QJ	J KJ
+**Q**JKJJ**Q*Q/QJ	40,42,44,46,48,50,52	-	NEW	**Q**J|_|_**Q*Q/QJ	KJ J
+****J*QQJ/*J****J	42	42	NEW	-	-
+**J**K*KKKJJQ/Q*J	42,44,48,50	-	NEW	**J|_|_Q/Q*J	**K*KKKJ J
+**JJ**K*KKKJQ/Q*J	42,44,48,50	-	NEW	**J|_|_Q/Q*J	J **K*KKKJ
+**K**JJQ*Q**JK/KJ	42,44,46,48,50,52	-	old	**K**J|_|_K/KJ	J Q*Q**J
+**K**JQ*Q**JJK/KJ	42,44,46,48,50,52	-	old	**K**J|_|_K/KJ	Q*Q**J J
+**Q**JAJJ**Q*Q/QJ	42,44,46,48,50,52	-	NEW	**Q**J|_|_**Q*Q/QJ	AJ J
+**Q**JJAJ**Q*Q/QJ	42,44,46,48,50,52	-	NEW	**Q**J|_|_**Q*Q/QJ	J AJ
+**Q*QQQJAKAAJKJ/J	42,44,46	-	NEW	**Q*QQQJ|_|_/J	AKAAJ KJ
+**Q*QQQJKJAKAAJ/J	42,44,46	-	NEW	**Q*QQQJ|_|_/J	KJ AKAAJ
+**Q*QQQJKJKAAAJ/J	42,44,46	-	NEW	**Q*QQQJ|_|_/J	KJ KAAAJ
+**J**JJKQQ*KQ/Q*J	44,46,48,50,52	44,46	old	**J|_|_KQQ*KQ/Q*J	**J J
+**JJ**JKQQ*KQ/Q*J	44,46,48,50,52	44,46	old	**J|_|_KQQ*KQ/Q*J	J **J
+**JJKJKQ*Q*KQ/Q*J	44,46,50,52	44,46	NEW	**J|_|_KQ*Q*KQ/Q*J	J KJ
+**JKJJKQ*Q*KQ/Q*J	44,46,50,52	44,46	NEW	**J|_|_KQ*Q*KQ/Q*J	KJ J
+**JKJKJ**Q*QQ/Q*J	44,46	-	NEW	**J|_|_**Q*QQ/Q*J	KJ KJ
+**Q*QQQJ**JAAAJ/J	44,46,48	-	NEW	**Q*QQQJ|_|_/J	**J AAAJ
+**Q*QQQJAAAAJKJ/J	44,46	-	NEW	**Q*QQQJ|_|_/J	AAAAJ KJ
+**Q*QQQJAAAJ**J/J	44,46,48	-	NEW	**Q*QQQJ|_|_/J	AAAJ **J
+**Q*QQQJAJAKAAJ/J	44,46,48	-	NEW	**Q*QQQJ|_|_/J	AJ AKAAJ
+**Q*QQQJAJKAAAJ/J	44,46,48	-	NEW	**Q*QQQJ|_|_/J	AJ KAAAJ
+**Q*QQQJAKAAJAJ/J	44,46,48	-	NEW	**Q*QQQJ|_|_/J	AKAAJ AJ
+**Q*QQQJKJAAAAJ/J	44,46	-	NEW	**Q*QQQJ|_|_/J	KJ AAAAJ
+*QKQQQJ**J**JK/KJ	44,46,48,50	-	NEW	*QKQQQJ|_|_K/KJ	**J **J
+**J**Q*QQQJAAAJ/J	46,48	-	NEW	**J|_|_/J	**Q*QQQJ AAAJ
+**JAAAJ**Q*QQQJ/J	46,48	-	NEW	**J|_|_/J	AAAJ **Q*QQQJ
+**JAAAJQAQQJK/K*J	46,48,50	-	NEW	**J|_|_K/K*J	AAAJ QAQQJ
+**JAJJKQ*Q*KQ/Q*J	46,52	46	NEW	**J|_|_KQ*Q*KQ/Q*J	AJ J
+**JAJKJ**Q*QQ/Q*J	46,48	-	NEW	**J|_|_**Q*QQ/Q*J	AJ KJ
+**JAKAAJQQQJK/K*J	46,48,50	-	NEW	**J|_|_K/K*J	AKAAJ QQQJ
+**JJAJKQ*Q*KQ/Q*J	46,52	-	NEW	**J|_|_KQ*Q*KQ/Q*J	J AJ
+**JKJAJ**Q*QQ/Q*J	46,48	-	NEW	**J|_|_**Q*QQ/Q*J	KJ AJ
+**JQAQQJAAAJK/K*J	46,48,50	-	NEW	**J|_|_K/K*J	QAQQJ AAAJ
+**JQQJK*K**JK/K*J	46,48,50	-	NEW	**J|_|_K/K*J	QQJ K*K**J
+**JQQQJAKAAJK/K*J	46,48,50	-	NEW	**J|_|_K/K*J	QQQJ AKAAJ
+**K**J**JAAAJK/KJ	46,48,50,52	-	NEW	**K**J|_|_K/KJ	**J AAAJ
+**K**JAAAAJKJK/KJ	46,48,50,52	-	NEW	**K**J|_|_K/KJ	AAAAJ KJ
+**K**JAAAJ**JK/KJ	46,48,50,52	-	NEW	**K**J|_|_K/KJ	AAAJ **J
+**K**JAKAAJQJK/KJ	46,48,50,52	-	NEW	**K**J|_|_K/KJ	AKAAJ QJ
+**K**JKJAAAAJK/KJ	46,48,50,52	-	NEW	**K**J|_|_K/KJ	KJ AAAAJ
+**K**JKJAQQQJK/KJ	46,48,50,52	-	NEW	**K**J|_|_K/KJ	KJ AQQQJ
+**K**JKJQAQQJK/KJ	46,48,50,52	-	NEW	**K**J|_|_K/KJ	KJ QAQQJ
+**K**JQAQQJKJK/KJ	46,48,50,52	-	NEW	**K**J|_|_K/KJ	QAQQJ KJ
+**K**JQJAKAAJK/KJ	46,48,50,52	-	NEW	**K**J|_|_K/KJ	QJ AKAAJ
+**K**JQJKAAAJK/KJ	46,48,50,52	-	NEW	**K**J|_|_K/KJ	QJ KAAAJ
+*AJ**J**JKKAK/K*J	46,48,50	46,48	old	*AJ|_|_KKAK/K*J	**J **J
+******JAAAAJQQJ/J	48,50,52	-	old	******J|_|_/J	AAAAJ QQJ
+******JAAAJQQQJ/J	48,50,52	-	old	******J|_|_/J	AAAJ QQQJ
+******JAKAAJQQJ/J	48,50,52	-	old	******J|_|_/J	AKAAJ QQJ
+******JQQJAAAAJ/J	48,50,52	-	old	******J|_|_/J	QQJ AAAAJ
+******JQQJAKAAJ/J	48,50,52	-	old	******J|_|_/J	QQJ AKAAJ
+******JQQQJAAAJ/J	48,50,52	-	old	******J|_|_/J	QQQJ AAAJ
+**J**JKJKQ*KQ/Q*J	48,50,52	48	old	**J|_|_KQ*KQ/Q*J	**J KJ
+**J**JKJQK*QK/K*J	48,50	48	NEW	**J|_|_QK*QK/K*J	**J KJ
+**J**JQJQK*QK/K*J	48,50,52	48	old	**J|_|_QK*QK/K*J	**J QJ
+**JAAAAJQQQJK/K*J	48,50,52	-	NEW	**J|_|_K/K*J	AAAAJ QQQJ
+**JAAAJQQQQJK/K*J	48,50,52	-	old	**J|_|_K/K*J	AAAJ QQQQJ
+**JK*K**JQQJK/K*J	48,50	-	NEW	**J|_|_K/K*J	K*K**J QQJ
+**JKJ**JKQ*KQ/Q*J	48,50,52	48	old	**J|_|_KQ*KQ/Q*J	KJ **J
+**JKJ**JQK*QK/K*J	48,50	48	NEW	**J|_|_QK*QK/K*J	KJ **J
+**JKJKJKQQ*KQ/Q*J	48,50	48	NEW	**J|_|_KQQ*KQ/Q*J	KJ KJ
+**JQJ**JQK*QK/K*J	48,50,52	48	old	**J|_|_QK*QK/K*J	QJ **J
+**JQQQJAAAAJK/K*J	48,50,52	-	NEW	**J|_|_K/K*J	QQQJ AAAAJ
+**JQQQQJAAAJK/K*J	48,50,52	-	old	**J|_|_K/K*J	QQQQJ AAAJ
+**K**J**JQQQJK/KJ	48,50,52	-	NEW	**K**J|_|_K/KJ	**J QQQJ
+**K**JAAAAJQJK/KJ	48,50,52	-	NEW	**K**J|_|_K/KJ	AAAAJ QJ
+**K**JAJAKAAJK/KJ	48,50,52	-	NEW	**K**J|_|_K/KJ	AJ AKAAJ
+**K**JAJAQQQJK/KJ	48,50,52	-	old	**K**J|_|_K/KJ	AJ AQQQJ
+**K**JAJKAAAJK/KJ	48,50,52	-	NEW	**K**J|_|_K/KJ	AJ KAAAJ
+**K**JAJQAQQJK/KJ	48,50,52	-	old	**K**J|_|_K/KJ	AJ QAQQJ
+**K**JAKAAJAJK/KJ	48,50,52	-	NEW	**K**J|_|_K/KJ	AKAAJ AJ
+**K**JKJQQQQJK/KJ	48,50,52	-	old	**K**J|_|_K/KJ	KJ QQQQJ
+**K**JQAQQJAJK/KJ	48,50,52	-	old	**K**J|_|_K/KJ	QAQQJ AJ
+**K**JQAQQJQJK/KJ	48,50,52	-	NEW	**K**J|_|_K/KJ	QAQQJ QJ
+**K**JQJAAAAJK/KJ	48,50,52	-	NEW	**K**J|_|_K/KJ	QJ AAAAJ
+**K**JQJAQQQJK/KJ	48,50,52	-	NEW	**K**J|_|_K/KJ	QJ AQQQJ
+**K**JQJQAQQJK/KJ	48,50,52	-	NEW	**K**J|_|_K/KJ	QJ QAQQJ
+**K**JQQQJ**JK/KJ	48,50,52	-	NEW	**K**J|_|_K/KJ	QQQJ **J
+**K**JQQQQJKJK/KJ	48,50,52	-	old	**K**J|_|_K/KJ	QQQQJ KJ
+**K*KKKJ**JQQQJ/J	48,50	-	NEW	**K*KKKJ|_|_/J	**J QQQJ
+**K*KKKJQAQQJQJ/J	48,50	-	NEW	**K*KKKJ|_|_/J	QAQQJ QJ
+**K*KKKJQJAQQQJ/J	48,50	-	NEW	**K*KKKJ|_|_/J	QJ AQQQJ
+**K*KKKJQJQAQQJ/J	48,50	-	NEW	**K*KKKJ|_|_/J	QJ QAQQJ
+**K*KKKJQQQJ**J/J	48,50	-	NEW	**K*KKKJ|_|_/J	QQQJ **J
+*QJ**J**JQKQK/K*J	48,50,52	48	old	*QJ|_|_QKQK/K*J	**J **J
+*QKQQQJAKAAJJK/KJ	48,50,52	-	NEW	*QKQQQJ|_|_K/KJ	AKAAJ J
+*QKQQQJJAKAAJK/KJ	48,50,52	-	NEW	*QKQQQJ|_|_K/KJ	J AKAAJ
+**J**JAJKQ*KQ/Q*J	50,52	-	NEW	**J|_|_KQ*KQ/Q*J	**J AJ
+**J**JAJQK*QK/K*J	50,52	-	old	**J|_|_QK*QK/K*J	**J AJ
+**J**JQJKQ*KQ/Q*J	50,52	-	NEW	**J|_|_KQ*KQ/Q*J	**J QJ
+**JAJ**JKQ*KQ/Q*J	50,52	-	NEW	**J|_|_KQ*KQ/Q*J	AJ **J
+**JAJ**JQK*QK/K*J	50,52	-	old	**J|_|_QK*QK/K*J	AJ **J
+**JAJKJKQQ*KQ/Q*J	50,52	-	NEW	**J|_|_KQQ*KQ/Q*J	AJ KJ
+**JKJAJKQQ*KQ/Q*J	50,52	-	NEW	**J|_|_KQQ*KQ/Q*J	KJ AJ
+**JQ*Q**JQQJK/K*J	50,52	-	old	**J|_|_K/K*J	Q*Q**J QQJ
+**JQJ**JKQ*KQ/Q*J	50,52	-	NEW	**J|_|_KQ*KQ/Q*J	QJ **J
+**JQQJQ*Q**JK/K*J	50,52	-	old	**J|_|_K/K*J	QQJ Q*Q**J
+**K**JAJQQQQJK/KJ	50,52	-	old	**K**J|_|_K/KJ	AJ QQQQJ
+**K**JQQQQJAJK/KJ	50,52	-	old	**K**J|_|_K/KJ	QQQQJ AJ
+**K*KKKJAJQQQQJ/J	50,52	-	NEW	**K*KKKJ|_|_/J	AJ QQQQJ
+**K*KKKJQQQQJAJ/J	50,52	-	NEW	**K*KKKJ|_|_/J	QQQQJ AJ
+*AJ**J**JKQAQ/Q*J	50,52	50	old	*AJ|_|_KQAQ/Q*J	**J **J
+*QKQQQJAAAAJJK/KJ	50,52	-	NEW	*QKQQQJ|_|_K/KJ	AAAAJ J
+*QKQQQJJAAAAJK/KJ	50,52	-	NEW	*QKQQQJ|_|_K/KJ	J AAAAJ
+**JAJAJKQQ*KQ/Q*J	52	-	NEW	**J|_|_KQQ*KQ/Q*J	AJ AJ
+*AJAQQQJJKKAK/K*J	52	52	old	*AJ|_|_KKAK/K*J	AQQQJ J
+*AJJAQQQJKKAK/K*J	52	52	old	*AJ|_|_KKAK/K*J	J AQQQJ
+*AJJQAQQJKKAK/K*J	52	52	old	*AJ|_|_KKAK/K*J	J QAQQJ
+*AJJQQQQJKKAK/K*J	52	52	old	*AJ|_|_KKAK/K*J	J QQQQJ
+*AJQAQQJJKKAK/K*J	52	52	old	*AJ|_|_KKAK/K*J	QAQQJ J
+*AJQQQQJJKKAK/K*J	52	52	old	*AJ|_|_KKAK/K*J	QQQQJ J
+*QJAKAAJJQKQK/K*J	52	52	old	*QJ|_|_QKQK/K*J	AKAAJ J
+*QJJAKAAJQKQK/K*J	52	52	old	*QJ|_|_QKQK/K*J	J AKAAJ
+*QJJKAAAJQKQK/K*J	52	52	old	*QJ|_|_QKQK/K*J	J KAAAJ
+*QJKAAAJJQKQK/K*J	52	52	old	*QJ|_|_QKQK/K*J	KAAAJ J

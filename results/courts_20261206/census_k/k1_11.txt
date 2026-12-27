@@ -1,0 +1,13 @@
+U JQ 210 0 180 30 0
+U JK 120 0 113 7 0
+U JA 60 0 60 0 0
+U QJ 210 0 170 40 0
+U QK 60 0 55 5 0
+U QA 24 0 24 0 0
+U KJ 120 0 85 35 0
+U KQ 60 0 54 6 0
+U KA 6 0 6 0 0
+U AJ 60 0 39 21 0
+U AQ 24 0 19 5 0
+U AK 6 0 6 0 0
+TOTAL n=11 positions 960 cycles 0 smaller 811 end 149 cap 0; 0.0 s

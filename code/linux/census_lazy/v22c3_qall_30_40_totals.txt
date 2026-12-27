@@ -1,0 +1,12 @@
+# 3 each, lazycensus22c3 = 21b + QALL (Queen run 0 or 1 mod 3; 3-each bank 28-52 every hand every boundary), 8 threads (34 on 4 threads)
+# flags: COURTS=3 J0CUT=1 JSEQ=1 JCC=1 QALL=1 M0MAX=2 SPLITK=14 NOWEIGHT=1; lists = gcensus c3 at 30-36
+TOTAL n=30 positions 44589144 cycles 15 smaller 44589129 end 0 cap 0; 1.9 s
+TOTAL n=32 positions 203324730 cycles 140 smaller 203324590 end 0 cap 0; 8.6 s
+TOTAL n=34 positions 794738464 cycles 267 smaller 794738197 end 0 cap 0; 36.2 s
+TOTAL n=36 positions 2704588521 cycles 216 smaller 2704588305 end 0 cap 0; 54.5 s
+TOTAL n=38 positions 8158606992 cycles 76 smaller 8158606916 end 0 cap 0; 173.2 s
+# without QALL (21b JCC): 34 3,723,365,189 positions 118.4 s; 36 14,402,567,199 positions 525.3 s
+# 38: 76 cycles = bank 75 + 1 new reachable (-----------Q----KA-J-/Q-K---A-KAQ-J--J-, 44 tricks, 32 deals 19/19)
+# full pack: strict Queen rule fails (runs 2, 3 at 33-50: 228 cycles lost at 34); weak (never 5,6,8,9) holds 28-52, v20 positions -7..-9%, no time gain
+TOTAL n=40 positions 22184588134 cycles 9 smaller 22184588125 end 0 cap 0; 489.6 s
+# 40: 9 cycles = bank 9 (1 yes, 8 no); growth 38->40 2.8x time, 2.7x positions

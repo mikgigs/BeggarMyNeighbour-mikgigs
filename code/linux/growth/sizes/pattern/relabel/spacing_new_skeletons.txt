@@ -1,0 +1,5 @@
+AAAAJJJJKKKKQQQQ	36	-*-J--*-*J--K-**-*-KJ--K-K---/--*-*J-	*J**JK***KJKK/**J	-A-J--A-AJ--K-AQ-Q-KJ--K-K---/--Q-QJ-
+AAAAJJJJKKKKQQQQ	36	-*-J--*-K*-K-K---/--*-*J--*-*J--K-*J-	*J*K*KK/**J**JK*J	-AJ--A-AJ--K-AQ-Q-KJ--K-K---/--Q-Q-J-
+AAAAJJJJKKKKQQQQ	36	-*J--*-*J--A-**-*-AJ--A-A----/--*-*J-	*J**JA***AJAA/**J	-KJ--K-KJ--A-KQ-Q-AJ--A-A----/--Q-QJ-
+AAAAJJJJKKKKQQQQ	36	-*J--*-*J--K-*-*-*-KJ--K-K---/--*-*J-	*J**JK***KJKK/**J	-AJ--A-AJ--K-A-Q-Q-KJ--K-K---/--Q-QJ-
+AAAAJJJJKKKKQQQQ	36	--*-*-*-*-*-*-*-*-*-*-*-*-J--J--J-/J-	************JJJ/J	--A-A-A-A-K-K-J--Q-K-Q-Q-J--K-Q-J-/J-

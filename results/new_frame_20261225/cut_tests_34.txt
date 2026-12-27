@@ -1,0 +1,10 @@
+CC2=1 cycles=0 89.887s
+TAILJ=1 cycles=2 109.07s
+GRAM=1 cycles=2 111.45s
+PRE3=1 cycles=2 11.148s
+PREFIX=2 cycles=2 14.668s
+JRUN=1 cycles=2 109.08s
+JALL=1 cycles=2 110.36s
+JCC=1 cycles=2 108.96s
+
+[exited with code 0]

@@ -1,0 +1,6 @@
+-----------K---Q-A-J----/KQ-Q-AQ-A-AJ--KJ-----KJ-
+------J-----------K---Q-/KJA-KQ-Q-AQ-A-AJ--K---J-
+-----J-----------K---Q-A/KJ--KQ-Q-AQ-A-AJ--K---J-
+-KJ--KQ-Q-AQ-A-AJ--K---J/-----J-----------K---Q-A
+-KJA-KQ-Q-AQ-A-AJ--K---J/------J-----------K---Q-
+-KQ-Q-AQ-A-AJ--KJ-----KJ/-----------K---Q-A-J----

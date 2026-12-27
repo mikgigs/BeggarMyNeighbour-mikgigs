@@ -1,0 +1,6 @@
+2026-11-22 09:00 grow 34->36: parents 13774, candidates 6030, new cycles 0, reach {}
+2026-11-22 09:09 grow 36->38: parents 22731, candidates 2347, new cycles 147, reach {'no': 147}
+2026-11-22 09:09 grow 38->40: parents 147, candidates 51, new cycles 51, reach {'no': 51}
+2026-11-22 09:10 grow 40->42: parents 51, candidates 28, new cycles 28, reach {'no': 28}
+2026-11-22 09:10 grow 42->44: parents 28, candidates 2, new cycles 2, reach {'no': 2}
+2026-11-22 09:10 grow 44->46: parents 2, candidates 0, new cycles 0, reach {}

@@ -1,0 +1,273 @@
+[w0/14] p=1: 1684 units (pre-pass 0 s)
+[w0/14 units 1684] N=36 p=1: leaves 10970916, closed walks 33
+[w0/14] p=2: 4701 units (pre-pass 0 s)
+[w0/14 units 4701] N=36 p=2: leaves 213624066, closed walks 72
+[w0/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:13 [w0/14] p=3: unit 1863/5366 (34.72%), leaves 337902377, walks 7, 60 s
+12-10 17:53:13 [w0/14] p=3: unit 3403/5366 (63.42%), leaves 671862560, walks 7, 120 s
+12-10 17:54:13 [w0/14] p=3: unit 4845/5366 (90.29%), leaves 1005354878, walks 24, 180 s
+[w0/14 units 5366] N=36 p=3: leaves 1130229729, closed walks 68
+[w0/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:55:35 [w0/14] p=4: unit 883/5378 (16.42%), leaves 377745539, walks 3, 60 s
+12-10 17:56:35 [w0/14] p=4: unit 1331/5378 (24.75%), leaves 719980521, walks 4, 120 s
+12-10 17:57:35 [w0/14] p=4: unit 1779/5378 (33.08%), leaves 1068221347, walks 4, 180 s
+12-10 17:58:35 [w0/14] p=4: unit 2367/5378 (44.01%), leaves 1412118240, walks 4, 240 s
+12-10 17:59:35 [w0/14] p=4: unit 3137/5378 (58.33%), leaves 1724589132, walks 4, 300 s
+12-10 18:00:35 [w0/14] p=4: unit 3473/5378 (64.58%), leaves 2068495764, walks 5, 360 s
+12-10 18:01:35 [w0/14] p=4: unit 3711/5378 (69.00%), leaves -1870337184, walks 7, 420 s
+12-10 18:02:35 [w0/14] p=4: unit 4173/5378 (77.59%), leaves -1514449474, walks 16, 480 s
+12-10 18:03:35 [w0/14] p=4: unit 4929/5378 (91.65%), leaves -1153798346, walks 16, 540 s
+12-10 18:04:35 [w0/14] p=4: unit 5335/5378 (99.20%), leaves -807651159, walks 23, 600 s
+[w0/14 units 5378] N=36 p=4: leaves -804425290, closed walks 29
+[w1/14] p=1: 1684 units (pre-pass 0 s)
+[w1/14 units 1684] N=36 p=1: leaves 10570902, closed walks 37
+[w1/14] p=2: 4701 units (pre-pass 0 s)
+[w1/14 units 4701] N=36 p=2: leaves 236401793, closed walks 58
+[w1/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:14 [w1/14] p=3: unit 1878/5366 (35.00%), leaves 357609944, walks 1, 60 s
+12-10 17:53:14 [w1/14] p=3: unit 3446/5366 (64.22%), leaves 694874050, walks 1, 120 s
+12-10 17:54:14 [w1/14] p=3: unit 4370/5366 (81.44%), leaves 1040811283, walks 24, 180 s
+[w1/14 units 5366] N=36 p=3: leaves 1227458793, closed walks 78
+[w1/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:55:47 [w1/14] p=4: unit 898/5378 (16.70%), leaves 359643664, walks 7, 60 s
+12-10 17:56:47 [w1/14] p=4: unit 1444/5378 (26.85%), leaves 712074574, walks 8, 120 s
+12-10 17:57:47 [w1/14] p=4: unit 1878/5378 (34.92%), leaves 1072019869, walks 8, 180 s
+12-10 17:58:47 [w1/14] p=4: unit 2508/5378 (46.63%), leaves 1422838793, walks 8, 240 s
+12-10 17:59:47 [w1/14] p=4: unit 3418/5378 (63.56%), leaves 1750305260, walks 8, 300 s
+12-10 18:00:47 [w1/14] p=4: unit 3656/5378 (67.98%), leaves 2121753893, walks 46, 360 s
+12-10 18:01:47 [w1/14] p=4: unit 4216/5378 (78.39%), leaves -1798688496, walks 64, 420 s
+12-10 18:02:47 [w1/14] p=4: unit 5084/5378 (94.53%), leaves -1446012609, walks 66, 480 s
+[w1/14 units 5378] N=36 p=4: leaves -1215394934, closed walks 74
+[w10/14] p=1: 1684 units (pre-pass 0 s)
+[w10/14 units 1684] N=36 p=1: leaves 10901455, closed walks 27
+[w10/14] p=2: 4701 units (pre-pass 0 s)
+[w10/14 units 4701] N=36 p=2: leaves 247686243, closed walks 20
+[w10/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:16 [w10/14] p=3: unit 1845/5366 (34.38%), leaves 357283554, walks 1, 60 s
+12-10 17:53:16 [w10/14] p=3: unit 3539/5366 (65.95%), leaves 694709386, walks 22, 120 s
+12-10 17:54:16 [w10/14] p=3: unit 4309/5366 (80.30%), leaves 1039133142, walks 97, 180 s
+[w10/14 units 5366] N=36 p=3: leaves 1226503704, closed walks 173
+[w10/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:55:47 [w10/14] p=4: unit 907/5378 (16.87%), leaves 374567561, walks 3, 60 s
+12-10 17:56:47 [w10/14] p=4: unit 1565/5378 (29.10%), leaves 739121153, walks 4, 120 s
+12-10 17:57:47 [w10/14] p=4: unit 1999/5378 (37.17%), leaves 1086554693, walks 4, 180 s
+12-10 17:58:47 [w10/14] p=4: unit 2867/5378 (53.31%), leaves 1414639849, walks 4, 240 s
+12-10 17:59:47 [w10/14] p=4: unit 3679/5378 (68.41%), leaves 1743444463, walks 8, 300 s
+12-10 18:00:47 [w10/14] p=4: unit 4127/5378 (76.74%), leaves 2106308918, walks 12, 360 s
+12-10 18:01:47 [w10/14] p=4: unit 4687/5378 (87.15%), leaves -1808094120, walks 12, 420 s
+12-10 18:02:47 [w10/14] p=4: unit 5289/5378 (98.35%), leaves -1431848312, walks 16, 480 s
+[w10/14 units 5378] N=36 p=4: leaves -1389817430, closed walks 22
+[w11/14] p=1: 1684 units (pre-pass 0 s)
+[w11/14 units 1684] N=36 p=1: leaves 9770987, closed walks 22
+[w11/14] p=2: 4701 units (pre-pass 0 s)
+[w11/14 units 4701] N=36 p=2: leaves 222980396, closed walks 31
+[w11/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:14 [w11/14] p=3: unit 1804/5366 (33.62%), leaves 342654121, walks 1, 60 s
+12-10 17:53:14 [w11/14] p=3: unit 3414/5366 (63.62%), leaves 683459975, walks 1, 120 s
+12-10 17:54:14 [w11/14] p=3: unit 4072/5366 (75.89%), leaves 1034631667, walks 119, 180 s
+[w11/14 units 5366] N=36 p=3: leaves 1302809052, closed walks 176
+[w11/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:56:00 [w11/14] p=4: unit 894/5378 (16.62%), leaves 376166630, walks 16, 60 s
+12-10 17:57:00 [w11/14] p=4: unit 1440/5378 (26.78%), leaves 738114926, walks 17, 120 s
+12-10 17:58:00 [w11/14] p=4: unit 1958/5378 (36.41%), leaves 1078633035, walks 17, 180 s
+12-10 17:59:00 [w11/14] p=4: unit 2686/5378 (49.94%), leaves 1414518176, walks 17, 240 s
+12-10 18:00:00 [w11/14] p=4: unit 3470/5378 (64.52%), leaves 1759741431, walks 17, 300 s
+12-10 18:01:00 [w11/14] p=4: unit 3904/5378 (72.59%), leaves 2109092737, walks 39, 360 s
+12-10 18:02:00 [w11/14] p=4: unit 4352/5378 (80.92%), leaves -1819321544, walks 40, 420 s
+12-10 18:03:00 [w11/14] p=4: unit 5164/5378 (96.02%), leaves -1447727918, walks 44, 480 s
+[w11/14 units 5378] N=36 p=4: leaves -1385952107, closed walks 50
+[w12/14] p=1: 1684 units (pre-pass 0 s)
+[w12/14 units 1684] N=36 p=1: leaves 11041447, closed walks 21
+[w12/14] p=2: 4701 units (pre-pass 0 s)
+[w12/14 units 4701] N=36 p=2: leaves 226253345, closed walks 26
+[w12/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:15 [w12/14] p=3: unit 1707/5366 (31.81%), leaves 338861537, walks 1, 60 s
+12-10 17:53:15 [w12/14] p=3: unit 3457/5366 (64.42%), leaves 651591969, walks 1, 120 s
+12-10 17:54:15 [w12/14] p=3: unit 4535/5366 (84.51%), leaves 992359196, walks 14, 180 s
+[w12/14 units 5366] N=36 p=3: leaves 1194105905, closed walks 66
+[w12/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:55:50 [w12/14] p=4: unit 951/5378 (17.68%), leaves 367731038, walks 7, 60 s
+12-10 17:56:50 [w12/14] p=4: unit 1525/5378 (28.36%), leaves 720417262, walks 8, 120 s
+12-10 17:57:50 [w12/14] p=4: unit 1973/5378 (36.69%), leaves 1066712671, walks 8, 180 s
+12-10 17:58:50 [w12/14] p=4: unit 2575/5378 (47.88%), leaves 1406902272, walks 8, 240 s
+12-10 17:59:50 [w12/14] p=4: unit 3233/5378 (60.12%), leaves 1735244013, walks 13, 300 s
+12-10 18:00:50 [w12/14] p=4: unit 3793/5378 (70.53%), leaves 2089644155, walks 41, 360 s
+12-10 18:01:50 [w12/14] p=4: unit 4549/5378 (84.59%), leaves -1843661248, walks 48, 420 s
+12-10 18:02:50 [w12/14] p=4: unit 5277/5378 (98.12%), leaves -1488538046, walks 52, 480 s
+[w12/14 units 5378] N=36 p=4: leaves -1470751739, closed walks 58
+[w13/14] p=1: 1684 units (pre-pass 0 s)
+[w13/14 units 1684] N=36 p=1: leaves 10530229, closed walks 26
+[w13/14] p=2: 4701 units (pre-pass 0 s)
+[w13/14 units 4701] N=36 p=2: leaves 211013459, closed walks 35
+[w13/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:13 [w13/14] p=3: unit 1708/5366 (31.83%), leaves 341172537, walks 1, 60 s
+12-10 17:53:13 [w13/14] p=3: unit 3346/5366 (62.36%), leaves 674342265, walks 1, 120 s
+12-10 17:54:13 [w13/14] p=3: unit 4340/5366 (80.88%), leaves 1011634236, walks 16, 180 s
+[w13/14 units 5366] N=36 p=3: leaves 1200663770, closed walks 67
+[w13/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:55:46 [w13/14] p=4: unit 952/5378 (17.70%), leaves 366218131, walks 5, 60 s
+12-10 17:56:46 [w13/14] p=4: unit 1540/5378 (28.64%), leaves 727863664, walks 6, 120 s
+12-10 17:57:46 [w13/14] p=4: unit 1932/5378 (35.92%), leaves 1086605713, walks 6, 180 s
+12-10 17:58:46 [w13/14] p=4: unit 2562/5378 (47.64%), leaves 1424595848, walks 6, 240 s
+12-10 17:59:46 [w13/14] p=4: unit 3150/5378 (58.57%), leaves 1762105604, walks 6, 300 s
+12-10 18:00:46 [w13/14] p=4: unit 3696/5378 (68.72%), leaves 2105864927, walks 35, 360 s
+12-10 18:01:46 [w13/14] p=4: unit 4060/5378 (75.49%), leaves -1831069691, walks 41, 420 s
+12-10 18:02:46 [w13/14] p=4: unit 4704/5378 (87.47%), leaves -1472841491, walks 45, 480 s
+[w13/14 units 5378] N=36 p=4: leaves -1187672435, closed walks 55
+[w2/14] p=1: 1684 units (pre-pass 0 s)
+[w2/14 units 1684] N=36 p=1: leaves 10413263, closed walks 19
+[w2/14] p=2: 4701 units (pre-pass 0 s)
+[w2/14 units 4701] N=36 p=2: leaves 223423455, closed walks 58
+[w2/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:13 [w2/14] p=3: unit 1809/5366 (33.71%), leaves 338450848, walks 1, 60 s
+12-10 17:53:13 [w2/14] p=3: unit 3405/5366 (63.46%), leaves 662802730, walks 1, 120 s
+12-10 17:54:13 [w2/14] p=3: unit 4021/5366 (74.93%), leaves 987714381, walks 19, 180 s
+12-10 17:55:13 [w2/14] p=3: unit 5267/5366 (98.16%), leaves 1327129819, walks 49, 240 s
+[w2/14 units 5366] N=36 p=3: leaves 1338000760, closed walks 73
+[w2/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:56:14 [w2/14] p=4: unit 899/5378 (16.72%), leaves 365501851, walks 3, 60 s
+12-10 17:57:14 [w2/14] p=4: unit 1235/5378 (22.96%), leaves 728910646, walks 4, 120 s
+12-10 17:58:14 [w2/14] p=4: unit 1823/5378 (33.90%), leaves 1078881186, walks 4, 180 s
+12-10 17:59:14 [w2/14] p=4: unit 2341/5378 (43.53%), leaves 1419808189, walks 4, 240 s
+12-10 18:00:14 [w2/14] p=4: unit 3461/5378 (64.35%), leaves 1758320319, walks 28, 300 s
+12-10 18:01:14 [w2/14] p=4: unit 3657/5378 (68.00%), leaves 2120865952, walks 31, 360 s
+12-10 18:02:14 [w2/14] p=4: unit 4189/5378 (77.89%), leaves -1817468607, walks 39, 420 s
+12-10 18:03:14 [w2/14] p=4: unit 4805/5378 (89.35%), leaves -1423801815, walks 39, 480 s
+12-10 18:04:14 [w2/14] p=4: unit 5281/5378 (98.20%), leaves -1104048376, walks 43, 540 s
+[w2/14 units 5378] N=36 p=4: leaves -1088626967, closed walks 49
+[w3/14] p=1: 1684 units (pre-pass 0 s)
+[w3/14 units 1684] N=36 p=1: leaves 10623502, closed walks 33
+[w3/14] p=2: 4701 units (pre-pass 0 s)
+[w3/14 units 4701] N=36 p=2: leaves 232592217, closed walks 27
+[w3/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:16 [w3/14] p=3: unit 1740/5366 (32.43%), leaves 333340352, walks 5, 60 s
+12-10 17:53:16 [w3/14] p=3: unit 3462/5366 (64.52%), leaves 662784075, walks 5, 120 s
+12-10 17:54:16 [w3/14] p=3: unit 4358/5366 (81.22%), leaves 996256449, walks 96, 180 s
+[w3/14 units 5366] N=36 p=3: leaves 1219337402, closed walks 153
+[w3/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:55:55 [w3/14] p=4: unit 928/5378 (17.26%), leaves 366592410, walks 3, 60 s
+12-10 17:56:55 [w3/14] p=4: unit 1292/5378 (24.02%), leaves 742418249, walks 4, 120 s
+12-10 17:57:55 [w3/14] p=4: unit 1852/5378 (34.44%), leaves 1098612035, walks 4, 180 s
+12-10 17:58:55 [w3/14] p=4: unit 2580/5378 (47.97%), leaves 1434875356, walks 4, 240 s
+12-10 17:59:55 [w3/14] p=4: unit 3350/5378 (62.29%), leaves 1769458553, walks 7, 300 s
+12-10 18:00:55 [w3/14] p=4: unit 3658/5378 (68.02%), leaves 2142229625, walks 13, 360 s
+12-10 18:01:55 [w3/14] p=4: unit 4022/5378 (74.79%), leaves -1772023003, walks 19, 420 s
+12-10 18:02:55 [w3/14] p=4: unit 4470/5378 (83.12%), leaves -1398528614, walks 19, 480 s
+12-10 18:03:55 [w3/14] p=4: unit 5142/5378 (95.61%), leaves -1055616482, walks 23, 540 s
+[w3/14 units 5378] N=36 p=4: leaves -833198733, closed walks 29
+[w4/14] p=1: 1684 units (pre-pass 0 s)
+[w4/14 units 1684] N=36 p=1: leaves 10706213, closed walks 27
+[w4/14] p=2: 4701 units (pre-pass 0 s)
+[w4/14 units 4701] N=36 p=2: leaves 202230697, closed walks 26
+[w4/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:10 [w4/14] p=3: unit 1895/5366 (35.31%), leaves 343526034, walks 9, 60 s
+12-10 17:53:10 [w4/14] p=3: unit 3547/5366 (66.10%), leaves 666046439, walks 133, 120 s
+12-10 17:54:10 [w4/14] p=3: unit 4555/5366 (84.89%), leaves 1011252832, walks 161, 180 s
+[w4/14 units 5366] N=36 p=3: leaves 1198815808, closed walks 226
+[w4/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:55:42 [w4/14] p=4: unit 985/5378 (18.32%), leaves 360102289, walks 9, 60 s
+12-10 17:56:42 [w4/14] p=4: unit 1475/5378 (27.43%), leaves 712027029, walks 10, 120 s
+12-10 17:57:42 [w4/14] p=4: unit 2273/5378 (42.26%), leaves 1043169321, walks 10, 180 s
+12-10 17:58:42 [w4/14] p=4: unit 2973/5378 (55.28%), leaves 1374791244, walks 10, 240 s
+12-10 17:59:42 [w4/14] p=4: unit 3463/5378 (64.39%), leaves 1724082536, walks 11, 300 s
+12-10 18:00:42 [w4/14] p=4: unit 3841/5378 (71.42%), leaves 2090477450, walks 38, 360 s
+12-10 18:01:42 [w4/14] p=4: unit 4219/5378 (78.45%), leaves -1845470087, walks 40, 420 s
+12-10 18:02:42 [w4/14] p=4: unit 4905/5378 (91.20%), leaves -1489410396, walks 40, 480 s
+[w4/14 units 5378] N=36 p=4: leaves -1187056154, closed walks 50
+[w5/14] p=1: 1684 units (pre-pass 0 s)
+[w5/14 units 1684] N=36 p=1: leaves 11463751, closed walks 25
+[w5/14] p=2: 4701 units (pre-pass 0 s)
+[w5/14 units 4701] N=36 p=2: leaves 226900952, closed walks 69
+[w5/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:15 [w5/14] p=3: unit 1560/5366 (29.07%), leaves 345619088, walks 113, 60 s
+12-10 17:53:15 [w5/14] p=3: unit 3324/5366 (61.95%), leaves 670392353, walks 113, 120 s
+12-10 17:54:15 [w5/14] p=3: unit 4038/5366 (75.25%), leaves 1019674265, walks 130, 180 s
+12-10 17:55:15 [w5/14] p=3: unit 5186/5366 (96.65%), leaves 1364559099, walks 156, 240 s
+[w5/14 units 5366] N=36 p=3: leaves 1401821971, closed walks 181
+[w5/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:56:21 [w5/14] p=4: unit 986/5378 (18.33%), leaves 375011162, walks 18, 60 s
+12-10 17:57:21 [w5/14] p=4: unit 1518/5378 (28.23%), leaves 710558355, walks 19, 120 s
+12-10 17:58:21 [w5/14] p=4: unit 2302/5378 (42.80%), leaves 1052680655, walks 19, 180 s
+12-10 17:59:21 [w5/14] p=4: unit 3422/5378 (63.63%), leaves 1369145534, walks 19, 240 s
+12-10 18:00:21 [w5/14] p=4: unit 3954/5378 (73.52%), leaves 1726675610, walks 97, 300 s
+12-10 18:01:21 [w5/14] p=4: unit 4430/5378 (82.37%), leaves 2080474301, walks 97, 360 s
+12-10 18:02:21 [w5/14] p=4: unit 5046/5378 (93.83%), leaves -1848538285, walks 99, 420 s
+[w5/14 units 5378] N=36 p=4: leaves -1687929601, closed walks 107
+[w6/14] p=1: 1684 units (pre-pass 0 s)
+[w6/14 units 1684] N=36 p=1: leaves 10677141, closed walks 25
+[w6/14] p=2: 4701 units (pre-pass 0 s)
+[w6/14 units 4701] N=36 p=2: leaves 227664968, closed walks 34
+[w6/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:17 [w6/14] p=3: unit 1883/5366 (35.09%), leaves 342595938, walks 5, 60 s
+12-10 17:53:17 [w6/14] p=3: unit 3535/5366 (65.88%), leaves 673122672, walks 9, 120 s
+12-10 17:54:17 [w6/14] p=3: unit 4361/5366 (81.27%), leaves 1017682672, walks 38, 180 s
+[w6/14 units 5366] N=36 p=3: leaves 1250438498, closed walks 83
+[w6/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:55:57 [w6/14] p=4: unit 1001/5378 (18.61%), leaves 377017441, walks 7, 60 s
+12-10 17:56:57 [w6/14] p=4: unit 1505/5378 (27.98%), leaves 719682290, walks 8, 120 s
+12-10 17:57:57 [w6/14] p=4: unit 2289/5378 (42.56%), leaves 1075043616, walks 8, 180 s
+12-10 17:58:57 [w6/14] p=4: unit 3143/5378 (58.44%), leaves 1400252504, walks 8, 240 s
+12-10 17:59:57 [w6/14] p=4: unit 3549/5378 (65.99%), leaves 1755428334, walks 14, 300 s
+12-10 18:00:57 [w6/14] p=4: unit 3661/5378 (68.07%), leaves 2146703284, walks 26, 360 s
+12-10 18:01:57 [w6/14] p=4: unit 4165/5378 (77.45%), leaves -1786223678, walks 36, 420 s
+12-10 18:02:57 [w6/14] p=4: unit 4963/5378 (92.28%), leaves -1427502635, walks 37, 480 s
+[w6/14 units 5378] N=36 p=4: leaves -1222590115, closed walks 46
+[w7/14] p=1: 1684 units (pre-pass 0 s)
+[w7/14 units 1684] N=36 p=1: leaves 10174608, closed walks 32
+[w7/14] p=2: 4701 units (pre-pass 0 s)
+[w7/14 units 4701] N=36 p=2: leaves 240846782, closed walks 122
+[w7/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:16 [w7/14] p=3: unit 1660/5366 (30.94%), leaves 345228018, walks 1, 60 s
+12-10 17:53:16 [w7/14] p=3: unit 3634/5366 (67.72%), leaves 665700457, walks 30, 120 s
+12-10 17:54:16 [w7/14] p=3: unit 4838/5366 (90.16%), leaves 994976564, walks 80, 180 s
+[w7/14 units 5366] N=36 p=3: leaves 1143484702, closed walks 134
+[w7/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:55:42 [w7/14] p=4: unit 890/5378 (16.55%), leaves 373011312, walks 3, 60 s
+12-10 17:56:42 [w7/14] p=4: unit 1366/5378 (25.40%), leaves 723485518, walks 4, 120 s
+12-10 17:57:42 [w7/14] p=4: unit 1898/5378 (35.29%), leaves 1089794444, walks 4, 180 s
+12-10 17:58:42 [w7/14] p=4: unit 2626/5378 (48.83%), leaves 1434978488, walks 4, 240 s
+12-10 17:59:42 [w7/14] p=4: unit 3424/5378 (63.67%), leaves 1766467395, walks 4, 300 s
+12-10 18:00:42 [w7/14] p=4: unit 3634/5378 (67.57%), leaves -2146837688, walks 26, 360 s
+12-10 18:01:42 [w7/14] p=4: unit 4054/5378 (75.38%), leaves -1781559849, walks 948, 420 s
+12-10 18:02:42 [w7/14] p=4: unit 4516/5378 (83.97%), leaves -1426931790, walks 948, 480 s
+12-10 18:03:42 [w7/14] p=4: unit 5258/5378 (97.77%), leaves -1071303289, walks 978, 540 s
+[w7/14 units 5378] N=36 p=4: leaves -1040428180, closed walks 984
+[w8/14] p=1: 1684 units (pre-pass 0 s)
+[w8/14 units 1684] N=36 p=1: leaves 10268871, closed walks 14
+[w8/14] p=2: 4701 units (pre-pass 0 s)
+[w8/14 units 4701] N=36 p=2: leaves 224340805, closed walks 210
+[w8/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:14 [w8/14] p=3: unit 1815/5366 (33.82%), leaves 341790482, walks 1, 60 s
+12-10 17:53:14 [w8/14] p=3: unit 3523/5366 (65.65%), leaves 672366502, walks 4, 120 s
+12-10 17:54:14 [w8/14] p=3: unit 4209/5366 (78.44%), leaves 1027998188, walks 90, 180 s
+[w8/14 units 5366] N=36 p=3: leaves 1268114194, closed walks 159
+[w8/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:55:58 [w8/14] p=4: unit 765/5378 (14.22%), leaves 382838663, walks 10, 60 s
+12-10 17:56:58 [w8/14] p=4: unit 1283/5378 (23.86%), leaves 750319025, walks 12, 120 s
+12-10 17:57:58 [w8/14] p=4: unit 1843/5378 (34.27%), leaves 1104520932, walks 12, 180 s
+12-10 17:58:58 [w8/14] p=4: unit 2459/5378 (45.72%), leaves 1442340512, walks 12, 240 s
+12-10 17:59:58 [w8/14] p=4: unit 3355/5378 (62.38%), leaves 1767008732, walks 12, 300 s
+12-10 18:00:58 [w8/14] p=4: unit 3663/5378 (68.11%), leaves 2143549046, walks 294, 360 s
+12-10 18:01:58 [w8/14] p=4: unit 4069/5378 (75.66%), leaves -1803634930, walks 1134, 420 s
+12-10 18:02:58 [w8/14] p=4: unit 4615/5378 (85.81%), leaves -1427585816, walks 1134, 480 s
+[w8/14 units 5378] N=36 p=4: leaves -1152842676, closed walks 1144
+[w9/14] p=1: 1684 units (pre-pass 0 s)
+[w9/14 units 1684] N=36 p=1: leaves 10331243, closed walks 17
+[w9/14] p=2: 4701 units (pre-pass 0 s)
+[w9/14 units 4701] N=36 p=2: leaves 224142046, closed walks 142
+[w9/14] p=3: 5366 units (pre-pass 0 s)
+12-10 17:52:14 [w9/14] p=3: unit 1718/5366 (32.02%), leaves 338905318, walks 1, 60 s
+12-10 17:53:14 [w9/14] p=3: unit 3384/5366 (63.06%), leaves 662857807, walks 1, 120 s
+12-10 17:54:14 [w9/14] p=3: unit 4042/5366 (75.33%), leaves 989355641, walks 70, 180 s
+12-10 17:55:14 [w9/14] p=3: unit 5288/5366 (98.55%), leaves 1324514424, walks 206, 240 s
+[w9/14 units 5366] N=36 p=3: leaves 1332521592, closed walks 227
+[w9/14] p=4: 5378 units (pre-pass 0 s)
+12-10 17:56:15 [w9/14] p=4: unit 962/5378 (17.89%), leaves 378278953, walks 3, 60 s
+12-10 17:57:15 [w9/14] p=4: unit 1606/5378 (29.86%), leaves 740207175, walks 4, 120 s
+12-10 17:58:15 [w9/14] p=4: unit 2250/5378 (41.84%), leaves 1095204803, walks 4, 180 s
+12-10 17:59:15 [w9/14] p=4: unit 2796/5378 (51.99%), leaves 1421307144, walks 4, 240 s
+12-10 18:00:15 [w9/14] p=4: unit 3426/5378 (63.70%), leaves 1767416750, walks 4, 300 s
+12-10 18:01:15 [w9/14] p=4: unit 3678/5378 (68.39%), leaves 2131580797, walks 802, 360 s
+12-10 18:02:15 [w9/14] p=4: unit 4028/5378 (74.90%), leaves -1798029584, walks 883, 420 s
+12-10 18:03:15 [w9/14] p=4: unit 4546/5378 (84.53%), leaves -1414192464, walks 883, 480 s
+[w9/14 units 5378] N=36 p=4: leaves -1124462797, closed walks 893

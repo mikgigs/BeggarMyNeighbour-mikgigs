@@ -1,0 +1,9 @@
+2026-11-23 10:57:22 234 relabelled candidates, box 1.199e+05
+2026-11-23 10:57:22 17 cycles; 16 new skeletons; patterns: Counter({'*J**JA***AJAA/**J': 7, '*J**JK***KJKK/**J': 7, '*J*A*AA/**J**JA*J': 1, '*J*K*KK/**J**JK*J': 1})
+2026-11-23 10:57:22 reach: Counter({'deal': 16}); with deals: [(36, '*J**JA***AJAA/**J'), (36, '*J**JK***KJKK/**J'), (36, '*J*K*KK/**J**JK*J'), (38, '*J**JA***AJAA/**J'), (38, '*J**JK***KJKK/**J'), (38, '*J*A*AA/**J**JA*J'), (40, '*J**JA***AJAA/**J'), (40, '*J**JK***KJKK/**J')]
+2026-11-23 11:04:29 258 relabelled candidates, box 1.243e+05
+2026-11-23 11:04:29 0 cycles; 0 new skeletons; patterns: Counter()
+2026-11-23 11:04:30 reach: Counter(); with deals: []
+2026-11-23 11:05:09 258 relabelled candidates, box 1.243e+05
+2026-11-23 11:05:09 0 cycles; 0 new skeletons; patterns: Counter()
+2026-11-23 11:05:09 reach: Counter(); with deals: []

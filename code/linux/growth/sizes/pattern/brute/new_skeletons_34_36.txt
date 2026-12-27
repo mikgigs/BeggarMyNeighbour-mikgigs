@@ -1,0 +1,21 @@
+# n	skeleton	pattern	one cycle position	period
+34	**-J--*-*J--K---*-K**J--K---/-K*-J-	**J**JK*K**JK/K*J	AQ-J--A-AJ--K---Q-KQQJ--K---/-KA-J-	39
+34	**-J--K---*-K**J--*-*J--K---/-K*-J-	**JK*K**J**JK/K*J	AQJ--A-AJ--K---Q-KQQ-J--K---/-KA-J-	39
+34	**J--*-*-J--K---*-K**J--K---/-K*-J-	**J**JK*K**JK/K*J	AQJ--A-A-J--K---Q-KQQJ--K---/-KA-J-	39
+34	*-Q-KJ--*-*J--*-*J--K---/-*-*-Q-*J-	*QKJ**J**JK/**Q*J	A-Q-KJ--K-KJ--Q-QJ--K---/-A-A-Q-AJ-	48
+36	**-J--*-**-***J-----A--J--K---/-K*-J-	**J******JAJK/K*J	AA-J--Q-KQ-KQQJ--A-----J--K---/-KA-J-	26
+36	**-J--*-*--J--K---*-K**J--K---/-K*-J-	**J**JK*K**JK/K*J	AQ-J--A-A--J--K---Q-KQQJ--K---/-KA-J-	39
+36	**-J--*-*-J--K---*-K**-J--K---/-K*-J-	**J**JK*K**JK/K*J	AQ-J--A-A-J--K---Q-KQQ-J--K---/-KA-J-	39
+36	**-J-----A--J--*-**-***J--K---/-K*-J-	**JAJ******JK/K*J	QQ-J--A-----J--A-AK-KAQJ--K---/-KQ-J-	78
+36	**-J--K---*-K**J--*-*--J--K---/-K*-J-	**JK*K**J**JK/K*J	AQJ--A-A--J--K---Q-KQQ-J--K---/-KA-J-	39
+36	**J--*-**-***-J-----A--J--K---/-K*-J-	**J******JAJK/K*J	AAJ--Q-KQ-KQQ-J--A-----J--K---/-KA-J-	26
+36	**J--*-**-**-*J-----A--J--K---/-K*-J-	**J******JAJK/K*J	AAJ--Q-KQ-KQ-QJ--A-----J--K---/-KA-J-	78
+36	**J--*-*---J--K---*-K**J--K---/-K*-J-	**J**JK*K**JK/K*J	AQJ--A-A---J--K---Q-KQQJ--K---/-KA-J-	39
+36	**J-----A--J--*-**-***-J--K---/-K*-J-	**JAJ******JK/K*J	QQJ--A-----J--A-AK-KAQ-J--K---/-KQ-J-	78
+36	**J-----A--J--*-**-**-*J--K---/-K*-J-	**JAJ******JK/K*J	QQJ--A-----J--A-AK-KA-QJ--K---/-KQ-J-	78
+36	*-Q-K-J--*-*-J--*-*J--K---/-*-*-Q-*J-	*QKJ**J**JK/**Q*J	A-Q-K-J--K-K-J--Q-QJ--K---/-A-A-Q-AJ-	48
+36	*-Q-K-J--*-*J--*-*-J--K---/-*-*-Q-*J-	*QKJ**J**JK/**Q*J	A-Q-K-J--K-KJ--Q-Q-J--K---/-A-A-Q-AJ-	48
+36	*-Q-K-J--*-*J--*-*J--K---/-*-*-Q-*-J-	*QKJ**J**JK/**Q*J	A-Q-K-J--K-KJ--Q-QJ--K---/-A-A-Q-A-J-	48
+36	*-Q-KJ--*-*-J--*-*-J--K---/-*-*-Q-*J-	*QKJ**J**JK/**Q*J	A-Q-KJ--K-K-J--Q-Q-J--K---/-A-A-Q-AJ-	48
+36	*-Q-KJ--*-*-J--*-*J--K---/-*-*-Q-*-J-	*QKJ**J**JK/**Q*J	A-Q-KJ--K-K-J--Q-QJ--K---/-A-A-Q-A-J-	48
+36	*-Q-KJ--*-*J--*-*-J--K---/-*-*-Q-*-J-	*QKJ**J**JK/**Q*J	A-Q-KJ--K-KJ--Q-Q-J--K---/-A-A-Q-A-J-	48

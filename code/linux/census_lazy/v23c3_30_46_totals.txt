@@ -1,0 +1,33 @@
+# 3 each, lazycensus23c3 = 22c3 + J4: JRUN/JALL with a Jack run of 4 also allowed (3-each bank 28-52: Jack runs 2 mod 3, except run 4 in the family at 50)
+# flags: COURTS=3 J0CUT=1 JSEQ=1 JCC=1 QALL=1 JRUN=1 JALL=1 J4=1 M0MAX=2 SPLITK=14 NOWEIGHT=1 (no CC2, no PREFIX); 8 threads
+TOTAL n=30 positions 19047736 cycles 15 smaller 19047721 end 0 cap 0; 0.3 s
+TOTAL n=32 positions 73177703 cycles 140 smaller 73177563 end 0 cap 0; 1.3 s
+TOTAL n=34 positions 244480206 cycles 267 smaller 244479939 end 0 cap 0; 4.1 s
+TOTAL n=36 positions 723199325 cycles 216 smaller 723199109 end 0 cap 0; 12.6 s
+TOTAL n=38 positions 1927508078 cycles 76 smaller 1927508002 end 0 cap 0; 34.2 s
+TOTAL n=40 positions 4693069451 cycles 9 smaller 4693069442 end 0 cap 0; 86.4 s
+TOTAL n=44 positions 22203605145 cycles 22 smaller 22203605123 end 0 cap 0; 420.1 s
+# lists identical to 22c3 (QALL only) at 30-40 (= gcensus c3 30-36); 44 = the bank's 22 cycles (6 yes, 16 rewound now: all unreachable)
+# 22c3 (QALL only): 38 173.2 s, 40 489.6 s; growth per +2 with 23c3: 4.3 3.2 3.1 2.7 2.5 then ~2.2 (40->44); estimate 50 ~1.2 h, 52 ~2.7 h on 8 threads
+TOTAL n=46 positions 44011082467 cycles 43 smaller 44011082424 end 0 cap 0; 859.8 s
+# 46: 43 cycles = bank 5 (yes) + 38 NEW (one family, 33 tricks, '--------------Q-Q-J--------K----K...'), all rewound complete: unreachable; growth 44->46 2.0x
+
+# ---- J0 class, 3 each (2026-12-09) ----
+# The 3-each census above uses the J0 cut (class: no Jack answered at once by a court). It is complete to 52 ONLY for
+# J0-free cycles. Bank 3-each J0 cycles (j0trace.c, traces in j0_3each_34_37_traces.txt):
+#   34: 1 cycle, m0 5, reachable:  -----QA-KK---/-J---QA-----JJQKA----  (m0 >= 3 class)
+#   35/36/37: one family of 6, m0 2, period 36, two halves with A/K swapped; base (36, reachable):
+#       -----------K---Q-A-J-/KQ---JAQ-A-K-J-   (35 / 37: one blank fewer / more before the final J-)
+#     every half: J- position, then -J-, -K-J-, ----KQ-J-, then J0 pile ----------K--JQ-A-J- (4th trick after it),
+#     second J0 pile -JKQ-A-A-J- / -JAQ-... (8th trick, one before the next J- position)
+#   Growth (grow.c, one blank anywhere, repeated): closed, nothing beyond 37.
+# Full pack: J0 cycles only at 24-28 (m0 8-10); none 29-52 (bank; uncut censuses 28-32 agree).
+# Probe lazy23g.c (J0 cut off for the first J0G tricks after every m == m0 position; COURTS=3 J0CUT=1 M0MAX=2 SPLITK=14 NOWEIGHT=1):
+#   30: J0 cut only 16.0 s, J0G=8 164.2 s, no J0 cut 228.1 s, all production cuts 0.3 s; 15 cycles in every run.
+#   The cut acts in the same first tricks where J0 cycles have their J0 tricks: gating it saves almost nothing. Dropped.
+# Status: 3 each complete to 52 except the J0 class; J0 cycles larger than 37 are OPEN (exact check = census without
+#   the J0 cut, ~x5 per +2: 32 ~20 min, 34 ~1.6 h, 36 ~8 h on 8 threads).
+# Cost split of the census without the J0 cut (lazy23g.c with SEG1=1 = every line stops at its first return to m == m0), 28, 8 threads:
+#   no J0 cut 186.9 s (4 cycles; leaves: 1.82e9 game over, 0.81e9 smaller); stopped at first return 161.5 s (86%);
+#   J0 cut only 2.2 s. So ~85% of the cost is lines AFTER their first J0 trick and before their first return, mostly
+#   ending with an empty hand. Re-anchoring the start at a J0 trick follows the same lines: no gain expected. Not built.

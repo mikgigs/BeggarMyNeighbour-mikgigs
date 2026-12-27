@@ -1,0 +1,2 @@
+2026-11-22 19:07 pattern runs: new cycles by size {'34': 848, '36': 9116, '38': 11024, '40': 11104, '42': 10470, '44': 4056, '46': 2131, '48': 9540, '50': 13775, '52': 13137}; cycles with rewound equal deals by size {'48': 3}
+2026-11-23 00:40 grammar to closure: 0 new skeletons, patterns now 3 found by the grammar

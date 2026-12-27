@@ -1,0 +1,32 @@
+# Cycle bank changes (2026-12-10)
+
+Lists of the cycles added to, or relabelled in, the cycle bank (`results/cycle_bank/`, 9,568,509 cycles after the
+rebuild of 2026-12-10), batch by batch. Lines: `key pack n tricks reach`.
+
+- `bank_added_2026-12-10.txt`: 4,680 cycles not in the export of 2026-12-08 (yes 1,782, no 754, unknown 1,504, odd 640).
+- `bank_relabelled_2026-12-10.txt`: 13 bank cycles whose label changes from `unknown` (10 no, 3 yes).
+- `bank_unknown_to_rewind_2026-12-10.txt`: all 1,841 even-size `unknown` cycles of the rebuilt bank (their complete
+  rewinds: `results/bank_unknown_rewinds_20261210/`).
+
+The near-full packs (`growth/sizes/bridge/`, `growth/sizes/jack/`, 8,666,922 cycles) are NOT for the main bank; they
+are exported in `results/cycle_bank_bridge/`.
+
+Second batch (2026-12-10):
+- `bank_added_2026-12-10b.txt`: 3,826 cycles `key pack n tricks reach deal` (3,810 yes with an equal deal that
+  reaches the cycle; 16 full-pack odd-size cycles, deal `-`). The repo export already contains them (9,572,335).
+- `generated_candidates_gap1to3_2026-12-10.txt.gz`: 111,116 generated cycles (`results/cycle_bank_generated/`, unknown)
+  within 1-3 cards of balance: `key pack n gap` (sizes mostly 20-28); their complete rewinds: `results/generated_rewinds_20261210/`.
+
+Third batch (2026-12-10): `bank_added_2026-12-10c.txt` (72 cycles: 32 yes with deals, 40 full-pack odd) +
+`candidates_gap1to3_2026-12-10c.txt` (553 candidates for rewinding). The export also moved the 72,990 reachable generated
+cycles (complete rewinds) into the main bank (9,645,397) and set 38,126 no in the generated bank.
+
+Fourth batch (2026-12-10): `bank_added_2026-12-10d.txt` (57 lines: 53 main = 5 yes with deals + 48 full-pack odd;
+plus 3 bridge yes with deals, last lines) + `candidates_gap1to3_2026-12-10d.txt` (18 candidates for rewinding). Source: the 110
+new segments of the exact list <= 20 blanks combined with the whole pool (1,453 positions, 203 cycles, none in any
+bank). The export also moved 160,244 reachable generated cycles into the main bank (9,805,694) and set
+1,511,423 no in the generated bank (4,058,225); bridge 8,667,265.
+
+Fifth batch (2026-12-11): labels only, from complete rewinds (`results/bridge_rewinds_20261210/`):
+bridge AAAAJJJKKKKQQQQ 759,111 unknown -> yes, 3,579 -> no; the 18 candidates all yes (3 bridge, 15 moved from the
+generated bank to the main bank). Main 9,805,709, bridge 8,667,265, generated 4,058,210.

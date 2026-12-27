@@ -1,0 +1,10 @@
+2026-11-22 19:11:47 pieces: 10 first blocks, 19 inner blocks, 14 tails, 9 second hands -> at most 454,860 combinations
+2026-11-22 19:11:47 588 new candidate patterns with four of each rank
+2026-11-22 19:19:14 pieces: 10 first blocks, 19 inner blocks, 14 tails, 9 second hands -> at most 454,860 combinations
+2026-11-22 19:19:15 11,799 new candidate patterns with four of each rank
+2026-11-22 20:07:47 pieces: 10 first blocks, 19 inner blocks, 14 tails, 9 second hands -> at most 454,860 combinations
+2026-11-22 20:07:49 11,799 new candidate patterns with four of each rank
+2026-11-22 20:07:58 grammar: hits {'known': 1252, 'new skeleton': 94}; NEW patterns 2: **JAJ******JQ/Q*J [38, 40, 42, 44, 46], **J******JAJQ/Q*J [38, 40, 42, 44, 46]
+2026-11-23 00:25:34 pieces: 96 first blocks, 72 inner blocks, 20 tails, 27 second hands -> at most 268,738,560 combinations
+2026-11-23 00:37:15 209,086 new candidate patterns with four of each rank
+2026-11-23 00:39:38 grammar: hits {'known': 1346}; NEW patterns 0: 

@@ -1,0 +1,64 @@
+# lazycensus22f, full pack, smallest hand m0 >= 3, size 30, WITHOUT J0CUT (and so without JSEQ/JRUN/JALL/JCC/PREFIX), no CC2/TAILJ/GRAM/PRE3
+# env M0MIN=3 M0MAX=40 SPLITK=14 NOWEIGHT=1 OMP_NUM_THREADS=4 nice -n 10 ./lazycensus22f 30   (2026-12-12 16:31 -> 2026-12-13)
+# result: 0 cycles (= v11, no cuts). wall 76,627 s (21.3 h) on 4 threads; user 304,322 s. With the cuts (v22f_m0ge3_cuts_vs_ref.txt, ref21f): 4.26 s on 8 threads -> ~9,000x
+== stderr (progress + per-m0 thread time)
+JCC 0
+JALL 0
+JRUN 0
+class cuts: J0CUT 0 ONLYJJ 0 (not proved; cut positions are counted as 'smaller')
+size 30: 5194488 units
+259725/5194488 units, positions 6.3704e+14, 5972 s
+519450/5194488 units, positions 1.0763e+15, 32399 s
+779175/5194488 units, positions 1.3384e+15, 38533 s
+1038900/5194488 units, positions 1.4038e+15, 39349 s
+1298625/5194488 units, positions 1.4912e+15, 39704 s
+1558350/5194488 units, positions 1.8341e+15, 39871 s
+1818075/5194488 units, positions 2.0613e+15, 58261 s
+2077800/5194488 units, positions 2.1103e+15, 60076 s
+2337525/5194488 units, positions 2.1941e+15, 61242 s
+2597250/5194488 units, positions 2.2346e+15, 61783 s
+2856975/5194488 units, positions 2.3694e+15, 61848 s
+3116700/5194488 units, positions 2.4347e+15, 69930 s
+3376425/5194488 units, positions 2.5112e+15, 72081 s
+3636150/5194488 units, positions 2.5417e+15, 72971 s
+3895875/5194488 units, positions 2.5549e+15, 73167 s
+4155600/5194488 units, positions 2.6134e+15, 73236 s
+4415325/5194488 units, positions 2.6557e+15, 76032 s
+4675050/5194488 units, positions 2.6669e+15, 76543 s
+4934775/5194488 units, positions 2.6776e+15, 76620 s
+5194488/5194488 units, positions 2.6807e+15, 76627 s
+m0=3 thread-time 42785.5 s cycles 0
+m0=4 thread-time 60859.6 s cycles 0
+m0=5 thread-time 70204.0 s cycles 0
+m0=6 thread-time 59616.0 s cycles 0
+m0=7 thread-time 37725.2 s cycles 0
+m0=8 thread-time 21112.4 s cycles 0
+m0=9 thread-time 9494.0 s cycles 0
+m0=10 thread-time 3408.4 s cycles 0
+m0=11 thread-time 1015.5 s cycles 0
+m0=12 thread-time 235.1 s cycles 0
+m0=13 thread-time 44.4 s cycles 0
+m0=14 thread-time 4.0 s cycles 0
+== time
+
+real	1277m6.808s
+user	5072m2.573s
+sys	0m24.092s
+== stdout
+U JJ 295809580966 0 191347817066 104461763900 0
+U JQ 90877966591 0 69492849485 21385117106 0
+U JK 20921230183 0 17740308660 3180921523 0
+U JA 3181791990 0 2888927970 292864020 0
+U QJ 229488494481 0 151522353375 77966141106 0
+U QQ 42066533657 0 32510973622 9555560035 0
+U QK 11901363790 0 10150869026 1750494764 0
+U QA 1629534087 0 1487132582 142401505 0
+U KJ 115976013009 0 77721339839 38254673170 0
+U KQ 26441248227 0 20674863886 5766384341 0
+U KK 4724765556 0 4055027305 669738251 0
+U KA 685145650 0 627371854 57773796 0
+U AJ 39207212808 0 26680503071 12526709737 0
+U AQ 8432693771 0 6695130822 1737562949 0
+U AK 1625493238 0 1409672194 215821044 0
+U AA 184571593 0 170288395 14283198 0
+TOTAL n=30 positions 893153639597 cycles 0 smaller 615175429152 end 277978210445 cap 0; 76626.7 s

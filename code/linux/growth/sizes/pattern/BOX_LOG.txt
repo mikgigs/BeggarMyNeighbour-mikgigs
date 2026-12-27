@@ -1,0 +1,68 @@
+2026-11-22 18:14:22 box: 148 filled words from 69 patterns (0 patterns with box > 1e+09 skipped)
+2026-11-22 18:15:12 box 28 cards: hit cycles {'NEW': 4}, new skeletons 1
+2026-11-22 18:15:12 box 30 cards: hit cycles {'known': 124}, new skeletons 0
+2026-11-22 18:15:12 box 32 cards: hit cycles {'known': 577}, new skeletons 0
+2026-11-22 18:15:12 box 34 cards: hit cycles {'known': 1015}, new skeletons 0
+2026-11-22 18:15:12 box 36 cards: hit cycles {'known': 1048}, new skeletons 0
+2026-11-22 18:15:12 box 38 cards: hit cycles {'known': 1420}, new skeletons 0
+2026-11-22 18:15:12 box 40 cards: hit cycles {'known': 1930}, new skeletons 0
+2026-11-22 18:15:12 box 42 cards: hit cycles {'known': 1478}, new skeletons 0
+2026-11-22 18:15:12 box 44 cards: hit cycles {'known': 615}, new skeletons 0
+2026-11-22 18:15:12 box 46 cards: hit cycles {'known': 232}, new skeletons 0
+2026-11-22 18:15:12 box 48 cards: hit cycles {'known': 514, 'NEW': 2}, new skeletons 1
+2026-11-22 18:15:12 box 50 cards: hit cycles {'known': 1433, 'NEW': 21}, new skeletons 12
+2026-11-22 18:15:12 box 52 cards: hit cycles {'known': 2119, 'NEW': 25}, new skeletons 19
+2026-11-22 18:15:12 box: 12557 hit cycles, 33 NEW skeletons -> box_new_skeletons.txt
+2026-11-22 18:16:54 box_w: 148 filled words from 69 patterns (0 patterns with box > 1e+09 skipped)
+2026-11-22 18:17:50 box_w 28 cards: hit cycles {'NEW': 4}, new skeletons 1
+2026-11-22 18:17:50 box_w 30 cards: hit cycles {'known': 124}, new skeletons 0
+2026-11-22 18:17:50 box_w 32 cards: hit cycles {'known': 577}, new skeletons 0
+2026-11-22 18:17:50 box_w 34 cards: hit cycles {'known': 1015}, new skeletons 0
+2026-11-22 18:17:50 box_w 36 cards: hit cycles {'known': 1048}, new skeletons 0
+2026-11-22 18:17:50 box_w 38 cards: hit cycles {'known': 1420}, new skeletons 0
+2026-11-22 18:17:50 box_w 40 cards: hit cycles {'known': 1930}, new skeletons 0
+2026-11-22 18:17:50 box_w 42 cards: hit cycles {'known': 1478}, new skeletons 0
+2026-11-22 18:17:50 box_w 44 cards: hit cycles {'known': 615}, new skeletons 0
+2026-11-22 18:17:50 box_w 46 cards: hit cycles {'known': 232}, new skeletons 0
+2026-11-22 18:17:50 box_w 48 cards: hit cycles {'known': 514, 'NEW': 2}, new skeletons 1
+2026-11-22 18:17:50 box_w 50 cards: hit cycles {'known': 1433, 'NEW': 21}, new skeletons 12
+2026-11-22 18:17:50 box_w 52 cards: hit cycles {'known': 2131, 'NEW': 25}, new skeletons 19
+2026-11-22 18:17:50 box_w: 12569 hit cycles, 33 NEW skeletons -> box_w_new_skeletons.txt
+2026-11-22 18:18:01 box_i: 148 filled words from 69 patterns (0 patterns with box > 1e+09 skipped)
+2026-11-22 18:19:24 box_i 28 cards: hit cycles {'NEW': 4}, new skeletons 1
+2026-11-22 18:19:24 box_i 30 cards: hit cycles {'known': 124}, new skeletons 0
+2026-11-22 18:19:24 box_i 32 cards: hit cycles {'known': 577}, new skeletons 0
+2026-11-22 18:19:24 box_i 34 cards: hit cycles {'known': 1015}, new skeletons 0
+2026-11-22 18:19:24 box_i 36 cards: hit cycles {'known': 1048}, new skeletons 0
+2026-11-22 18:19:24 box_i 38 cards: hit cycles {'known': 1420}, new skeletons 0
+2026-11-22 18:19:24 box_i 40 cards: hit cycles {'known': 1930}, new skeletons 0
+2026-11-22 18:19:24 box_i 42 cards: hit cycles {'known': 1478}, new skeletons 0
+2026-11-22 18:19:24 box_i 44 cards: hit cycles {'known': 615}, new skeletons 0
+2026-11-22 18:19:24 box_i 46 cards: hit cycles {'known': 232}, new skeletons 0
+2026-11-22 18:19:24 box_i 48 cards: hit cycles {'known': 514, 'NEW': 2}, new skeletons 1
+2026-11-22 18:19:24 box_i 50 cards: hit cycles {'known': 1433, 'NEW': 21}, new skeletons 12
+2026-11-22 18:19:24 box_i 52 cards: hit cycles {'known': 2131, 'NEW': 25}, new skeletons 19
+2026-11-22 18:19:24 box_i: 12569 hit cycles, 33 NEW skeletons -> box_i_new_skeletons.txt
+2026-11-22 18:19:40 box_f: 1996 filled words from 69 patterns (0 patterns with box > 1e+09 skipped)
+2026-11-22 18:19:53 box_f: 0 hit cycles, 0 NEW skeletons -> box_f_new_skeletons.txt
+2026-11-22 18:20:05 box_f: 23796 filled words from 69 patterns (0 patterns with box > 1e+09 skipped)
+2026-11-22 18:21:00 box_f 34 cards: hit cycles {'known': 4}, new skeletons 0
+2026-11-22 18:21:00 box_f 36 cards: hit cycles {'known': 2}, new skeletons 0
+2026-11-22 18:21:00 box_f: 6 hit cycles, 0 NEW skeletons -> box_f_new_skeletons.txt
+2026-11-22 18:22:11 block permutation: 143 candidate patterns not known, 429 filled words with boxes
+2026-11-22 18:23:07 block permutation: hits {'known skeleton': 13887, 'new skeleton': 1089}; 356 new skeletons; 9 NEW patterns: ******JQQJAAAAJ/J [48, 50, 52], ******JAAAJQQQJ/J [48, 50, 52], **JQJ******JQ/Q*J [50, 52], **K**JKJQQQQJK/KJ [48, 50, 52], **K**JQQQQJAJK/KJ [50, 52], **K**JQAQQJAJK/KJ [48, 50, 52], ******JQQJAKAAJ/J [48, 50, 52], **JQJ**JQK*QK/K*J [48, 50, 52], **JQQQQJAAAJK/K*J [48, 50, 52]
+2026-11-22 18:49:54 rule box: 81 patterns, 205 filled words, boxes before pruning 7.47e+08; skipped 0 with box > 1e+09: []
+2026-11-22 18:53:43 rule box 28 cards: hit cycles {'known': 4}, new skeletons 0
+2026-11-22 18:53:43 rule box 30 cards: hit cycles {'known': 124}, new skeletons 0
+2026-11-22 18:53:43 rule box 32 cards: hit cycles {'known': 577}, new skeletons 0
+2026-11-22 18:53:43 rule box 34 cards: hit cycles {'known': 1026}, new skeletons 0
+2026-11-22 18:53:43 rule box 36 cards: hit cycles {'known': 1159}, new skeletons 0
+2026-11-22 18:53:43 rule box 38 cards: hit cycles {'known': 1590}, new skeletons 0
+2026-11-22 18:53:43 rule box 40 cards: hit cycles {'known': 2122}, new skeletons 0
+2026-11-22 18:53:43 rule box 42 cards: hit cycles {'known': 1656}, new skeletons 0
+2026-11-22 18:53:43 rule box 44 cards: hit cycles {'known': 746}, new skeletons 0
+2026-11-22 18:53:43 rule box 46 cards: hit cycles {'known': 323}, new skeletons 0
+2026-11-22 18:53:43 rule box 48 cards: hit cycles {'known': 622}, new skeletons 0
+2026-11-22 18:53:43 rule box 50 cards: hit cycles {'known': 1735}, new skeletons 0
+2026-11-22 18:53:43 rule box 52 cards: hit cycles {'known': 2578}, new skeletons 0
+2026-11-22 18:53:43 rule box: 0 NEW skeletons -> rule_new_skeletons.txt

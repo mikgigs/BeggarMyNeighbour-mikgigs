@@ -1,0 +1,134 @@
+# PREDICTIONS registered 2026-11-23, before the GPU results (among them the 6 census patterns) were known.
+# Rule: a full-pack cycle with n/2 - M >= 9 is not reachable (safe form, all packs: >= 11). M = largest smaller hand,
+# constant per pattern (climb lemma). So a pattern with ceiling M can give equal deals only at n <= 2(M+8).
+# P1  no new reachable full-pack cycle will have n/2 - M >= 9; no reachable cycle in any pack with n/2 - M >= 11.
+# P2  every new reachable full-pack cycle: the smaller hand minimum ends with J-, and M = |minimum| + cards eaten.
+# P3  per pattern below: the largest size at which equal deals are possible = 2(Mmax+8).
+# P4  new patterns found by the GPU at 46-52 with M <= 14 will have no equal deals at 46-52.
+pattern	M	sizes_seen	max_size_for_deals	deals_possible_at_44-52	reachable_sizes_known	watched_now
+*AJ**J**JKQAQ/Q*J	23-23	49-52	62	50,52	50	
+*AJ**J**JKKAK/K*J	22-22	45-50	60	46,48,50	46,48	
+*AJAQQQJJKKAK/K*J	22-22	52-52	60	52	52	
+*AJJAQQQJKKAK/K*J	22-22	52-52	60	52	52	
+*AJJQAQQJKKAK/K*J	22-22	52-52	60	52	52	
+*AJJQQQQJKKAK/K*J	22-22	52-52	60	52	52	
+*AJQAQQJJKKAK/K*J	22-22	52-52	60	52	52	
+*AJQQQQJJKKAK/K*J	22-22	52-52	60	52	52	
+*QJ**J**JQKQK/K*J	22-22	47-52	60	48,50,52	48	
+*QJAKAAJJQKQK/K*J	22-22	52-52	60	52	52	
+*QJJAKAAJQKQK/K*J	22-22	52-52	60	52	52	
+*QJJKAAAJQKQK/K*J	22-22	52-52	60	52	52	
+*QJKAAAJJQKQK/K*J	22-22	52-52	60	52	52	
+**J**JAJKQ*KQ/Q*J	21-21	50-52	58	50,52	-	
+**J**JAJQK*QK/K*J	21-21	49-52	58	50,52	-	
+**J**JJKQQ*KQ/Q*J	21-21	43-52	58	44,46,48,50,52	44,46	
+**J**JKJKQ*KQ/Q*J	21-21	48-52	58	48,50,52	48	
+**J**JKJQK*QK/K*J	21-21	48-50	58	48,50	-	
+**J**JQJKQ*KQ/Q*J	21-21	50-52	58	50,52	-	
+**J**JQJQK*QK/K*J	21-21	48-52	58	48,50,52	48	
+**JAJ**JKQ*KQ/Q*J	21-21	50-52	58	50,52	-	
+**JAJ**JQK*QK/K*J	21-21	49-52	58	50,52	-	
+**JAJAJKQQ*KQ/Q*J	21-21	52-52	58	52	-	
+**JAJKJKQQ*KQ/Q*J	21-21	50-52	58	50,52	-	
+**JJ**JKQQ*KQ/Q*J	21-21	43-52	58	44,46,48,50,52	44,46	
+**JKJ**JKQ*KQ/Q*J	21-21	48-52	58	48,50,52	48	
+**JKJ**JQK*QK/K*J	21-21	48-50	58	48,50	-	
+**JKJAJKQQ*KQ/Q*J	21-21	50-52	58	50,52	-	
+**JKJKJKQQ*KQ/Q*J	21-21	48-50	58	48,50	-	
+**JQJ**JKQ*KQ/Q*J	21-21	50-52	58	50,52	-	
+**JQJ**JQK*QK/K*J	21-21	48-52	58	48,50,52	48	WATCH
+**A**JJJQA/*Q*A*J	18-20	35-52	56	44,46,48,50,52	36,38,42,44,46	
+**Q**JJJKQ/*K*Q*J	18-19	34-52	54	44,46,48,50,52	36,38,40,44	
+************JJJ/J	18-18	36-36	52	none	36	
+***********J*JJ/J	18-18	35-36	52	none	36	
+***********J/JJ*J	18-18	36-36	52	none	36	
+***********JJ*J/J	18-18	36-36	52	none	36	
+***********JJJ/*J	18-18	36-36	52	none	36	
+**A**JJJKA/*K*A*J	15-18	32-52	52	44,46,48,50,52	32,40,42,50,52	
+*J**JQ***QJQQ/**J	15-18	34-38	52	none	34,36,38	
+************JJ/JJ	17-17	36-36	50	none	36	
+***********JJ/*JJ	17-17	36-36	50	none	36	
+*********J*J/**JJ	16-17	34-36	50	none	34,36	
+*********J*J/*J*J	17-17	36-36	50	none	36	
+********J**J/J**J	16-17	33-36	50	none	34,36	
+******J***J/*J**J	17-17	35-36	50	none	36	
+***J****J/J*****J	17-17	33-35	50	none	34	
+*J*Q*QQ/**J**JQ*J	17-17	35-36	50	none	36	
+******J**J/***J*J	16-16	34-34	48	none	34	
+*QKJ**J**JK/**Q*J	14-15	34-38	46	none	-	
+******J******JJ/J	10-13	28-52	42	none	30,34,36	
+******JAAAAJQQJ/J	13-13	48-52	42	none	-	
+******JAKAAJQQJ/J	13-13	47-52	42	none	-	
+******JJ******J/J	10-13	29-52	42	none	32,34,36	
+******JQQJAAAAJ/J	13-13	48-52	42	none	-	
+******JQQJAKAAJ/J	13-13	48-52	42	none	-	WATCH
+**J******JKJK/K*J	10-13	33-52	42	none	36	
+**J******JKJQ/Q*J	11-13	36-52	42	none	-	
+**J******JQJK/K*J	11-13	34-52	42	none	-	
+**J******JQJQ/Q*J	11-13	38-52	42	none	-	
+**JKJ******JK/K*J	10-13	33-52	42	none	36	
+**JKJ******JQ/Q*J	11-13	36-52	42	none	-	
+**JQ*Q**JQQJK/K*J	13-13	50-52	42	none	-	
+**JQJ******JK/K*J	10-13	34-52	42	none	-	
+**JQJ******JQ/Q*J	11-13	38-52	42	none	-	
+**JQQJQ*Q**JK/K*J	13-13	50-52	42	none	-	
+******J**JAAAAJ/J	12-12	35-44	40	none	36,38	
+******J**JAKAAJ/J	12-12	34-43	40	none	34,36,38	
+******J**JQAQQJ/J	12-12	35-46	40	none	36,38	
+******J**JQQQQJ/J	12-12	36-48	40	none	38,40	
+******JAAAAJ**J/J	12-12	35-44	40	none	36,38	
+******JAAAJQQQJ/J	12-12	48-52	40	none	-	
+******JAKAAJ**J/J	12-12	34-43	40	none	36,38	
+******JQAQQJ**J/J	12-12	35-46	40	none	36,38	
+******JQQQJAAAJ/J	12-12	47-52	40	none	-	
+******JQQQQJ**J/J	12-12	36-48	40	none	38,40	
+**JAAAAJQQQJK/K*J	12-12	48-52	40	none	-	
+**JAAAJQAQQJK/K*J	12-12	46-50	40	none	-	
+**JAAAJQQQQJK/K*J	12-12	47-52	40	none	-	
+**JAKAAJQQQJK/K*J	12-12	46-50	40	none	-	
+**JQAQQJAAAJK/K*J	12-12	46-50	40	none	-	
+**JQQQJAAAAJK/K*J	12-12	48-52	40	none	-	
+**JQQQJAKAAJK/K*J	12-12	46-50	40	none	-	
+**JQQQQJAAAJK/K*J	12-12	48-52	40	none	-	WATCH
+**K**J**JAAAJK/KJ	12-12	46-52	40	none	-	
+**K**J**JQQQJK/KJ	12-12	48-52	40	none	-	
+**K**JAAAAJKJK/KJ	12-12	46-52	40	none	-	
+**K**JAAAAJQJK/KJ	12-12	48-52	40	none	-	
+**K**JAAAJ**JK/KJ	12-12	46-52	40	none	-	
+**K**JAJAKAAJK/KJ	12-12	48-52	40	none	-	
+**K**JAJAQQQJK/KJ	12-12	48-52	40	none	-	
+**K**JAJKAAAJK/KJ	12-12	48-52	40	none	-	
+**K**JAJQAQQJK/KJ	12-12	48-52	40	none	-	
+**K**JAJQQQQJK/KJ	12-12	49-52	40	none	-	
+**K**JAKAAJAJK/KJ	12-12	48-52	40	none	-	
+**K**JAKAAJQJK/KJ	12-12	46-52	40	none	-	
+**K**JJQ*Q**JK/KJ	12-12	42-52	40	none	-	
+**K**JKJAAAAJK/KJ	12-12	46-52	40	none	-	
+**K**JKJAQQQJK/KJ	12-12	46-52	40	none	-	
+**K**JKJQAQQJK/KJ	12-12	46-52	40	none	-	
+**K**JKJQQQQJK/KJ	12-12	48-52	40	none	-	WATCH
+**K**JQ*Q**JJK/KJ	12-12	42-52	40	none	-	
+**K**JQAQQJAJK/KJ	12-12	48-52	40	none	-	WATCH
+**K**JQAQQJKJK/KJ	12-12	46-52	40	none	-	
+**K**JQAQQJQJK/KJ	12-12	48-52	40	none	-	
+**K**JQJAAAAJK/KJ	12-12	48-52	40	none	-	
+**K**JQJAKAAJK/KJ	12-12	46-52	40	none	-	
+**K**JQJAQQQJK/KJ	12-12	48-52	40	none	-	
+**K**JQJKAAAJK/KJ	12-12	46-50	40	none	-	
+**K**JQJQAQQJK/KJ	12-12	48-52	40	none	-	
+**K**JQQQJ**JK/KJ	12-12	48-52	40	none	-	
+**K**JQQQQJAJK/KJ	12-12	50-52	40	none	-	WATCH
+**K**JQQQQJKJK/KJ	12-12	47-52	40	none	-	
+*QJ***J*QJ/**Q*JQ	11-12	24-28	40	none	24,26,28	
+**J******JAJK/K*J	10-11	35-42	38	none	-	
+**J******JAJQ/Q*J	11-11	38-46	38	none	-	
+**J**JQ*Q**JK/K*J	11-11	36-42	38	none	-	
+**J**JQ*Q**JQ/Q*J	11-11	40-46	38	none	-	
+**J**Q*QQQJJK/K*J	11-11	36-46	38	none	-	
+**JAJ******JK/K*J	10-11	35-42	38	none	-	
+**JAJ******JQ/Q*J	11-11	38-46	38	none	-	
+**JJ**Q*QQQJK/K*J	11-11	36-46	38	none	-	
+**JQ*Q**J**JK/K*J	11-11	36-42	38	none	-	
+**JQ*Q**J**JQ/Q*J	11-11	40-44	38	none	-	
+**J**JK*K**JK/K*J	10-10	34-36	36	none	-	
+**JK*K**J**JK/K*J	10-10	34-36	36	none	-	

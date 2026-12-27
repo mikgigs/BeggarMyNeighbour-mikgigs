@@ -1,0 +1,10 @@
+12-12 11:31 nj0m3 32 start
+12-14 08:42 nj0m3 34 SKIPPED (run later: results/census_nj0m3_34_20261227/)
+12-14 16:18 nj0m3 32 GPU worker start
+12-14 20:11 nj0m3 32 GPU worker ends
+12-14 20:11 nj0m3 30 GPU worker start
+12-14 20:15 nj0m3 32 done: TOTAL n=32 positions 12528587554935 cycles 0 smaller 9043415178986 end 3485172375949 cap 0
+12-14 20:15 nj0m3 30 start
+12-14 22:32 nj0m3 30 done: 
+12-14 22:32 nj0m3 30 GPU worker ends
+12-14 22:32 brute_weeks resumes
