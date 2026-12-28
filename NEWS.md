@@ -2,6 +2,16 @@
 
 What has been added to this repository since the three papers. Newest first.
 
+## 2026-12-28 - packs without Jacks: the Queen takes the Jack's role; 9,965 new cycles
+
+- In packs without Jacks, almost every cycle has the short hand `Q--` (a Queen and its two-card penalty), and 99 % of
+  them are rings of periodic one-Queen blocks followed by `--` against `Q--`: the block construction of paper 3 with Q in
+  place of J (observed, not proved).
+- A direct search for such blocks ([`qsearch.c`](code/linux/segments/blocks/rings/qsearch.c), 4,313 blocks) and the
+  rings built from them give **9,965 new cycles** in 13 packs without Jacks, at 22-64 cards
+  ([`results/rings_jackfree_20261228/`](results/rings_jackfree_20261228/README.md)). They are in the main cycle bank
+  (tenth batch, reach not yet known); main bank 10,059,239, all banks 22,923,478.
+
 ## 2026-12-28 - 138,764 new cycles in reduced packs, from the block theorem
 
 - The same rings, built for packs with fewer courts: (Jacks - 1) periodic one-Jack blocks + a blank against `J-`

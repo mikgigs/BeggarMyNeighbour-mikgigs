@@ -110,3 +110,8 @@ into its cycle and named by `code/linux/cyckeys.c`. Reach `unknown` until the re
 The ring construction with 856 more strict blocks (cut from census cycles at 34-50 that the first rings missed):
 +7,817 full-pack cycles at 54-64 (`results/rings_54_64_20261228/`, 243,438 in all at 54-64), reach `unknown`. With these
 blocks the rings give every full-pack bank cycle at 44-52, one for one.
+
+## Tenth batch 2026-12-28: 10,059,239 cycles (+9,965)
+9,965 cycles of 13 packs without Jacks at 22-64 cards, from rings of one-Queen periodic blocks against `Q--` (the Queen
+takes the Jack's role): `results/rings_jackfree_20261228/` (README there). Each one was played into its cycle and named
+by `code/linux/cyckeys.c`. Reach `unknown`.

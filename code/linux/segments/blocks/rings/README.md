@@ -37,3 +37,8 @@ The same construction for any pack with at least 2 Jacks: (Jacks - 1) one-Jack b
 3 or 4 Jacks and the other ranks absent or with 3 or 4 copies, at even sizes 12-64, give 1,689,130 cycles: 138,764 new
 (all banks). At even sizes they rebuild 99.73% of the banks' `J-` cycles of those packs, and the 3-each census
 cycle for cycle. Details: `results/rings_reduced_20261228/`.
+
+## Packs without Jacks (2026-12-28): the Queen takes the Jack's role
+Register `Q--`, tail `--`, one-Queen blocks (`qsearch.c`, `blocks_q_b24_c8.txt.gz`; `wtstrict.c` = strict block map
+with any register W and tail T). 99 % of the even-size `Q--` bank cycles are such rings; the rings give 9,965 new cycles
+in 13 packs: `results/rings_jackfree_20261228/`. `ringpack.py` switches to this rule when the pack has no Jack.
