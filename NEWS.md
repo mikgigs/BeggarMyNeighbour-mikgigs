@@ -2,6 +2,18 @@
 
 What has been added to this repository since the three papers. Newest first.
 
+## 2026-12-28 - how patterns and frames change with the pack size
+
+- Every full-pack cycle of the census (4,940,341, 24 to 52 cards) with its skeleton and pattern:
+  [`results/skelpat_fullpack_20261228.txt.gz`](results/skelpat_fullpack_20261228.txt.gz).
+- Analysis in [`code/linux/growth/morph/`](code/linux/growth/morph/README.md). Patterns come in two layers: a bulk in
+  which every court other than the Jacks is free (never ends a trick) holds about 90 % of the cycles, and a fringe of
+  rigid patterns holds the rest. Most new patterns are born in two waves, at 34-36 and 46-48 cards, and the newborns get
+  more rigid as the pack grows (8-12 free courts at 34-36, 2 at 52). Between 42 and 46 cards the cycles thin out while
+  the patterns multiply. The 15 patterns already alive at 40 cards carry 98.9 % of the cycles at 52.
+- The same trend holds in the reduced packs with complete deal sets; in the packs with 3 copies of each rank the bulk
+  dies out from about 40-44 cards and only rigid patterns remain.
+
 ## 2026-12-28 - cycles of the exhaustive reduced-pack searches
 
 - The 76 complete brute-force searches of reduced packs (three court ranks, 3 or 4 copies each;
