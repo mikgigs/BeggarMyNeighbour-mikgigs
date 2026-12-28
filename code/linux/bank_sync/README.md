@@ -31,3 +31,4 @@ Fifth batch (2026-12-11): labels only, from complete rewinds (`results/bridge_re
 bridge AAAAJJJKKKKQQQQ 759,111 unknown -> yes, 3,579 -> no; the 18 candidates all yes (3 bridge, 15 moved from the
 generated bank to the main bank). Main 9,805,709, bridge 8,667,265, generated 4,058,210.
 2026-12-28: sixth batch, +123 reachable cycles of the exhaustive reduced-pack deal sets (bank_added_2026-12-28.txt). Main 9,805,832.
+2026-12-28: seventh batch, +4 reachable full-pack cycles of pattern 179 (bank_added_2026-12-28b.txt). Main 9,805,836.

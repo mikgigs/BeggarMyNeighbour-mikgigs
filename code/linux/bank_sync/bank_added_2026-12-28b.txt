@@ -1,0 +1,5 @@
+# key pack n tricks reach deal : seventh batch 2026-12-28 (pattern 179, the second Jack family of paper 2: results/new_frame_20261225/); deal = an equal deal that leads into the cycle (yes)
+---AA-AKJ--J-/K-Q----Q--A-Q-QK-JKJ- AAAAJJJJKKKKQQQQ 34 84 yes --Q-JJK-Q----Q--A/QKA---KA-AKJ--J--
+---AA-KAJ--J-/K-Q----Q--A-Q-QK-JKJ- AAAAJJJJKKKKQQQQ 34 84 yes -KK---KA-AAJ--J--/Q-JJK-Q----Q--A-Q
+---AA-A--KJ--J-/K-Q----Q--A-Q-QK-JKJ- AAAAJJJJKKKKQQQQ 36 84 yes --Q--A-Q-K-JKJ--Q-/--A--KJJ--K--A-QA-
+---AA-K--AJ--J-/K-Q----Q--A-Q-QK-JKJ- AAAAJJJJKKKKQQQQ 36 84 yes A-----QK--A--A-QJ-/-JK--K-J-K-AJ--Q-Q

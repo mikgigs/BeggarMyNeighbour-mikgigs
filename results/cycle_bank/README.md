@@ -93,3 +93,9 @@ equal deal enumerated; cycles in `results/brute_analysis_20261228/`): 258,918 in
   each replayed into its cycle). Most are at 28 cards, 4 copies each (J K A 31, J Q A 31, J Q K 20).
 - The 6,790 bank cycles of those packs and sizes that no deal reaches were already `no`: no label changes, 0 conflicts.
 Labels: yes 1,050,368; no 4,174,276; odd 4,580,625; unknown 563.
+
+## Seventh batch 2026-12-28: 9,805,836 cycles (+4)
+The 4 full-pack cycles of the second Jack family (pattern 179 in the new frame 32 of paper 2; `results/new_frame_20261225/`,
+576 equal deals at 34 and 36 cards) were never exported to the bank. Added as `yes` (one deal each in
+`code/linux/bank_sync/bank_added_2026-12-28b.txt`, keys and tricks from `code/linux/cyckeys.c`): 2 cycles at 34, 2 at 36,
+84 tricks each.

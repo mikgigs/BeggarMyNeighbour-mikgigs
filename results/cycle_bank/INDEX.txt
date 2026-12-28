@@ -4,10 +4,11 @@
 # 9,805,694 distinct cycles after 2026-12-10 fourth batch: + 160,244 reachable generated cycles (rewinds of all 1,671,667 unknown + the 553; moved from the generated bank) + 53 from the 110 new segments at 20 blanks (5 yes with deals, 48 full-pack odd)
 # 9,805,709 distinct cycles after 2026-12-11 (fifth batch): + 15 reachable generated cycles (rewinds of the 18 candidates)
 # 9,805,832 distinct cycles after 2026-12-28 (sixth batch): + 123 reachable cycles of the 76 exhaustive reduced-pack deal sets (results/brute_analysis_20261228/; every deal of those packs and sizes enumerated)
+# 9,805,836 distinct cycles after 2026-12-28 (seventh batch): + 4 reachable full-pack cycles of the second Jack family (pattern 179, new frame; results/new_frame_20261225/)
 bank_00.txt.gz 1500000 n=6..33
 bank_01.txt.gz 1500000 n=33..35
 bank_02.txt.gz 1500000 n=35..38
 bank_03.txt.gz 1500000 n=38..40
 bank_04.txt.gz 1500000 n=40..49
 bank_05.txt.gz 1500000 n=49..51
-bank_06.txt.gz 805832 n=51..68
+bank_06.txt.gz 805836 n=51..68
