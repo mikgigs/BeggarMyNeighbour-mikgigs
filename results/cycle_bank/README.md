@@ -84,3 +84,12 @@ Other banks: near-full packs `results/cycle_bank_bridge/` (8,666,922); generated
   `code/linux/bank_sync/bank_added_2026-12-10c.txt`), 40 full-pack cycles at odd sizes.
 Labels: yes 889,981; no 4,174,276; odd 4,580,577; unknown 563. Generated bank: 4,218,353 (38,126 set no from the
 rewinds); bridge bank: 8,667,231.
+
+## Sixth batch 2026-12-28: 9,805,832 cycles (+123)
+The 76 exhaustive reduced-pack deal sets (`results/brute_exact_20261223/`: three court ranks, 3 or 4 copies each, every
+equal deal enumerated; cycles in `results/brute_analysis_20261228/`): 258,918 infinite deals, 2,825 distinct cycles
+(keys rechecked with `code/linux/cyckeys.c`: identical).
+- 2,702 were in the bank, all `yes`; 123 are new, added as `yes` (deals in `code/linux/bank_sync/bank_added_2026-12-28.txt`,
+  each replayed into its cycle). Most are at 28 cards, 4 copies each (J K A 31, J Q A 31, J Q K 20).
+- The 6,790 bank cycles of those packs and sizes that no deal reaches were already `no`: no label changes, 0 conflicts.
+Labels: yes 1,050,368; no 4,174,276; odd 4,580,625; unknown 563.

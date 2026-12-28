@@ -1,0 +1,77 @@
+pack	courts	size	deals	cycles	not_cycling	max_deals_per_cycle	tricks_min	tricks_max	small_min	small_hist	top_words	in_bank	new_to_bank
+J K A, 4 each	JJJJKKKKAAAA	24	560	84	0	8	27	54	2	2:84	--H-J-:34 J-:28 --H-H-H-J-:22	84	0
+J K A, 4 each	JJJJKKKKAAAA	26	2248	338	0	8	27	54	2	2:338	--H-J-:136 J-:114 --H-H--H-J-:88	338	0
+J K A, 4 each	JJJJKKKKAAAA	28	64855	105	0	3096	5	1692	2	2:63,5:32,7:10	J-:27 --H-H-H-H-J-:8 H-J--J-:7	74	31
+J K A, 4 each	JJJJKKKKAAAA	30	99	3	0	56	5	20	2	2:1,7:2	H-J--J-:2 J-:1	1	2
+J Q A, 4 each	JJJJQQQQAAAA	24	560	84	0	8	27	54	2	2:84	--H-J-:34 J-:28 --H-H-H-J-:22	84	0
+J Q A, 4 each	JJJJQQQQAAAA	26	40	10	0	4	27	27	2	2:10	J-:10	10	0
+J Q A, 4 each	JJJJQQQQAAAA	28	64817	97	0	3096	5	1692	2	2:54,5:32,7:10,8:1	J-:19 --H-H-H-H-J-:8 H-J--J-:7	66	31
+J Q A, 4 each	JJJJQQQQAAAA	30	123	4	0	56	5	20	2	2:1,7:2,9:1	H-J--J-:2 J-:1 HH-JJH--J-:1	1	3
+J Q A, 4 each	JJJJQQQQAAAA	32	0	0	0	0	0	0	0			0	0
+J Q A, 4 each	JJJJQQQQAAAA	34	0	0	0	0	0	0	0			0	0
+J Q K, 4 each	JJJJQQQQKKKK	24	560	84	0	8	27	54	2	2:84	--J-:84	84	0
+J Q K, 4 each	JJJJQQQQKKKK	26	32	8	0	4	27	27	2	2:8	--J-:8	8	0
+J Q K, 4 each	JJJJQQQQKKKK	28	64750	84	0	3096	5	1692	2	2:42,5:32,7:10	--J-:42 --J--J-:32 --J--H-H-J-:10	64	20
+J Q K, 4 each	JJJJQQQQKKKK	32	0	0	0	0	0	0	0			0	0
+J Q K, 4 each	JJJJQQQQKKKK	34	0	0	0	0	0	0	0			0	0
+J K A, 3 each	JJJKKKAAA	18	440	20	0	36	6	36	2	2:20	--H-J-:8 HHHJ--J-:6 --H-HH-J-:2	20	0
+J K A, 3 each	JJJKKKAAA	20	2260	90	0	132	6	48	2	2:90	--H-J-:33 --H-H-H-J-:16 H-HHJ--J-:6	90	0
+J K A, 3 each	JJJKKKAAA	22	1865	86	0	108	8	48	2	2:86	--H-J-:31 --H-H--H-J-:30 H-H-H-J-:7	86	0
+J K A, 3 each	JJJKKKAAA	24	877	32	0	72	6	54	2	2:24,3:8	J-:21 --------H-J-:2 -HHHJ----J-:2	32	0
+J K A, 3 each	JJJKKKAAA	26	3698	133	0	72	6	54	2	2:80,3:53	J-:77 ----H--J-:20 -J-:7	133	0
+J K A, 3 each	JJJKKKAAA	28	3748	166	0	48	6	42	2	2:72,3:94	J-:71 ----H--J-:38 ----J-:10	166	0
+J K A, 3 each	JJJKKKAAA	30	3471	67	0	210	6	48	2	2:1,3:66	----H--H--H--J-:22 ----H--J-:21 ----J-:8	66	1
+J K A, 3 each	JJJKKKAAA	32	4024	28	0	575	6	160	2	2:2,3:25,7:1	-H--H--H--J-:6 ----H--H--H--J-:5 ----H--J-:3	25	3
+J K A, 3 each	JJJKKKAAA	34	334	7	0	90	7	42	2	2:1,3:6	-J-:6 J-:1	7	0
+J K A, 3 each	JJJKKKAAA	36	3094	70	0	80	7	48	2	2:21,3:49	-J-:49 J-:21	69	1
+J K A, 3 each	JJJKKKAAA	38	4522	169	0	63	7	51	2	2:76,3:93	-J-:92 J-:76 ---------H-H--J-:1	167	2
+J K A, 3 each	JJJKKKAAA	40	2530	124	0	63	7	51	2	2:71,3:53	J-:71 -J-:52 ---------J-:1	123	1
+J K A, 3 each	JJJKKKAAA	42	149	8	0	36	7	42	3	3:8	-J-:7 ---------J-:1	8	0
+J K A, 3 each	JJJKKKAAA	44	6	1	0	6	9	9	3	3:1	-J-:1	1	0
+J K A, 3 each	JJJKKKAAA	46	44	1	0	44	33	33	2	2:1	----J-:1	1	0
+J K A, 3 each	JJJKKKAAA	48	0	0	0	0	0	0	0			0	0
+J K A, 3 each	JJJKKKAAA	50	130	3	0	72	10	36	7	7:1,11:1,13:1	-----HH---J-H---:1 --------------H--J----J-:1 J-HJ---------J-:1	3	0
+J Q A, 3 each	JJJQQQAAA	18	440	20	0	36	6	36	2	2:20	--H-J-:8 HHHJ--J-:6 --H-HH-J-:2	20	0
+J Q A, 3 each	JJJQQQAAA	20	1546	35	0	132	6	48	2	2:35	--H-H-H-J-:10 --H-J-:9 H-H-H-J-:4	35	0
+J Q A, 3 each	JJJQQQAAA	22	50	2	0	36	8	10	2	2:2	H-H-H-J-:2	2	0
+J Q A, 3 each	JJJQQQAAA	24	534	22	0	38	6	42	2	2:21,4:1	J-:21 ----H--HJ-:1	22	0
+J Q A, 3 each	JJJQQQAAA	26	411	24	0	36	7	42	2	2:24	J-:23 -----J-:1	24	0
+J Q A, 3 each	JJJQQQAAA	28	33	4	0	13	6	54	2	2:3,8:1	J-:2 -----J-:1 -H--HH-HJ-:1	4	0
+J Q A, 3 each	JJJQQQAAA	30	11	1	0	11	6	6	8	8:1	-H--HH-H--J-:1	1	0
+J Q A, 3 each	JJJQQQAAA	36	516	21	0	38	8	48	2	2:21	J-:21	21	0
+J Q A, 3 each	JJJQQQAAA	38	412	24	0	36	8	48	2	2:24	J-:24	24	0
+J Q A, 3 each	JJJQQQAAA	40	20	2	0	12	10	29	2	2:2	J-:2	2	0
+J Q A, 3 each	JJJQQQAAA	42	137	3	0	52	19	21	4	4:1,7:1,10:1	H------J-:1 --J------H-----HJ-:1 ---H-H--H----J-:1	1	2
+J Q A, 3 each	JJJQQQAAA	44	108	3	0	66	14	18	4	4:1,8:1,11:1	----HJ----H-------J-:1 --H--H---J----H--J-:1 ----H-----J-H--:1	1	2
+J Q A, 3 each	JJJQQQAAA	46	161	3	0	90	15	37	8	8:2,14:1	J--HHH---HJ-:1 H-JH---H--J-:1 --HH-----J--H--:1	3	0
+J Q A, 3 each	JJJQQQAAA	48	44	3	0	36	22	26	3	3:3	---------------H-H--:2 H-----H-------J-:1	3	0
+J Q A, 3 each	JJJQQQAAA	50	263	2	0	199	20	60	4	4:1,8:1	-----HJJ--H----H--:1 --------J---J--HHH--J-:1	2	0
+J Q K, 3 each	JJJQQQKKK	18	440	20	0	36	6	36	2	2:20	--J-:20	20	0
+J Q K, 3 each	JJJQQQKKK	20	1546	35	0	132	6	48	2	2:35	--J-:35	35	0
+J Q K, 3 each	JJJQQQKKK	22	69	3	0	36	8	17	2	2:3	--J-:2 -----J-:1	3	0
+J Q K, 3 each	JJJQQQKKK	24	545	21	0	45	7	51	2	2:21	J-:20 -----J-:1	21	0
+J Q K, 3 each	JJJQQQKKK	26	418	23	0	39	7	51	2	2:23	J-:21 -----J-:2	23	0
+J Q K, 3 each	JJJQQQKKK	28	6	1	0	6	17	17	2	2:1	-----J-:1	1	0
+J Q K, 3 each	JJJQQQKKK	30	89	1	0	89	27	27	7	7:1	---------J-HJ-:1	1	0
+J Q K, 3 each	JJJQQQKKK	34	34	1	0	34	29	29	2	2:1	J-:1	1	0
+J Q K, 3 each	JJJQQQKKK	36	644	24	0	66	8	49	2	2:23,4:1	J-:23 --H----JJ-:1	23	1
+J Q K, 3 each	JJJQQQKKK	38	560	27	0	54	8	48	2	2:25,4:1,12:1	J-:25 ---J-J-:1 H-J--H----J-:1	25	2
+J Q K, 3 each	JJJQQQKKK	40	88	3	0	40	11	29	2	2:1,10:1,12:1	J-:1 H--H--------J-:1 H-J--H----J-:1	1	2
+J Q K, 3 each	JJJQQQKKK	46	0	0	0	0	0	0	0			0	0
+J Q K, 3 each	JJJQQQKKK	48	42	1	0	42	54	54	11	11:1	--J-J-HH---:1	1	0
+J Q K, 3 each	JJJQQQKKK	50	172	4	0	59	14	33	2	2:1,4:1,18:1,19:1	-----J----HH---:1 ------------H------H-J-:1 -H---H-------J--H-J-:1	2	2
+Q K A, 3 each	QQQKKKAAA	24	900	20	0	68	6	36	3	3:20	H--:16 HHHH---H--:3 HHH-H---H--:1	20	0
+Q K A, 3 each	QQQKKKAAA	26	2829	77	0	56	6	36	3	3:77	H--:61 H-HHH---H--:3 HH-HH---H--:3	77	0
+Q K A, 3 each	QQQKKKAAA	28	2171	78	0	46	6	36	3	3:78	H--:62 H-HH--H---H--:3 HH-H--H---H--:3	78	0
+Q K A, 3 each	QQQKKKAAA	30	2130	36	0	210	6	48	3	3:36	H--:19 ---H--H--H--H--:5 H--H--H--H--:4	36	0
+Q K A, 3 each	QQQKKKAAA	32	105	4	0	52	6	11	3	3:3,9:1	H--H--H--H--:2 H--:1 H-HH---H---:1	3	1
+Q K A, 3 each	QQQKKKAAA	34	1113	22	0	80	6	42	3	3:20,9:2	H--:20 H-H--H---H---:1 H--H-H---:1	20	2
+Q K A, 3 each	QQQKKKAAA	36	3429	81	0	66	7	51	3	3:79,5:1,7:1	H--:77 --------H-H--H--:2 -HH---H--:1	78	3
+Q K A, 3 each	QQQKKKAAA	38	2576	80	0	69	7	51	3	3:80	H--:79 --------H-H--H--:1	79	1
+Q K A, 3 each	QQQKKKAAA	40	677	25	0	51	7	51	3	3:24,6:1	H--:23 --------H--H--H--:1 -H-HH-----H--H-H--:1	23	2
+Q K A, 3 each	QQQKKKAAA	42	44	3	0	29	7	17	3	3:2,6:1	--------H--H--H--:1 H--:1 -H-H--H-----H--H-H--:1	2	1
+Q K A, 3 each	QQQKKKAAA	46	0	0	0	0	0	0	0			0	0
+Q K A, 3 each	QQQKKKAAA	48	0	0	0	0	0	0	0			0	0
+Q K A, 3 each	QQQKKKAAA	50	46	1	0	46	18	18	11	11:1	-H-------H-----H--:1	1	0
+Q K A, 3 each	QQQKKKAAA	52	83	3	0	45	5	17	4	4:1,17:1,18:1	----HH----H--:1 H------H-------H--H--:1 -H-----H----H--H--:1	1	2
+Q K A, 4 each	QQQQKKKKAAAA	32	3640	156	0	36	9	54	3	3:156	H--:142 ---H--H-H--H--:8 ---H--HH--H--:6	156	0
