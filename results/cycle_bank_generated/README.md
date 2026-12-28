@@ -11,3 +11,8 @@ Labels: odd 2,507,698; no 21 (every equal deal of that pack and size enumerated,
 unknown 1,782,126. Of the unknown, 111,116 are within 1-3 cards of balance (likely reachable; rewind list
 `code/linux/bank_sync/generated_candidates_gap1to3_2026-12-10.txt.gz`). Regenerate: `recomb_all_packs.py` there
 (about 1 min to generate + 1 min to play on 4 threads).
+
+## 2026-12-28: 4,196,964 cycles (+138,754)
++138,754 cycles of 41 reduced packs (3 or 4 Jacks; each other rank absent or with 3 or 4 copies) at 20-64 cards, from
+rings of strict periodic blocks (block theorem of paper 3): `results/rings_reduced_20261228/` (README there). Each one
+was played into its cycle and named by `code/linux/cyckeys.c`. Reach `unknown`. This bank now has sizes up to 64.

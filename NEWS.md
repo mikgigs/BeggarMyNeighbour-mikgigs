@@ -2,6 +2,17 @@
 
 What has been added to this repository since the three papers. Newest first.
 
+## 2026-12-28 - 138,764 new cycles in reduced packs, from the block theorem
+
+- The same rings, built for packs with fewer courts: (Jacks - 1) periodic one-Jack blocks + a blank against `J-`
+  ([`ringpack.py`](code/linux/segments/blocks/rings/ringpack.py)). Built for 53 packs with 3 or 4 Jacks (other ranks
+  absent or with 3 or 4 copies), at even sizes 12-64.
+- **138,764 cycles are new**, in 42 packs, at 20-64 cards; most are in the 4-Jack packs with one court missing
+  ([`results/rings_reduced_20261228/`](results/rings_reduced_20261228/README.md)). They are in the generated bank
+  (138,754) and the near-full bank (10), reach not yet known; all banks 22,913,513.
+- The rings rebuild 99.73% of the bank's `J-` cycles of those packs at even sizes, and the census of the 3-each pack
+  (3 J, 3 Q, 3 K, 3 A) cycle for cycle at 30-46.
+
 ## 2026-12-28 - 243,438 new full-pack cycles at 54-64 cards, from the block theorem
 
 - Paper 3 proves that any concatenation of periodic blocks, followed by a blank, against the short hand `J-` is a

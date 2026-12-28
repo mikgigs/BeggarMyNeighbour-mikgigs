@@ -4,7 +4,7 @@
 [![Paper 2 DOI](https://img.shields.io/badge/paper%202-10.5281%2Fzenodo.25693402-blue)](https://doi.org/10.5281/zenodo.25693402)
 [![Paper 3 DOI](https://img.shields.io/badge/paper%203-10.5281%2Fzenodo.25693775-blue)](https://doi.org/10.5281/zenodo.25693775)
 ![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C310%2C572-257de0)
-![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-22%2C774%2C749-257de0)
+![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-22%2C913%2C513-257de0)
 ![Packs](https://img.shields.io/badge/packs%20studied-384-257de0)
 ![Volunteers wanted](https://img.shields.io/badge/volunteers-wanted-orange)
 
@@ -33,7 +33,7 @@ What changed since the papers: [NEWS.md](NEWS.md).
 | | |
 |---|---:|
 | Infinite decks in the master list, over all packs | **46,310,572** |
-| Distinct cycles in the cycle bank | **22,774,749** |
+| Distinct cycles in the cycle bank | **22,913,513** |
 | Packs covered (pack size, courts and ranks) | **384** |
 | Standard pack, 26 cards each: infinite deals | **8,064** |
 | Cycles those deals enter | **258** |

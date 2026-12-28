@@ -31,3 +31,9 @@ big-block search). With them: rings = the whole full-pack bank at 44, 46, 48, 50
 625,145, 42: 210,888 (all in the bank); new at 54-64: 205,840 / 29,314 / 1,932 / 1,186 / 2,626 / 2,540 (243,438).
 Left outside at 34-42: the smallest hand >= 3 class (48,616 at 28-42) and `J-` cycles that do not cut at lap ends
 (15,706, 15,505 of them at 36: greedy laps, open problem 3) or cut into non-periodic laps (1,589).
+
+## Rings in reduced packs (2026-12-28): `ringpack.py PACK N [count]`
+The same construction for any pack with at least 2 Jacks: (Jacks - 1) one-Jack blocks + `-` / `J-`. The 53 packs with
+3 or 4 Jacks and the other ranks absent or with 3 or 4 copies, at even sizes 12-64, give 1,689,130 cycles: 138,764 new
+(all banks). At even sizes they rebuild 99.73% of the banks' `J-` cycles of those packs, and the 3-each census
+cycle for cycle. Details: `results/rings_reduced_20261228/`.

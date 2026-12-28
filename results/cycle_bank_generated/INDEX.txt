@@ -2,6 +2,7 @@
 # 4,218,353 after 2026-12-10 third batch: 72,990 reachable moved to the main bank, 38,126 set no (rewinds), +1498 from longer segments
 # 4,058,225 after 2026-12-10 fourth batch: 160,244 reachable moved to the main bank, 1,511,423 set no (rewinds, complete), +116 from the 110 new segments
 # 4,058,210 after 2026-12-11: 15 reachable (18 candidates) moved to the main bank
+# 4,196,964 after 2026-12-28: + 138,754 cycles of 41 reduced packs at 20-64 cards from rings of periodic blocks (results/rings_reduced_20261228/), 41 packs, reach unknown; sizes above 52 are new in this bank
 bank_00.txt.gz 1500000 n=9..31
-bank_01.txt.gz 1500000 n=31..43
-bank_02.txt.gz 1058210 n=43..52
+bank_01.txt.gz 1500000 n=31..42
+bank_02.txt.gz 1196964 n=42..64
