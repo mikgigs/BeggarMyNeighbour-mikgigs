@@ -15,9 +15,8 @@ ended. A random 300 were replayed again: 300 cycles, all distinct.
 Same construction at 28-52 (cut-free check of the `J-` class of the census): every ring cycle is in the bank, 0 new,
 at every size; at 30, 32 and 52 the rings give the whole bank, cycle for cycle (183,336 / 627,272 / 625,686).
 
-Counts at 54-60 are LOWER BOUNDS: blocks with >= 7 courts and > 12 blanks are not in the lists yet (still being
-Windows), and cycles outside the block construction (longer anchors, smallest hand >= 3) are not covered.
-Tricks per period: 72 (138,860), 36 (53,450), 41 (22,914), 82 (16,666), others.
+Counts at 54-64 are LOWER BOUNDS: blocks with >= 7 courts and > 12 blanks are only partly in the lists (search going
+on), and cycles outside the block construction (longer anchors, smallest hand >= 3) are not covered.
 
 File: `cycles_54_64.txt.gz` (`key pack n tricks reach`, reach `unknown`: no rewind yet). Added to the cycle bank as the
 eighth batch.
