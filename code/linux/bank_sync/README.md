@@ -34,3 +34,4 @@ generated bank to the main bank). Main 9,805,709, bridge 8,667,265, generated 4,
 2026-12-28: seventh batch, +4 reachable full-pack cycles of pattern 179 (bank_added_2026-12-28b.txt). Main 9,805,836.
 2026-12-28: eighth batch, +235,621 full-pack cycles at 54-60 from block rings (results/rings_54_60_20261228/), unknown. Main 10,041,457.
 2026-12-28: ninth batch, +7,817 full-pack cycles at 54-64 from rings with 856 more blocks. Main 10,049,274.
+2026-12-28: rings in 53 reduced packs, +138,764 cycles at 20-64 (generated bank +138,754 -> 4,196,964; bridge +10 -> 8,667,275), reach unknown (results/rings_reduced_20261228/). All banks 22,913,513.
