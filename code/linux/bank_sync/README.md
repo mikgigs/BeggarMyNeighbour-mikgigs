@@ -32,3 +32,4 @@ bridge AAAAJJJKKKKQQQQ 759,111 unknown -> yes, 3,579 -> no; the 18 candidates al
 generated bank to the main bank). Main 9,805,709, bridge 8,667,265, generated 4,058,210.
 2026-12-28: sixth batch, +123 reachable cycles of the exhaustive reduced-pack deal sets (bank_added_2026-12-28.txt). Main 9,805,832.
 2026-12-28: seventh batch, +4 reachable full-pack cycles of pattern 179 (bank_added_2026-12-28b.txt). Main 9,805,836.
+2026-12-28: eighth batch, +235,621 full-pack cycles at 54-60 from block rings (results/rings_54_60_20261228/), unknown. Main 10,041,457.

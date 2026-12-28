@@ -99,3 +99,9 @@ The 4 full-pack cycles of the second Jack family (pattern 179 in the new frame 3
 576 equal deals at 34 and 36 cards) were never exported to the bank. Added as `yes` (one deal each in
 `code/linux/bank_sync/bank_added_2026-12-28b.txt`, keys and tricks from `code/linux/cyckeys.c`): 2 cycles at 34, 2 at 36,
 84 tricks each.
+
+## Eighth batch 2026-12-28: 10,041,457 cycles (+235,621)
+235,621 full-pack cycles at 54-60 cards (54: 204,879; 56: 28,558; 58: 1,884; 60: 300) from rings of three periodic
+blocks (block theorem of paper 3; census-free block lists): `results/rings_54_60_20261228/` (README there). Each played
+into its cycle and named by `code/linux/cyckeys.c`. Reach `unknown` until the rewinds are done. The same construction at
+28-52 gives only bank cycles (0 new; the whole bank at 30, 32 and 52).
