@@ -1,5 +1,5 @@
 # Rings of three periodic blocks at every size (2026-12-28)
-`ringgen.py N | cyckeys`: all rings of three known strict blocks (`blocks_known_22173.txt.gz`) at N cards.
+`ringgen.py N | cyckeys`: all rings of three known strict blocks (`blocks_known_23029.txt.gz`) at N cards.
 | n | ring cycles | in bank | new | bank (full pack) |
 |---|---|---|---|---|
 | 28 | 6,294 | 6,294 | 0 | 6,304 |
@@ -23,3 +23,11 @@
 the same trough at 42-46 as the census cycles: the trough of the pattern analysis (`code/linux/growth/morph/`) is a
 property of the block combinatorics. Bank cycles not built by rings (e.g. 25,684 at 34, 38,702 at 36): the smallest
 hand >= 3 class and the `J-` cycles with longer anchors (open problem 2 of paper 3) - next.
+
+### Second run: + 856 blocks from the census cycles the rings missed (23,029 blocks)
+The `J-` cycles of the bank not built by rings (21,483 at 34-50) cut at lap ends (`../blocks.c`): 5,188 decompose into
+periodic blocks, giving 856 strict one-Jack blocks not in the lists (7-12 courts, 13-21 blanks: the region of the
+big-block search). With them: rings = the whole full-pack bank at 44, 46, 48, 50, 52; 36: 379,355, 38: 696,369, 40:
+625,145, 42: 210,888 (all in the bank); new at 54-64: 205,840 / 29,314 / 1,932 / 1,186 / 2,626 / 2,540 (243,438).
+Left outside at 34-42: the smallest hand >= 3 class (48,616 at 28-42) and `J-` cycles that do not cut at lap ends
+(15,706, 15,505 of them at 36: greedy laps, open problem 3) or cut into non-periodic laps (1,589).

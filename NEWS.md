@@ -2,17 +2,17 @@
 
 What has been added to this repository since the three papers. Newest first.
 
-## 2026-12-28 - 235,621 new full-pack cycles at 54-60 cards, from the block theorem
+## 2026-12-28 - 243,438 new full-pack cycles at 54-64 cards, from the block theorem
 
 - Paper 3 proves that any concatenation of periodic blocks, followed by a blank, against the short hand `J-` is a
   cycle. Building every ring of three known blocks with the cards of the full pack
   ([`code/linux/segments/blocks/rings/`](code/linux/segments/blocks/rings/README.md)) gives, at 28-52 cards, only cycles
-  that are already in the bank: a check of the census class with no learned cut, and no cycle missing. At 30, 32 and
-  52 cards the rings give the whole bank, cycle for cycle.
-- Beyond 52 cards there was no census. The rings give **235,621 new cycles** of the full pack with extra blanks: 204,879
-  at 54, 28,558 at 56, 1,884 at 58 and 300 at 60 ([`results/rings_54_60_20261228/`](results/rings_54_60_20261228/README.md)),
-  lower bounds. They are in the cycle bank (eighth batch, reach not yet known); main bank 10,041,457, all banks
-  22,766,932.
+  that are already in the bank, and at 44-52 cards (and at 30, 32) the WHOLE bank of the full pack, cycle for cycle:
+  a check of the census with no learned cut, and no cycle missing.
+- Beyond 52 cards there was no census. The rings give **243,438 new cycles** of the full pack with extra blanks:
+  205,840 at 54, 29,314 at 56, 1,932 at 58, 1,186 at 60, 2,626 at 62 and 2,540 at 64
+  ([`results/rings_54_64_20261228/`](results/rings_54_64_20261228/README.md)), lower bounds. They are in the cycle bank
+  (eighth and ninth batches, reach not yet known); main bank 10,049,274, all banks 22,774,749.
 - The block search behind it now uses a strict test (every lap of a block reads only that block, in order). With it, the
   block counts quoted in paper 3's direct-search paragraph become 73 / 3,677 / 14,798 at 10 / 12 / 14 cards and 127,511
   at 8 blanks (the paper quotes 73 / 3,679 / 15,121 and 128,920); the paper's other statements stand.

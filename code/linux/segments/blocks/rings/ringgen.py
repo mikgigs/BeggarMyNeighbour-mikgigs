@@ -1,9 +1,9 @@
 """Rings of three periodic blocks (paper 3, block theorem): every triple of strict one-Jack periodic blocks with
 3 J, 4 Q, 4 K, 4 A and N-3 cards in all, written as the position  x y z - / J-  (long hand to move).
 Usage: python3 ringgen.py N [BLOCKS.gz] | cyckeys > ring_N.txt     (cyckeys: code/linux/cyckeys.c, distinct cycles)
-BLOCKS default: blocks_known_22173.txt.gz = the 52 pool + onejack/blocks_j1_b12 + onejack/blocks_j1_c6 (strict)."""
+BLOCKS default: blocks_known_23029.txt.gz = the 52 pool + onejack/blocks_j1_b12 + onejack/blocks_j1_c6 (strict)."""
 import sys, gzip, collections, os
-f = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blocks_known_22173.txt.gz')
+f = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blocks_known_23029.txt.gz')
 G = collections.defaultdict(list)
 for l in gzip.open(f, 'rt'):
     b = l.strip()

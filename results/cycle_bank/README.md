@@ -102,6 +102,11 @@ The 4 full-pack cycles of the second Jack family (pattern 179 in the new frame 3
 
 ## Eighth batch 2026-12-28: 10,041,457 cycles (+235,621)
 235,621 full-pack cycles at 54-60 cards (54: 204,879; 56: 28,558; 58: 1,884; 60: 300) from rings of three periodic
-blocks (block theorem of paper 3; census-free block lists): `results/rings_54_60_20261228/` (README there). Each played
+blocks (block theorem of paper 3; census-free block lists): `results/rings_54_64_20261228/` (README there). Each played
 into its cycle and named by `code/linux/cyckeys.c`. Reach `unknown` until the rewinds are done. The same construction at
 28-52 gives only bank cycles (0 new; the whole bank at 30, 32 and 52).
+
+## Ninth batch 2026-12-28: 10,049,274 cycles (+7,817)
+The ring construction with 856 more strict blocks (cut from census cycles at 34-50 that the first rings missed):
++7,817 full-pack cycles at 54-64 (`results/rings_54_64_20261228/`, 243,438 in all at 54-64), reach `unknown`. With these
+blocks the rings give every full-pack bank cycle at 44-52, one for one.
