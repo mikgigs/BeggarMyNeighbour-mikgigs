@@ -115,3 +115,8 @@ blocks the rings give every full-pack bank cycle at 44-52, one for one.
 9,965 cycles of 13 packs without Jacks at 22-64 cards, from rings of one-Queen periodic blocks against `Q--` (the Queen
 takes the Jack's role): `results/rings_jackfree_20261228/` (README there). Each one was played into its cycle and named
 by `code/linux/cyckeys.c`. Reach `unknown`.
+
+## Eleventh batch 2026-12-28: 10,061,230 cycles (+1,991)
+1,983 full-pack cycles at 66-78 cards and 8 cycles of packs without Jacks at 66-68, from rings of periodic blocks above
+64 cards (`results/rings_66_78_20261228/`, README there). The full-pack rings end at 78 cards with the known blocks.
+Reach `unknown`.

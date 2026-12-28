@@ -16,3 +16,7 @@ unknown 1,782,126. Of the unknown, 111,116 are within 1-3 cards of balance (like
 +138,754 cycles of 41 reduced packs (3 or 4 Jacks; each other rank absent or with 3 or 4 copies) at 20-64 cards, from
 rings of strict periodic blocks (block theorem of paper 3): `results/rings_reduced_20261228/` (README there). Each one
 was played into its cycle and named by `code/linux/cyckeys.c`. Reach `unknown`. This bank now has sizes up to 64.
+
+## 2026-12-28: 4,202,352 cycles (+5,388)
++5,388 cycles of 14 reduced packs at 66-78 cards from rings of periodic blocks (`results/rings_66_78_20261228/`).
+Reach `unknown`. This bank now has sizes up to 78.

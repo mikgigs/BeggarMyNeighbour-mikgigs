@@ -42,3 +42,10 @@ cycle for cycle. Details: `results/rings_reduced_20261228/`.
 Register `Q--`, tail `--`, one-Queen blocks (`qsearch.c`, `blocks_q_b24_c8.txt.gz`; `wtstrict.c` = strict block map
 with any register W and tail T). 99 % of the even-size `Q--` bank cycles are such rings; the rings give 9,965 new cycles
 in 13 packs: `results/rings_jackfree_20261228/`. `ringpack.py` switches to this rule when the pack has no Jack.
+
+## Above 64 cards; the pattern table (2026-12-28)
+`code/linux/cyckeys.c` handles at most 64 cards: it reports a longer position as finite, so use it with `MAXN 128`
+above 64. With the known blocks the full-pack rings end at 78 cards (66-78: 1,983 cycles; reduced packs up to 78,
+packs without Jacks up to 68). Blocks are local: a block's free courts are the same alone and inside a ring
+(`skelpat2.c`). The table of block-word cycles at every size and its patterns (29 new above 52, the list ends at 78):
+`results/rings_66_78_20261228/`.

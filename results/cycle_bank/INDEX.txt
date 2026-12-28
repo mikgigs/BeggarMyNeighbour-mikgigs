@@ -8,10 +8,11 @@
 # 10,041,457 distinct cycles after 2026-12-28 (eighth batch): + 235,621 full-pack cycles at 54-60 cards from rings of three periodic blocks (results/rings_54_64_20261228/), reach unknown until rewound
 # 10,049,274 distinct cycles after 2026-12-28 (ninth batch): + 7,817 full-pack cycles at 54-64 from rings with 856 more blocks (taken from census cycles at 34-50), reach unknown
 # 10,059,239 distinct cycles after 2026-12-28 (tenth batch): + 9,965 cycles of 13 packs without Jacks at 22-64 cards from rings of one-Queen periodic blocks against Q-- (results/rings_jackfree_20261228/), reach unknown
+# 10,061,230 distinct cycles after 2026-12-28 (eleventh batch): + 1,983 full-pack cycles at 66-78 and 8 cycles of packs without Jacks at 66-68, from rings of periodic blocks above 64 cards (results/rings_66_78_20261228/), reach unknown
 bank_00.txt.gz 1500000 n=6..33
 bank_01.txt.gz 1500000 n=33..35
 bank_02.txt.gz 1500000 n=35..38
 bank_03.txt.gz 1500000 n=38..40
 bank_04.txt.gz 1500000 n=40..49
 bank_05.txt.gz 1500000 n=49..51
-bank_06.txt.gz 1059239 n=51..68
+bank_06.txt.gz 1061230 n=51..78

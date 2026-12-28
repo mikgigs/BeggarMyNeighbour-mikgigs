@@ -2,6 +2,19 @@
 
 What has been added to this repository since the three papers. Newest first.
 
+## 2026-12-28 - rings up to 78 cards; the pattern list of the `J-` class at every size
+
+- The ring construction does not stop at 64: with the known blocks the full pack has rings up to **78 cards**, and
+  every one is a cycle. **7,379 new cycles** at 66-78 (1,983 of the full pack, 5,388 in reduced packs, 8 in packs
+  without Jacks), now in the cycle bank; all banks 22,930,857
+  ([`results/rings_66_78_20261228/`](results/rings_66_78_20261228/README.md)).
+- Blocks are local: a block's free courts are the same alone and inside a ring. So a ring's structure follows from its
+  blocks by arithmetic, and the table of all ring structures of the full pack at every size follows from the blocks:
+  234 block-word cycles from 28 to 78 cards.
+- Read as patterns, it gives one more new pattern at 66-78 (`*AJQQJQQJKKAK/K*J`), 29 above 52 in all, and nothing
+  beyond: with the known blocks, the pattern list of the `J-` class is finite and ends at 78 cards. Blocks with 7 or more
+  courts are not all known yet, so the list may still grow.
+
 ## 2026-12-28 - 28 new patterns of the full pack, at 54-64 cards
 
 - The 243,438 full-pack cycles at 54-64 cards (rings of periodic blocks) fall into 129 patterns: 101 of the 179 known
