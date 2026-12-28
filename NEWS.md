@@ -2,6 +2,14 @@
 
 What has been added to this repository since the three papers. Newest first.
 
+## 2026-12-28 - 28 new patterns of the full pack, at 54-64 cards
+
+- The 243,438 full-pack cycles at 54-64 cards (rings of periodic blocks) fall into 129 patterns: 101 of the 179 known
+  ones and **28 new patterns** (1,124 cycles), in 14 mirror pairs
+  ([`results/patterns_54_64_20261228/`](results/patterns_54_64_20261228/README.md)).
+- No new frame: each new pattern is a known frame with a slot pair that frame never had up to 52 cards (for example
+  `**K**J|_|_K/KJ` with the slots `QQJ` and `AAAJ`). Some slot pairs need more cards than the standard pack has.
+
 ## 2026-12-28 - packs without Jacks: the Queen takes the Jack's role; 9,965 new cycles
 
 - In packs without Jacks, almost every cycle has the short hand `Q--` (a Queen and its two-card penalty), and 99 % of
