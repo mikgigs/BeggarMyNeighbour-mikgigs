@@ -1,5 +1,7 @@
 # News
 
+**2026-12-30** — The balanced hunt at 52 now runs without the cut `JRUN`, which loses known cycles of another class ([details](contribute/BALANCED_52.md#the-hunt)).
+
 **2026-12-30** — Paper 2, version 2: corrected counts and the known cycles that the census misses ([PDF](papers/Georgiev_BMN_generative_grammar_preprint.pdf)).
 
 **2026-12-30** — The 12 cycles found with Long's method grow to 56, with 1,710 new equal deals at 40, 42 and 64-72 cards ([details](code/linux/bank_sync/batch15_2026-12-30/README.md)).

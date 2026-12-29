@@ -21,8 +21,8 @@ SIZE = 1024          # pieces per chunk (some chunks have 1,023)
 HUNT = '--hunt' in sys.argv or MID
 # SPLIT: a piece that reaches the budget writes its unexplored branches as work items ("S piece path") instead of
 # stopping; ITEMS=file runs them ("E piece path ..." lines, and new S lines if they split again). Nothing is searched twice.
-# The mid-hand hunt runs without JRUN: JRUN loses all 48 known cycles at 52 with the smallest hand Q--.
-HUNT_FLAGS = 'J0LEAD=1 JSEQ=1 SPLIT=1 BUDGET=30000000' if MID36 else 'J0CUT=1 JSEQ=1 JCC=1 CC2=3 SPLIT=1 BUDGET=30000000' if MID else 'J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 SPLIT=1 BUDGET=30000000'
+# Both hunts run without JRUN (the balanced one since 2026-12-30): it loses all 48 known cycles at 52 with the smallest hand Q--.
+HUNT_FLAGS = 'J0LEAD=1 JSEQ=1 SPLIT=1 BUDGET=30000000' if MID36 else 'J0CUT=1 JSEQ=1 JCC=1 CC2=3 SPLIT=1 BUDGET=30000000'
 
 def name(k):
     return ('Q%04d' if MID36 else 'M%04d' if MID else 'H%04d' if HUNT else 'C%04d') % k

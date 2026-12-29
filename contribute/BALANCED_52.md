@@ -65,7 +65,7 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
 ## The hunt
 
 The exact census is long. The project's **hunt** runs the same pieces and chunks (named `H0000` to `H4096`) in a fast mode that is
-**not exhaustive**: the learned cuts of the cycle census (`J0CUT JSEQ JRUN JCC CC2=3`), and work split by a budget
+**not exhaustive**: the learned cuts of the cycle census (`J0CUT JSEQ JCC CC2=3`), and work split by a budget
 (`SPLIT=1 BUDGET=30000000`). A cycle
 the hunt finds is real (it is replayed); a hunt that finds nothing proves nothing, which is what the exact census is for.
 
@@ -94,7 +94,14 @@ env M0MIN=18 SPLITK=14 NOWEIGHT=1 J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 BUDGET=30000
 ```
 
 (about a minute; it must print the same `C 3252868 ...` line, found at position 256,393,917; this check uses a plain
-budget, without splitting).
+budget, without splitting). This check sets `JRUN=1`, a cut the hunt no longer uses.
+
+**Changed 2026-12-30: the hunt runs without `JRUN`.** That cut loses all 48 known cycles at 52 cards with the smallest hand
+`Q--`. We have no example of a balanced cycle it loses, but it is not safe. Without it, the first pass takes about 1.4 times as many positions
+([42 sample pieces](../results/balanced_hunt_52/sample_no_jrun.txt)). Long's piece then takes 1,118,424,233 positions, and
+its cycle comes after the first 300 million ([output](../results/balanced_hunt_52/long_piece_no_jrun.txt)), so a second pass at 300
+million would not reach it; the budget of the second pass is still open. Chunks run with `JRUN` are kept in `returned_jrun/`
+and are run again, last.
 
 **The cuts were checked on known cycles.** For a sample of known cycles of the full pack (the class whose smallest hand
 is `J-` at 44, 46 and 48 cards, and the class whose smallest hand has 3-17 cards at 36, 38 and 40, the largest sizes where
@@ -104,8 +111,8 @@ in the `J-` class, 57 of 57). **But they do not keep every known cycle:** the se
 (`*JQJKKJ/*QAQ*A*QJ`, 2 cycles at 34 cards and 2 at 36) is lost at 34 by each of `J0CUT`, `JRUN` and `CC2=3`, and at 36
 by `J0CUT`. The cuts `J0LEAD JSEQ` keep it (but lose other cycles at 40 and 42 cards), and take about 100 times more positions (on the pieces at 34 that hold the
 known cycles); the hunt keeps the fast cuts and may miss
-cycles of that kind. `JRUN` also loses all 48 known cycles at 52 cards with the smallest hand `Q--`, so the mid-hand hunt
-below runs without it. An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
+cycles of that kind. `JRUN` also loses all 48 known cycles at 52 cards with the smallest hand `Q--`, so both hunts
+run without it. An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
 the smallest hand in the middle of a trick (`DIP=-1`, a third of the smallest hand). Known cycles fall further (2 cards
 at a smallest hand of 3, 3 at 4, 5 at 9), so that limit is dropped; the chunks run with it are kept in
 [`returned_dip/`](../results/balanced_hunt_52/returned_dip/) and are run again. Everything else works as above with `--hunt` added to the
