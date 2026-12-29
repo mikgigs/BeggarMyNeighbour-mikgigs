@@ -8,6 +8,11 @@ numbered start pieces, so that a long search can be shared between machines and 
 - `RESUME=file`: skip the pieces that already have a D line in that file. To resume an interrupted chunk: `RESUME=C0123.txt ... >> C0123.txt`.
 - `M0MIN`: only cycles whose smaller hand never drops below this many cards.
 - Output, as each piece ends: `D piece m0 positions cycles seconds`, and `C piece cycle` for each cycle (census start form).
+- Hunt mode (not exhaustive): `DIP=d` stops a line when a hand falls more than d cards below the smallest hand in the
+  middle of a trick (`DIP=-1`: d = ceil(m0/3)); `BUDGET=n` stops a piece after n positions and marks its D line with `T`.
+  With the learned cuts `J0CUT JSEQ JRUN JCC CC2=3`, which keep C. D. Long's six-trick cycle, these give the hunt of
+  [`contribute/BALANCED_52.md`](../../../../contribute/BALANCED_52.md). Long's cycle appears in its piece at position
+  214,164,624 (budget 300,000,000).
 - `UNITOF="T0 T1 A F0 F1"`: print the piece that holds a given start (tail courts, split, first cards) and stop.
 
 Build: `gcc -O3 -march=native -fopenmp -o lcbal lcbal.c -lm`. Used for the balanced census at 52 cards

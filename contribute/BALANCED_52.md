@@ -15,7 +15,7 @@ This task does it with our exact census (no learned cut, nothing assumed about t
 The search is cut into **4,194,880 pieces**, grouped into **4,097 chunks** of about 1,024 pieces (`C0000` to `C4096`).
 The chunks are interleaved: chunk `C0123` holds the pieces 123, 4220, 8317, ... (every 4,097th piece). So every chunk is
 an even sample of the whole search, all chunks cost about the same, and every returned chunk sharpens the map of where the
-heavy pieces are and the estimate of the total time. Most pieces take less than a second; a few take minutes, and the heaviest we have seen took 16 minutes on one thread. Progress, with a map of
+heavy pieces are and the estimate of the total time. Most pieces take less than a second, but a few take hours on one thread, and they dominate the total (about a hundred CPU-years in all). That is why there is also a hunt. Progress, with a map of
 all chunks (free, claimed, done and how heavy, where cycles were found) and a map of where the heavy pieces are:
 [`results/balanced_census_52/PROGRESS.md`](../results/balanced_census_52/PROGRESS.md).
 
@@ -61,6 +61,28 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
 5. **Send the result**: a pull request that adds `C0123.txt` to
    [`results/balanced_census_52/returned/`](../results/balanced_census_52/returned/), or attach the file to your claim
    issue.
+
+## The hunt
+
+The exact census is long. The **hunt** runs the same pieces and chunks (named `H0000` to `H4096`) in a fast mode that is
+**not exhaustive**: learned cuts that keep Long's cycle (`J0CUT JSEQ JRUN JCC CC2=3`), a limit on how far a hand may dip
+below the smallest hand in the middle of a trick (`DIP=-1`), and a budget of 300 million positions per piece (`BUDGET`; a
+piece stopped by it has a `T` at the end of its `D` line). A piece takes about 5 seconds on average and about a minute at
+most, so the whole hunt is a few thousand CPU-hours. A cycle the hunt finds is real (it is replayed); a hunt that finds
+nothing proves nothing, which is what the exact census is for.
+
+Long's cycle is found by the hunt in its piece:
+
+```bash
+env M0MIN=18 SPLITK=14 NOWEIGHT=1 J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 DIP=-1 BUDGET=300000000 UFIRST=3252868 ULAST=3252868 OMP_NUM_THREADS=1 ./lcbal 52 | grep -E '^[CD] '
+```
+
+(about a minute; it must print the same `C 3252868 ...` line). Everything else works as above with `--hunt` added to the
+scripts: `python contribute/balanced_52/next.py 5 --hunt` prints the free hunt chunks and their commands, claims go to
+[`balanced_52/hunt_claims.tsv`](balanced_52/hunt_claims.tsv) (issue title `claim H0123`), results to
+[`results/balanced_hunt_52/returned/`](../results/balanced_hunt_52/returned/), progress in
+[`results/balanced_hunt_52/PROGRESS.md`](../results/balanced_hunt_52/PROGRESS.md). Our machines take hunt chunks from
+the top (`H4096` downward) and from the bottom (`H0000` upward); volunteers please start in the middle.
 
 ## How results are accepted
 

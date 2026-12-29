@@ -1,11 +1,13 @@
 """Progress of the balanced census at 52: reads results/balanced_census_52/returned/*.txt (lines 'D piece m0 positions
 cycles seconds' and 'C piece cycle'), checks them, and writes results/balanced_census_52/PROGRESS.md and cycles.txt.
-Usage: python contribute/balanced_52/progress.py [--write]"""
+Usage: python contribute/balanced_52/progress.py [--write] [--hunt]
+(--hunt: the hunt mode, results/balanced_hunt_52/, claims in hunt_claims.tsv)"""
 import os, sys, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chunks import PIECES, NCHUNKS, SIZE, name, pieces, chunk_of
+from chunks import PIECES, NCHUNKS, SIZE, name, pieces, chunk_of, HUNT, claims_file
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-RES = os.path.join(ROOT, 'results', 'balanced_census_52')
+RES = os.path.join(ROOT, 'results', 'balanced_hunt_52' if HUNT else 'balanced_census_52')
+TITLE = 'Balanced hunt at 52' if HUNT else 'Balanced census at 52'
 
 def load_done():
     done = {}
@@ -13,7 +15,7 @@ def load_done():
         for line in open(f):
             x = line.split()
             if len(x) >= 6 and x[0] == 'D' and x[1].isdigit():
-                done[int(x[1])] = (int(x[2]), int(x[4]), float(x[5]))
+                done[int(x[1])] = (int(x[2]), int(x[4]), float(x[5]), len(x) > 6 and x[6] == 'T')
     return done
 
 def load_cycles():
@@ -32,7 +34,7 @@ FREE, CLAIMED, INK, INK2 = '#e6e6e6', '#f47230', '#191919', '#666666'
 def chunk_states(done, cyc):
     import datetime
     claims = {}
-    for line in open(os.path.join(ROOT, 'contribute', 'balanced_52', 'claims.tsv')):
+    for line in open(claims_file(os.path.join(ROOT, 'contribute', 'balanced_52'))):
         f = line.rstrip('\n').split('\t')
         if f[0] != 'chunk' and len(f) >= 6:
             claims[f[0]] = f
@@ -76,8 +78,8 @@ def draw_map(st, path):
     ax.tick_params(length=0)
     for sp in ax.spines.values(): sp.set_visible(False)
     nd = sum(1 for s in st if s[0] == 'done'); nc = sum(1 for s in st if s[0] == 'claimed')
-    ax.set_title(f'Balanced census at 52: the {NCHUNKS:,} chunks ({nd:,} done, {nc:,} claimed or partly done)\n'
-                 'one cell = one chunk (every 4,097th piece); row label = first chunk of the row; volunteers from the top, the project from the bottom',
+    ax.set_title(f'{TITLE}: the {NCHUNKS:,} chunks ({nd:,} done, {nc:,} claimed or partly done)\n'
+                 'one cell = one chunk (every 4,097th piece); row label = first chunk of the row; volunteers from the bottom, the project from the top',
                  color=INK, fontsize=10, loc='left')
     h = [Patch(facecolor=FREE, label='free'), Patch(facecolor=CLAIMED, hatch='////', edgecolor='white', label='claimed or partly done')]
     h += [Patch(facecolor=BLUES[i], label=f'done, {lab} (one thread)') for i, (_, lab) in enumerate(BINS)]
@@ -94,7 +96,7 @@ def draw_costmap(done, path):
     from matplotlib.patches import Rectangle, Patch
     REG = 1024; NREG = (PIECES + REG - 1) // REG; W = 64; R = (NREG + W - 1) // W
     sums = {}
-    for p, (m0, cy, sec) in done.items():
+    for p, (m0, cy, sec, tr) in done.items():
         a = sums.setdefault(p // REG, [0, 0.0]); a[0] += 1; a[1] += sec
     fig, ax = plt.subplots(figsize=(9, 9.6), dpi=110)
     for r in range(NREG):
@@ -110,7 +112,7 @@ def draw_costmap(done, path):
     ax.set_yticks([y + 0.5 for y in range(0, R, 8)]); ax.set_yticklabels([f'{y * W * REG:,}' for y in range(0, R, 8)], color=INK2, fontsize=8)
     ax.tick_params(length=0)
     for sp in ax.spines.values(): sp.set_visible(False)
-    ax.set_title(f'Balanced census at 52: where the heavy pieces are ({len(done):,} piece{'s' if len(done) != 1 else ''} measured)\n'
+    ax.set_title(f'{TITLE}: where the heavy pieces are ({len(done):,} piece{'s' if len(done) != 1 else ''} measured)\n'
                  'one cell = 1,024 consecutive pieces; colour = mean time per measured piece (one thread); row label = first piece',
                  color=INK, fontsize=10, loc='left')
     h = [Patch(facecolor=FREE, label='no piece measured yet')] + [Patch(facecolor=BLUES[i], label=lab) for i, (_, lab) in enumerate(PBINS)]
@@ -122,9 +124,11 @@ if __name__ == '__main__':
     nd = len(done); secs = sum(v[2] for v in done.values())
     chunks_done = sum(1 for k in range(NCHUNKS) if all(p in done for p in pieces(k)))
     bad = [c for c, ps in cyc.items() if not all(p in done for p in ps)]
-    lines = ['# Balanced census of the full pack at 52 cards: progress', '',
+    ntr = sum(1 for v in done.values() if v[3])
+    lines = ['# ' + ('Balanced hunt (learned cuts, budget per piece; not exhaustive)' if HUNT else 'Balanced census') + ' of the full pack at 52 cards: progress', '',
              f'Pieces done: **{nd:,} of {PIECES:,}** ({100.0 * nd / PIECES:.4f} %); complete chunks: {chunks_done:,} of {NCHUNKS:,}.',
-             f'CPU time of the pieces done: {secs / 3600:.1f} hours (one thread).', '',
+             f'CPU time of the pieces done: {secs / 3600:.1f} hours (one thread).'
+             + (f' Pieces stopped by the budget: {ntr:,}.' if HUNT else ''), '',
              f'Cycles found: {len(cyc)} (listed in [`cycles.txt`](cycles.txt), with the pieces that found them).', '']
     if bad:
         lines.append(f'Warning: {len(bad)} cycles come from pieces without a done line.')
@@ -156,5 +160,6 @@ if __name__ == '__main__':
         badge = f'{nd:,}'.replace(',', '%2C')
         rp = os.path.join(ROOT, 'README.md'); s = open(rp).read()
         import re
-        s = re.sub(r'balanced%20census%2052-[0-9%C]+%20of%204%2C194%2C880', f'balanced%20census%2052-{badge}%20of%204%2C194%2C880', s)
+        lab = 'balanced%20hunt%2052' if HUNT else 'balanced%20census%2052'
+        s = re.sub(lab + r'-[0-9%C]+%20of%204%2C194%2C880', f'{lab}-{badge}%20of%204%2C194%2C880', s)
         open(rp, 'w').write(s)

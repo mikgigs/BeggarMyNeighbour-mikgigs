@@ -1,15 +1,16 @@
 """Print the next free chunks of the balanced census at 52, and the command to run each.
-Usage: python contribute/balanced_52/next.py [HOW_MANY]
+Usage: python contribute/balanced_52/next.py [HOW_MANY] [--hunt]
 Free = not in claims.tsv as claimed (or claimed more than 14 days ago with no result) and not returned."""
 import os, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chunks import NCHUNKS, name, pieces, command
+from chunks import NCHUNKS, name, pieces, command, claims_file
 from progress import load_done
 HERE = os.path.dirname(os.path.abspath(__file__))
-how_many = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+args = [a for a in sys.argv[1:] if a != '--hunt']
+how_many = int(args[0]) if args else 5
 today = datetime.date.today()
 taken = set()
-for line in open(os.path.join(HERE, 'claims.tsv')):
+for line in open(claims_file(HERE)):
     f = line.rstrip('\n').split('\t')
     if f[0] == 'chunk' or len(f) < 6:
         continue

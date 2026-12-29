@@ -5,9 +5,14 @@ search, so chunks cost about the same and every returned chunk improves the cost
 PIECES = 4194880
 NCHUNKS = 4097
 SIZE = 1024          # pieces per chunk (the last 448 chunks have 1,023)
+# Hunt mode (--hunt on any script): the same pieces and chunks, run with learned cuts that keep C. D. Long's cycle, a
+# mid-trick dip limit and a budget of positions per piece. Fast (about 5 s per piece), NOT exhaustive: a preview.
+import sys
+HUNT = '--hunt' in sys.argv
+HUNT_FLAGS = 'J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 DIP=-1 BUDGET=300000000'
 
 def name(k):
-    return 'C%04d' % k
+    return ('H%04d' if HUNT else 'C%04d') % k
 
 def pieces(k):
     return range(k, PIECES, NCHUNKS)
@@ -16,4 +21,9 @@ def chunk_of(piece):
     return piece % NCHUNKS
 
 def command(k):
-    return f'env M0MIN=18 SPLITK=14 NOWEIGHT=1 USTEP={NCHUNKS} UOFF={k} ./lcbal 52 > {name(k)}.txt'
+    extra = HUNT_FLAGS + ' ' if HUNT else ''
+    return f'env M0MIN=18 SPLITK=14 NOWEIGHT=1 {extra}USTEP={NCHUNKS} UOFF={k} ./lcbal 52 > {name(k)}.txt'
+
+def claims_file(here):
+    import os
+    return os.path.join(here, 'hunt_claims.tsv' if HUNT else 'claims.tsv')

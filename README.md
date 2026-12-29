@@ -7,6 +7,7 @@
 ![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-22%2C930%2C858-257de0)
 ![Packs](https://img.shields.io/badge/packs%20studied-384-257de0)
 [![Balanced census 52](https://img.shields.io/badge/balanced%20census%2052-1%20of%204%2C194%2C880-orange)](results/balanced_census_52/PROGRESS.md)
+[![Balanced hunt 52](https://img.shields.io/badge/balanced%20hunt%2052-43%20of%204%2C194%2C880-red)](results/balanced_hunt_52/PROGRESS.md)
 ![Volunteers wanted](https://img.shields.io/badge/volunteers-wanted-orange)
 
 > **Can a game of Beggar-My-Neighbour go on forever?** Yes, and not only once.
@@ -114,7 +115,8 @@ checked by replay before it enters the lists.
 
 | Task | Pieces | Size of the work |
 |---|---|---|
-| **Balanced census of the standard pack** ([instructions](contribute/BALANCED_52.md)): every cycle whose two hands both stay long, the class of Long's six-trick cycle | **4,097 chunks** of 1,024 pieces | any CPU; most pieces take under a second, the heaviest about 16 minutes on one thread |
+| **Balanced census of the standard pack** ([instructions](contribute/BALANCED_52.md)): every cycle whose two hands both stay long, the class of Long's six-trick cycle | **4,097 chunks** of 1,024 pieces | any CPU; most pieces take under a second, a few take hours on one thread |
+| **Balanced hunt of the standard pack** ([instructions](contribute/BALANCED_52.md#the-hunt)): the same pieces with learned cuts that keep Long's cycle and a budget per piece; a fast preview, not exhaustive | **4,097 chunks** of 1,024 pieces | any CPU; about 5 s per piece, at most about a minute |
 | Complete searches of reduced packs (two or three court ranks) | 101 searches in **13,150 chunks** (about 158,000 GPU-hours) | about 12 GPU-hours per chunk on an RTX 5070 Ti |
 | Longer games for the top 100,000 list | open-ended | any machine; one game over 3,308 cards counts |
 

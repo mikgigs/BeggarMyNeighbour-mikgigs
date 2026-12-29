@@ -73,7 +73,7 @@ static u64 weight(const St *s) {
     if (wc_key[h] == key) return wc_val[h];
     u64 w = weight_raw(s); wc_key[h] = key; wc_val[h] = w; return w;
 }
-typedef struct { int N, m0, a, ls, gb[2], ge[2], gt[2]; unsigned char start[72]; Cnt cnt; char *cyc; size_t cycn, cyccap; } Job;
+typedef struct { int N, m0, a, ls, gb[2], ge[2], gt[2]; unsigned char start[72]; Cnt cnt; int trunc; char *cyc; size_t cycn, cyccap; } Job;
 /* v16 JSEQ (J0 class): every hand at the start is a pile remainder + whole piles, and in the J0 class a Jack in a pile is
    always "J -" at the pile end; so in each start hand every Jack is directly followed by a blank. Lazy tokens 0..a-1 are
    hand 0 (then its tail court), a..ls-1 hand 1 (then its tail court). */
@@ -113,7 +113,7 @@ static int jcc_fix(const Job *j, St *s, int i) {
 }
 /* v21 CC2: pattern "--CC-CC" (0 blank, 1 court). Rank-blind, so open courts count as courts. A window with an
    unrevealed card does not match. Long hand (tokens 0..a-1 + tail) at every reveal; every hand after a pile append. */
-static int CC2 = 0;
+static int CC2 = 0; static int DIP = 0; static unsigned long long BUDGET = 0;
 static const char P7[7] = {0, 0, 1, 1, 0, 1, 1};
 static inline int cls(int v) { return !v ? -1 : v == '-' ? 0 : 1; }
 static inline int pat7(u64 B, u64 Cm) { return (B & B >> 1 & Cm >> 2 & Cm >> 3 & B >> 4 & Cm >> 5 & Cm >> 6) != 0; }
@@ -147,7 +147,7 @@ static void leaf(Job *j, const St *s, int kind) {
     u64 w = (NOW && kind != 2) ? 1 : weight(s); j->cnt.pos += w;
     if (kind == 0) j->cnt.end += w; else if (kind == 1) j->cnt.sml += w; else if (kind == 3) j->cnt.cap += w;
     else {
-        j->cnt.cyc += w; char line[80]; int k = 0; line[k++] = 'C'; line[k++] = ' ';
+        j->cnt.cyc += w; fprintf(stderr, "FOUND at position %llu\n", (unsigned long long)j->cnt.pos); char line[80]; int k = 0; line[k++] = 'C'; line[k++] = ' ';
         for (int i = 0; i <= j->N; i++) { unsigned char tk = j->start[i]; int r = tk == '/' ? '/' : res(s, tk); line[k++] = r ? r : '?'; }
         line[k++] = '\n'; line[k] = 0;
         if (j->cycn + k + 1 > j->cyccap) { j->cyccap = j->cyccap * 2 + 4096; j->cyc = realloc(j->cyc, j->cyccap); }
@@ -213,6 +213,7 @@ static void br_fix(Job *j, TS *T, int k) {
         setrank(&y->s, k, pe); if (feasible(&y->s)) { if ((JSEQ && pe == 1 && jbad(j, &y->s, k)) || (JRUN && pe == 1 && jrun_fix(j, &y->s, k) == 1) || (JCC && pe == 1 && jcc_fix(j, &y->s, k) == 1) || (GRAM && gbad(j, &y->s))) leaf(j, &y->s, 1); else run(j, y); } }
 }
 static void run(Job *j, TS *T) {
+    if (BUDGET && j->cnt.pos >= BUDGET) { j->trunc = 1; return; }
     St *s = &T->s; unsigned char cur[72];   /* N <= 63 assumed for the AVX2 compare (cur and start read as 64 bytes) */
     for (;;) {
         if (T->ph == 0) { T->np = 0; T->qb = T->qc = 0; T->battle = 0; T->paid = 0; T->p = s->p; T->curk = -1; T->curpen = 0;
@@ -223,6 +224,7 @@ static void run(Job *j, TS *T) {
                 int p = T->p; Hand *h = &s->H[p]; if (!h->n) { leaf(j, s, 0); return; }   /* a hand ran out */
                 int pl0 = T->pl0 + (p == 0), pl1 = T->pl1 + (p == 1);
                 if (MIDCUT && T->sz0 - pl0 < j->m0 && T->sz1 - pl1 < j->m0) { ST[0]++; leaf(j, s, 1); return; }
+                if (DIP && (T->sz0 - pl0 < j->m0 - (DIP > 0 ? DIP : (j->m0 + 2) / 3) || T->sz1 - pl1 < j->m0 - (DIP > 0 ? DIP : (j->m0 + 2) / 3))) { ST[4]++; leaf(j, s, 1); return; }
                 unsigned char tk = h->c[h->h]; int c = res(s, tk);
                 if (!c) { br_reveal(j, T, tk - 128, 1); return; }
                 if (A3CUT && c != '-' && T->battle && T->paid == 3) {   /* an Ace answered by a court after 3 blanks */
@@ -329,7 +331,7 @@ int main(int argc, char **argv) {
     for (int i = 0; i < 64; i++) { C[i][0] = 1; for (int k = 1; k <= i; k++) C[i][k] = C[i - 1][k - 1] + (k < i ? C[i - 1][k] : 0); }
     const char courts[4] = {'J', 'Q', 'K', 'A'}; const char F3[2] = {'-', 'H'};
     NOW = getenv("NOWEIGHT") != NULL; FOLLOW = getenv("FOLLOW"); if (getenv("M0MIN")) M0MIN = atoi(getenv("M0MIN")); TAILJ = getenv("TAILJ") != NULL; PRE3 = getenv("PRE3") != NULL; GRAM = getenv("GRAM") ? atoi(getenv("GRAM")) : 0; if (FOLLOW) fprintf(stderr, "FOLLOW %s\n", FOLLOW);
-    int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0;
+    DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? strtoull(getenv("BUDGET"), 0, 10) : 0; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0;
     char SKT[2] = {0, 0};
     SKANY = getenv("SKANY") != NULL; if (getenv("SKEL")) { const char *w = getenv("SKEL"); const char *sl = strchr(w, '/'); SKON = 1;
         int l0 = sl - w, l1 = strlen(sl + 1); memcpy(SK[0], w, l0 - 1); SKN[0] = l0 - 1; SKT[0] = w[l0 - 1];
@@ -427,7 +429,7 @@ int main(int argc, char **argv) {
             if (j.cycn) { const char *c = j.cyc; while (*c) { const char *e = strchr(c, '\n'); int L = e ? (int)(e - c) : (int)strlen(c);
                     if (L > 2 && c[0] == 'C' && c[1] == ' ') printf("C %d %.*s\n", q, L - 2, c + 2); c += L + (e ? 1 : 0); } }
             for (int u = 0; u < 5; u++) for (int v = 0; v < 40; v++) { LTALL[u][v] += LT[u][v]; LT[u][v] = 0; } for (int u = 0; u < 8; u++) { STALL[u] += ST[u]; ST[u] = 0; }
-            printf("D %d %d %llu %llu %.1f\n", q, j.m0, (unsigned long long)j.cnt.pos, (unsigned long long)j.cnt.cyc, omp_get_wtime() - tu0); fflush(stdout);
+            printf("D %d %d %llu %llu %.1f%s\n", q, j.m0, (unsigned long long)j.cnt.pos, (unsigned long long)j.cnt.cyc, omp_get_wtime() - tu0, j.trunc ? " T" : ""); fflush(stdout);
             doneJ++; Wd += (double)w0; if (!ok) skipped++; tm0[j.m0] += omp_get_wtime() - tu0; cm0[j.m0] += j.cnt.cyc;
             if (doneJ % (nj / 20 + 1) == 0 || doneJ == nj) { fprintf(stderr, "%d/%d units, positions %.4e, %.0f s\n", doneJ, nj, Wd, omp_get_wtime() - t0); fflush(stderr); }
         }
