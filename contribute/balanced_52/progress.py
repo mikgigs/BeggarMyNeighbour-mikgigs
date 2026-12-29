@@ -19,8 +19,13 @@ def load_done():
             x = line.split()
             if len(x) >= 6 and x[0] == 'D' and x[1].isdigit():
                 q, t = int(x[1]), (int(x[2]), int(x[3]), int(x[4]), float(x[5]), len(x) > 6 and x[6] == 'T')
-                if q not in dl or (dl[q][4] and not t[4]):
+                # several D lines for a piece (a rerun with a larger budget, RETRY): a finished one wins, else the deepest;
+                # the seconds of all runs are added
+                if q not in dl:
                     dl[q] = t
+                else:
+                    o = dl[q]; best = o if (not o[4] and t[4]) or (o[4] == t[4] and o[1] >= t[1]) else t
+                    dl[q] = best[:3] + (o[3] + t[3],) + best[4:]
             elif len(x) >= 7 and x[0] == 'E' and x[1].isdigit():
                 key = (int(x[1]), x[2])
                 if key not in closed:
@@ -162,7 +167,7 @@ if __name__ == '__main__':
              f'Pieces done: **{nd:,} of {PIECES:,}** ({100.0 * nd / PIECES:.4f} %); complete chunks: {chunks_done:,} of {NCHUNKS:,}.',
              f'CPU time of the pieces done: {secs / 3600:.1f} hours (one thread).'
              + (f' Positions: {pos:.3e}. Of the pieces returned, {nd - ntr:,} are finished and {ntr:,} have work left '
-                f'({nit:,} open work items; pieces stopped by a budget without SPLIT count here until they are run again).' if HUNT else ''), '',
+                f'({nit:,} open work items; pieces stopped by a budget without SPLIT count here until a rerun with a larger budget finishes them).' if HUNT else ''), '',
              f'Cycles found: {len(cyc)} (listed in [`cycles.txt`](cycles.txt), with the pieces that found them).', '']
     if bad:
         lines.append(f'Warning: {len(bad)} cycles come from pieces without a done line.')

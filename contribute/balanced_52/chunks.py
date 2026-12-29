@@ -31,6 +31,15 @@ def items_command(k, r):
     prev = name(k) + ('' if r == 2 else f'_{r - 1}') + '.txt'
     return f'env M0MIN=18 SPLITK=14 NOWEIGHT=1 {HUNT_FLAGS} ITEMS={prev} ./lcbal 52 > {name(k)}_{r}.txt'
 
+def retry_command(k, budget):
+    """Rerun the pieces of hunt chunk k that a plain budget stopped (D line ending in T, no S lines), from their root,
+    with a larger budget (the GPU passes: 3e8, then 3e9). Output H0123_b300M.txt etc."""
+    flags = HUNT_FLAGS.replace('SPLIT=1 ', '').rsplit('BUDGET=', 1)[0] + f'BUDGET={budget}'
+    tag = f'{budget // 1000000}M'
+    prev = budget // 10                       # the pass before: its T pieces are rerun
+    src = f'{name(k)}.txt' if prev <= 30000000 else f'{name(k)}_b{prev // 1000000}M.txt'
+    return f'env M0MIN=18 SPLITK=14 NOWEIGHT=1 {flags} USTEP={NCHUNKS} UOFF={k} RETRY={src} ./lcbal 52 > {name(k)}_b{tag}.txt'
+
 def claims_file(here):
     import os
     return os.path.join(here, 'hunt_claims.tsv' if HUNT else 'claims.tsv')

@@ -79,8 +79,11 @@ without the learned cuts, 198,044 items in 15 rounds). So the hunt goes in passe
 gives a picture of the whole census (about 60 % of the pieces finish in it); later passes run the open items, the most
 promising first (the command for round `r` of chunk `k` is `items_command(k, r)` in
 [`balanced_52/chunks.py`](balanced_52/chunks.py); output `H0123_2.txt`, `H0123_3.txt`, ...). The progress page counts the pieces finished and the open items.
-Chunks returned before splitting (budget 300 million, `T` without `S` lines) count as unfinished in their `T` pieces until
-those are run again with splitting.
+On a GPU, which searches a piece as tens of thousands of parallel branches, splitting would write far too many items, so
+the project's GPU passes use a plain budget instead: pass 1 at 30 million positions per piece (a `T` without `S` lines),
+then `RETRY` reruns the stopped pieces from their start with ten times the budget (300 million, then 3 billion;
+`retry_command(k, budget)` in `chunks.py`, output `H0123_b300M.txt`, `H0123_b3000M.txt`). Each rerun repeats at most a
+tenth of its own work. A piece counts as finished when one of its runs ends without `T`.
 
 Long's cycle is found by the hunt in its piece:
 
