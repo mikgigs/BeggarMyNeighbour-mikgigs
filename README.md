@@ -4,7 +4,7 @@
 [![Paper 2 DOI](https://img.shields.io/badge/paper%202-10.5281%2Fzenodo.25693402-blue)](https://doi.org/10.5281/zenodo.25693402)
 [![Paper 3 DOI](https://img.shields.io/badge/paper%203-10.5281%2Fzenodo.25693775-blue)](https://doi.org/10.5281/zenodo.25693775)
 ![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C310%2C591-257de0)
-![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-22%2C930%2C858-257de0)
+![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-23%2C063%2C022-257de0)
 ![Packs](https://img.shields.io/badge/packs%20studied-384-257de0)
 [![Balanced census 52](https://img.shields.io/badge/balanced%20census%2052-37%20of%204%2C194%2C880-orange)](results/balanced_census_52/PROGRESS.md)
 [![Balanced hunt 52](https://img.shields.io/badge/balanced%20hunt%2052-0%20of%204%2C194%2C880-red)](results/balanced_hunt_52/PROGRESS.md)
@@ -36,7 +36,7 @@ News: [NEWS.md](NEWS.md).
 | | |
 |---|---:|
 | Infinite decks in the master list, over all packs | **46,310,591** |
-| Distinct cycles in the cycle bank | **22,930,858** |
+| Distinct cycles in the cycle bank | **23,063,022** |
 | Packs covered (pack size, courts and ranks) | **384** |
 | Standard pack, 26 cards each: infinite deals | **8,083** |
 | Cycles those deals enter | **259** |
@@ -80,7 +80,9 @@ It includes the known historical records. **Anyone can improve it:** a game long
 - 🔁 A census of cycles for every even pack size from 24 to 52 cards, built from the smallest hand of a cycle. It does not
   reach cycles whose two hands both stay long, such as the six-trick cycle of C. D. Long.
 - 🧬 A **generative grammar**: frames → patterns → skeletons → cycles → deals.
-- 🧱 A **combination theorem**: long cycles are built by joining short periodic blocks.
+- 🧱 A **combination theorem**: long cycles are built by joining short periodic pieces, cut wherever the state of play is the same on
+  every lap. A direct search for the pieces gave 130,414 new full-pack cycles, 48 of them at 52 cards
+  ([details](code/linux/segments/crossing/README.md)).
 - ✅ Every listed deck has been replayed by an independent checker written from the rules alone.
 
 ## Papers
@@ -95,7 +97,7 @@ The PDFs are also in [`papers/`](papers/).
    [PDF](papers/Georgiev_BMN_generative_grammar_preprint.pdf)
 3. M. Georgiev, *Infinite games of Beggar-My-Neighbour from periodic blocks: a combination theorem*, preprint, Zenodo, 2026.
    [doi:10.5281/zenodo.25693775](https://doi.org/10.5281/zenodo.25693775) ·
-   [PDF](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)
+   [PDF, version 2](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)
 
 ## Check a result yourself
 

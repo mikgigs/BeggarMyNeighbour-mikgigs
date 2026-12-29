@@ -1,5 +1,11 @@
 # News
 
+**2026-12-29** — 130,414 new full-pack cycles at 48-78 cards, 48 of them at 52; no equal deal reaches those up to 60 ([details](code/linux/segments/crossing/README.md)).
+
+**2026-12-29** — Paper 3, version 2: cycles can be cut wherever the state of play is the same on every lap ([PDF](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)).
+
+**2026-12-29** — 1,750 new full-pack cycles at odd sizes 33-41 ([details](code/linux/segments/crossing/README.md)).
+
 **2026-12-29** — Safe census cuts `J0LEAD JSEQ`: they keep all 25,456 cycles of the exact census at 34, the second J0 family included. New queue: the mid-hand census at 36 ([BALANCED_52.md](contribute/BALANCED_52.md#the-mid-hand-census-at-36)).
 
 **2026-12-29** — Longest finite games: 2.25e13 more deals, 18,095 new games in the top 100,000; the whole list rescored. Record 8,344 stands ([list](results/longest_games/top100k_turns_tricks_deck.txt)).

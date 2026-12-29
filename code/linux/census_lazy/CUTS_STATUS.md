@@ -31,7 +31,7 @@ A learned cut is only as good as its checks. Sources: the totals files in this f
 | JCC | no `J - - C C` | 32-40 (v20 = v18); 44 (v20 = v19, line for line) | |
 | CC2 | no `- - C C - C C` | 32-40 (v21 = v18); 36-44 (v21 = v20) | |
 | KPAT | short-hand pattern screen | 34-52: = plain v20 (52 = the GPU list, cycle by cycle) | counting/screening only |
-| TAILJ (m0 >= 3) | smallest hand not ending `J-` | 30-42 (uncut = cut, key for key); 44 with GRAM only = 0 | not a game law: fails in AAAJJJQQQ, JJJKKKQQQ, ... (`../segments/anchors/tailj_counterexamples.txt`) |
+| TAILJ (m0 >= 3) | smallest hand not ending `J-` | 30-42 (uncut = cut, key for key); 44 with GRAM only = 0 | not a game law: **loses the `Q--` cycles of the full pack at 48+ (48 at 52, `../segments/crossing/`)**; fails in AAAJJJQQQ, JJJKKKQQQ, ... (`../segments/anchors/tailj_counterexamples.txt`) |
 | GRAM (m0 >= 3) | smallest-hand grammar | 30-42 (uncut) | |
 | PRE3 (m0 >= 3) | canonical start shape | 30-42 (uncut); 44 with GRAM only = 0 | |
 

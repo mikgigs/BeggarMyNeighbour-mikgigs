@@ -120,3 +120,13 @@ by `code/linux/cyckeys.c`. Reach `unknown`.
 1,983 full-pack cycles at 66-78 cards and 8 cycles of packs without Jacks at 66-68, from rings of periodic blocks above
 64 cards (`results/rings_66_78_20261228/`, README there). The full-pack rings end at 78 cards with the known blocks.
 Reach `unknown`.
+
+## Thirteenth batch 2026-12-29: 10,062,981 cycles (+1,750)
+1,750 full-pack cycles at odd sizes (33: 14; 35: 682; 37: 828; 39: 202; 41: 24), joined from pieces of known cycles with
+equal crossing sequences (`code/linux/segments/crossing/`, README there). Each one was played into its cycle and named by
+`code/linux/cyckeys.c`. Reach `odd`. List: `code/linux/bank_sync/bank_added_2026-12-29.txt`.
+
+## Fourteenth batch 2026-12-29: 10,193,395 cycles (+130,414)
+130,414 full-pack cycles at 48-78 cards (52: 48) from the direct search of pieces at constant crossing states, smallest hand
+`Q--`, `J-` (not rings) or `-J-`: `code/linux/segments/crossing/` (README there). Each one was played into its cycle and named by
+`code/linux/cyckeys.c`. Reach `no` for the 2,135 even ones up to 60 cards (complete rewinds), `unknown` above, `odd` at odd sizes.

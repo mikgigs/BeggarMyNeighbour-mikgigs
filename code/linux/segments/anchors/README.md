@@ -14,3 +14,4 @@ Data: full pack 36-42 (bank, 1,952,511 cycles): 22,148 with m0 >= 3, every small
 All real 3/4-count packs (6,509,171 even cycles): `tailj_counterexamples.txt` = the m0 >= 3 cycles of packs with Jacks
 whose smallest hand does NOT end J- (none in the full pack) - so TAILJ is not a game law; it depends on the pack.
 Columns: key pack n reach m0 words.
+**Update 2026-12-29:** in the full pack it fails too, from 48 cards on: 66,600 cycles with smallest hand `Q--` (`../crossing/`).
