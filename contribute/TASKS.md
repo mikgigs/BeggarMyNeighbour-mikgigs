@@ -3,6 +3,12 @@
 Two kinds of work are open. Both split into independent pieces, and every result is checked by replay before it enters
 the lists. **Before you start, open an issue naming the task and the range you take**, so that no work is repeated.
 
+## 0. The balanced census of the standard pack (new, 2026-12-29)
+
+Every cycle of the 52-card pack whose two hands both stay long (smaller hand at least 18 cards): the class of C. D. Long's
+six-trick cycle, which all our earlier searches missed. 4,097 chunks of 1,024 pieces, any CPU. Instructions, claims and
+the check of your build: [`BALANCED_52.md`](BALANCED_52.md).
+
 ## 1. Complete (brute-force) searches of reduced packs
 
 A reduced pack has only some of the court ranks, for example four Jacks and four Aces with the rest blank. A complete search
