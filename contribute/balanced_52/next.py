@@ -3,7 +3,7 @@ Usage: python contribute/balanced_52/next.py [HOW_MANY]
 Free = not in claims.tsv as claimed (or claimed more than 14 days ago with no result) and not returned."""
 import os, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chunks import NCHUNKS, name, pieces
+from chunks import NCHUNKS, name, pieces, command
 from progress import load_done
 HERE = os.path.dirname(os.path.abspath(__file__))
 how_many = int(sys.argv[1]) if len(sys.argv) > 1 else 5
@@ -22,11 +22,11 @@ done = load_done()
 shown = 0
 for k in range(NCHUNKS):
     c = name(k)
-    a, b = pieces(k)
-    if c in taken or all(p in done for p in range(a, b + 1)):
+    ps = pieces(k)
+    if c in taken or all(p in done for p in ps):
         continue
-    print(f'{c}  pieces {a}..{b}')
-    print(f'  env M0MIN=18 SPLITK=14 NOWEIGHT=1 UFIRST={a} ULAST={b} ./lcbal 52 > {c}.txt')
+    print(f'{c}  ({len(ps)} pieces: {k}, {k + NCHUNKS}, {k + 2 * NCHUNKS}, ...)')
+    print('  ' + command(k))
     shown += 1
     if shown == how_many:
         break

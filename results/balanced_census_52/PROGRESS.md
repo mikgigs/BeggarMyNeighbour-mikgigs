@@ -5,6 +5,8 @@ CPU time of the pieces done: 0.3 hours (one thread).
 
 Cycles found: 1 (listed in [`cycles.txt`](cycles.txt), with the pieces that found them).
 
+![Cost map](costmap.png)
+
 ![Chunk map](map.png)
 
 | chunks | count |

@@ -1,6 +1,7 @@
 /* lcbal: the exact lazy census (lazycensus_skel.c, no learned cut) cut into numbered pieces, for long shared runs.
    Usage: env M0MIN=18 SPLITK=14 NOWEIGHT=1 UFIRST=a ULAST=b OMP_NUM_THREADS=t ./lcbal N > out
-   Runs the start pieces a..b (inclusive; numbering fixed by N and the flags). Writes, as each piece ends:
+   Runs the start pieces a..b (inclusive; numbering fixed by N and the flags); with USTEP=s UOFF=k only the pieces
+   q with q % s == k (an interleaved chunk). Writes, as each piece ends:
      D <piece> <m0> <positions> <cycles> <seconds>      (piece done)
      C <piece> <cycle start>                            (a cycle, in its census start form)
    UNITOF="TAIL0 TAIL1 A F0 F1": print the piece numbers with these values and stop (used to find the piece of a known start).
@@ -374,12 +375,13 @@ int main(int argc, char **argv) {
         for (int q = 0; q < nj; q++) if (courts[jobs[q][0]] == t0 && courts[jobs[q][1]] == t1 && jobs[q][2] == ua && jobs[q][3] == uf0 && jobs[q][4] == uf1) printf("piece %d\n", q);
         return 0; }
     int USTEP = getenv("USTEP") ? atoi(getenv("USTEP")) : 1;
+    int UOFF = getenv("UOFF") ? atoi(getenv("UOFF")) : 0;
     int UF = getenv("UFIRST") ? atoi(getenv("UFIRST")) : 0, UL = getenv("ULAST") ? atoi(getenv("ULAST")) : nj - 1;
     fprintf(stderr, "pieces %d..%d of %d\n", UF, UL, nj);
     #pragma omp parallel for schedule(dynamic, 1)
     for (int q = 0; q < nj; q++) {
         if (q < UF || q > UL) continue;
-        if (USTEP > 1 && q % USTEP) continue;
+        if (USTEP > 1 && q % USTEP != UOFF) continue;
         int x = jobs[q][0], y = jobs[q][1], a = jobs[q][2], f0 = jobs[q][3], f1 = jobs[q][4], K0 = jobs[q][5]; char c1 = courts[x], c2 = courts[y];
         St s; memset(&s, 0, sizeof s);
         s.nB = n - 4 * CC - pen(c1) - pen(c2); s.rJ = CC - (c1 == 'J') - (c2 == 'J');

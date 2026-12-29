@@ -3,7 +3,7 @@ cycles seconds' and 'C piece cycle'), checks them, and writes results/balanced_c
 Usage: python contribute/balanced_52/progress.py [--write]"""
 import os, sys, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chunks import PIECES, NCHUNKS, SIZE, name, pieces
+from chunks import PIECES, NCHUNKS, SIZE, name, pieces, chunk_of
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 RES = os.path.join(ROOT, 'results', 'balanced_census_52')
 
@@ -36,11 +36,11 @@ def chunk_states(done, cyc):
         f = line.rstrip('\n').split('\t')
         if f[0] != 'chunk' and len(f) >= 6:
             claims[f[0]] = f
-    found = {p // SIZE for ps in cyc.values() for p in ps}
+    found = {chunk_of(p) for ps in cyc.values() for p in ps}
     st = []
     for k in range(NCHUNKS):
-        a, b = pieces(k); n = b - a + 1
-        got = [done[p] for p in range(a, b + 1) if p in done]
+        ps = pieces(k); n = len(ps)
+        got = [done[p] for p in ps if p in done]
         secs = sum(g[2] for g in got)
         if len(got) == n:
             kind = 'done'
@@ -77,7 +77,7 @@ def draw_map(st, path):
     for sp in ax.spines.values(): sp.set_visible(False)
     nd = sum(1 for s in st if s[0] == 'done'); nc = sum(1 for s in st if s[0] == 'claimed')
     ax.set_title(f'Balanced census at 52: the {NCHUNKS:,} chunks ({nd:,} done, {nc:,} claimed or partly done)\n'
-                 'one cell = 1,024 pieces; row label = first chunk of the row; volunteers from the top, the project from the bottom row',
+                 'one cell = one chunk (every 4,097th piece); row label = first chunk of the row; volunteers from the top, the project from the bottom',
                  color=INK, fontsize=10, loc='left')
     h = [Patch(facecolor=FREE, label='free'), Patch(facecolor=CLAIMED, hatch='////', edgecolor='white', label='claimed or partly done')]
     h += [Patch(facecolor=BLUES[i], label=f'done, {lab} (one thread)') for i, (_, lab) in enumerate(BINS)]
@@ -85,10 +85,42 @@ def draw_map(st, path):
     ax.legend(handles=h, loc='upper center', bbox_to_anchor=(0.5, -0.03), ncol=3, frameon=False, fontsize=8, labelcolor=INK)
     fig.tight_layout(); fig.savefig(path, facecolor='white'); plt.close(fig)
 
+PBINS = [(1, 'under 1 s'), (10, '1-10 s'), (100, '10-100 s'), (float('inf'), 'over 100 s')]
+
+def draw_costmap(done, path):
+    """mean one-thread seconds per piece, by region of 1,024 consecutive pieces (where the heavy pieces are)"""
+    import matplotlib; matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle, Patch
+    REG = 1024; NREG = (PIECES + REG - 1) // REG; W = 64; R = (NREG + W - 1) // W
+    sums = {}
+    for p, (m0, cy, sec) in done.items():
+        a = sums.setdefault(p // REG, [0, 0.0]); a[0] += 1; a[1] += sec
+    fig, ax = plt.subplots(figsize=(9, 9.6), dpi=110)
+    for r in range(NREG):
+        y, x = divmod(r, W)
+        if r in sums:
+            mean = sums[r][1] / sums[r][0]
+            col = BLUES[next(i for i, (t, _) in enumerate(PBINS) if mean < t)]
+        else:
+            col = FREE
+        ax.add_patch(Rectangle((x + 0.06, y + 0.06), 0.88, 0.88, facecolor=col, linewidth=0))
+    ax.set_xlim(0, W); ax.set_ylim(R, 0); ax.set_aspect('equal')
+    ax.set_xticks([0, 16, 32, 48, 63]); ax.set_xticklabels(['+0', '+16', '+32', '+48', '+63'], color=INK2, fontsize=8)
+    ax.set_yticks([y + 0.5 for y in range(0, R, 8)]); ax.set_yticklabels([f'{y * W * REG:,}' for y in range(0, R, 8)], color=INK2, fontsize=8)
+    ax.tick_params(length=0)
+    for sp in ax.spines.values(): sp.set_visible(False)
+    ax.set_title(f'Balanced census at 52: where the heavy pieces are ({len(done):,} piece{'s' if len(done) != 1 else ''} measured)\n'
+                 'one cell = 1,024 consecutive pieces; colour = mean time per measured piece (one thread); row label = first piece',
+                 color=INK, fontsize=10, loc='left')
+    h = [Patch(facecolor=FREE, label='no piece measured yet')] + [Patch(facecolor=BLUES[i], label=lab) for i, (_, lab) in enumerate(PBINS)]
+    ax.legend(handles=h, loc='upper center', bbox_to_anchor=(0.5, -0.03), ncol=5, frameon=False, fontsize=8, labelcolor=INK)
+    fig.tight_layout(); fig.savefig(path, facecolor='white'); plt.close(fig)
+
 if __name__ == '__main__':
     done = load_done(); cyc = load_cycles()
     nd = len(done); secs = sum(v[2] for v in done.values())
-    chunks_done = sum(1 for k in range(NCHUNKS) if all(p in done for p in range(*[pieces(k)[0], pieces(k)[1] + 1])))
+    chunks_done = sum(1 for k in range(NCHUNKS) if all(p in done for p in pieces(k)))
     bad = [c for c, ps in cyc.items() if not all(p in done for p in ps)]
     lines = ['# Balanced census of the full pack at 52 cards: progress', '',
              f'Pieces done: **{nd:,} of {PIECES:,}** ({100.0 * nd / PIECES:.4f} %); complete chunks: {chunks_done:,} of {NCHUNKS:,}.',
@@ -102,12 +134,20 @@ if __name__ == '__main__':
     tab = Counter()
     for kind, secs, hit in st:
         tab[kind if kind != 'done' else 'done, ' + next(lab for t, lab in BINS if secs < t)] += 1
+    full = [p for k in range(NCHUNKS) if all(q in done for q in pieces(k)) for p in pieces(k)]
+    base = full if full else list(done)
+    if len(base) >= 100:
+        mean = sum(done[p][2] for p in base) / len(base)
+        lines += [f'Estimated total: {mean * PIECES / 3600:,.0f} CPU-hours (one thread), from the mean of '
+                  f'{len(base):,} pieces' + ('' if full else ' (no complete chunk yet: a rough figure)') + '.', '']
+    lines += ['![Cost map](costmap.png)', '']
     lines += ['![Chunk map](map.png)', '', '| chunks | count |', '|---|---:|']
     for key in ['free', 'claimed'] + ['done, ' + lab for _, lab in BINS]:
         lines.append(f'| {key} | {tab[key]:,} |')
     lines.append('')
     if '--write' in sys.argv:
         draw_map(st, os.path.join(RES, 'map.png'))
+        draw_costmap(done, os.path.join(RES, 'costmap.png'))
         open(os.path.join(RES, 'PROGRESS.md'), 'w').write('\n'.join(lines) + '\n')
         with open(os.path.join(RES, 'cycles.txt'), 'w') as o:
             o.write('# cycle (census start)  pieces\n')

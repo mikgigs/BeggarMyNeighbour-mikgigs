@@ -12,9 +12,11 @@ This task does it with our exact census (no learned cut, nothing assumed about t
 
 ## The pieces
 
-The search is cut into **4,194,880 pieces**, grouped into **4,097 chunks** of 1,024 pieces (`C0000` to `C4096`). Most
-pieces take less than a second; a few take minutes, and the heaviest we have seen took 16 minutes on one thread. Progress, with a map of
-all chunks (free, claimed, done and how heavy, where cycles were found):
+The search is cut into **4,194,880 pieces**, grouped into **4,097 chunks** of about 1,024 pieces (`C0000` to `C4096`).
+The chunks are interleaved: chunk `C0123` holds the pieces 123, 4220, 8317, ... (every 4,097th piece). So every chunk is
+an even sample of the whole search, all chunks cost about the same, and every returned chunk sharpens the map of where the
+heavy pieces are and the estimate of the total time. Most pieces take less than a second; a few take minutes, and the heaviest we have seen took 16 minutes on one thread. Progress, with a map of
+all chunks (free, claimed, done and how heavy, where cycles were found) and a map of where the heavy pieces are:
 [`results/balanced_census_52/PROGRESS.md`](../results/balanced_census_52/PROGRESS.md).
 
 ## How to take part
@@ -47,12 +49,13 @@ all chunks (free, claimed, done and how heavy, where cycles were found):
 4. **Run** each chunk with the command that `next.py` prints, for example:
 
    ```bash
-   env M0MIN=18 SPLITK=14 NOWEIGHT=1 UFIRST=125952 ULAST=126975 ./lcbal 52 > C0123.txt
+   env M0MIN=18 SPLITK=14 NOWEIGHT=1 USTEP=4097 UOFF=123 ./lcbal 52 > C0123.txt
    ```
 
    The program uses all cores (set `OMP_NUM_THREADS` to use fewer). It writes one `D` line per finished piece and one
    `C` line per cycle, as it goes. If it is stopped, keep the file: the pieces with a `D` line are done, and you can run
-   the rest of the range later. Do not change `M0MIN`, `SPLITK` or the size: they fix the numbering of the pieces.
+   the rest later (`progress.py` counts only pieces with a `D` line). Do not change `M0MIN`, `SPLITK`, `USTEP` or the
+   size: they fix the numbering of the pieces and chunks.
 
 5. **Send the result**: a pull request that adds `C0123.txt` to
    [`results/balanced_census_52/returned/`](../results/balanced_census_52/returned/), or attach the file to your claim
