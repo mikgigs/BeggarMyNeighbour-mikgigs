@@ -1,6 +1,6 @@
 # Infinite equal deals: the three numbers (2026-11-25 21:45)
 
-Updated 2026-12-30: +1,710 deals of the 30 even cycles of bank batch 15, full pack 40, 42 and 64-72 (source `court_orders_20261230`, `code/linux/bank_sync/batch15_2026-12-30/`). Updated 2026-12-08: full pack 44 = 486 cycles (+6 reachable cycles from census v19 44), 220 layouts (+32), 8,848 deals (+160, source `census_v19_44_20261208`). Full pack 48: +6 deals of the cycle `-----------K---Q-A-J-/KQ-Q-AQ-A-AJ-----KJ--K---J-` found by a reachability run on 2026-11-25 and not counted before (source `reach14_20261125`): 1,464 deals, 140 layouts, 185 cycles. Cycles at 38, 40 and 48 recounted: every equal deal in `results/decks` played to its cycle; all those cycles are `yes` in the bank (38: 2,014, 40: 342, 48: 185; were 1,934, 302, 149). Full pack 46: +52 deals from the GPU census v20 at 46 (8 reachable new cycles, source `census_v20_46_20261208`): 1,338 deals, 150 layouts, 167 cycles. 3 each, 38: +32 deals of the new cycle `-----------Q----KA-J-/Q-K---A-KAQ-J--J-` found by the 3-each census (lazycensus22c3, QALL; source `census_c3_v22_38_20261208`): 1,536 deals, 126 layouts, 74 cycles. Full pack 36 not recounted (bank `yes` 44,134; the table says 44,094).
+Updated 2026-12-30: +1,710 deals of the 30 even cycles of bank batch 15, full pack 40, 42 and 64-72 (source `court_orders_20261230`, `code/linux/bank_sync/batch15_2026-12-30/`). Also 2026-12-30: +168,630 deals of the 1,782 census cycles with smallest hand 3 or more at 36-42 (36: 13,650; 38: 35,770; 40: 12,110; 42: 107,100; source `m0ge3_census_20261208`), found on 12-08 and never merged, and +298 Jack-only deals at 34 and 36; rows 34-42 brought up to date. Every equal deal with all four ranks in the data files of the repository is now in the list. Updated 2026-12-08: full pack 44 = 486 cycles (+6 reachable cycles from census v19 44), 220 layouts (+32), 8,848 deals (+160, source `census_v19_44_20261208`). Full pack 48: +6 deals of the cycle `-----------K---Q-A-J-/KQ-Q-AQ-A-AJ-----KJ--K---J-` found by a reachability run on 2026-11-25 and not counted before (source `reach14_20261125`): 1,464 deals, 140 layouts, 185 cycles. Cycles at 38, 40 and 48 recounted: every equal deal in `results/decks` played to its cycle; all those cycles are `yes` in the bank (38: 2,014, 40: 342, 48: 185; were 1,934, 302, 149). Full pack 46: +52 deals from the GPU census v20 at 46 (8 reachable new cycles, source `census_v20_46_20261208`): 1,338 deals, 150 layouts, 167 cycles. 3 each, 38: +32 deals of the new cycle `-----------Q----KA-J-/Q-K---A-KAQ-J--J-` found by the 3-each census (lazycensus22c3, QALL; source `census_c3_v22_38_20261208`): 1,536 deals, 126 layouts, 74 cycles. Full pack 36 not recounted (bank `yes` 44,134; the table says 44,094).
 
 cycles = reachable cycles in the bank; layouts = Jack-and-blank layouts (Q, K, A as H; a Jack-only class counts once); rank-blind = layouts where every Q/K/A order loops; deals = infinite equal deals by the paper's rule (exact). 'listed' = lines in the master (rank-blind members are partly listed; not a count).
 
@@ -47,11 +47,11 @@ cycles = reachable cycles in the bank; layouts = Jack-and-blank layouts (Q, K, A
 | 4 | 28 | 6,304 | 17 | 4 | 139,510 | 139,510 |
 | 4 | 30 | 173,770 | 60 | 50 | 1,781,500 | 1,781,500 |
 | 4 | 32 | 393,322 | 372 | 60 | 3,049,970 | 3,049,970 |
-| 4 | 34 | 176,657 | 1,588 | 218 | 8,768,902 | 3,081,472 |
-| 4 | 36 | 44,094 | 4,732 | 3,430 | 118,955,148 | 37,936,077 |
-| 4 | 38 | 2,014 | 693 | 0 | 38,353 | 38,353 |
-| 4 | 40 | 348 | 312 | 0 | 14,585 | 14,585 |
-| 4 | 42 | 464 | 234 | 0 | 13,855 | 13,855 |
+| 4 | 34 | 176,659 | 1,635 | 218 | 8,769,184 | 3,082,032 |
+| 4 | 36 | 44,180 | 4,976 | 3,430 | 118,969,092 | 37,950,041 |
+| 4 | 38 | 2,118 | 1,204 | 0 | 74,123 | 74,123 |
+| 4 | 40 | 392 | 485 | 0 | 26,695 | 26,695 |
+| 4 | 42 | 2,054 | 268 | 0 | 120,955 | 120,955 |
 | 4 | 44 | 486 | 220 | 0 | 8,848 | 8,848 |
 | 4 | 46 | 167 | 150 | 0 | 1,338 | 1,338 |
 | 4 | 48 | 185 | 140 | 0 | 1,464 | 1,464 |

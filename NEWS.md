@@ -1,5 +1,7 @@
 # News
 
+**2026-12-30** — 170,638 more infinite deals in the master list, now 46,481,229 ([counts](results/infinite_counts.md)).
+
 **2026-12-30** — The balanced hunt at 52 now runs without the cut `JRUN`, which loses known cycles of another class ([details](contribute/BALANCED_52.md#the-hunt)).
 
 **2026-12-30** — Paper 2, version 2: corrected counts and the known cycles that the census misses ([PDF](papers/Georgiev_BMN_generative_grammar_preprint.pdf)).
