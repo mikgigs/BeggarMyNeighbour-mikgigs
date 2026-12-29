@@ -1,7 +1,8 @@
 # The six-trick cycle of the standard pack (C. D. Long, 2026)
 
-C. D. Long, *The unique shortest rank-state cycle in Beggar-My-Neighbour: six tricks and 38 individual plays*, preprint
-hexagon:2611.00846, 19 November 2026, proves that the shortest cycle of the standard 52-card pack has **6 tricks and 38
+Long, C. D. (2026). *The unique shortest rank-state cycle in Beggar-My-Neighbour: Six tricks and 38 individual plays*. Hexagon. https://hexagonmath.org/abs/2611.00846v1
+
+This paper proves that the shortest cycle of the standard 52-card pack has **6 tricks and 38
 card plays**, and that it is unique up to phase and exchange of the players. This cycle was **not in our cycle bank**.
 It is added here, with every equal deal that enters it.
 

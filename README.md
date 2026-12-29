@@ -167,8 +167,7 @@ and it splits into ranges that any number of machines can share. Open an issue t
 8. E. L. Lakshtanov, A. I. Aleksenko, *Finiteness in the Beggar-My-Neighbor card game*, Large Systems 49 (2013), 163–166.
 9. C. Long, *"Beggar your neighbor" has infinite loops — maybe*, post to rec.puzzles, 1991, as cited in [3].
 10. C. Long, *The results of the Beggar Your Neighbor contest*, post to rec.puzzles, 1991, as cited in [3].
-11. C. D. Long, *The unique shortest rank-state cycle in Beggar-My-Neighbour: six tricks and 38 individual plays*,
-   preprint hexagon:2611.00846, 2026.
+11. Long, C. D. (2026). *The unique shortest rank-state cycle in Beggar-My-Neighbour: Six tricks and 38 individual plays*. Hexagon. https://hexagonmath.org/abs/2611.00846v1
 12. R. Mann, *Known historical Beggar-My-Neighbour records*,
    <https://www.richardpmann.com/beggar-my-neighbour-records.html>.
 13. M. M. Paulhus, *Beggar my neighbour*, The American Mathematical Monthly 106 (1999), 162–165.

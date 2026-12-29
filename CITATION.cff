@@ -40,9 +40,10 @@ references:
       name: Zenodo
     doi: "10.5281/zenodo.25693775"
   - type: article
-    title: "The unique shortest rank-state cycle in Beggar-My-Neighbour: six tricks and 38 individual plays"
+    title: "The unique shortest rank-state cycle in Beggar-My-Neighbour: Six tricks and 38 individual plays"
     authors:
       - family-names: Long
         given-names: "C. D."
     year: 2026
-    notes: "Preprint hexagon:2611.00846"
+    journal: "Hexagon"
+    url: "https://hexagonmath.org/abs/2611.00846v1"
