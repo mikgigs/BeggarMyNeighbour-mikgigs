@@ -100,9 +100,10 @@ budget, without splitting).
 is `J-` at 44, 46 and 48 cards, and the class whose smallest hand has 3-17 cards at 36, 38 and 40, the largest sizes where
 such cycles are known), the search of the cycle's own piece, restricted to its order of courts, was run with and without
 the cuts: they kept every sampled one (745 of 745 in the class 3-17, all known ones at 40 and 300 sampled at 36 and 38;
-in the `J-` class, 57 of 57). **But they do not keep every known cycle:** the second J0 family at 34 and 36 cards
-(`*JQJKKJ/*QAQ*A*QJ`, 4 cycles, found only by the exact census at 34) is lost by each of `J0CUT`, `JRUN`, `JCC` and
-`CC2=3`. The safe cuts `J0LEAD JSEQ` keep it, but are about 30 times slower; the hunt keeps the fast cuts and may miss
+in the `J-` class, 57 of 57). **But they do not keep every known cycle:** the second J0 family
+(`*JQJKKJ/*QAQ*A*QJ`, 2 cycles at 34 cards and 2 at 36) is lost at 34 by each of `J0CUT`, `JRUN` and `CC2=3`, and at 36
+by `J0CUT`. The cuts `J0LEAD JSEQ` keep it, but take about 100 times more positions (on the pieces at 34 that hold the
+known cycles); the hunt keeps the fast cuts and may miss
 cycles of that kind. An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
 the smallest hand in the middle of a trick (`DIP=-1`, a third of the smallest hand). Known cycles fall further (2 cards
 at a smallest hand of 3, 3 at 4, 5 at 9), so that limit is dropped; the chunks run with it are kept in
@@ -153,7 +154,7 @@ its GPU after the first pass of the balanced hunt; volunteers are welcome to cla
 
 The same class (smallest hand 3 to 17 cards) at 36 cards, with the **safe cuts** `J0LEAD JSEQ` only. These keep all
 25,456 cycles of the exact census at 34, including the second J0 family (`*JQJKKJ/*QAQ*A*QJ`, found only by the exact
-census), while `J0CUT`, `JRUN`, `JCC` and `CC2=3` each lose that family. At 36 the known list (19,872 cycles of this
+census), while `J0CUT`, `JRUN` and `CC2=3` each lose that family. At 36 the known list (19,872 cycles of this
 class) comes from a census with those cuts, so new cycles may be found. Scripts with `--mid36`: 7,275,384 pieces in
 7,105 interleaved chunks `Q0000` to `Q7104`, claims in [`balanced_52/mid36_claims.tsv`](balanced_52/mid36_claims.tsv),
 results in [`results/mid_census_36/returned/`](../results/mid_census_36/returned/). Pass 1 with a budget of 30 million

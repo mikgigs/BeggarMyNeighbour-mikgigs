@@ -85,14 +85,18 @@ static inline int jbad(const Job *j, const St *s, int k) { int q = nxt(j, k); if
 /* v17 JRUN (class, from the bank: every full-pack m0 = 2 J0-free canonical cycle 28-52): in the long hand (hand 0) the
    run of blanks after a Jack, up to the next court or the tail court, has length 2 mod 3 (2, 5, 8; 2 only below 44).
    jrun_fix: for the court at i (a Jack, or an open court that may still be a Jack), if its run is complete and not
-   2 mod 3: a Jack -> 1 (leaf), an open court -> not a Jack (lb 2; 2 if that is infeasible, else 0). */
-static int JRUN = 0, JALL = 0;
+   2 mod 3: a Jack -> 1 (leaf), an open court -> not a Jack (lb 2; 2 if that is infeasible, else 0).
+   JRUNV=2: runs of 1 and 3 are allowed too (the second J0 family has them; no other cycle of the census at 34, m0 >= 3).
+   JRUNV=1: only a run of 0 is cut. */
+static int JRUN = 0, JALL = 0, JRUNV = 0;
 static int jrun_fix(const Job *j, St *s, int i) {
     if (i < 0 || i >= j->a) return 0;
     int v = s->val[i]; if (!(v == 'J' || (v == 'H' && s->lb[i] == 1))) return 0;
     int e = i + 1, b = 0; while (e < j->a && s->val[e] == '-') { e++; b++; }
     if (e < j->a && s->val[e] == 0) return 0;                     /* run not complete yet */
     if (b % 3 == 2) return 0;
+    if (JRUNV == 1 && b > 0) return 0;
+    if (JRUNV == 2 && b <= 3 && b > 0) return 0;
     if (v == 'J') return 1;
     s->lb[i] = 2; s->u[1]--; s->u[2]++; return feasible(s) ? 0 : 2;
 }
@@ -348,7 +352,7 @@ int main(int argc, char **argv) {
     /* J0LEAD (2026-12-29, as in skel_j0/lazycensus_skel_j0lead.c): J0 only for a Jack that OPENS the trick (the first court in the
        pile) answered at once by a court; a Jack played while paying an earlier court may be answered at once (the two J0
        families of the full pack break J0 only that way). JSEQ, JRUN, JCC stay separate switches. */
-    J0LEAD = getenv("J0LEAD") != NULL; J0CUT = J0LEAD || getenv("J0CUT") != NULL; JSEQ = J0CUT && getenv("JSEQ") != NULL; JRUN = JSEQ && getenv("JRUN") != NULL; JALL = J0CUT && getenv("JALL") != NULL; JCC = JRUN && getenv("JCC") != NULL; CC2 = getenv("CC2") ? atoi(getenv("CC2")) : 0; fprintf(stderr, "CC2 %d\n", CC2); fprintf(stderr, "JCC %d\n", JCC); fprintf(stderr, "JALL %d\n", JALL); fprintf(stderr, "JRUN %d\n", JRUN); ONLYJJ = getenv("ONLYJJ") != NULL; A3CUT = getenv("A3CUT") != NULL; PREFIX = getenv("PREFIX") ? atoi(getenv("PREFIX")) : 0; if (getenv("M0MAX")) M0MAX = atoi(getenv("M0MAX"));
+    J0LEAD = getenv("J0LEAD") != NULL; J0CUT = J0LEAD || getenv("J0CUT") != NULL; JSEQ = J0CUT && getenv("JSEQ") != NULL; JRUN = JSEQ && getenv("JRUN") != NULL; JRUNV = getenv("JRUNV") ? atoi(getenv("JRUNV")) : 0; JALL = J0CUT && getenv("JALL") != NULL; JCC = JSEQ && getenv("JCC") != NULL; CC2 = getenv("CC2") ? atoi(getenv("CC2")) : 0; fprintf(stderr, "CC2 %d\n", CC2); fprintf(stderr, "JCC %d\n", JCC); fprintf(stderr, "JALL %d\n", JALL); fprintf(stderr, "JRUN %d\n", JRUN); ONLYJJ = getenv("ONLYJJ") != NULL; A3CUT = getenv("A3CUT") != NULL; PREFIX = getenv("PREFIX") ? atoi(getenv("PREFIX")) : 0; if (getenv("M0MAX")) M0MAX = atoi(getenv("M0MAX"));
     fprintf(stderr, "J0LEAD %d\n", J0LEAD); fprintf(stderr, "class cuts: J0CUT %d ONLYJJ %d (not proved; cut positions are counted as 'smaller')\n", J0CUT, ONLYJJ);
     for (int i = 0; i < 64; i++) { C[i][0] = 1; for (int k = 1; k <= i; k++) C[i][k] = C[i - 1][k - 1] + (k < i ? C[i - 1][k] : 0); }
     const char courts[4] = {'J', 'Q', 'K', 'A'}; const char F3[2] = {'-', 'H'};

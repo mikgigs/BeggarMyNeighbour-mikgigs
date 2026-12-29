@@ -21,11 +21,14 @@ numbered start pieces, so that a long search can be shared between machines and 
   a piece add up exactly to the unsplit run.
 - `RETRY=file`: run only the pieces whose D line in that file ends in `T`, for a second pass with a larger `BUDGET`
   (with `RESUME` on its own output file if it is interrupted).
-- `J0LEAD=1`: the J0 cut only at the lead of a trick (a Jack answered at once is pruned only when the trick has 1 court,
-  resp. 2 courts, in the two places of the cut; see the source); sets `J0CUT`. With `JSEQ` and no other learned cut it
+- `J0LEAD=1`: the J0 cut only for a Jack that opens the trick (the first court in the pile) and is answered at once by a
+  court; a Jack played while paying an earlier court may be answered at once. Sets `J0CUT`. With `JSEQ` and no other learned cut it
   keeps every one of the 25,456 cycles of the exact census at 34 (smallest hand 3-17), the second J0 family
-  (`*JQJKKJ/*QAQ*A*QJ`) included; `J0CUT`, `JRUN`, `JCC` and `CC2=3` each lose that family. Used by the mid-hand
+  (`*JQJKKJ/*QAQ*A*QJ`) included; `J0CUT`, `JRUN` and `CC2=3` each lose that family. Used by the mid-hand
   census at 36.
+- `JRUNV=2` (with `JRUN=1`): a weaker JRUN that also allows runs of 1 and 3 blanks after a Jack. `J0LEAD JSEQ JRUN
+  JRUNV=2 JCC` also keeps all 25,456 cycles at 34, with about a quarter fewer positions than `J0LEAD JSEQ`. The rule was
+  fitted to those cycles, so it is less safe at other sizes. `JCC` works with `JSEQ`; it no longer needs `JRUN`.
 - `UNITOF="T0 T1 A F0 F1"`: print the piece that holds a given start (tail courts, split, first cards) and stop.
 
 Build: `gcc -O3 -march=native -fopenmp -o lcbal lcbal.c -lm`. Used for the balanced census at 52 cards
