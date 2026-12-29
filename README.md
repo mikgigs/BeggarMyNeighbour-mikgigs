@@ -35,7 +35,7 @@ News: [NEWS.md](NEWS.md).
 
 | | |
 |---|---:|
-| Infinite decks in the master list, over all packs | **46,310,591** |
+| Infinite decks in the master list, over all packs | **46,312,301** |
 | Distinct cycles in the cycle bank | **23,063,078** |
 | Packs covered (pack size, courts and ranks) | **384** |
 | Standard pack, 26 cards each: infinite deals | **8,083** |
