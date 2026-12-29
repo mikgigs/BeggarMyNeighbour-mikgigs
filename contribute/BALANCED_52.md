@@ -104,7 +104,8 @@ in the `J-` class, 57 of 57). **But they do not keep every known cycle:** the se
 (`*JQJKKJ/*QAQ*A*QJ`, 2 cycles at 34 cards and 2 at 36) is lost at 34 by each of `J0CUT`, `JRUN` and `CC2=3`, and at 36
 by `J0CUT`. The cuts `J0LEAD JSEQ` keep it, but take about 100 times more positions (on the pieces at 34 that hold the
 known cycles); the hunt keeps the fast cuts and may miss
-cycles of that kind. An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
+cycles of that kind. `JRUN` also loses all 30 known cycles at 52 cards with the smallest hand `Q--`, so the mid-hand hunt
+below runs without it. An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
 the smallest hand in the middle of a trick (`DIP=-1`, a third of the smallest hand). Known cycles fall further (2 cards
 at a smallest hand of 3, 3 at 4, 5 at 9), so that limit is dropped; the chunks run with it are kept in
 [`returned_dip/`](../results/balanced_hunt_52/returned_dip/) and are run again. Everything else works as above with `--hunt` added to the
@@ -141,13 +142,14 @@ cycle is announced in the [NEWS](../NEWS.md) with the name of whoever found it, 
 ## The mid-hand hunt
 
 The same hunt for the other class that no census of ours reaches at 52 cards: cycles whose smallest hand has 3 to 17
-cards (no such cycle is known at 44 to 52 cards; at 36 to 40 there are 20,560; the learned cuts kept all 745 that were
-sampled, but lose the second J0 family, see above). Same program and scripts with `--mid` instead of `--hunt`: 7,275,384 pieces (`M0MIN=3
+cards (at 36 to 40 there are 20,560; at 52 we know 30, all with the smallest hand `Q--`). Its cuts are `J0CUT JSEQ JCC CC2=3`,
+without `JRUN`: they keep all 30, but can lose cycles like the second J0 family, see above. The budget is a second limit:
+the three pieces that hold the 30 cycles (951688, 952712, 954760) reach 300 million positions before any of them. Same program and scripts with `--mid` instead of `--hunt`: 7,275,384 pieces (`M0MIN=3
 M0MAX=17`) in 7,105 interleaved chunks `M0000` to `M7104`, claims in
 [`balanced_52/mid_claims.tsv`](balanced_52/mid_claims.tsv), results in
 [`results/mid_hunt_52/returned/`](../results/mid_hunt_52/returned/), progress in
 [`results/mid_hunt_52/PROGRESS.md`](../results/mid_hunt_52/PROGRESS.md). A sample of 41 pieces (every 180,000th) with
-a budget of 30 million positions: 7 stopped by the budget, no cycle, 2.4 s per piece on average. The project runs it on
+a budget of 30 million positions: 13 stopped by the budget, no cycle, 2.9 s per piece on average. The project runs it on
 its GPU after the first pass of the balanced hunt; volunteers are welcome to claim `M` chunks from the bottom.
 
 ## The mid-hand census at 36
