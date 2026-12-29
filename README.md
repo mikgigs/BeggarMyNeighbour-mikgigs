@@ -155,8 +155,8 @@ and it splits into ranges that any number of machines can share. Open an issue t
    loops, and infinite matches*, [arXiv:2602.23406](https://arxiv.org/abs/2602.23406), 2026.
 2. J. D. Beasley, *The Mathematics of Games*, Oxford University Press, 1989.
 3. B. Casella, P. M. Anderson, M. Kleber, R. P. Mann, R. Nessler, W. Rucklidge, S. G. Williams, N. Wu, *A non-terminating
-   game of Beggar-My-Neighbor*, The American Mathematical Monthly 132 (2025), 978–994;
-   [arXiv:2403.13855](https://arxiv.org/abs/2403.13855).
+   game of Beggar-My-Neighbor*, The American Mathematical Monthly 132(10) (2025), 978–994,
+   [doi:10.1080/00029890.2025.2558484](https://doi.org/10.1080/00029890.2025.2558484); [arXiv:2403.13855](https://arxiv.org/abs/2403.13855).
 4. J. H. Conway, *Re: Impatience*, email to the math-fun mailing list, March 1998, as cited in [3].
 5. M. Georgiev, *Infinite games of Beggar-My-Neighbor: searching loops instead of deals*, preprint, Zenodo, 2026,
    [doi:10.5281/zenodo.25635177](https://doi.org/10.5281/zenodo.25635177).
@@ -164,14 +164,17 @@ and it splits into ranges that any number of machines can share. Open an issue t
    equal deals*, preprint, Zenodo, 2026, [doi:10.5281/zenodo.25693402](https://doi.org/10.5281/zenodo.25693402).
 7. M. Georgiev, *Infinite games of Beggar-My-Neighbour from periodic blocks: a combination theorem*, preprint, Zenodo, 2026,
    [doi:10.5281/zenodo.25693775](https://doi.org/10.5281/zenodo.25693775).
-8. E. L. Lakshtanov, A. I. Aleksenko, *Finiteness in the Beggar-My-Neighbor card game*, Large Systems 49 (2013), 163–166.
-9. C. Long, *"Beggar your neighbor" has infinite loops — maybe*, post to rec.puzzles, 1991, as cited in [3].
-10. C. Long, *The results of the Beggar Your Neighbor contest*, post to rec.puzzles, 1991, as cited in [3].
-11. Long, C. D. (2026). *The unique shortest rank-state cycle in Beggar-My-Neighbour: Six tricks and 38 individual plays*. Hexagon. https://hexagonmath.org/abs/2611.00846v1
-12. R. Mann, *Known historical Beggar-My-Neighbour records*,
+8. S. Ginsburg, E. H. Spanier, *Semigroups, Presburger formulas, and languages*, Pacific Journal of Mathematics 16(2)
+   (1966), 285–296, [doi:10.2140/pjm.1966.16.285](https://doi.org/10.2140/pjm.1966.16.285); as cited by C. D. Long (2026).
+9. E. L. Lakshtanov, A. I. Aleksenko, *Finiteness in the Beggar-My-Neighbor card game*, Large Systems 49 (2013), 163–166.
+10. C. Long, *"Beggar your neighbor" has infinite loops — maybe*, post to rec.puzzles, 1991, as cited in [3].
+11. C. Long, *The results of the Beggar Your Neighbor contest*, post to rec.puzzles, 1991, as cited in [3].
+12. Long, C. D. (2026). *The unique shortest rank-state cycle in Beggar-My-Neighbour: Six tricks and 38 individual plays*. Hexagon. https://hexagonmath.org/abs/2611.00846v1
+13. R. Mann, *Known historical Beggar-My-Neighbour records*,
    <https://www.richardpmann.com/beggar-my-neighbour-records.html>.
-13. M. M. Paulhus, *Beggar my neighbour*, The American Mathematical Monthly 106 (1999), 162–165.
-14. M. Z. Spivey, *Cycles in War*, Integers 10 (2010), 747–764.
+14. M. M. Paulhus, *Beggar my neighbour*, The American Mathematical Monthly 106 (1999), 162–165,
+   [doi:10.2307/2589054](https://doi.org/10.2307/2589054).
+15. M. Z. Spivey, *Cycles in War*, Integers 10 (2010), 747–764.
 
 ## Citing this work
 
