@@ -99,8 +99,11 @@ budget, without splitting).
 **The cuts were checked on known cycles.** For a sample of known cycles of the full pack (the class whose smallest hand
 is `J-` at 44, 46 and 48 cards, and the class whose smallest hand has 3-17 cards at 36, 38 and 40, the largest sizes where
 such cycles are known), the search of the cycle's own piece, restricted to its order of courts, was run with and without
-the cuts: they keep every one (745 of 745 in the class 3-17, all known ones at 40 and 300 sampled at 36 and 38; in the
-`J-` class, 57 of 57 sampled so far; the list grows as the check goes on). An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
+the cuts: they kept every sampled one (745 of 745 in the class 3-17, all known ones at 40 and 300 sampled at 36 and 38;
+in the `J-` class, 57 of 57). **But they do not keep every known cycle:** the second J0 family at 34 and 36 cards
+(`*JQJKKJ/*QAQ*A*QJ`, 4 cycles, found only by the exact census at 34) is lost by each of `J0CUT`, `JRUN`, `JCC` and
+`CC2=3`. The safe cuts `J0LEAD JSEQ` keep it, but are about 30 times slower; the hunt keeps the fast cuts and may miss
+cycles of that kind. An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
 the smallest hand in the middle of a trick (`DIP=-1`, a third of the smallest hand). Known cycles fall further (2 cards
 at a smallest hand of 3, 3 at 4, 5 at 9), so that limit is dropped; the chunks run with it are kept in
 [`returned_dip/`](../results/balanced_hunt_52/returned_dip/) and are run again. Everything else works as above with `--hunt` added to the
@@ -137,8 +140,8 @@ cycle is announced in the [NEWS](../NEWS.md) with the name of whoever found it, 
 ## The mid-hand hunt
 
 The same hunt for the other class that no census of ours reaches at 52 cards: cycles whose smallest hand has 3 to 17
-cards (no such cycle is known at 44 to 52 cards; at 36 to 40 there are 20,560, and the learned cuts keep all 745 of
-them that were checked). Same program and scripts with `--mid` instead of `--hunt`: 7,275,384 pieces (`M0MIN=3
+cards (no such cycle is known at 44 to 52 cards; at 36 to 40 there are 20,560; the learned cuts kept all 745 that were
+sampled, but lose the second J0 family, see above). Same program and scripts with `--mid` instead of `--hunt`: 7,275,384 pieces (`M0MIN=3
 M0MAX=17`) in 7,105 interleaved chunks `M0000` to `M7104`, claims in
 [`balanced_52/mid_claims.tsv`](balanced_52/mid_claims.tsv), results in
 [`results/mid_hunt_52/returned/`](../results/mid_hunt_52/returned/), progress in
