@@ -9,6 +9,17 @@ Every cycle of the 52-card pack whose two hands both stay long (smaller hand at 
 six-trick cycle, which all our earlier searches missed. 4,097 chunks of 1,024 pieces, any CPU. Instructions, claims and
 the check of your build: [`BALANCED_52.md`](BALANCED_52.md).
 
+### 0b. The mid-hand census of the standard pack (open idea, not run by the project)
+
+The complementary class: 52-card cycles whose smaller hand has 3 to 17 cards. No such cycle is known (the bank at 52 has
+only smallest hand 2, and Long's cycle with 22). Same program, same piece numbering, other bounds:
+
+    env M0MIN=3 M0MAX=17 SPLITK=14 NOWEIGHT=1 USTEP=7105 UOFF=<k> ./lcbal 52 > M<k>.txt
+
+7,275,384 pieces in 7,105 interleaved chunks (k = 0 … 7104), about 1,024 pieces each. The pieces are much heavier than
+in the balanced census. The project is not crunching this class; if you want to, open an issue first, so that a quick
+check piece and a claim list can be set up.
+
 ## 1. Complete (brute-force) searches of reduced packs
 
 A reduced pack has only some of the court ranks, for example four Jacks and four Aces with the rest blank. A complete search
