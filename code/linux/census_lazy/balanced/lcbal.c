@@ -213,7 +213,9 @@ static void br_reveal(Job *j, TS *T, int k, int play) {
         if (JSEQ) { int pq = prv(j, k), q = nxt(j, k);
             if (pq >= 0 && y->s.val[pq] == 'J') { if (feasible(&y->s)) leaf(j, &y->s, 1); return; }          /* after a Jack: blank only */
             if (pq >= 0 && y->s.val[pq] == 'H' && y->s.lb[pq] == 1) { y->s.lb[pq] = 2; y->s.u[1]--; y->s.u[2]++; }  /* a court before it: not a Jack */
-            if (q < 0 || (y->s.val[q] && y->s.val[q] != '-')) { y->s.lb[k] = 2; y->s.u[1]--; y->s.u[2]++; } }   /* a court after it */
+            if (q < 0 || (y->s.val[q] && y->s.val[q] != '-')) {                                          /* a court after it: not a Jack */
+                if (y->s.val[k] == 'H' && y->s.lb[k] == 1) { y->s.lb[k] = 2; y->s.u[1]--; y->s.u[2]++; }
+                else if (y->s.val[k] == 'J') { if (feasible(&y->s)) leaf(j, &y->s, 1); return; } } }   /* rank already fixed (SKEL): a Jack here is cut, nothing else changes */
         if (!feasible(&y->s)) return;
         if (JRUN) { int r = jrun_fix(j, &y->s, backcourt(j, &y->s, k)); if (r == 1) { leaf(j, &y->s, 1); return; } if (r == 2) return;
             if (jrun_fix(j, &y->s, k) == 2) return; }

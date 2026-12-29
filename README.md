@@ -7,7 +7,7 @@
 ![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-22%2C930%2C858-257de0)
 ![Packs](https://img.shields.io/badge/packs%20studied-384-257de0)
 [![Balanced census 52](https://img.shields.io/badge/balanced%20census%2052-37%20of%204%2C194%2C880-orange)](results/balanced_census_52/PROGRESS.md)
-[![Balanced hunt 52](https://img.shields.io/badge/balanced%20hunt%2052-10%2C274%20of%204%2C194%2C880-red)](results/balanced_hunt_52/PROGRESS.md)
+[![Balanced hunt 52](https://img.shields.io/badge/balanced%20hunt%2052-0%20of%204%2C194%2C880-red)](results/balanced_hunt_52/PROGRESS.md)
 ![Volunteers wanted](https://img.shields.io/badge/volunteers-wanted-orange)
 
 > **Can a game of Beggar-My-Neighbour go on forever?** Yes, and not only once.

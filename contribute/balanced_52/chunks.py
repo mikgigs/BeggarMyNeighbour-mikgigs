@@ -11,7 +11,7 @@ import sys
 HUNT = '--hunt' in sys.argv
 # SPLIT: a piece that reaches the budget writes its unexplored branches as work items ("S piece path") instead of
 # stopping; ITEMS=file runs them ("E piece path ..." lines, and new S lines if they split again). Nothing is searched twice.
-HUNT_FLAGS = 'J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 DIP=-1 SPLIT=1 BUDGET=30000000'
+HUNT_FLAGS = 'J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 SPLIT=1 BUDGET=30000000'
 
 def name(k):
     return ('H%04d' if HUNT else 'C%04d') % k

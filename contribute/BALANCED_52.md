@@ -65,8 +65,8 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
 ## The hunt
 
 The exact census is long. The project's **hunt** runs the same pieces and chunks (named `H0000` to `H4096`) in a fast mode that is
-**not exhaustive**: learned cuts that keep Long's cycle (`J0CUT JSEQ JRUN JCC CC2=3`), a limit on how far a hand may dip
-below the smallest hand in the middle of a trick (`DIP=-1`), and work split by a budget (`SPLIT=1 BUDGET=30000000`). A cycle
+**not exhaustive**: the learned cuts of the cycle census (`J0CUT JSEQ JRUN JCC CC2=3`), and work split by a budget
+(`SPLIT=1 BUDGET=30000000`). A cycle
 the hunt finds is real (it is replayed); a hunt that finds nothing proves nothing, which is what the exact census is for.
 
 **Splitting.** A piece that reaches 30 million positions does not stop: every branch it has not entered yet is written
@@ -90,10 +90,20 @@ selection, chosen from what the first two passes show.
 Long's cycle is found by the hunt in its piece:
 
 ```bash
-env M0MIN=18 SPLITK=14 NOWEIGHT=1 J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 DIP=-1 BUDGET=300000000 UFIRST=3252868 ULAST=3252868 OMP_NUM_THREADS=1 ./lcbal 52 | grep -E '^[CD] '
+env M0MIN=18 SPLITK=14 NOWEIGHT=1 J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 BUDGET=300000000 UFIRST=3252868 ULAST=3252868 OMP_NUM_THREADS=1 ./lcbal 52 | grep -E '^[CD] '
 ```
 
-(about a minute; it must print the same `C 3252868 ...` line; this check uses a plain budget, without splitting). Everything else works as above with `--hunt` added to the
+(about a minute; it must print the same `C 3252868 ...` line, found at position 256,393,917; this check uses a plain
+budget, without splitting).
+
+**The cuts were checked on known cycles.** For a sample of known cycles of the full pack (the class whose smallest hand
+is `J-` at 44, 46 and 48 cards, and the class whose smallest hand has 3-17 cards at 36, 38 and 40, the largest sizes where
+such cycles are known), the search of the cycle's own piece, restricted to its order of courts, was run with and without
+the cuts: they keep every one (745 of 745 in the class 3-17, all known ones at 40 and 300 sampled at 36 and 38; in the
+`J-` class, 57 of 57 sampled so far; the list grows as the check goes on). An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
+the smallest hand in the middle of a trick (`DIP=-1`, a third of the smallest hand). Known cycles fall further (2 cards
+at a smallest hand of 3, 3 at 4, 5 at 9), so that limit is dropped; the chunks run with it are kept in
+[`returned_dip/`](../results/balanced_hunt_52/returned_dip/) and are run again. Everything else works as above with `--hunt` added to the
 scripts: `python contribute/balanced_52/next.py 5 --hunt` prints the free hunt chunks and their commands, claims go to
 [`balanced_52/hunt_claims.tsv`](balanced_52/hunt_claims.tsv) (issue title `claim H0123`), results to
 [`results/balanced_hunt_52/returned/`](../results/balanced_hunt_52/returned/), progress in

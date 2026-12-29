@@ -12,7 +12,8 @@ numbered start pieces, so that a long search can be shared between machines and 
   middle of a trick (`DIP=-1`: d = ceil(m0/3)); `BUDGET=n` stops a piece after n positions and marks its D line with `T`.
   With the learned cuts `J0CUT JSEQ JRUN JCC CC2=3`, which keep C. D. Long's six-trick cycle, these give the hunt of
   [`contribute/BALANCED_52.md`](../../../../contribute/BALANCED_52.md). Long's cycle appears in its piece at position
-  214,164,624 (budget 300,000,000).
+  214,164,624 with `DIP=-1` and at 256,393,917 without it. `DIP` is not used by the hunt any more: known cycles
+  with a smallest hand of 3-17 cards fall further than ceil(m0/3) in the middle of a trick.
 - `SPLIT=1` with `BUDGET=n`: a unit that reaches n positions writes every branch it has not entered as a work item
   `S piece path` instead of stopping (path: one digit per choice point from the piece's start; reveal blank 0 / court 1,
   rank fix by penalty 1-4, penalty paid in full: rank now 0 / raise the bound 1). `ITEMS=file` runs the S lines of a file
