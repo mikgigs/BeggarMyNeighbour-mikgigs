@@ -1,0 +1,7 @@
+# the 6 states of the cycle at trick boundaries, leader first (P/Q, P leads); paper state first
+K-A-----Q---Q-A---QK-A-----Q--/-J-K-J--AK-----J----J-
+-K-J--AK-----J----J-K-J-/A-----Q---Q-A---QK-A-----Q--
+-J--AK-----J----J-K-J--AK---/--Q---Q-A---QK-A-----Q--
+--AK-----J----J-K-J--AK-----J-/Q---Q-A---QK-A-----Q--
+---QK-A-----Q---Q-A---QK-A----/-J----J-K-J--AK-----J-
+----J-K-J--AK-----J----J-/QK-A-----Q---Q-A---QK-A----

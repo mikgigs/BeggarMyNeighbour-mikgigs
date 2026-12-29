@@ -3,8 +3,8 @@
 [![Paper 1 DOI](https://img.shields.io/badge/paper%201-10.5281%2Fzenodo.25635177-blue)](https://doi.org/10.5281/zenodo.25635177)
 [![Paper 2 DOI](https://img.shields.io/badge/paper%202-10.5281%2Fzenodo.25693402-blue)](https://doi.org/10.5281/zenodo.25693402)
 [![Paper 3 DOI](https://img.shields.io/badge/paper%203-10.5281%2Fzenodo.25693775-blue)](https://doi.org/10.5281/zenodo.25693775)
-![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C310%2C572-257de0)
-![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-22%2C930%2C857-257de0)
+![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C310%2C591-257de0)
+![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-22%2C930%2C858-257de0)
 ![Packs](https://img.shields.io/badge/packs%20studied-384-257de0)
 ![Volunteers wanted](https://img.shields.io/badge/volunteers-wanted-orange)
 
@@ -32,13 +32,13 @@ What changed since the papers: [NEWS.md](NEWS.md).
 
 | | |
 |---|---:|
-| Infinite decks in the master list, over all packs | **46,310,572** |
-| Distinct cycles in the cycle bank | **22,930,857** |
+| Infinite decks in the master list, over all packs | **46,310,591** |
+| Distinct cycles in the cycle bank | **22,930,858** |
 | Packs covered (pack size, courts and ranks) | **384** |
-| Standard pack, 26 cards each: infinite deals | **8,064** |
-| Cycles those deals enter | **258** |
+| Standard pack, 26 cards each: infinite deals | **8,083** |
+| Cycles those deals enter | **259** |
 | Full-pack census, 24 to 52 cards: infinite deals | **132,957,058** |
-| … cycles found exhaustively | **4,940,341** |
+| … cycles found by the census | **4,940,341** |
 | … reduced to skeletons → patterns → frames | **9,165 → 179 → 32** |
 | Exhaustive searches of reduced packs | **66** |
 
@@ -72,8 +72,10 @@ It includes the known historical records. **Anyone can improve it:** a game long
 
 ## Highlights
 
-- 🃏 **8,064** infinite deals for the standard pack with equal hands, in **258** cycles of 31, 39, 52, 62, 78 and 156 tricks.
-- 🔁 An exhaustive census of cycles for every even pack size from 24 to 52 cards.
+- 🃏 **8,083** infinite deals for the standard pack with equal hands, in **259** cycles of 6, 31, 39, 52, 62, 78 and 156 tricks
+  (the 6-trick cycle is C. D. Long's, 2026, the shortest possible; see [NEWS.md](NEWS.md)).
+- 🔁 A census of cycles for every even pack size from 24 to 52 cards, built from the smallest hand of a cycle. It does not
+  reach cycles whose two hands both stay long, such as the six-trick cycle of C. D. Long.
 - 🧬 A **generative grammar**: frames → patterns → skeletons → cycles → deals.
 - 🧱 A **combination theorem**: long cycles are built by joining short periodic blocks.
 - ✅ Every listed deck has been replayed by an independent checker written from the rules alone.
@@ -163,10 +165,12 @@ and it splits into ranges that any number of machines can share. Open an issue t
 8. E. L. Lakshtanov, A. I. Aleksenko, *Finiteness in the Beggar-My-Neighbor card game*, Large Systems 49 (2013), 163–166.
 9. C. Long, *"Beggar your neighbor" has infinite loops — maybe*, post to rec.puzzles, 1991, as cited in [3].
 10. C. Long, *The results of the Beggar Your Neighbor contest*, post to rec.puzzles, 1991, as cited in [3].
-11. R. Mann, *Known historical Beggar-My-Neighbour records*,
+11. C. D. Long, *The unique shortest rank-state cycle in Beggar-My-Neighbour: six tricks and 38 individual plays*,
+   preprint hexagon:2611.00846, 2026.
+12. R. Mann, *Known historical Beggar-My-Neighbour records*,
    <https://www.richardpmann.com/beggar-my-neighbour-records.html>.
-12. M. M. Paulhus, *Beggar my neighbour*, The American Mathematical Monthly 106 (1999), 162–165.
-13. M. Z. Spivey, *Cycles in War*, Integers 10 (2010), 747–764.
+13. M. M. Paulhus, *Beggar my neighbour*, The American Mathematical Monthly 106 (1999), 162–165.
+14. M. Z. Spivey, *Cycles in War*, Integers 10 (2010), 747–764.
 
 ## Citing this work
 

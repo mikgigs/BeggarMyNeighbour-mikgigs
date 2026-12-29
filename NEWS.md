@@ -2,6 +2,25 @@
 
 What has been added to this repository since the three papers. Newest first.
 
+## 2026-12-29 - the six-trick cycle of C. D. Long: a cycle our searches missed
+
+- C. D. Long, *The unique shortest rank-state cycle in Beggar-My-Neighbour: six tricks and 38 individual plays*
+  (preprint hexagon:2611.00846, 2026) proves that the shortest cycle of the standard pack has 6 tricks and 38 card
+  plays, and that it is unique. **It was not in our cycle bank.** It is now in the main bank (twelfth batch, reach
+  `yes`): key `----J-K-J--AK-----J----J-/QK-A-----Q---Q-A---QK-A----`; main bank 10,061,231, all banks 22,930,858
+  ([`results/long_six_trick_20261229/`](results/long_six_trick_20261229/README.md)).
+- **19 equal deals** (26 cards each) enter it, as the paper says; we computed its backward component again from the
+  rules (181 states, at most 4 tricks from the cycle) and replayed the deals with both checkers. The standard pack now has
+  **8,083 infinite equal deals in 259 cycles** (`results/standard_pack/deals_cycle_E.txt`).
+- In our terms: a new pattern of the full pack, `JKJAKJJ/QKAQQAQKA`, with no free court and no frame (all four Jacks in
+  one hand). Its smallest hand has 22 cards; in every full-pack cycle of the bank up to 52 cards the smallest hand has at
+  most 17 cards, and in 99.1 % it is `J-`.
+- Why we missed it: all our searches of the full pack start from a short hand (the census, the rings against `J-`, the
+  searches against short hands of 3-10 cards). A cycle whose two hands both stay long is outside all of them, so the
+  census of the full pack at 24-52 is **not exhaustive** for all cycles; the README now says so. Long's method (fix the
+  order of courts and the winners for a number of tricks, then solve for the blanks) reaches this class. Extending it
+  to longer cycles is our next search.
+
 ## 2026-12-28 - rings up to 78 cards; the pattern list of the `J-` class at every size
 
 - The ring construction does not stop at 64: with the known blocks the full pack has rings up to **78 cards**, and
