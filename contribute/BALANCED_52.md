@@ -84,8 +84,9 @@ scripts: `python contribute/balanced_52/next.py 5 --hunt` prints the free hunt c
 [`results/balanced_hunt_52/PROGRESS.md`](../results/balanced_hunt_52/PROGRESS.md). Our machines take hunt chunks from
 the top (`H4096` downward) and from the bottom (`H0000` upward).
 
-**Volunteers: please run the exact census (the chunks `C0000` to `C4096` above).** Its results are a proof; the hunt's are
-not. The project runs the hunt on its own machines, so that early finds come quickly while the exact census goes on.
+**Volunteers: the exact census (the chunks `C0000` to `C4096` above) is the one that counts as proof, so it is the
+first choice.** The hunt is run mainly by the project, so that early finds come quickly while the exact census goes on;
+if you prefer the hunt, you are welcome to it: claim `H` chunks from the middle.
 
 ## How results are accepted
 
