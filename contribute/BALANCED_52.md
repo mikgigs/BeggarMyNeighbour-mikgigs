@@ -133,3 +133,15 @@ change it. A pull request changes nothing until it is reviewed and merged.
 Every day we collect the returned files, check that each piece of a chunk has its `D` line, replay every cycle found to
 an exact repeat, put new cycles into the cycle bank and update the progress page and the counter in the README. A new
 cycle is announced in the [NEWS](../NEWS.md) with the name of whoever found it, unless they prefer not to be named.
+
+## The mid-hand hunt
+
+The same hunt for the other class that no census of ours reaches at 52 cards: cycles whose smallest hand has 3 to 17
+cards (no such cycle is known at 44 to 52 cards; at 36 to 40 there are 20,560, and the learned cuts keep all 745 of
+them that were checked). Same program and scripts with `--mid` instead of `--hunt`: 7,275,384 pieces (`M0MIN=3
+M0MAX=17`) in 7,105 interleaved chunks `M0000` to `M7104`, claims in
+[`balanced_52/mid_claims.tsv`](balanced_52/mid_claims.tsv), results in
+[`results/mid_hunt_52/returned/`](../results/mid_hunt_52/returned/), progress in
+[`results/mid_hunt_52/PROGRESS.md`](../results/mid_hunt_52/PROGRESS.md). A sample of 41 pieces (every 180,000th) with
+a budget of 30 million positions: 7 stopped by the budget, no cycle, 2.4 s per piece on average. The project runs it on
+its GPU after the first pass of the balanced hunt; volunteers are welcome to claim `M` chunks from the bottom.

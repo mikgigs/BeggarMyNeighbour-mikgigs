@@ -2,19 +2,24 @@
 4,194,880 pieces (numbering fixed by N=52, M0MIN=18, SPLITK=14), in 4,097 INTERLEAVED chunks: chunk k holds the pieces
 q with q % 4097 == k (k, k + 4097, k + 8194, ...), 1,023 or 1,024 pieces each. Every chunk is an even sample of the whole
 search, so chunks cost about the same and every returned chunk improves the cost map and the time estimate."""
-PIECES = 4194880
-NCHUNKS = 4097
-SIZE = 1024          # pieces per chunk (the last 448 chunks have 1,023)
+import sys
+# --mid: the mid-hand hunt, the class whose smallest hand has 3 to 17 cards (M0MIN=3 M0MAX=17), 7,275,384 pieces in
+# 7,105 interleaved chunks M0000-M7104, run in hunt mode; results in results/mid_hunt_52/, claims in mid_claims.tsv.
+MID = '--mid' in sys.argv
+if MID:
+    PIECES, NCHUNKS, CLASS = 7275384, 7105, 'M0MIN=3 M0MAX=17'
+else:
+    PIECES, NCHUNKS, CLASS = 4194880, 4097, 'M0MIN=18'
+SIZE = 1024          # pieces per chunk (some chunks have 1,023)
 # Hunt mode (--hunt on any script): the same pieces and chunks, run with learned cuts that keep C. D. Long's cycle, a
 # mid-trick dip limit and a budget of positions per piece. Fast (about 5 s per piece), NOT exhaustive: a preview.
-import sys
-HUNT = '--hunt' in sys.argv
+HUNT = '--hunt' in sys.argv or MID
 # SPLIT: a piece that reaches the budget writes its unexplored branches as work items ("S piece path") instead of
 # stopping; ITEMS=file runs them ("E piece path ..." lines, and new S lines if they split again). Nothing is searched twice.
 HUNT_FLAGS = 'J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 SPLIT=1 BUDGET=30000000'
 
 def name(k):
-    return ('H%04d' if HUNT else 'C%04d') % k
+    return ('M%04d' if MID else 'H%04d' if HUNT else 'C%04d') % k
 
 def pieces(k):
     return range(k, PIECES, NCHUNKS)
@@ -24,12 +29,12 @@ def chunk_of(piece):
 
 def command(k):
     extra = HUNT_FLAGS + ' ' if HUNT else ''
-    return f'env M0MIN=18 SPLITK=14 NOWEIGHT=1 {extra}USTEP={NCHUNKS} UOFF={k} ./lcbal 52 > {name(k)}.txt'
+    return f'env {CLASS} SPLITK=14 NOWEIGHT=1 {extra}USTEP={NCHUNKS} UOFF={k} ./lcbal 52 > {name(k)}.txt'
 
 def items_command(k, r):
     """Round r >= 2 of hunt chunk k: runs the S lines of round r - 1 (H0123.txt, then H0123_2.txt, ...)."""
     prev = name(k) + ('' if r == 2 else f'_{r - 1}') + '.txt'
-    return f'env M0MIN=18 SPLITK=14 NOWEIGHT=1 {HUNT_FLAGS} ITEMS={prev} ./lcbal 52 > {name(k)}_{r}.txt'
+    return f'env {CLASS} SPLITK=14 NOWEIGHT=1 {HUNT_FLAGS} ITEMS={prev} ./lcbal 52 > {name(k)}_{r}.txt'
 
 def retry_command(k, budget):
     """Rerun the pieces of hunt chunk k that a plain budget stopped (D line ending in T, no S lines), from their root,
@@ -38,8 +43,8 @@ def retry_command(k, budget):
     tag = f'{budget // 1000000}M'
     prev = budget // 10                       # the pass before: its T pieces are rerun
     src = f'{name(k)}.txt' if prev <= 30000000 else f'{name(k)}_b{prev // 1000000}M.txt'
-    return f'env M0MIN=18 SPLITK=14 NOWEIGHT=1 {flags} USTEP={NCHUNKS} UOFF={k} RETRY={src} ./lcbal 52 > {name(k)}_b{tag}.txt'
+    return f'env {CLASS} SPLITK=14 NOWEIGHT=1 {flags} USTEP={NCHUNKS} UOFF={k} RETRY={src} ./lcbal 52 > {name(k)}_b{tag}.txt'
 
 def claims_file(here):
     import os
-    return os.path.join(here, 'hunt_claims.tsv' if HUNT else 'claims.tsv')
+    return os.path.join(here, 'mid_claims.tsv' if MID else 'hunt_claims.tsv' if HUNT else 'claims.tsv')
