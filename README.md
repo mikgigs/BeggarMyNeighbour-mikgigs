@@ -31,7 +31,7 @@ reach it. All of this ran as light background jobs on two consumer PCs.
 
 ## The cycle bank in numbers
 
-What changed since the papers: [NEWS.md](NEWS.md).
+News: [NEWS.md](NEWS.md).
 
 | | |
 |---|---:|
@@ -131,7 +131,7 @@ and it splits into ranges that any number of machines can share. Open an issue t
 | [`results/`](results/) | the verified lists of infinite decks, the cycle banks, census results, words and longest games |
 | [`code/`](code/) | the search programs and the checkers ([`code/linux/`](code/linux/), [`code/windows/`](code/windows/), [`code/gpu_bmn/`](code/gpu_bmn/)) |
 | [`papers/`](papers/) | the PDFs of the three papers |
-| [`NEWS.md`](NEWS.md) | what has been added since the papers |
+| [`NEWS.md`](NEWS.md) | news, by date |
 | [`docs/`](docs/) | [known counts](docs/known_counts.md), the [map of open sizes](docs/open_sizes_map.md), the [extension draft](docs/extension/EXTENSION_DRAFT.md), the plot script |
 | [`contribute/`](contribute/) | how to donate computing power |
 
