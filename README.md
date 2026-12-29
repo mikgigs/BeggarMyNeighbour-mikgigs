@@ -116,7 +116,6 @@ checked by replay before it enters the lists.
 | Task | Pieces | Size of the work |
 |---|---|---|
 | **Balanced census of the standard pack** ([instructions](contribute/BALANCED_52.md)): every cycle whose two hands both stay long, the class of Long's six-trick cycle | **4,097 chunks** of 1,024 pieces | any CPU; most pieces take under a second, a few take hours on one thread |
-| **Balanced hunt of the standard pack** ([instructions](contribute/BALANCED_52.md#the-hunt)): the same pieces with learned cuts that keep Long's cycle and a budget per piece; a fast preview, not exhaustive | **4,097 chunks** of 1,024 pieces | any CPU; about 5 s per piece, at most about a minute |
 | Complete searches of reduced packs (two or three court ranks) | 101 searches in **13,150 chunks** (about 158,000 GPU-hours) | about 12 GPU-hours per chunk on an RTX 5070 Ti |
 | Longer games for the top 100,000 list | open-ended | any machine; one game over 3,308 cards counts |
 

@@ -64,7 +64,7 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
 
 ## The hunt
 
-The exact census is long. The **hunt** runs the same pieces and chunks (named `H0000` to `H4096`) in a fast mode that is
+The exact census is long. The project's **hunt** runs the same pieces and chunks (named `H0000` to `H4096`) in a fast mode that is
 **not exhaustive**: learned cuts that keep Long's cycle (`J0CUT JSEQ JRUN JCC CC2=3`), a limit on how far a hand may dip
 below the smallest hand in the middle of a trick (`DIP=-1`), and a budget of 300 million positions per piece (`BUDGET`; a
 piece stopped by it has a `T` at the end of its `D` line). A piece takes about 5 seconds on average and about a minute at
@@ -82,7 +82,10 @@ scripts: `python contribute/balanced_52/next.py 5 --hunt` prints the free hunt c
 [`balanced_52/hunt_claims.tsv`](balanced_52/hunt_claims.tsv) (issue title `claim H0123`), results to
 [`results/balanced_hunt_52/returned/`](../results/balanced_hunt_52/returned/), progress in
 [`results/balanced_hunt_52/PROGRESS.md`](../results/balanced_hunt_52/PROGRESS.md). Our machines take hunt chunks from
-the top (`H4096` downward) and from the bottom (`H0000` upward); volunteers please start in the middle.
+the top (`H4096` downward) and from the bottom (`H0000` upward).
+
+**Volunteers: please run the exact census (the chunks `C0000` to `C4096` above).** Its results are a proof; the hunt's are
+not. The project runs the hunt on its own machines, so that early finds come quickly while the exact census goes on.
 
 ## How results are accepted
 
