@@ -10,13 +10,44 @@ RES = os.path.join(ROOT, 'results', 'balanced_hunt_52' if HUNT else 'balanced_ce
 TITLE = 'Balanced hunt at 52' if HUNT else 'Balanced census at 52'
 
 def load_done():
-    done = {}
+    """Pieces returned: q -> (m0, cycles, seconds, unfinished, positions), summed over the piece and all its items.
+    unfinished: the piece still has open work items (S lines without an E line), or it was stopped by a budget
+    without SPLIT (a D line ending in T and no S line: it must be run again with SPLIT)."""
+    dl, add, opened, closed = {}, {}, set(), set()
     for f in sorted(glob.glob(os.path.join(RES, 'returned', '*.txt'))):
         for line in open(f):
             x = line.split()
             if len(x) >= 6 and x[0] == 'D' and x[1].isdigit():
-                done[int(x[1])] = (int(x[2]), int(x[4]), float(x[5]), len(x) > 6 and x[6] == 'T')
+                q, t = int(x[1]), (int(x[2]), int(x[3]), int(x[4]), float(x[5]), len(x) > 6 and x[6] == 'T')
+                if q not in dl or (dl[q][4] and not t[4]):
+                    dl[q] = t
+            elif len(x) >= 7 and x[0] == 'E' and x[1].isdigit():
+                key = (int(x[1]), x[2])
+                if key not in closed:
+                    closed.add(key)
+                    a = add.setdefault(key[0], [0, 0, 0.0]); a[0] += int(x[4]); a[1] += int(x[5]); a[2] += float(x[6])
+            elif len(x) == 3 and x[0] == 'S' and x[1].isdigit():
+                opened.add((int(x[1]), x[2]))
+    has_s = {q for q, _ in opened}
+    still = {q for q, _ in opened - closed}
+    done = {}
+    for q, (m0, pos, cyc, sec, t) in dl.items():
+        a = add.get(q, [0, 0, 0.0])
+        unfinished = (q in still) or (t and q not in has_s)
+        done[q] = (m0, cyc + a[1], sec + a[2], unfinished, pos + a[0])
     return done
+
+def open_items():
+    """Number of work items written (S) and not yet run (no E line)."""
+    opened, closed = set(), set()
+    for f in sorted(glob.glob(os.path.join(RES, 'returned', '*.txt'))):
+        for line in open(f):
+            x = line.split()
+            if len(x) == 3 and x[0] == 'S':
+                opened.add((x[1], x[2]))
+            elif len(x) >= 7 and x[0] == 'E':
+                closed.add((x[1], x[2]))
+    return len(opened - closed)
 
 def load_cycles():
     cyc = {}
@@ -125,10 +156,13 @@ if __name__ == '__main__':
     chunks_done = sum(1 for k in range(NCHUNKS) if all(p in done for p in pieces(k)))
     bad = [c for c, ps in cyc.items() if not all(p in done for p in ps)]
     ntr = sum(1 for v in done.values() if v[3])
+    nit = open_items() if HUNT else 0
+    pos = sum(v[4] for v in done.values())
     lines = ['# ' + ('Balanced hunt (learned cuts, budget per piece; not exhaustive)' if HUNT else 'Balanced census') + ' of the full pack at 52 cards: progress', '',
              f'Pieces done: **{nd:,} of {PIECES:,}** ({100.0 * nd / PIECES:.4f} %); complete chunks: {chunks_done:,} of {NCHUNKS:,}.',
              f'CPU time of the pieces done: {secs / 3600:.1f} hours (one thread).'
-             + (f' Pieces stopped by the budget: {ntr:,}.' if HUNT else ''), '',
+             + (f' Positions: {pos:.3e}. Of the pieces returned, {nd - ntr:,} are finished and {ntr:,} have work left '
+                f'({nit:,} open work items; pieces stopped by a budget without SPLIT count here until they are run again).' if HUNT else ''), '',
              f'Cycles found: {len(cyc)} (listed in [`cycles.txt`](cycles.txt), with the pieces that found them).', '']
     if bad:
         lines.append(f'Warning: {len(bad)} cycles come from pieces without a done line.')

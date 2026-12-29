@@ -73,7 +73,8 @@ static u64 weight(const St *s) {
     if (wc_key[h] == key) return wc_val[h];
     u64 w = weight_raw(s); wc_key[h] = key; wc_val[h] = w; return w;
 }
-typedef struct { int N, m0, a, ls, gb[2], ge[2], gt[2]; unsigned char start[72]; Cnt cnt; int trunc; char *cyc; size_t cycn, cyccap; } Job;
+typedef struct { int N, m0, a, ls, gb[2], ge[2], gt[2]; unsigned char start[72]; Cnt cnt; int trunc; char *cyc; size_t cycn, cyccap;
+              int q, dep, wantn, nfr; const char *want; char path[1024]; char *fr; size_t frn, frcap; } Job;   /* split: choice path, frontier */
 /* v16 JSEQ (J0 class): every hand at the start is a pile remainder + whole piles, and in the J0 class a Jack in a pile is
    always "J -" at the pile end; so in each start hand every Jack is directly followed by a blank. Lazy tokens 0..a-1 are
    hand 0 (then its tail court), a..ls-1 hand 1 (then its tail court). */
@@ -113,7 +114,7 @@ static int jcc_fix(const Job *j, St *s, int i) {
 }
 /* v21 CC2: pattern "--CC-CC" (0 blank, 1 court). Rank-blind, so open courts count as courts. A window with an
    unrevealed card does not match. Long hand (tokens 0..a-1 + tail) at every reveal; every hand after a pile append. */
-static int CC2 = 0; static int DIP = 0; static unsigned long long BUDGET = 0;
+static int CC2 = 0; static int DIP = 0; static unsigned long long BUDGET = 0; static int SPLIT = 0;
 static const char P7[7] = {0, 0, 1, 1, 0, 1, 1};
 static inline int cls(int v) { return !v ? -1 : v == '-' ? 0 : 1; }
 static inline int pat7(u64 B, u64 Cm) { return (B & B >> 1 & Cm >> 2 & Cm >> 3 & B >> 4 & Cm >> 5 & Cm >> 6) != 0; }
@@ -154,6 +155,21 @@ static void leaf(Job *j, const St *s, int kind) {
         memcpy(j->cyc + j->cycn, line, k + 1); j->cycn += k;
     }
 }
+/* SPLIT (2026-12-29): every choice point numbers its branches (0, 1, ...; a rank fix uses the penalty 1-4). A unit is a
+   piece plus a path of branch numbers from its root. With SPLIT=1 and BUDGET=n, once a unit has counted n positions it
+   does not enter any further branch that would search: it writes the branch as a new unit ("S piece path") instead.
+   Leaf-only branches are still counted. Running a unit replays its path (only the branches on it) and then searches in
+   full, so the units of a piece partition its search tree: their D/E positions and cycles add up to the unsplit run. */
+static inline int ch_skip(Job *j, int idx) {         /* 1 = not this branch (replaying a path) */
+    if (j->dep < j->wantn && j->want[j->dep] - '0' != idx) return 1;
+    if (j->dep >= (int)sizeof j->path - 1) { fprintf(stderr, "path too deep\n"); exit(1); }
+    j->path[j->dep] = (char)('0' + idx); return 0; }
+static int ch_go(Job *j) {                           /* before searching the current branch: 1 = go (depth + 1), 0 = written out */
+    if (SPLIT && BUDGET && j->dep >= j->wantn && j->cnt.pos >= BUDGET) {
+        size_t need = j->frn + j->dep + 32;
+        if (need > j->frcap) { j->frcap = need * 2 + 4096; j->fr = realloc(j->fr, j->frcap); }
+        j->frn += sprintf(j->fr + j->frn, "S %d %.*s\n", j->q, j->dep + 1, j->path); j->nfr++; j->trunc = 1; return 0; }
+    j->dep++; return 1; }
 /* SKEL (2026-12-11): start hands must follow a court skeleton, e.g. AJQ**Q*JQ/***J*QJ ('*' = K or A; last court of each
    side = the tail court). Sound pruning only: a token's place in the court order is used only when every earlier token
    of its hand is revealed; the cycle list is filtered by the full skeleton afterwards. */
@@ -180,15 +196,15 @@ static void run(Job *j, TS *T);
 static void br_reveal(Job *j, TS *T, int k, int play) {
     St *v = &T->s;
     int canH = v->rJ + v->rQ + v->rK + v->rA > v->u[1] + v->u[2] + v->u[3] + v->u[4];
-    if (v->nB) {
+    if (v->nB && !ch_skip(j, 0)) {
         TS tmp, *y; if (canH) { tmp = *T; y = &tmp; } else y = T;
         y->s.val[k] = '-'; y->s.nB--; if (k < j->a) y->s.mb |= 1ULL << k;
         int r = JRUN ? jrun_fix(j, &y->s, backcourt(j, &y->s, k)) : 0;
         if (r == 0 && SKON && skel_bad(j, &y->s, k)) r = 2;
         if (r == 0 && (CC2 & 1) && k < j->a && cc2_long(&y->s)) r = 1;
         if (r == 0 && GRAM && gbad(j, &y->s)) r = 1;
-        if (r == 1) leaf(j, &y->s, 1); else if (r == 0) run(j, y); }
-    if (canH) {
+        if (r == 1) leaf(j, &y->s, 1); else if (r == 0 && ch_go(j)) { run(j, y); j->dep--; } }
+    if (canH && !ch_skip(j, 1)) {
         /* v16: the card about to be played answers a known Jack at once: a court here is a J0 leaf, counted without play */
         if (play && J0CUT && T->battle && T->paid == 0 && (T->curk < 0 ? T->curpen == 1 : v->val[T->curk] == 'J')) {
             v->u[1]++; if (feasible(v)) leaf(j, v, 1); return; }
@@ -204,16 +220,16 @@ static void br_reveal(Job *j, TS *T, int k, int play) {
         if (JCC && k < j->a) for (int i = k - 4; i <= k - 3; i++) { int r = jcc_fix(j, &y->s, i); if (r == 1) { leaf(j, &y->s, 1); return; } if (r == 2) return; }
         if ((CC2 & 1) && k < j->a && cc2_long(&y->s)) { leaf(j, &y->s, 1); return; }
         if (GRAM && gbad(j, &y->s)) { leaf(j, &y->s, 1); return; }
-        run(j, y); }
+        if (ch_go(j)) { run(j, y); j->dep--; } }
 }
 static void setrank(St *y, int k, int pe) { y->u[y->lb[k]]--; char r = RBYPEN[pe]; y->val[k] = r;
     if (r == 'J') y->rJ--; else if (r == 'Q') y->rQ--; else if (r == 'K') y->rK--; else y->rA--; }
 static void br_fix(Job *j, TS *T, int k) {
-    for (int pe = T->s.lb[k]; pe <= 4; pe++) { TS tmp, *y; if (pe < 4) { tmp = *T; y = &tmp; } else y = T;
-        setrank(&y->s, k, pe); if (feasible(&y->s)) { if ((JSEQ && pe == 1 && jbad(j, &y->s, k)) || (JRUN && pe == 1 && jrun_fix(j, &y->s, k) == 1) || (JCC && pe == 1 && jcc_fix(j, &y->s, k) == 1) || (GRAM && gbad(j, &y->s))) leaf(j, &y->s, 1); else run(j, y); } }
+    for (int pe = T->s.lb[k]; pe <= 4; pe++) { if (ch_skip(j, pe)) continue; TS tmp, *y; if (pe < 4) { tmp = *T; y = &tmp; } else y = T;
+        setrank(&y->s, k, pe); if (feasible(&y->s)) { if ((JSEQ && pe == 1 && jbad(j, &y->s, k)) || (JRUN && pe == 1 && jrun_fix(j, &y->s, k) == 1) || (JCC && pe == 1 && jcc_fix(j, &y->s, k) == 1) || (GRAM && gbad(j, &y->s))) leaf(j, &y->s, 1); else if (ch_go(j)) { run(j, y); j->dep--; } } }
 }
 static void run(Job *j, TS *T) {
-    if (BUDGET && j->cnt.pos >= BUDGET) { j->trunc = 1; return; }
+    if (BUDGET && !SPLIT && j->cnt.pos >= BUDGET) { j->trunc = 1; return; }
     St *s = &T->s; unsigned char cur[72];   /* N <= 63 assumed for the AVX2 compare (cur and start read as 64 bytes) */
     for (;;) {
         if (T->ph == 0) { T->np = 0; T->qb = T->qc = 0; T->battle = 0; T->paid = 0; T->p = s->p; T->curk = -1; T->curpen = 0;
@@ -232,7 +248,7 @@ static void run(Job *j, TS *T) {
                     if (isA) {
                         if (c == 'A') { leaf(j, s, 1); return; }
                         if (c == 'H') { int k = tk - 128;                 /* the answer must not be an Ace: fix it J/Q/K */
-                            for (int pe = s->lb[k]; pe <= 3; pe++) { TS y = *T; setrank(&y.s, k, pe); if (feasible(&y.s)) run(j, &y); }
+                            for (int pe = s->lb[k]; pe <= 3; pe++) { if (ch_skip(j, pe)) continue; TS y = *T; setrank(&y.s, k, pe); if (feasible(&y.s) && ch_go(j)) { run(j, &y); j->dep--; } }
                             return; }
                     }
                 }
@@ -245,13 +261,13 @@ static void run(Job *j, TS *T) {
                     if (cv != 'H') { T->curpen = pen((char)cv); if (T->paid == T->curpen) done = 1; continue; }
                     if (T->paid == s->lb[k]) {                       /* is the penalty paid in full? */
                         int l = s->lb[k];
-                        { TS y = *T; setrank(&y.s, k, l); y.curpen = l;
+                        if (!ch_skip(j, 0)) { TS y = *T; setrank(&y.s, k, l); y.curpen = l;
                           if (feasible(&y.s)) {
                               int la = T->p ? T->sz1 - T->pl1 : T->sz0 - T->pl0;   /* payer loses */
                               if ((JSEQ && l == 1 && jbad(j, &y.s, k)) || (JRUN && l == 1 && jrun_fix(j, &y.s, k) == 1) || (JCC && l == 1 && jcc_fix(j, &y.s, k) == 1) || (GRAM && gbad(j, &y.s))) leaf(j, &y.s, 1);
                               else if (QSHORT && la < j->m0) { ST[1]++; leaf(j, &y.s, la == 0 ? 0 : 1); }
-                              else { y.ph = 2; run(j, &y); } } }
-                        if (l < 4) { s->u[l]--; s->u[l + 1]++; s->lb[k] = l + 1; if (feasible(s)) { if (GRAM && gbad(j, s)) leaf(j, s, 1); else run(j, T); } }   /* v19: in place */
+                              else { y.ph = 2; if (ch_go(j)) { run(j, &y); j->dep--; } } } }
+                        if (l < 4 && !ch_skip(j, 1)) { s->u[l]--; s->u[l + 1]++; s->lb[k] = l + 1; if (feasible(s)) { if (GRAM && gbad(j, s)) leaf(j, s, 1); else if (ch_go(j)) { run(j, T); j->dep--; } } }   /* v19: in place */
                         return;
                     }
                     continue;
@@ -322,6 +338,7 @@ static void run(Job *j, TS *T) {
     }
 }
 static void __attribute__((unused)) szprint(void) { fprintf(stderr, "sizeof St %zu TS %zu\n", sizeof(St), sizeof(TS)); }
+static int cmpstr(const void *a, const void *b) { return strcmp(*(char *const *)a, *(char *const *)b); }
 static void dfs(Job *j, St *s) { TS T; T.s = *s; T.ph = 0; run(j, &T); }
 int main(int argc, char **argv) {
     if (getenv("SIZES")) szprint();
@@ -331,7 +348,7 @@ int main(int argc, char **argv) {
     for (int i = 0; i < 64; i++) { C[i][0] = 1; for (int k = 1; k <= i; k++) C[i][k] = C[i - 1][k - 1] + (k < i ? C[i - 1][k] : 0); }
     const char courts[4] = {'J', 'Q', 'K', 'A'}; const char F3[2] = {'-', 'H'};
     NOW = getenv("NOWEIGHT") != NULL; FOLLOW = getenv("FOLLOW"); if (getenv("M0MIN")) M0MIN = atoi(getenv("M0MIN")); TAILJ = getenv("TAILJ") != NULL; PRE3 = getenv("PRE3") != NULL; GRAM = getenv("GRAM") ? atoi(getenv("GRAM")) : 0; if (FOLLOW) fprintf(stderr, "FOLLOW %s\n", FOLLOW);
-    DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? strtoull(getenv("BUDGET"), 0, 10) : 0; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0;
+    DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? strtoull(getenv("BUDGET"), 0, 10) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0;
     char SKT[2] = {0, 0};
     SKANY = getenv("SKANY") != NULL; if (getenv("SKEL")) { const char *w = getenv("SKEL"); const char *sl = strchr(w, '/'); SKON = 1;
         int l0 = sl - w, l1 = strlen(sl + 1); memcpy(SK[0], w, l0 - 1); SKN[0] = l0 - 1; SKT[0] = w[l0 - 1];
@@ -392,17 +409,38 @@ int main(int argc, char **argv) {
             if (ln[0] == 'D' && L >= 2 && ln[L-1] == 'T' && ln[L-2] == ' ' && sscanf(ln + 1, "%d", &pq) == 1 && pq >= 0 && pq < nj && !want[pq]) { want[pq] = 1; nw++; } } fclose(rf); }
         for (int q = 0; q < nj; q++) if (!want[q]) skip[q] = 1;
         free(want); fprintf(stderr, "retry: %d pieces stopped by the budget\n", nw); }
-    #pragma omp parallel for schedule(dynamic, 1)
-    for (int q = 0; q < nj; q++) {
+    /* units: whole pieces, or (ITEMS=file) the "S piece path" lines written by a split run; RESUME skips the units that
+       already have a D line (pieces) or an E line (items) in that file */
+    typedef struct { int q; char *path; } Unit; Unit *units = malloc(sizeof(Unit) * (size_t)(nj + 1)); size_t nu = 0, ucap = nj + 1;
+    if (getenv("ITEMS")) {
+        char **dn = 0; size_t ndn = 0, cdn = 0; static char ln[8192];
+        if (getenv("RESUME")) { FILE *rf = fopen(getenv("RESUME"), "r");
+            if (rf) { while (fgets(ln, sizeof ln, rf)) { int pq; char pa[2048]; if (ln[0] == 'E' && sscanf(ln + 1, "%d %2047s", &pq, pa) == 2) {
+                if (ndn == cdn) { cdn = cdn * 2 + 1024; dn = realloc(dn, cdn * sizeof *dn); }
+                char *key = malloc(strlen(pa) + 16); sprintf(key, "%d %s", pq, pa); dn[ndn++] = key; } } fclose(rf); }
+            qsort(dn, ndn, sizeof *dn, cmpstr); }
+        FILE *f = fopen(getenv("ITEMS"), "r"); if (!f) { fprintf(stderr, "cannot read ITEMS\n"); return 1; }
+        size_t sk = 0;
+        while (fgets(ln, sizeof ln, f)) { int pq; char pa[2048]; if (ln[0] != 'S' || sscanf(ln + 1, "%d %2047s", &pq, pa) != 2 || pq < 0 || pq >= nj) continue;
+            if (pq < UF || pq > UL || (USTEP > 1 && pq % USTEP != UOFF)) continue;
+            if (ndn) { char key[2100]; sprintf(key, "%d %s", pq, pa); char *kp = key; if (bsearch(&kp, dn, ndn, sizeof *dn, cmpstr)) { sk++; continue; } }
+            if (nu == ucap) { ucap *= 2; units = realloc(units, ucap * sizeof *units); }
+            units[nu].q = pq; units[nu].path = strdup(pa); nu++; }
+        fclose(f); fprintf(stderr, "items: %zu to run, %zu already done\n", nu, sk);
+    } else for (int q = 0; q < nj; q++) {
         if (q < UF || q > UL) continue;
         if (USTEP > 1 && q % USTEP != UOFF) continue;
         if (skip[q]) continue;
+        units[nu].q = q; units[nu].path = NULL; nu++; }
+    #pragma omp parallel for schedule(dynamic, 1)
+    for (size_t ui = 0; ui < nu; ui++) {
+        int q = units[ui].q; const char *upath = units[ui].path;
         int x = jobs[q][0], y = jobs[q][1], a = jobs[q][2], f0 = jobs[q][3], f1 = jobs[q][4], K0 = jobs[q][5]; char c1 = courts[x], c2 = courts[y];
         St s; memset(&s, 0, sizeof s);
         s.nB = n - 4 * CC - pen(c1) - pen(c2); s.rJ = CC - (c1 == 'J') - (c2 == 'J');
         s.rQ = CC - (c1 == 'Q') - (c2 == 'Q'); s.rK = CC - (c1 == 'K') - (c2 == 'K'); s.rA = CC - (c1 == 'A') - (c2 == 'A');
         int ls = s.nB + s.rJ + s.rQ + s.rK + s.rA;
-        Job j; memset(&j, 0, sizeof j); j.N = n; j.a = a; j.ls = ls; int k = 0;
+        Job j; memset(&j, 0, sizeof j); j.N = n; j.a = a; j.ls = ls; int k = 0; j.q = q; j.want = upath; j.wantn = upath ? (int)strlen(upath) : 0;
         for (int i = 0; i < a; i++) { push(&s.H[0], 128 + i); j.start[k++] = 128 + i; }
         push(&s.H[0], c1); j.start[k++] = c1; for (int i = 0; i < pen(c1); i++) { push(&s.H[0], '-'); j.start[k++] = '-'; }
         j.start[k++] = '/';
@@ -436,11 +474,14 @@ int main(int argc, char **argv) {
             if (j.cycn) { const char *c = j.cyc; while (*c) { const char *e = strchr(c, '\n'); int L = e ? (int)(e - c) : (int)strlen(c);
                     if (L > 2 && c[0] == 'C' && c[1] == ' ') printf("C %d %.*s\n", q, L - 2, c + 2); c += L + (e ? 1 : 0); } }
             for (int u = 0; u < 5; u++) for (int v = 0; v < 40; v++) { LTALL[u][v] += LT[u][v]; LT[u][v] = 0; } for (int u = 0; u < 8; u++) { STALL[u] += ST[u]; ST[u] = 0; }
-            printf("D %d %d %llu %llu %.1f%s\n", q, j.m0, (unsigned long long)j.cnt.pos, (unsigned long long)j.cnt.cyc, omp_get_wtime() - tu0, j.trunc ? " T" : ""); fflush(stdout);
+            if (upath) printf("E %d %s %d %llu %llu %.1f%s\n", q, upath, j.m0, (unsigned long long)j.cnt.pos, (unsigned long long)j.cnt.cyc, omp_get_wtime() - tu0, j.trunc ? " T" : "");
+            else printf("D %d %d %llu %llu %.1f%s\n", q, j.m0, (unsigned long long)j.cnt.pos, (unsigned long long)j.cnt.cyc, omp_get_wtime() - tu0, j.trunc ? " T" : "");
+            if (j.frn) fwrite(j.fr, 1, j.frn, stdout);
+            fflush(stdout);
             doneJ++; Wd += (double)w0; if (!ok) skipped++; tm0[j.m0] += omp_get_wtime() - tu0; cm0[j.m0] += j.cnt.cyc;
             if (doneJ % (nj / 20 + 1) == 0 || doneJ == nj) { fprintf(stderr, "%d/%d units, positions %.4e, %.0f s\n", doneJ, nj, Wd, omp_get_wtime() - t0); fflush(stderr); }
         }
-        free(j.cyc);
+        free(j.cyc); free(j.fr);
     }
     for (int m = 0; m < 64; m++) if (tm0[m] > 0.01) fprintf(stderr, "m0=%d thread-time %.1f s cycles %.0f\n", m, tm0[m], cm0[m]);
     Cnt all = {0};

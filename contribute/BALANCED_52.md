@@ -66,11 +66,21 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
 
 The exact census is long. The project's **hunt** runs the same pieces and chunks (named `H0000` to `H4096`) in a fast mode that is
 **not exhaustive**: learned cuts that keep Long's cycle (`J0CUT JSEQ JRUN JCC CC2=3`), a limit on how far a hand may dip
-below the smallest hand in the middle of a trick (`DIP=-1`), and a budget of 300 million positions per piece (`BUDGET`; a
-piece stopped by it has a `T` at the end of its `D` line). A chunk takes about 4 CPU-hours, so it is finished in well under an
-hour on a multi-core machine. About a quarter of the pieces are stopped by the budget and take most of that time; they are
-left for a second pass with a larger budget (`RETRY=H0123.txt`, which runs only the `T` pieces of a returned chunk). A
-cycle the hunt finds is real (it is replayed); a hunt that finds nothing proves nothing, which is what the exact census is for.
+below the smallest hand in the middle of a trick (`DIP=-1`), and work split by a budget (`SPLIT=1 BUDGET=30000000`). A cycle
+the hunt finds is real (it is replayed); a hunt that finds nothing proves nothing, which is what the exact census is for.
+
+**Splitting.** A piece that reaches 30 million positions does not stop: every branch it has not entered yet is written
+out as a work item, a line `S piece path` (the path is the branch taken at each choice point from the piece's start), and
+its `D` line ends in `T`. `ITEMS=H0123.txt` runs the items of a returned file: each item replays its path and then
+searches in full, and writes `E piece path m0 positions cycles seconds` (with `T` and new `S` lines if it reaches the
+budget again). The items of a piece divide its search exactly: nothing is searched twice, and their positions and cycles
+add up to those of the unsplit piece (checked on Long's piece, 160 items in 5 rounds, and on 25 pieces at 36 cards
+without the learned cuts, 198,044 items in 15 rounds). So the hunt goes in passes: the first pass runs every chunk and
+gives a picture of the whole census (about 60 % of the pieces finish in it); later passes run the open items, the most
+promising first (the command for round `r` of chunk `k` is `items_command(k, r)` in
+[`balanced_52/chunks.py`](balanced_52/chunks.py); output `H0123_2.txt`, `H0123_3.txt`, ...). The progress page counts the pieces finished and the open items.
+Chunks returned before splitting (budget 300 million, `T` without `S` lines) count as unfinished in their `T` pieces until
+those are run again with splitting.
 
 Long's cycle is found by the hunt in its piece:
 
@@ -78,12 +88,12 @@ Long's cycle is found by the hunt in its piece:
 env M0MIN=18 SPLITK=14 NOWEIGHT=1 J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 DIP=-1 BUDGET=300000000 UFIRST=3252868 ULAST=3252868 OMP_NUM_THREADS=1 ./lcbal 52 | grep -E '^[CD] '
 ```
 
-(about a minute; it must print the same `C 3252868 ...` line). Everything else works as above with `--hunt` added to the
+(about a minute; it must print the same `C 3252868 ...` line; this check uses a plain budget, without splitting). Everything else works as above with `--hunt` added to the
 scripts: `python contribute/balanced_52/next.py 5 --hunt` prints the free hunt chunks and their commands, claims go to
 [`balanced_52/hunt_claims.tsv`](balanced_52/hunt_claims.tsv) (issue title `claim H0123`), results to
 [`results/balanced_hunt_52/returned/`](../results/balanced_hunt_52/returned/), progress in
-[`results/balanced_hunt_52/PROGRESS.md`](../results/balanced_hunt_52/PROGRESS.md). Our machines take hunt chunks from
-the top (`H4096` downward) and from the bottom (`H0000` upward).
+[`results/balanced_hunt_52/PROGRESS.md`](../results/balanced_hunt_52/PROGRESS.md). The project takes hunt chunks from
+the top (`H4096` downward).
 
 **Volunteers: the exact census (the chunks `C0000` to `C4096` above) is the one that counts as proof, so it is the
 first choice.** The hunt is run mainly by the project, so that early finds come quickly while the exact census goes on;

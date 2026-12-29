@@ -13,6 +13,11 @@ numbered start pieces, so that a long search can be shared between machines and 
   With the learned cuts `J0CUT JSEQ JRUN JCC CC2=3`, which keep C. D. Long's six-trick cycle, these give the hunt of
   [`contribute/BALANCED_52.md`](../../../../contribute/BALANCED_52.md). Long's cycle appears in its piece at position
   214,164,624 (budget 300,000,000).
+- `SPLIT=1` with `BUDGET=n`: a unit that reaches n positions writes every branch it has not entered as a work item
+  `S piece path` instead of stopping (path: one digit per choice point from the piece's start; reveal blank 0 / court 1,
+  rank fix by penalty 1-4, penalty paid in full: rank now 0 / raise the bound 1). `ITEMS=file` runs the S lines of a file
+  (with `RESUME` on its own output); output `E piece path m0 positions cycles seconds[ T]`, and new S lines. The units of
+  a piece add up exactly to the unsplit run.
 - `RETRY=file`: run only the pieces whose D line in that file ends in `T`, for a second pass with a larger `BUDGET`
   (with `RESUME` on its own output file if it is interrupted).
 - `UNITOF="T0 T1 A F0 F1"`: print the piece that holds a given start (tail courts, split, first cards) and stop.
