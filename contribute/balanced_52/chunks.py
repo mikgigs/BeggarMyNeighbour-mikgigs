@@ -23,7 +23,7 @@ HUNT = '--hunt' in sys.argv or MID
 # stopping; ITEMS=file runs them ("E piece path ..." lines, and new S lines if they split again). Nothing is searched twice.
 # The balanced hunt uses only J0CUT and JSEQ (since 2026-12-30): CC2 loses 6 of the 13 known balanced cycles, JRUN many cycles of
 # other classes, JCC saves only 1 %. The mid-hand hunt (on hold) runs without JRUN.
-HUNT_FLAGS = 'J0LEAD=1 JSEQ=1 SPLIT=1 BUDGET=30000000' if MID36 else 'J0CUT=1 JSEQ=1 JCC=1 CC2=3 SPLIT=1 BUDGET=30000000' if MID else 'J0CUT=1 JSEQ=1 SPLIT=1 BUDGET=30000000'
+HUNT_FLAGS = 'J0LEAD=1 JSEQ=1 SPLIT=1 BUDGET=30000000' if MID36 else 'J0CUT=1 JSEQ=1 JCC=1 CC2=3 SPLIT=1 BUDGET=30000000' if MID else 'J0CUT=1 JSEQ=1 SPLIT=1 BUDGET=60000000'
 
 def name(k):
     return ('Q%04d' if MID36 else 'M%04d' if MID else 'H%04d' if HUNT else 'C%04d') % k
@@ -43,13 +43,12 @@ def items_command(k, r):
     prev = name(k) + ('' if r == 2 else f'_{r - 1}') + '.txt'
     return f'env {CLASS} SPLITK=14 NOWEIGHT=1 {HUNT_FLAGS} ITEMS={prev} ./lcbal {N} > {name(k)}_{r}.txt'
 
-def retry_command(k, budget):
+def retry_command(k, budget, prev=None):
     """Rerun the pieces of hunt chunk k that a plain budget stopped (D line ending in T, no S lines), from their root,
-    with a larger budget (the GPU passes: 3e8, then 3e9). Output H0123_b300M.txt etc."""
+    with a larger budget. prev: the budget of the pass whose T pieces are rerun (None: the first pass). Output H0123_b1300M.txt etc."""
     flags = HUNT_FLAGS.replace('SPLIT=1 ', '').rsplit('BUDGET=', 1)[0] + f'BUDGET={budget}'
     tag = f'{budget // 1000000}M'
-    prev = budget // 10                       # the pass before: its T pieces are rerun
-    src = f'{name(k)}.txt' if prev <= 30000000 else f'{name(k)}_b{prev // 1000000}M.txt'
+    src = f'{name(k)}.txt' if prev is None else f'{name(k)}_b{prev // 1000000}M.txt'
     return f'env {CLASS} SPLITK=14 NOWEIGHT=1 {flags} USTEP={NCHUNKS} UOFF={k} RETRY={src} ./lcbal {N} > {name(k)}_b{tag}.txt'
 
 def claims_file(here):

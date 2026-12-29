@@ -66,10 +66,10 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
 
 The exact census is long. The project's **hunt** runs the same pieces and chunks (named `H0000` to `H4096`) in a fast mode that is
 **not exhaustive**: the learned cuts of the cycle census (`J0CUT JSEQ`), and work split by a budget
-(`SPLIT=1 BUDGET=30000000`). A cycle
+(`SPLIT=1 BUDGET=60000000`). A cycle
 the hunt finds is real (it is replayed); a hunt that finds nothing proves nothing, which is what the exact census is for.
 
-**Splitting.** A piece that reaches 30 million positions does not stop: every branch it has not entered yet is written
+**Splitting.** A piece that reaches 60 million positions does not stop: every branch it has not entered yet is written
 out as a work item, a line `S piece path` (the path is the branch taken at each choice point from the piece's start), and
 its `D` line ends in `T`. `ITEMS=H0123.txt` runs the items of a returned file: each item replays its path and then
 searches in full, and writes `E piece path m0 positions cycles seconds` (with `T` and new `S` lines if it reaches the
@@ -80,12 +80,11 @@ gives a picture of the whole census (about 60 % of the pieces finish in it); lat
 promising first (the command for round `r` of chunk `k` is `items_command(k, r)` in
 [`balanced_52/chunks.py`](balanced_52/chunks.py); output `H0123_2.txt`, `H0123_3.txt`, ...). The progress page counts the pieces finished and the open items.
 On a GPU, which searches a piece as tens of thousands of parallel branches, splitting would write far too many items, so
-the project's GPU passes use a plain budget instead: pass 1 at 30 million positions per piece (a `T` without `S` lines),
-then `RETRY` reruns the stopped pieces from their start with ten times the budget, 300 million
-(`retry_command(k, budget)` in `chunks.py`, output `H0123_b300M.txt`). A rerun repeats at most a tenth of its own work.
-A piece counts as finished when one of its runs ends without `T`. About a quarter of the pieces are still stopped at 300
-million; a further pass at 3 billion for all of them would cost about a hundred times pass 1, so it is run only on a
-selection, chosen from what the first two passes show.
+the project's GPU passes use a plain budget instead: pass 1 at 60 million positions per piece (a `T` without `S` lines). In
+a sample of 42 pieces, 81 % finish within 30 million, 88 % within 60 million, and no more within 300 million. Pass 1 is therefore a
+filter for the easy pieces, not a search for cycles that lie deep, such as Long's. A later pass reruns the stopped pieces from their
+start with a larger budget (`RETRY`; `retry_command(k, budget)` in `chunks.py`); its budget is decided when pass 1 is complete. A piece counts as
+finished when one of its runs ends without `T`.
 
 Long's cycle is found by the hunt in its piece:
 
@@ -100,10 +99,10 @@ budget, without splitting). This check uses the cuts of the first version of the
 once by a court. We replayed all 9.86 million full-pack cycles of the bank against each cut
 ([table](../code/linux/census_lazy/CUTS_STATUS.md#every-cut-against-the-bank-2026-12-30)): `CC2` loses 6 of the 13 balanced cycles
 we know, `JRUN` loses many cycles of the other classes, and `JCC` loses none but saves only about 1 %. Without the three, the first
-pass takes about 1.6 times as many positions as before ([42 sample pieces](../results/balanced_hunt_52/sample_j0cut_jseq.txt)).
+pass takes about 1.6 times as many positions at the same budget ([42 sample pieces](../results/balanced_hunt_52/sample_j0cut_jseq.txt)).
 Long's piece takes 1,272,651,724 positions ([output](../results/balanced_hunt_52/long_piece_j0cut_jseq.txt)); with the budget of
-300 million its cycle was already missed with `JCC CC2=3`, so the budget of the second pass is still open. Chunks run with the
-dropped cuts are run again, last.
+300 million its cycle was already missed with `JCC CC2=3`, so the budget of the second pass is still open. The project started
+the first pass again from zero with these settings.
 
 **The cuts were checked on known cycles.** For a sample of known cycles of the full pack (the class whose smallest hand
 is `J-` at 44, 46 and 48 cards, and the class whose smallest hand has 3-17 cards at 36, 38 and 40, the largest sizes where
