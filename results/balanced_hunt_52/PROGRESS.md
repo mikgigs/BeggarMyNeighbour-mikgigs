@@ -13,8 +13,8 @@ Estimated total: 17,282 CPU-hours (one thread), from the mean of 1,024 pieces.
 
 | chunks | count |
 |---|---:|
-| free | 4,030 |
-| claimed | 66 |
+| free | 3,792 |
+| claimed | 304 |
 | done, under 10 min | 0 |
 | done, 10-60 min | 0 |
 | done, 1-10 h | 1 |
