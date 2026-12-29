@@ -54,7 +54,8 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
 
    The program uses all cores (set `OMP_NUM_THREADS` to use fewer). It writes one `D` line per finished piece and one
    `C` line per cycle, as it goes. If it is stopped, keep the file: the pieces with a `D` line are done, and you can run
-   the rest later (`progress.py` counts only pieces with a `D` line). Do not change `M0MIN`, `SPLITK`, `USTEP` or the
+   the rest later with `RESUME=C0123.txt` added to the same command and `>>` instead of `>`: the program then skips the
+   pieces already done (`progress.py` counts only pieces with a `D` line). Do not change `M0MIN`, `SPLITK`, `USTEP` or the
    size: they fix the numbering of the pieces and chunks.
 
 5. **Send the result**: a pull request that adds `C0123.txt` to

@@ -378,10 +378,16 @@ int main(int argc, char **argv) {
     int UOFF = getenv("UOFF") ? atoi(getenv("UOFF")) : 0;
     int UF = getenv("UFIRST") ? atoi(getenv("UFIRST")) : 0, UL = getenv("ULAST") ? atoi(getenv("ULAST")) : nj - 1;
     fprintf(stderr, "pieces %d..%d of %d\n", UF, UL, nj);
+    /* RESUME=file: skip the pieces that already have a D line in that file (an earlier, interrupted run) */
+    char *skip = calloc(nj, 1);
+    if (getenv("RESUME")) { FILE *rf = fopen(getenv("RESUME"), "r"); char ln[4096]; int sk = 0;
+        if (rf) { while (fgets(ln, sizeof ln, rf)) { int pq; if (ln[0] == 'D' && sscanf(ln + 1, "%d", &pq) == 1 && pq >= 0 && pq < nj && !skip[pq]) { skip[pq] = 1; sk++; } } fclose(rf); }
+        fprintf(stderr, "resume: %d pieces already done\n", sk); }
     #pragma omp parallel for schedule(dynamic, 1)
     for (int q = 0; q < nj; q++) {
         if (q < UF || q > UL) continue;
         if (USTEP > 1 && q % USTEP != UOFF) continue;
+        if (skip[q]) continue;
         int x = jobs[q][0], y = jobs[q][1], a = jobs[q][2], f0 = jobs[q][3], f1 = jobs[q][4], K0 = jobs[q][5]; char c1 = courts[x], c2 = courts[y];
         St s; memset(&s, 0, sizeof s);
         s.nB = n - 4 * CC - pen(c1) - pen(c2); s.rJ = CC - (c1 == 'J') - (c2 == 'J');
