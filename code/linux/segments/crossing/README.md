@@ -65,3 +65,13 @@ pieces is not part of the frame. Finer than the frames of paper 2, so the two co
 `toskel.py`, `fill.py` (rank fillings), `../../cyckeys.c` with MAXN 128, `frames.py`, `frsum.py`, `classify.py`, `rew.py`
 (rewind), `indep.py`, `xseq.c`, `graph.py`, `mix.py`, `loose.py`, `wide3.py`, `full.py`, `bound.py`, `pred.py`, `ctl2.py`. The Python scripts read their
 lists from the working directory.
+
+## 2026-12-30: long hands, and states with 7 cards (in progress)
+- **Cycles with two long hands are one piece.** Long's cycle and the 18 long-hand skeletons of bank batch 15, cut at every boundary of
+  either hand: no state or sequence comes back within a cycle, and no two of the 19 share one (`share.py`,
+  `skeletons_long_hands_check.txt`; its other 3 skeletons are the control, `Q--` at 52, 4 pieces each). Splicing cannot extend them.
+- **6 cards outside the tape**, all 304,297 states again with pieces to 10 blanks / 5 courts: 6 more live states
+  (`live_states_6cards_new_6.txt`). They are not in the 66 above.
+- **7 cards**, all 2,041,897 states with pieces to 8 blanks / 4 courts: 43 live states (`live_states_7cards_43.txt`).
+- Pieces to 14 blanks / 6 courts at these 49 states: no full-pack ring of two or more pieces up to 78 cards.
+- Running: 7 cards to 10 / 5; larger pieces (16 / 8, 20 / 6, 12 / 11) at the new states.
