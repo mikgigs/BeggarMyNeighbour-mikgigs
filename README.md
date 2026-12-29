@@ -6,7 +6,7 @@
 ![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C310%2C591-257de0)
 ![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-22%2C930%2C858-257de0)
 ![Packs](https://img.shields.io/badge/packs%20studied-384-257de0)
-[![Balanced census 52](https://img.shields.io/badge/balanced%20census%2052-1%20of%204%2C194%2C880-orange)](results/balanced_census_52/PROGRESS.md)
+[![Balanced census 52](https://img.shields.io/badge/balanced%20census%2052-37%20of%204%2C194%2C880-orange)](results/balanced_census_52/PROGRESS.md)
 [![Balanced hunt 52](https://img.shields.io/badge/balanced%20hunt%2052-1%2C066%20of%204%2C194%2C880-red)](results/balanced_hunt_52/PROGRESS.md)
 ![Volunteers wanted](https://img.shields.io/badge/volunteers-wanted-orange)
 

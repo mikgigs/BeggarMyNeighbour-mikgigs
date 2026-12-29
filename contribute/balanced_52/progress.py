@@ -127,7 +127,7 @@ def draw_costmap(done, path):
     from matplotlib.patches import Rectangle, Patch
     REG = 1024; NREG = (PIECES + REG - 1) // REG; W = 64; R = (NREG + W - 1) // W
     sums = {}
-    for p, (m0, cy, sec, tr) in done.items():
+    for p, (m0, cy, sec, tr, _pos) in done.items():
         a = sums.setdefault(p // REG, [0, 0.0]); a[0] += 1; a[1] += sec
     fig, ax = plt.subplots(figsize=(9, 9.6), dpi=110)
     for r in range(NREG):

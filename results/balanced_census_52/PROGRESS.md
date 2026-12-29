@@ -1,6 +1,6 @@
 # Balanced census of the full pack at 52 cards: progress
 
-Pieces done: **1 of 4,194,880** (0.0000 %); complete chunks: 0 of 4,097.
+Pieces done: **37 of 4,194,880** (0.0009 %); complete chunks: 0 of 4,097.
 CPU time of the pieces done: 0.3 hours (one thread).
 
 Cycles found: 1 (listed in [`cycles.txt`](cycles.txt), with the pieces that found them).
@@ -11,8 +11,8 @@ Cycles found: 1 (listed in [`cycles.txt`](cycles.txt), with the pieces that foun
 
 | chunks | count |
 |---|---:|
-| free | 4,096 |
-| claimed | 1 |
+| free | 4,095 |
+| claimed | 2 |
 | done, under 10 min | 0 |
 | done, 10-60 min | 0 |
 | done, 1-10 h | 0 |
