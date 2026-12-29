@@ -5,3 +5,14 @@ CPU time of the pieces done: 0.3 hours (one thread).
 
 Cycles found: 1 (listed in [`cycles.txt`](cycles.txt), with the pieces that found them).
 
+![Chunk map](map.png)
+
+| chunks | count |
+|---|---:|
+| free | 4,096 |
+| claimed | 1 |
+| done, under 10 min | 0 |
+| done, 10-60 min | 0 |
+| done, 1-10 h | 0 |
+| done, over 10 h | 0 |
+

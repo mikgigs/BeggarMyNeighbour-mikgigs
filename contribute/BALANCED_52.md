@@ -13,7 +13,8 @@ This task does it with our exact census (no learned cut, nothing assumed about t
 ## The pieces
 
 The search is cut into **4,194,880 pieces**, grouped into **4,097 chunks** of 1,024 pieces (`C0000` to `C4096`). Most
-pieces take less than a second; a few take minutes, and the heaviest we have seen took 16 minutes on one thread. Progress:
+pieces take less than a second; a few take minutes, and the heaviest we have seen took 16 minutes on one thread. Progress, with a map of
+all chunks (free, claimed, done and how heavy, where cycles were found):
 [`results/balanced_census_52/PROGRESS.md`](../results/balanced_census_52/PROGRESS.md).
 
 ## How to take part
