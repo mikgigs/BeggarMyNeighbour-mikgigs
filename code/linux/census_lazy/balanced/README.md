@@ -21,6 +21,11 @@ numbered start pieces, so that a long search can be shared between machines and 
   a piece add up exactly to the unsplit run.
 - `RETRY=file`: run only the pieces whose D line in that file ends in `T`, for a second pass with a larger `BUDGET`
   (with `RESUME` on its own output file if it is interrupted).
+- `J0LEAD=1`: the J0 cut only at the lead of a trick (a Jack answered at once is pruned only when the trick has 1 court,
+  resp. 2 courts, in the two places of the cut; see the source); sets `J0CUT`. With `JSEQ` and no other learned cut it
+  keeps every one of the 25,456 cycles of the exact census at 34 (smallest hand 3-17), the second J0 family
+  (`*JQJKKJ/*QAQ*A*QJ`) included; `J0CUT`, `JRUN`, `JCC` and `CC2=3` each lose that family. Used by the mid-hand
+  census at 36.
 - `UNITOF="T0 T1 A F0 F1"`: print the piece that holds a given start (tail courts, split, first cards) and stop.
 
 Build: `gcc -O3 -march=native -fopenmp -o lcbal lcbal.c -lm`. Used for the balanced census at 52 cards

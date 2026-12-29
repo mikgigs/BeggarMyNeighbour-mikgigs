@@ -38,7 +38,7 @@ typedef struct { unsigned char c[64]; int h, n; } Hand;
 typedef struct { Hand H[2]; int p; long t; unsigned char val[64], lb[64]; int nB, rJ, rQ, rK, rA, u[5]; u64 mb, mc; } St;   /* v21: long-hand class bits (blank / court), positions 0..L-1 */
 typedef struct { u64 pos, cyc, sml, end, cap; } Cnt;
 static u64 C[64][64];
-static double tm0[64], cm0[64]; static int M0MAX = 99; static int PREFIX = 0; static int QSHORT = 1; static int MIDCUT = 1, LEADCUT = 1, CC = 4, J0CUT = 0, ONLYJJ = 0, A3CUT = 0;
+static double tm0[64], cm0[64]; static int M0MAX = 99; static int PREFIX = 0; static int QSHORT = 1; static int MIDCUT = 1, LEADCUT = 1, CC = 4, J0CUT = 0, ONLYJJ = 0, A3CUT = 0, J0LEAD = 0;
 static inline unsigned char pop(Hand *x) { unsigned char v = x->c[x->h]; x->h = (x->h + 1) & 63; x->n--; return v; }
 static inline void push(Hand *x, unsigned char v) { x->c[(x->h + x->n) & 63] = v; x->n++; }
 static inline int res(const St *s, unsigned char tk) { return tk < 128 ? tk : s->val[tk - 128]; }   /* 0 unknown, 'H' open */
@@ -206,7 +206,7 @@ static void br_reveal(Job *j, TS *T, int k, int play) {
         if (r == 1) leaf(j, &y->s, 1); else if (r == 0 && ch_go(j)) { run(j, y); j->dep--; } }
     if (canH && !ch_skip(j, 1)) {
         /* v16: the card about to be played answers a known Jack at once: a court here is a J0 leaf, counted without play */
-        if (play && J0CUT && T->battle && T->paid == 0 && (T->curk < 0 ? T->curpen == 1 : v->val[T->curk] == 'J')) {
+        if (play && J0CUT && T->battle && T->paid == 0 && (!J0LEAD || __builtin_popcountll(T->qc) == 1) && (T->curk < 0 ? T->curpen == 1 : v->val[T->curk] == 'J')) {
             v->u[1]++; if (feasible(v)) leaf(j, v, 1); return; }
         TS *y = T; y->s.val[k] = 'H'; y->s.lb[k] = 1; y->s.u[1]++; if (k < j->a) y->s.mc |= 1ULL << k;
         if (SKON && (!feasible(&y->s) || skel_bad(j, &y->s, k))) return;
@@ -274,7 +274,7 @@ static void run(Job *j, TS *T) {
                     }
                     continue;
                 }
-                if (J0CUT && T->battle && T->paid == 0) {            /* the previous court was answered at once: not a Jack */
+                if (J0CUT && T->battle && T->paid == 0 && (!J0LEAD || __builtin_popcountll(T->qc) == 2)) {   /* the previous court was answered at once: not a Jack */
                     if (T->curk < 0) { if (T->curpen == 1) { leaf(j, s, 1); return; } }
                     else { int pk = T->curk; if (s->val[pk] == 'J') { leaf(j, s, 1); return; }
                         if (s->val[pk] == 'H' && s->lb[pk] == 1) { s->lb[pk] = 2; s->u[1]--; s->u[2]++;
@@ -345,8 +345,11 @@ static void dfs(Job *j, St *s) { TS T; T.s = *s; T.ph = 0; run(j, &T); }
 int main(int argc, char **argv) {
     if (getenv("SIZES")) szprint();
     int n = atoi(argv[1]); MIDCUT = getenv("NOMIDCUT") == NULL; QSHORT = getenv("NOQSHORT") == NULL; if (getenv("COURTS")) CC = atoi(getenv("COURTS")); LEADCUT = getenv("NOLEADCUT") == NULL;
-    J0CUT = getenv("J0CUT") != NULL; JSEQ = J0CUT && getenv("JSEQ") != NULL; JRUN = JSEQ && getenv("JRUN") != NULL; JALL = J0CUT && getenv("JALL") != NULL; JCC = JRUN && getenv("JCC") != NULL; CC2 = getenv("CC2") ? atoi(getenv("CC2")) : 0; fprintf(stderr, "CC2 %d\n", CC2); fprintf(stderr, "JCC %d\n", JCC); fprintf(stderr, "JALL %d\n", JALL); fprintf(stderr, "JRUN %d\n", JRUN); ONLYJJ = getenv("ONLYJJ") != NULL; A3CUT = getenv("A3CUT") != NULL; PREFIX = getenv("PREFIX") ? atoi(getenv("PREFIX")) : 0; if (getenv("M0MAX")) M0MAX = atoi(getenv("M0MAX"));
-    fprintf(stderr, "class cuts: J0CUT %d ONLYJJ %d (not proved; cut positions are counted as 'smaller')\n", J0CUT, ONLYJJ);
+    /* J0LEAD (2026-12-29, as in skel_j0/lazycensus_skel_j0lead.c): J0 only for a Jack that OPENS the trick (the first court in the
+       pile) answered at once by a court; a Jack played while paying an earlier court may be answered at once (the two J0
+       families of the full pack break J0 only that way). JSEQ, JRUN, JCC stay separate switches. */
+    J0LEAD = getenv("J0LEAD") != NULL; J0CUT = J0LEAD || getenv("J0CUT") != NULL; JSEQ = J0CUT && getenv("JSEQ") != NULL; JRUN = JSEQ && getenv("JRUN") != NULL; JALL = J0CUT && getenv("JALL") != NULL; JCC = JRUN && getenv("JCC") != NULL; CC2 = getenv("CC2") ? atoi(getenv("CC2")) : 0; fprintf(stderr, "CC2 %d\n", CC2); fprintf(stderr, "JCC %d\n", JCC); fprintf(stderr, "JALL %d\n", JALL); fprintf(stderr, "JRUN %d\n", JRUN); ONLYJJ = getenv("ONLYJJ") != NULL; A3CUT = getenv("A3CUT") != NULL; PREFIX = getenv("PREFIX") ? atoi(getenv("PREFIX")) : 0; if (getenv("M0MAX")) M0MAX = atoi(getenv("M0MAX"));
+    fprintf(stderr, "J0LEAD %d\n", J0LEAD); fprintf(stderr, "class cuts: J0CUT %d ONLYJJ %d (not proved; cut positions are counted as 'smaller')\n", J0CUT, ONLYJJ);
     for (int i = 0; i < 64; i++) { C[i][0] = 1; for (int k = 1; k <= i; k++) C[i][k] = C[i - 1][k - 1] + (k < i ? C[i - 1][k] : 0); }
     const char courts[4] = {'J', 'Q', 'K', 'A'}; const char F3[2] = {'-', 'H'};
     NOW = getenv("NOWEIGHT") != NULL; FOLLOW = getenv("FOLLOW"); if (getenv("M0MIN")) M0MIN = atoi(getenv("M0MIN")); TAILJ = getenv("TAILJ") != NULL; PRE3 = getenv("PRE3") != NULL; GRAM = getenv("GRAM") ? atoi(getenv("GRAM")) : 0; if (FOLLOW) fprintf(stderr, "FOLLOW %s\n", FOLLOW);

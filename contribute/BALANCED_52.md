@@ -145,3 +145,17 @@ M0MAX=17`) in 7,105 interleaved chunks `M0000` to `M7104`, claims in
 [`results/mid_hunt_52/PROGRESS.md`](../results/mid_hunt_52/PROGRESS.md). A sample of 41 pieces (every 180,000th) with
 a budget of 30 million positions: 7 stopped by the budget, no cycle, 2.4 s per piece on average. The project runs it on
 its GPU after the first pass of the balanced hunt; volunteers are welcome to claim `M` chunks from the bottom.
+
+## The mid-hand census at 36
+
+The same class (smallest hand 3 to 17 cards) at 36 cards, with the **safe cuts** `J0LEAD JSEQ` only. These keep all
+25,456 cycles of the exact census at 34, including the second J0 family (`*JQJKKJ/*QAQ*A*QJ`, found only by the exact
+census), while `J0CUT`, `JRUN`, `JCC` and `CC2=3` each lose that family. At 36 the known list (19,872 cycles of this
+class) comes from a census with those cuts, so new cycles may be found. Scripts with `--mid36`: 7,275,384 pieces in
+7,105 interleaved chunks `Q0000` to `Q7104`, claims in [`balanced_52/mid36_claims.tsv`](balanced_52/mid36_claims.tsv),
+results in [`results/mid_census_36/returned/`](../results/mid_census_36/returned/). Pass 1 with a budget of 30 million
+positions per piece; pieces marked `T` are rerun with `RETRY` and a budget of 300 million (`retry_command(k, 300000000)`
+with `--mid36`). The piece of the family at 36 (460197) needs the second pass: it reaches 30 million positions with
+no cycle and finds both family cycles before 300 million
+([`check_family_460197_b300M.txt`](../results/mid_census_36/check_family_460197_b300M.txt)). Lowest priority of the
+project's queues.

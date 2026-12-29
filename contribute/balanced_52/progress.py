@@ -4,10 +4,10 @@ Usage: python contribute/balanced_52/progress.py [--write] [--hunt]
 (--hunt: the hunt mode, results/balanced_hunt_52/, claims in hunt_claims.tsv)"""
 import os, sys, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chunks import PIECES, NCHUNKS, SIZE, name, pieces, chunk_of, HUNT, MID, claims_file
+from chunks import PIECES, NCHUNKS, SIZE, name, pieces, chunk_of, HUNT, MID, MID36, N, claims_file
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-RES = os.path.join(ROOT, 'results', 'mid_hunt_52' if MID else 'balanced_hunt_52' if HUNT else 'balanced_census_52')
-TITLE = 'Mid-hand hunt at 52' if MID else 'Balanced hunt at 52' if HUNT else 'Balanced census at 52'
+RES = os.path.join(ROOT, 'results', 'mid_census_36' if MID36 else 'mid_hunt_52' if MID else 'balanced_hunt_52' if HUNT else 'balanced_census_52')
+TITLE = 'Mid-hand census at 36' if MID36 else 'Mid-hand hunt at 52' if MID else 'Balanced hunt at 52' if HUNT else 'Balanced census at 52'
 
 def load_done():
     """Pieces returned: q -> (m0, cycles, seconds, unfinished, positions), summed over the piece and all its items.
@@ -163,7 +163,7 @@ if __name__ == '__main__':
     ntr = sum(1 for v in done.values() if v[3])
     nit = open_items() if HUNT else 0
     pos = sum(v[4] for v in done.values())
-    lines = ['# ' + ('Mid-hand hunt (smallest hand 3-17 cards; learned cuts, budget per piece; not exhaustive)' if MID else 'Balanced hunt (learned cuts, budget per piece; not exhaustive)' if HUNT else 'Balanced census') + ' of the full pack at 52 cards: progress', '',
+    lines = ['# ' + ('Mid-hand census (smallest hand 3-17 cards; safe cuts J0LEAD JSEQ, budget per piece, reruns with larger budgets)' if MID36 else 'Mid-hand hunt (smallest hand 3-17 cards; learned cuts, budget per piece; not exhaustive)' if MID else 'Balanced hunt (learned cuts, budget per piece; not exhaustive)' if HUNT else 'Balanced census') + f' of the full pack at {N} cards: progress', '',
              f'Pieces done: **{nd:,} of {PIECES:,}** ({100.0 * nd / PIECES:.4f} %); complete chunks: {chunks_done:,} of {NCHUNKS:,}.',
              f'CPU time of the pieces done: {secs / 3600:.1f} hours (one thread).'
              + (f' Positions: {pos:.3e}. Of the pieces returned, {nd - ntr:,} are finished and {ntr:,} have work left '
@@ -199,7 +199,7 @@ if __name__ == '__main__':
         badge = f'{nd:,}'.replace(',', '%2C')
         rp = os.path.join(ROOT, 'README.md'); s = open(rp).read()
         import re
-        lab = 'mid%20hunt%2052' if MID else 'balanced%20hunt%2052' if HUNT else 'balanced%20census%2052'
+        lab = 'mid%20census%2036' if MID36 else 'mid%20hunt%2052' if MID else 'balanced%20hunt%2052' if HUNT else 'balanced%20census%2052'
         tot = f'{PIECES:,}'.replace(',', '%2C')
         s = re.sub(lab + r'-[0-9%C]+%20of%20' + tot, f'{lab}-{badge}%20of%20{tot}', s)
         open(rp, 'w').write(s)

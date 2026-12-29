@@ -2,6 +2,14 @@
 
 What has been added to this repository since the three papers. Newest first.
 
+## 2026-12-29 - safe cuts for the census, and a queue at 36
+
+- `J0LEAD` in `lcbal` (the J0 cut only at the lead of a trick): with `JSEQ` and no other learned cut it keeps all 25,456
+  cycles of the exact census at 34 with a smallest hand of 3-17 cards, the second J0 family `*JQJKKJ/*QAQ*A*QJ` included.
+  `J0CUT`, `JRUN`, `JCC` and `CC2=3` each lose that family.
+- A new queue with these safe cuts: the mid-hand census at 36 cards (`--mid36`, chunks `Q0000`-`Q7104`), budget per
+  piece and reruns; [`contribute/BALANCED_52.md`](contribute/BALANCED_52.md#the-mid-hand-census-at-36).
+
 ## 2026-12-29 - the 100,000 longest finite games: 2.25e13 more random deals
 
 - A further GPU search of **2.25e13 random deals** of the standard pack (225 rounds of 1e11) put **18,095 new games** into
