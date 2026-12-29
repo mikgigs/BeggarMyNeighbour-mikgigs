@@ -24,8 +24,9 @@ numbered start pieces, so that a long search can be shared between machines and 
 - `J0LEAD=1`: the J0 cut only for a Jack that opens the trick (the first court in the pile) and is answered at once by a
   court; a Jack played while paying an earlier court may be answered at once. Sets `J0CUT`. With `JSEQ` and no other learned cut it
   keeps every one of the 25,456 cycles of the exact census at 34 (smallest hand 3-17), the second J0 family
-  (`*JQJKKJ/*QAQ*A*QJ`) included; `J0CUT`, `JRUN` and `CC2=3` each lose that family. Used by the mid-hand
-  census at 36.
+  (`*JQJKKJ/*QAQ*A*QJ`) included; `J0CUT`, `JRUN` and `CC2=3` each lose that family. **Not safe in
+  general:** it loses the ten-trick cycles at 40 and 42 of
+  [`results/court_orders_20261230/`](../../../../results/court_orders_20261230/README.md).
 - `JRUNV=2` (with `JRUN=1`): a weaker JRUN that also allows runs of 1 and 3 blanks after a Jack. `J0LEAD JSEQ JRUN
   JRUNV=2 JCC` also keeps all 25,456 cycles at 34, with about a quarter fewer positions than `J0LEAD JSEQ`. The rule was
   fitted to those cycles, so it is less safe at other sizes. `JCC` works with `JSEQ`; it no longer needs `JRUN`.

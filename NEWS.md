@@ -1,12 +1,16 @@
 # News
 
+**2026-12-30** — 12 new full-pack cycles: 9 tricks at 64-72 cards, 10 tricks at 40-43, found with C. D. Long's method ([details](results/court_orders_20261230/README.md)).
+
+**2026-12-30** — On hold: the mid-hand hunt at 52 and the mid-hand census at 36 ([BALANCED_52.md](contribute/BALANCED_52.md#the-mid-hand-hunt)).
+
 **2026-12-29** — 130,414 new full-pack cycles at 48-78 cards, 48 of them at 52; no equal deal reaches those up to 60 ([details](code/linux/segments/crossing/README.md)).
 
 **2026-12-29** — Paper 3, version 2: cycles can be cut wherever the state of play is the same on every lap ([PDF](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)).
 
 **2026-12-29** — 1,750 new full-pack cycles at odd sizes 33-41 ([details](code/linux/segments/crossing/README.md)).
 
-**2026-12-29** — Safe census cuts `J0LEAD JSEQ`: they keep all 25,456 cycles of the exact census at 34, the second J0 family included. New queue: the mid-hand census at 36 ([BALANCED_52.md](contribute/BALANCED_52.md#the-mid-hand-census-at-36)).
+**2026-12-29** — Census cuts `J0LEAD JSEQ` keep all 25,456 cycles of the exact census at 34, the second J0 family included (corrected 2026-12-30: they lose cycles at 40 and 42). New queue: the mid-hand census at 36 ([BALANCED_52.md](contribute/BALANCED_52.md#the-mid-hand-census-at-36)).
 
 **2026-12-29** — Longest finite games: 2.25e13 more deals, 18,095 new games in the top 100,000; the whole list rescored. Record 8,344 stands ([list](results/longest_games/top100k_turns_tricks_deck.txt)).
 

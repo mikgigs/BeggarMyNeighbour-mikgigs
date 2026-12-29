@@ -163,7 +163,7 @@ if __name__ == '__main__':
     ntr = sum(1 for v in done.values() if v[3])
     nit = open_items() if HUNT else 0
     pos = sum(v[4] for v in done.values())
-    lines = ['# ' + ('Mid-hand census (smallest hand 3-17 cards; safe cuts J0LEAD JSEQ, budget per piece, reruns with larger budgets)' if MID36 else 'Mid-hand hunt (smallest hand 3-17 cards; learned cuts, budget per piece; not exhaustive)' if MID else 'Balanced hunt (learned cuts, budget per piece; not exhaustive)' if HUNT else 'Balanced census') + f' of the full pack at {N} cards: progress', '',
+    lines = ['# ' + ('Mid-hand census (smallest hand 3-17 cards; cuts J0LEAD JSEQ, budget per piece, reruns with larger budgets)' if MID36 else 'Mid-hand hunt (smallest hand 3-17 cards; learned cuts, budget per piece; not exhaustive)' if MID else 'Balanced hunt (learned cuts, budget per piece; not exhaustive)' if HUNT else 'Balanced census') + f' of the full pack at {N} cards: progress', '',
              f'Pieces done: **{nd:,} of {PIECES:,}** ({100.0 * nd / PIECES:.4f} %); complete chunks: {chunks_done:,} of {NCHUNKS:,}.',
              f'CPU time of the pieces done: {secs / 3600:.1f} hours (one thread).'
              + (f' Positions: {pos:.3e}. Of the pieces returned, {nd - ntr:,} are finished and {ntr:,} have work left '

@@ -102,7 +102,7 @@ such cycles are known), the search of the cycle's own piece, restricted to its o
 the cuts: they kept every sampled one (745 of 745 in the class 3-17, all known ones at 40 and 300 sampled at 36 and 38;
 in the `J-` class, 57 of 57). **But they do not keep every known cycle:** the second J0 family
 (`*JQJKKJ/*QAQ*A*QJ`, 2 cycles at 34 cards and 2 at 36) is lost at 34 by each of `J0CUT`, `JRUN` and `CC2=3`, and at 36
-by `J0CUT`. The cuts `J0LEAD JSEQ` keep it, but take about 100 times more positions (on the pieces at 34 that hold the
+by `J0CUT`. The cuts `J0LEAD JSEQ` keep it (but lose other cycles at 40 and 42 cards), and take about 100 times more positions (on the pieces at 34 that hold the
 known cycles); the hunt keeps the fast cuts and may miss
 cycles of that kind. `JRUN` also loses all 48 known cycles at 52 cards with the smallest hand `Q--`, so the mid-hand hunt
 below runs without it. An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
@@ -141,6 +141,9 @@ cycle is announced in the [NEWS](../NEWS.md) with the name of whoever found it, 
 
 ## The mid-hand hunt
 
+**On hold since 2026-12-30: please do not claim `M` chunks.** The budgets are too small for the cycles we know: three of the four pieces
+with the 48 known cycles were run to 300 million positions, and two of them to 8 billion, without finding one.
+
 The same hunt for the other class that no census of ours reaches at 52 cards: cycles whose smallest hand has 3 to 17
 cards (at 36 to 40 there are 20,560; at 52 we know 48, all with the smallest hand `Q--`). Its cuts are `J0CUT JSEQ JCC CC2=3`,
 without `JRUN`: they keep all 48, but can lose cycles like the second J0 family, see above. The budget is a second limit:
@@ -151,11 +154,15 @@ M0MAX=17`) in 7,105 interleaved chunks `M0000` to `M7104`, claims in
 [`results/mid_hunt_52/returned/`](../results/mid_hunt_52/returned/), progress in
 [`results/mid_hunt_52/PROGRESS.md`](../results/mid_hunt_52/PROGRESS.md). A sample of 41 pieces (every 180,000th) with
 a budget of 30 million positions: 13 stopped by the budget, no cycle, 2.9 s per piece on average. The project runs it on
-its GPU after the first pass of the balanced hunt; volunteers are welcome to claim `M` chunks from the bottom.
+its GPU if the hold is lifted.
 
 ## The mid-hand census at 36
 
-The same class (smallest hand 3 to 17 cards) at 36 cards, with the **safe cuts** `J0LEAD JSEQ` only. These keep all
+**On hold since 2026-12-30: please do not claim `Q` chunks.** The cuts `J0LEAD JSEQ` keep every cycle of the exact census at 34,
+but they lose two of the new ten-trick cycles at 40 cards and two at 42
+([details](../results/court_orders_20261230/README.md)), so they are not safe and this census would not close the class.
+
+The same class (smallest hand 3 to 17 cards) at 36 cards, with the cuts `J0LEAD JSEQ` only. These keep all
 25,456 cycles of the exact census at 34, including the second J0 family (`*JQJKKJ/*QAQ*A*QJ`, found only by the exact
 census), while `J0CUT`, `JRUN` and `CC2=3` each lose that family. At 36 the known list (19,872 cycles of this
 class) comes from a census with those cuts, so new cycles may be found. Scripts with `--mid36`: 7,275,384 pieces in

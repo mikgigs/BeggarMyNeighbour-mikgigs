@@ -5,9 +5,9 @@ search, so chunks cost about the same and every returned chunk improves the cost
 import sys
 # --mid: the mid-hand hunt, the class whose smallest hand has 3 to 17 cards (M0MIN=3 M0MAX=17), 7,275,384 pieces in
 # 7,105 interleaved chunks M0000-M7104, run in hunt mode; results in results/mid_hunt_52/, claims in mid_claims.tsv.
-# --mid36: the same class at 36 cards (also 7,275,384 pieces, 7,105 chunks Q0000-Q7104) with the SAFE cuts J0LEAD JSEQ
+# --mid36: the same class at 36 cards (also 7,275,384 pieces, 7,105 chunks Q0000-Q7104) with the cuts J0LEAD JSEQ
 # only (they keep all 25,456 known cycles at 34, the second J0 family included; J0CUT, JRUN, JCC, CC2 lose that family).
-# Results in results/mid_census_36/, claims in mid36_claims.tsv. Lowest priority queue.
+# Results in results/mid_census_36/, claims in mid36_claims.tsv. ON HOLD (2026-12-30): these cuts lose cycles at 40 and 42.
 MID36 = '--mid36' in sys.argv
 MID = '--mid' in sys.argv or MID36
 N = 36 if MID36 else 52
