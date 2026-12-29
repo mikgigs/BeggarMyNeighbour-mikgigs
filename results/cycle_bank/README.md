@@ -130,3 +130,8 @@ equal crossing sequences (`code/linux/segments/crossing/`, README there). Each o
 130,414 full-pack cycles at 48-78 cards (52: 48) from the direct search of pieces at constant crossing states, smallest hand
 `Q--`, `J-` (not rings) or `-J-`: `code/linux/segments/crossing/` (README there). Each one was played into its cycle and named by
 `code/linux/cyckeys.c`. Reach `no` for the 2,135 even ones up to 60 cards (complete rewinds), `unknown` above, `odd` at odd sizes.
+
+## Fifteenth batch 2026-12-30: 10,193,451 cycles (+56)
+56 full-pack cycles: 12 from the search by order of courts (method of C. D. Long) and the other fillings and spacings of their
+skeletons. 44 at 40-43 cards, 12 at 64-72. Reach `yes` for the 30 even ones (1,710 equal deals), `odd` for the others. List, deals
+and programs: `code/linux/bank_sync/batch15_2026-12-30/`.

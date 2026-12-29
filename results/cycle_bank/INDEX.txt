@@ -12,10 +12,11 @@
 # 10,061,231 distinct cycles after 2026-12-29 (twelfth batch): + 1 full-pack cycle at 52 cards, the six-trick cycle of C. D. Long (2026), reach yes: 19 equal deals (results/long_six_trick_20261229/)
 # 10,062,981 distinct cycles after 2026-12-29 (thirteenth batch): + 1,750 full-pack cycles at odd sizes 33-41, joined from pieces with equal crossing sequences (code/linux/segments/crossing/), reach odd
 # 10,193,395 distinct cycles after 2026-12-29 (fourteenth batch): + 130,414 full-pack cycles at 48-78 cards from the direct search of pieces, short hands Q--, J- (not rings) and -J- (code/linux/segments/crossing/), reach no at 48-60 (rewound), unknown above, odd at odd sizes
+# 10,193,451 distinct cycles after 2026-12-30 (fifteenth batch): + 56 full-pack cycles from the search by order of courts (method of C. D. Long) and the other fillings and spacings of their skeletons: 44 at 40-43 cards (10 and 20 tricks), 12 at 64-72 (18 and 36 tricks); reach yes at even sizes, 1,710 equal deals (code/linux/bank_sync/batch15_2026-12-30/); odd at odd sizes
 bank_00.txt.gz 1500000 n=6..33
 bank_01.txt.gz 1500000 n=33..35
 bank_02.txt.gz 1500000 n=35..38
 bank_03.txt.gz 1500000 n=38..40
 bank_04.txt.gz 1500000 n=40..49
 bank_05.txt.gz 1500000 n=49..51
-bank_06.txt.gz 1193395 n=51..78
+bank_06.txt.gz 1193451 n=51..78

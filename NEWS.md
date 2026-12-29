@@ -1,5 +1,9 @@
 # News
 
+**2026-12-30** — Paper 2, version 2: corrected counts and the known cycles that the census misses ([PDF](papers/Georgiev_BMN_generative_grammar_preprint.pdf)).
+
+**2026-12-30** — The 12 cycles found with Long's method grow to 56, with 1,710 new equal deals at 40, 42 and 64-72 cards ([details](code/linux/bank_sync/batch15_2026-12-30/README.md)).
+
 **2026-12-30** — 12 new full-pack cycles: 9 tricks at 64-72 cards, 10 tricks at 40-43, found with C. D. Long's method ([details](results/court_orders_20261230/README.md)).
 
 **2026-12-30** — On hold: the mid-hand hunt at 52 and the mid-hand census at 36 ([BALANCED_52.md](contribute/BALANCED_52.md#the-mid-hand-hunt)).

@@ -39,3 +39,4 @@ generated bank to the main bank). Main 9,805,709, bridge 8,667,265, generated 4,
 2026-12-28: eleventh batch, +1,991 cycles at 66-78 (1,983 full pack, 8 packs without Jacks) and generated bank +5,388 (14 reduced packs, 66-78), from rings above 64 (results/rings_66_78_20261228/), unknown. Main 10,061,230; generated 4,202,352; all banks 22,930,857.
 2026-12-29: thirteenth batch, +1,750 full-pack cycles at odd sizes 33-41 from pieces with equal crossing sequences (code/linux/segments/crossing/), odd. Main 10,062,981.
 2026-12-29: fourteenth batch, +130,414 full-pack cycles at 48-78 from the direct search of pieces (code/linux/segments/crossing/): 2,135 no, 69,782 unknown, 58,497 odd. Main 10,193,395; all banks 23,063,022.
+2026-12-30: fifteenth batch, +56 full-pack cycles at 40-43 and 64-72 from the search by order of courts, with their fillings and spacings (batch15_2026-12-30/): 30 yes, 26 odd. Main 10,193,451; all banks 23,063,078.

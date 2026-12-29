@@ -22,6 +22,9 @@ No learned cut is used. Program: [`code/linux/court_orders/`](../../code/linux/c
 
 The learned cuts of our censuses lose the cycles at 40 and 42: `J0CUT` loses them, and `J0LEAD JSEQ` does too.
 
+Other blank gaps and rank fillings of the same skeletons give 56 cycles in all (44 at 40-43 cards, 12 at 64-72), entered by 1,710
+equal deals: [`batch15_2026-12-30`](../../code/linux/bank_sync/batch15_2026-12-30/README.md).
+
 ## Files
 
 - `new_cycles.txt`: the 12 new cycles (`size cycle`).
