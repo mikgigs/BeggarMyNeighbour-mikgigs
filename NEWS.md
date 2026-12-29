@@ -2,6 +2,16 @@
 
 What has been added to this repository since the three papers. Newest first.
 
+## 2026-12-29 - the 100,000 longest finite games: 2.25e13 more random deals
+
+- A further GPU search of **2.25e13 random deals** of the standard pack (225 rounds of 1e11) put **18,095 new games** into
+  the list of the 100,000 longest finite games we know
+  ([`results/longest_games/top100k_turns_tricks_deck.txt`](results/longest_games/top100k_turns_tricks_deck.txt)). The
+  lowest entry rose from 3,308 to **3,354 cards**; the record of R. Nessler, 8,344 cards and 1,164 tricks, stands.
+- The whole list was rescored with one rule ([`code/linux/rescore_longest.c`](code/linux/rescore_longest.c), the rule of
+  the GPU program's replay: a trick starts only if both hands have cards). 7,028 older entries had been counted with one
+  card and one trick fewer; they are corrected. The new entries were checked by an independent replay (3,000 of 3,000).
+
 ## 2026-12-29 - the six-trick cycle of C. D. Long: a cycle our searches missed
 
 - Long, C. D. (2026). *The unique shortest rank-state cycle in Beggar-My-Neighbour: Six tricks and 38 individual plays*. Hexagon. https://hexagonmath.org/abs/2611.00846v1 - proves that the shortest cycle of the standard pack has 6 tricks and 38 card

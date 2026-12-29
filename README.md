@@ -67,10 +67,10 @@ the full pack in the census.
 | | Cards | Tricks | Deck (first player's 26 cards / second player's 26) |
 |---|---:|---:|---|
 | Highest entry, the world record (R. Nessler) | **8,344** | 1,164 | `---AJ--Q---------QAKQJJ-QK/-----A----KJ-K--------A---` |
-| Lowest entry, no. 100,000 | **3,308** | 457 | `--A------KQA-J---K-Q----A-/A------J-QJ----J---K--QK--` |
+| Lowest entry, no. 100,000 | **3,354** | 469 | `QQ--JK----A--Q----A-J-J---/K---QJ-----KKA---------A--` |
 
 The full list is [`results/longest_games/top100k_turns_tricks_deck.txt`](results/longest_games/top100k_turns_tricks_deck.txt).
-It includes the known historical records. **Anyone can improve it:** a game longer than 3,308 cards enters the list (see
+It includes the known historical records. **Anyone can improve it:** a game longer than 3,354 cards enters the list (see
 [Volunteers wanted](#-volunteers-wanted)).
 
 ## Highlights
@@ -118,7 +118,7 @@ checked by replay before it enters the lists.
 |---|---|---|
 | **Balanced census of the standard pack** ([instructions](contribute/BALANCED_52.md)): every cycle whose two hands both stay long, the class of Long's six-trick cycle | **4,097 chunks** of 1,024 pieces | any CPU; most pieces take under a second, a few take hours on one thread |
 | Complete searches of reduced packs (two or three court ranks) | 101 searches in **13,150 chunks** (about 158,000 GPU-hours) | about 12 GPU-hours per chunk on an RTX 5070 Ti |
-| Longer games for the top 100,000 list | open-ended | any machine; one game over 3,308 cards counts |
+| Longer games for the top 100,000 list | open-ended | any machine; one game over 3,354 cards counts |
 
 Every search plays every equal deal of its pack. It gives an exact count of the infinite deals and the longest finite game,
 and it splits into ranges that any number of machines can share. Open an issue to claim a range, or write to
