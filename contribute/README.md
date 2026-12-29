@@ -26,3 +26,17 @@ The searches are split into independent, resumable jobs, so a machine of any siz
 
 A result enters the shared lists only after this replay check: the deal is played until a position repeats, which proves that
 the game never ends.
+
+## How contributions are accepted
+
+The repository is public: anyone can read it, copy it, open issues and send pull requests, but only the maintainer can
+change it. A pull request changes nothing until it is reviewed and merged.
+
+- A **result** pull request may only **add result files** (for the balanced census: one file under
+  `results/balanced_census_52/returned/`, and your lines in `contribute/balanced_52/claims.tsv`). A pull request that
+  also changes code, scripts or other files is not merged as a result; send code changes separately, with a reason.
+- Results are **data, not trusted claims**. Every cycle is replayed to an exact repeat before it enters a list or the
+  cycle bank, and we rerun a few pieces of returned chunks at random and compare the counts. A chunk whose rerun
+  differs is run again.
+- Please do not run code from other people's pull requests or issues on your machine; use the programs in this
+  repository.
