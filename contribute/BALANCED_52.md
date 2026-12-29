@@ -13,9 +13,9 @@ This task does it with our exact census (no learned cut, nothing assumed about t
 ## The pieces
 
 The search is cut into **4,194,880 pieces**, grouped into **4,097 chunks** of about 1,024 pieces (`C0000` to `C4096`).
-The chunks are interleaved: chunk `C0123` holds the pieces 123, 4220, 8317, ... (every 4,097th piece). So every chunk is
-an even sample of the whole search, all chunks cost about the same, and every returned chunk sharpens the map of where the
-heavy pieces are and the estimate of the total time. Most pieces take less than a second, but a few take hours on one thread, and they dominate the total (about a hundred CPU-years in all). That is why there is also a hunt. Progress, with a map of
+The chunks are interleaved: chunk `C0123` holds the pieces 123, 4220, 8317, ... (every 4,097th piece). The cost changes slowly from chunk to
+chunk (in one run from 125 to 19 seconds within 360 chunks), so a few chunks do not tell the total time. Most pieces take less than a second, but a few take hours on one
+thread, and they dominate the total (about a hundred CPU-years in all). That is why there is also a hunt. Progress, with a map of
 all chunks (free, claimed, done and how heavy, where cycles were found) and a map of where the heavy pieces are:
 [`results/balanced_census_52/PROGRESS.md`](../results/balanced_census_52/PROGRESS.md).
 
@@ -65,7 +65,7 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
 ## The hunt
 
 The exact census is long. The project's **hunt** runs the same pieces and chunks (named `H0000` to `H4096`) in a fast mode that is
-**not exhaustive**: the learned cuts of the cycle census (`J0CUT JSEQ JCC CC2=3`), and work split by a budget
+**not exhaustive**: the learned cuts of the cycle census (`J0CUT JSEQ`), and work split by a budget
 (`SPLIT=1 BUDGET=30000000`). A cycle
 the hunt finds is real (it is replayed); a hunt that finds nothing proves nothing, which is what the exact census is for.
 
@@ -94,14 +94,16 @@ env M0MIN=18 SPLITK=14 NOWEIGHT=1 J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 BUDGET=30000
 ```
 
 (about a minute; it must print the same `C 3252868 ...` line, found at position 256,393,917; this check uses a plain
-budget, without splitting). This check sets `JRUN=1`, a cut the hunt no longer uses.
+budget, without splitting). This check uses the cuts of the first version of the hunt; it tests your build.
 
-**Changed 2026-12-30: the hunt runs without `JRUN`.** That cut loses all 48 known cycles at 52 cards with the smallest hand
-`Q--`. We have no example of a balanced cycle it loses, but it is not safe. Without it, the first pass takes about 1.4 times as many positions
-([42 sample pieces](../results/balanced_hunt_52/sample_no_jrun.txt)). Long's piece then takes 1,118,424,233 positions, and
-its cycle comes after the first 300 million ([output](../results/balanced_hunt_52/long_piece_no_jrun.txt)), so a second pass at 300
-million would not reach it; the budget of the second pass is still open. Chunks run with `JRUN` are kept in `returned_jrun/`
-and are run again, last.
+**Changed 2026-12-30: the hunt keeps only the cuts `J0CUT JSEQ`.** It looks for balanced cycles in which no Jack is answered at
+once by a court. We replayed all 9.86 million full-pack cycles of the bank against each cut
+([table](../code/linux/census_lazy/CUTS_STATUS.md#every-cut-against-the-bank-2026-12-30)): `CC2` loses 6 of the 13 balanced cycles
+we know, `JRUN` loses many cycles of the other classes, and `JCC` loses none but saves only about 1 %. Without the three, the first
+pass takes about 1.6 times as many positions as before ([42 sample pieces](../results/balanced_hunt_52/sample_j0cut_jseq.txt)).
+Long's piece takes 1,272,651,724 positions ([output](../results/balanced_hunt_52/long_piece_j0cut_jseq.txt)); with the budget of
+300 million its cycle was already missed with `JCC CC2=3`, so the budget of the second pass is still open. Chunks run with the
+dropped cuts are run again, last.
 
 **The cuts were checked on known cycles.** For a sample of known cycles of the full pack (the class whose smallest hand
 is `J-` at 44, 46 and 48 cards, and the class whose smallest hand has 3-17 cards at 36, 38 and 40, the largest sizes where
@@ -111,8 +113,7 @@ in the `J-` class, 57 of 57). **But they do not keep every known cycle:** the se
 (`*JQJKKJ/*QAQ*A*QJ`, 2 cycles at 34 cards and 2 at 36) is lost at 34 by each of `J0CUT`, `JRUN` and `CC2=3`, and at 36
 by `J0CUT`. The cuts `J0LEAD JSEQ` keep it (but lose other cycles at 40 and 42 cards), and take about 100 times more positions (on the pieces at 34 that hold the
 known cycles); the hunt keeps the fast cuts and may miss
-cycles of that kind. `JRUN` also loses all 48 known cycles at 52 cards with the smallest hand `Q--`, so both hunts
-run without it. An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
+cycles of that kind. `JRUN` also loses all 48 known cycles at 52 cards with the smallest hand `Q--`. An earlier version of the hunt (2026-12-29) also limited how far a hand may fall below
 the smallest hand in the middle of a trick (`DIP=-1`, a third of the smallest hand). Known cycles fall further (2 cards
 at a smallest hand of 3, 3 at 4, 5 at 9), so that limit is dropped; the chunks run with it are kept in
 [`returned_dip/`](../results/balanced_hunt_52/returned_dip/) and are run again. Everything else works as above with `--hunt` added to the

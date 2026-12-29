@@ -86,3 +86,19 @@ cycles"), with the 24-28 family and the other packs' J0 cycles as the reason.
   cycles; plain census without cuts: 55.1 s, same 20). The cost comes from branches with only 1-2 J0 events, and the
   family needs k > 14; with a large k it is slower than no cut (each open court answered at once must be split J /
   not J). Not a way to speed up the J0-free check.
+
+## Every cut against the bank (2026-12-30)
+
+`cutaudit.c` replays each full-pack cycle of the bank for one period and marks the cuts that lose it, with the rules of
+`balanced/lcbal.c`. All 9,860,630 cycles, by the length of the smallest hand:
+
+| Smallest hand | Cycles | J0CUT | J0LEAD | JSEQ | JRUN | JCC | CC2 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 9,707,325 | 21,452 | 21,452 | 21,452 | 62,642 | 0 | 5,236 |
+| 3 to 17 | 153,292 | 108 | 44 | 104 | 67,880 | 0 | 16,720 |
+| 18 or more | 13 | 0 | 0 | 0 | 0 | 0 | 6 |
+
+- Counts are cycles lost by each cut on its own. JSEQ loses no cycle that J0CUT keeps.
+- The 13 balanced cycles are C. D. Long's and the 12 of one family at 64 to 72 cards.
+- Checked against census runs: the 2 cycles CC2 loses at 34, the 48 cycles JRUN loses at 52, and the ten-trick cycles at 40 and 42.
+- A cut that loses no known cycle can still lose unknown ones.

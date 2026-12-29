@@ -1,7 +1,7 @@
 """Chunks of the balanced census of the full pack at 52 cards (smaller hand at least 18 cards).
 4,194,880 pieces (numbering fixed by N=52, M0MIN=18, SPLITK=14), in 4,097 INTERLEAVED chunks: chunk k holds the pieces
-q with q % 4097 == k (k, k + 4097, k + 8194, ...), 1,023 or 1,024 pieces each. Every chunk is an even sample of the whole
-search, so chunks cost about the same and every returned chunk improves the cost map and the time estimate."""
+q with q % 4097 == k (k, k + 4097, k + 8194, ...), 1,023 or 1,024 pieces each. Chunks are not even
+samples of the search: neighbouring chunks are alike and the cost changes slowly with k."""
 import sys
 # --mid: the mid-hand hunt, the class whose smallest hand has 3 to 17 cards (M0MIN=3 M0MAX=17), 7,275,384 pieces in
 # 7,105 interleaved chunks M0000-M7104, run in hunt mode; results in results/mid_hunt_52/, claims in mid_claims.tsv.
@@ -21,8 +21,9 @@ SIZE = 1024          # pieces per chunk (some chunks have 1,023)
 HUNT = '--hunt' in sys.argv or MID
 # SPLIT: a piece that reaches the budget writes its unexplored branches as work items ("S piece path") instead of
 # stopping; ITEMS=file runs them ("E piece path ..." lines, and new S lines if they split again). Nothing is searched twice.
-# Both hunts run without JRUN (the balanced one since 2026-12-30): it loses all 48 known cycles at 52 with the smallest hand Q--.
-HUNT_FLAGS = 'J0LEAD=1 JSEQ=1 SPLIT=1 BUDGET=30000000' if MID36 else 'J0CUT=1 JSEQ=1 JCC=1 CC2=3 SPLIT=1 BUDGET=30000000'
+# The balanced hunt uses only J0CUT and JSEQ (since 2026-12-30): CC2 loses 6 of the 13 known balanced cycles, JRUN many cycles of
+# other classes, JCC saves only 1 %. The mid-hand hunt (on hold) runs without JRUN.
+HUNT_FLAGS = 'J0LEAD=1 JSEQ=1 SPLIT=1 BUDGET=30000000' if MID36 else 'J0CUT=1 JSEQ=1 JCC=1 CC2=3 SPLIT=1 BUDGET=30000000' if MID else 'J0CUT=1 JSEQ=1 SPLIT=1 BUDGET=30000000'
 
 def name(k):
     return ('Q%04d' if MID36 else 'M%04d' if MID else 'H%04d' if HUNT else 'C%04d') % k
