@@ -67,9 +67,10 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
 The exact census is long. The project's **hunt** runs the same pieces and chunks (named `H0000` to `H4096`) in a fast mode that is
 **not exhaustive**: learned cuts that keep Long's cycle (`J0CUT JSEQ JRUN JCC CC2=3`), a limit on how far a hand may dip
 below the smallest hand in the middle of a trick (`DIP=-1`), and a budget of 300 million positions per piece (`BUDGET`; a
-piece stopped by it has a `T` at the end of its `D` line). A piece takes about 5 seconds on average and about a minute at
-most, so the whole hunt is a few thousand CPU-hours. A cycle the hunt finds is real (it is replayed); a hunt that finds
-nothing proves nothing, which is what the exact census is for.
+piece stopped by it has a `T` at the end of its `D` line). A chunk takes about 4 CPU-hours, so it is finished in well under an
+hour on a multi-core machine. About a quarter of the pieces are stopped by the budget and take most of that time; they are
+left for a second pass with a larger budget (`RETRY=H0123.txt`, which runs only the `T` pieces of a returned chunk). A
+cycle the hunt finds is real (it is replayed); a hunt that finds nothing proves nothing, which is what the exact census is for.
 
 Long's cycle is found by the hunt in its piece:
 

@@ -13,6 +13,8 @@ numbered start pieces, so that a long search can be shared between machines and 
   With the learned cuts `J0CUT JSEQ JRUN JCC CC2=3`, which keep C. D. Long's six-trick cycle, these give the hunt of
   [`contribute/BALANCED_52.md`](../../../../contribute/BALANCED_52.md). Long's cycle appears in its piece at position
   214,164,624 (budget 300,000,000).
+- `RETRY=file`: run only the pieces whose D line in that file ends in `T`, for a second pass with a larger `BUDGET`
+  (with `RESUME` on its own output file if it is interrupted).
 - `UNITOF="T0 T1 A F0 F1"`: print the piece that holds a given start (tail courts, split, first cards) and stop.
 
 Build: `gcc -O3 -march=native -fopenmp -o lcbal lcbal.c -lm`. Used for the balanced census at 52 cards

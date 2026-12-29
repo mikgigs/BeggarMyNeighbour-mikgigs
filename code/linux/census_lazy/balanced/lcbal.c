@@ -385,6 +385,13 @@ int main(int argc, char **argv) {
     if (getenv("RESUME")) { FILE *rf = fopen(getenv("RESUME"), "r"); char ln[4096]; int sk = 0;
         if (rf) { while (fgets(ln, sizeof ln, rf)) { int pq; if (ln[0] == 'D' && sscanf(ln + 1, "%d", &pq) == 1 && pq >= 0 && pq < nj && !skip[pq]) { skip[pq] = 1; sk++; } } fclose(rf); }
         fprintf(stderr, "resume: %d pieces already done\n", sk); }
+    /* RETRY=file: run only the pieces whose D line in that file ends in T (stopped by the budget); give a larger BUDGET.
+       Combines with RESUME (the output file of the retry run). */
+    if (getenv("RETRY")) { FILE *rf = fopen(getenv("RETRY"), "r"); char ln[4096]; char *want = calloc(nj, 1); int nw = 0;
+        if (rf) { while (fgets(ln, sizeof ln, rf)) { int pq; size_t L = strlen(ln); while (L && (ln[L-1] == '\n' || ln[L-1] == '\r' || ln[L-1] == ' ')) L--;
+            if (ln[0] == 'D' && L >= 2 && ln[L-1] == 'T' && ln[L-2] == ' ' && sscanf(ln + 1, "%d", &pq) == 1 && pq >= 0 && pq < nj && !want[pq]) { want[pq] = 1; nw++; } } fclose(rf); }
+        for (int q = 0; q < nj; q++) if (!want[q]) skip[q] = 1;
+        free(want); fprintf(stderr, "retry: %d pieces stopped by the budget\n", nw); }
     #pragma omp parallel for schedule(dynamic, 1)
     for (int q = 0; q < nj; q++) {
         if (q < UF || q > UL) continue;
