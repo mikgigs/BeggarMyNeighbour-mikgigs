@@ -1,6 +1,6 @@
 chunk	first_piece	last_piece	claimed_by	date	status
 H0000	0	4191231	project	2026-12-29	done
-H0001	1	4191232	project	2026-12-29	claimed
+H0001	1	4191232	project	2026-12-29	done
 H3089	3089	4194320	project	2026-12-29	claimed
 H3090	3090	4194321	project	2026-12-29	claimed
 H3091	3091	4194322	project	2026-12-29	claimed
