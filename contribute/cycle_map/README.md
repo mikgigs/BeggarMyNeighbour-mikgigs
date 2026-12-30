@@ -5,7 +5,16 @@ Take a small task, run it on your computer, and paint a part of the [map](../../
 
 ## Quick start
 
-You need Python 3 and gcc (Linux, macOS with OpenMP, or WSL). From the top folder of the repository:
+You need git, Python 3 and gcc with OpenMP (Linux, macOS or WSL; native Windows with MinGW is not tested yet). The whole repository is large,
+so get only the part you need (about 70 MB):
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/mikgigs/BeggarMyNeighbour-mikgigs
+cd BeggarMyNeighbour-mikgigs
+git sparse-checkout set contribute results/cycle_map code/linux/census_lazy/balanced
+```
+
+Then, from the top folder of the repository:
 
 ```bash
 python contribute/cycle_map/task.py --run

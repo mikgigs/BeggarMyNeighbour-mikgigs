@@ -52,7 +52,7 @@ def open_tasks(n, kind, st):
     return []
 
 def program():
-    src = os.path.join(ROOT, 'code', 'linux', 'census_lazy', 'balanced', 'lcbal.c'); exe = os.path.join(OUT, 'lcbal'); os.makedirs(OUT, exist_ok=True)
+    src = os.path.join(ROOT, 'code', 'linux', 'census_lazy', 'balanced', 'lcbal.c'); exe = os.path.join(OUT, 'lcbal.exe' if os.name == 'nt' else 'lcbal'); os.makedirs(OUT, exist_ok=True)
     if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src):
         print('building the program ...'); subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-w', '-o', exe, src, '-lm'], check=True)
     return exe
