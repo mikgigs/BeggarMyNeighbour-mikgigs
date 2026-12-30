@@ -89,11 +89,11 @@ finished when one of its runs ends without `T`.
 Long's cycle is found by the hunt in its piece:
 
 ```bash
-env M0MIN=18 SPLITK=14 NOWEIGHT=1 J0CUT=1 JSEQ=1 JRUN=1 JCC=1 CC2=3 BUDGET=300000000 UFIRST=3252868 ULAST=3252868 OMP_NUM_THREADS=1 ./lcbal 52 | grep -E '^[CD] '
+env M0MIN=18 SPLITK=14 NOWEIGHT=1 J0CUT=1 JSEQ=1 BUDGET=3000000000 UFIRST=3252868 ULAST=3252868 OMP_NUM_THREADS=1 ./lcbal 52 | grep -E '^[CD] '
 ```
 
-(about a minute; it must print the same `C 3252868 ...` line, found at position 256,393,917; this check uses a plain
-budget, without splitting). This check uses the cuts of the first version of the hunt; it tests your build.
+(one to two minutes; it must print the `C` and `D` lines of
+[`long_piece_j0cut_jseq.txt`](../results/balanced_hunt_52/long_piece_j0cut_jseq.txt), apart from the seconds). It also tests your build.
 
 **Changed 2026-12-30: the hunt keeps only the cuts `J0CUT JSEQ`.** It looks for balanced cycles in which no Jack is answered at
 once by a court. We replayed all 9.86 million full-pack cycles of the bank against each cut

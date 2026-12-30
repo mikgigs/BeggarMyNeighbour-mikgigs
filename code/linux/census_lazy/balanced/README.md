@@ -32,5 +32,11 @@ numbered start pieces, so that a long search can be shared between machines and 
   fitted to those cycles, so it is less safe at other sizes. `JCC` works with `JSEQ`; it no longer needs `JRUN`.
 - `UNITOF="T0 T1 A F0 F1"`: print the piece that holds a given start (tail courts, split, first cards) and stop.
 
+- **Compact play (2026-12-30, exact):** the search now runs on a small state (court bits and court numbers) and plays court by court
+  instead of card by card: about 1.7 times as fast without learned cuts. The tree is the same, so the `D` and `C` lines are the same
+  apart from the seconds. Checked against the old play: complete packs at 24 cards, parts at 26, 28 and 36, all 25,456 cycles of 18
+  pieces at 34, and the piece of Long's cycle at 52. It is used when no other cut than `J0CUT`, `J0LEAD`, `JSEQ` is on, with `NOWEIGHT=1` and without
+  `SPLIT` or `ITEMS`; `NOCOMPACT=1` switches it off. Results of older builds stay valid.
+
 Build: `gcc -O3 -march=native -fopenmp -o lcbal lcbal.c -lm`. Used for the balanced census at 52 cards
 ([`contribute/BALANCED_52.md`](../../../../contribute/BALANCED_52.md)).

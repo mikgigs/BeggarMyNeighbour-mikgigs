@@ -102,3 +102,5 @@ cycles"), with the 24-28 family and the other packs' J0 cycles as the reason.
 - The 13 balanced cycles are C. D. Long's and the 12 of one family at 64 to 72 cards.
 - Checked against census runs: the 2 cycles CC2 loses at 34, the 48 cycles JRUN loses at 52, and the ten-trick cycles at 40 and 42.
 - A cut that loses no known cycle can still lose unknown ones.
+- Later the same day: 12 new cycles of 56 tricks at 52 cards with the smallest hand `J-`, entered by equal deals, are lost by J0CUT,
+  J0LEAD, JSEQ and JRUN (kept by JCC and CC2). So the cycle list of the census at 52, made with J0CUT, is not complete.
