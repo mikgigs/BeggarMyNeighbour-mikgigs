@@ -26,3 +26,6 @@ Reach `unknown`. This bank now has sizes up to 78.
 
 ## 2026-12-30: 4,671,024 cycles (+6,506)
 +6,506 full-pack cycles from new loop pieces (`results/rings_engines_20261230/`): 6,442 `odd`, 64 `no`.
+
+## 2026-12-30: 4,872,349 cycles (+201,325)
++201,325 cycles of reduced packs at 18-40 cards (`results/rings_reduced_20261230/`): 110,290 `odd`, 91,035 `no`.

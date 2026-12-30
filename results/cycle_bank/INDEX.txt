@@ -16,10 +16,11 @@
 # 10,193,451 distinct cycles, labels updated 2026-12-30: the 315,203 even full-pack cycles at 54-78 marked unknown are rewound: 1,260 yes, 313,943 no (results/rings_fullpack_rewound_20261230/)
 # 10,442,487 distinct cycles after 2026-12-30: + 249,036 reachable cycles of 171 reduced packs from loop pieces (sixteenth batch; results/reduced_pieces_20261230/)
 # 10,442,567 distinct cycles after 2026-12-30: + 80 reachable full-pack cycles at 52-60 cards (seventeenth batch; results/rings_engines_20261230/)
+# 10,448,678 distinct cycles after 2026-12-30: + 6,111 reachable cycles of reduced packs from rings of blocks (eighteenth batch; results/rings_reduced_20261230/)
 bank_00.txt.gz 1500000 n=6..32
 bank_01.txt.gz 1500000 n=32..34
 bank_02.txt.gz 1500000 n=34..38
 bank_03.txt.gz 1500000 n=38..40
 bank_04.txt.gz 1500000 n=40..48
 bank_05.txt.gz 1500000 n=48..51
-bank_06.txt.gz 1442567 n=51..78
+bank_06.txt.gz 1448678 n=51..78

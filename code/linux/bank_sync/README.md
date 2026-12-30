@@ -42,3 +42,4 @@ generated bank to the main bank). Main 9,805,709, bridge 8,667,265, generated 4,
 2026-12-30: fifteenth batch, +56 full-pack cycles at 40-43 and 64-72 from the search by order of courts, with their fillings and spacings (batch15_2026-12-30/): 30 yes, 26 odd. Main 10,193,451; all banks 23,063,078.
 2026-12-30: 1,260 full-pack ring cycles at 54-62 relabelled yes, 313,943 no (rings_fullpack_rewound_20261230). Sixteenth batch, +249,036 reachable cycles of reduced packs; generated bank +462,166 (reduced_pieces_20261230). Main 10,442,487; generated 4,664,518; all banks 23,774,280.
 2026-12-30: seventeenth batch, +80 reachable full-pack cycles at 52-60; generated bank +6,506 (rings_engines_20261230). Main 10,442,567; generated 4,671,024; all banks 23,780,866.
+2026-12-30: eighteenth batch, +6,111 reachable cycles of reduced packs; generated bank +201,325 (rings_reduced_20261230). Main 10,448,678; generated 4,872,349; all banks 23,988,302.

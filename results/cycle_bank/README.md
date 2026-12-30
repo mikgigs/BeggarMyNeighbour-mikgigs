@@ -143,3 +143,6 @@ that search are in the generated bank. `results/reduced_pieces_20261230/`.
 ## Seventeenth batch 2026-12-30: 10,442,567 cycles (+80)
 80 reachable full-pack cycles: 12 at 52 cards from a piece with two Jacks, 68 at 54-60 from new pieces. 1,766 equal deals; the 6,506 others of that search
 are in the generated bank. `results/rings_engines_20261230/`.
+
+## Eighteenth batch 2026-12-30: 10,448,678 cycles (+6,111)
+6,111 reachable cycles of reduced packs at 18-40 cards, 163,556 equal deals. `results/rings_reduced_20261230/`.
