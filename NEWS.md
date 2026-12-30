@@ -1,5 +1,7 @@
 # News
 
+**2026-12-30** — All full-pack cycles of 11 tricks up to 78 cards: 472, all known before ([details](results/court_orders_20261230/README.md)).
+
 **2026-12-30** — 170,638 more infinite deals in the master list, now 46,481,229 ([counts](results/infinite_counts.md)).
 
 **2026-12-30** — The balanced hunt at 52 now uses only the cuts `J0CUT JSEQ`; all cuts tested on the 9.86 million full-pack cycles of the bank ([details](code/linux/census_lazy/CUTS_STATUS.md#every-cut-against-the-bank-2026-12-30)).
