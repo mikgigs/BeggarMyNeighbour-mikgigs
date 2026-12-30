@@ -1,5 +1,27 @@
 # News
 
+## 2026-12-30 — 768 new infinite deals of the standard 52-card pack
+
+**12 new infinite cycles of the real game: 52 cards, 26 each, four of every court.** 768 equal deals fall into them, 64 each. The known
+infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles they enter from 259 to **271**.
+
+- One of them: `-AA-JA-KQ---JKQ-K-QJ------/-----A--J-----------K---Q-`
+- They repeat every 56 tricks, a length not seen before in the standard pack.
+- They have a new form: a ring of two pieces, one of which holds **two Jacks and cannot be split**. All cycles of the census are rings of three pieces with one Jack each.
+- The census had missed them, because it skips games in which a Jack is answered at once by a court.
+
+[The deals](results/standard_pack/deals_cycle_F.txt) · [details](results/rings_engines_20261230/two_jack/README.md) · [paper 3, version 2, Section 10](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)
+
+## 2026-12-30 — The ring theory extended: other pack sizes and other packs
+
+- **Any cut works, not only the Jack.** Cycles can be cut wherever the state of play is the same on every lap, and matching pieces join freely: 130,414 new full-pack cycles at 48 to 78 cards ([details](code/linux/segments/crossing/README.md)).
+- **First infinite equal deals of the full pack at 54 to 62 cards:** 25,385 deals ([details](results/rings_fullpack_rewound_20261230/README.md)), and now 998 more at 54 to 60.
+- **Two new engines**, the big pieces that carry the rings reached from equal deals: `KAKAKAAJ` and `KQKQKQQJ`, eleven in all with one Jack ([details](results/rings_engines_20261230/README.md)).
+- **6,574 more full-pack cycles** at sizes other than 52, odd sizes included.
+- **Packs with fewer courts:** 711,202 new cycles, 249,036 of them reached from 18.6 million equal deals ([details](results/reduced_pieces_20261230/README.md)).
+
+## Earlier entries
+
 **2026-12-30** — The exact census program is about 1.7 times faster, with the same results; please rebuild it ([details](code/linux/census_lazy/balanced/README.md)).
 
 **2026-12-30** — 711,202 new cycles in packs with fewer courts, 249,036 of them reached from equal deals ([details](results/reduced_pieces_20261230/README.md)).

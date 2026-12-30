@@ -139,3 +139,7 @@ and programs: `code/linux/bank_sync/batch15_2026-12-30/`.
 ## Sixteenth batch 2026-12-30: 10,442,487 cycles (+249,036)
 249,036 reachable cycles of 171 reduced packs at 10-52 cards, from loop pieces at constant states other than `-:-J`; the 462,166 others of
 that search are in the generated bank. `results/reduced_pieces_20261230/`.
+
+## Seventeenth batch 2026-12-30: 10,442,567 cycles (+80)
+80 reachable full-pack cycles: 12 at 52 cards from a piece with two Jacks, 68 at 54-60 from new pieces. 1,766 equal deals; the 6,506 others of that search
+are in the generated bank. `results/rings_engines_20261230/`.

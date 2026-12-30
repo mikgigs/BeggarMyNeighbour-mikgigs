@@ -5,7 +5,8 @@
 # 4,196,964 after 2026-12-28: + 138,754 cycles of 41 reduced packs at 20-64 cards from rings of periodic blocks (results/rings_reduced_20261228/), 41 packs, reach unknown; sizes above 52 are new in this bank
 # 4,202,352 after 2026-12-28: + 5,388 cycles of 14 reduced packs at 66-78 cards from rings of periodic blocks (results/rings_66_78_20261228/), reach unknown
 # 4,664,518 distinct cycles after 2026-12-30: + 462,166 cycles of reduced packs from loop pieces (results/reduced_pieces_20261230/), 355,916 odd, 106,250 no
+# 4,671,024 distinct cycles after 2026-12-30: + 6,506 full-pack cycles from new loop pieces (results/rings_engines_20261230/), 6,442 odd, 64 no
 bank_00.txt.gz 1500000 n=9..31
 bank_01.txt.gz 1500000 n=31..41
 bank_02.txt.gz 1500000 n=41..52
-bank_03.txt.gz 164518 n=52..78
+bank_03.txt.gz 171024 n=52..78

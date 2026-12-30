@@ -54,4 +54,4 @@ Generated from the table of all sizes of paper 1, snapshot of 2026-11-09. `c` is
 | 4 | 46 | 1,338 | at least | -- |
 | 4 | 48 | 1,464 | at least | -- |
 | 4 | 50 | 2,385 | at least | -- |
-| 4 | 52 | 8,083 | at least | -- |
+| 4 | 52 | 8,851 | at least | -- |
