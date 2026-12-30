@@ -20,3 +20,6 @@ was played into its cycle and named by `code/linux/cyckeys.c`. Reach `unknown`. 
 ## 2026-12-28: 4,202,352 cycles (+5,388)
 +5,388 cycles of 14 reduced packs at 66-78 cards from rings of periodic blocks (`results/rings_66_78_20261228/`).
 Reach `unknown`. This bank now has sizes up to 78.
+
+## 2026-12-30: 4,664,518 cycles (+462,166)
++462,166 cycles of reduced packs at 9-52 cards from loop pieces (`results/reduced_pieces_20261230/`): 355,916 `odd`, 106,250 `no`.

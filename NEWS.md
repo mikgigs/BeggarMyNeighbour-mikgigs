@@ -1,5 +1,7 @@
 # News
 
+**2026-12-30** — 711,202 new cycles in packs with fewer courts, 249,036 of them reached from equal deals ([details](results/reduced_pieces_20261230/README.md)).
+
 **2026-12-30** — First infinite equal deals of the full pack at 54 to 62 cards: 25,385 deals from 1,260 cycles ([details](results/rings_fullpack_rewound_20261230/README.md)).
 
 **2026-12-30** — All full-pack cycles of 11 tricks up to 78 cards: 472, all known before ([details](results/court_orders_20261230/README.md)).

@@ -135,3 +135,7 @@ equal crossing sequences (`code/linux/segments/crossing/`, README there). Each o
 56 full-pack cycles: 12 from the search by order of courts (method of C. D. Long) and the other fillings and spacings of their
 skeletons. 44 at 40-43 cards, 12 at 64-72. Reach `yes` for the 30 even ones (1,710 equal deals), `odd` for the others. List, deals
 and programs: `code/linux/bank_sync/batch15_2026-12-30/`.
+
+## Sixteenth batch 2026-12-30: 10,442,487 cycles (+249,036)
+249,036 reachable cycles of 171 reduced packs at 10-52 cards, from loop pieces at constant states other than `-:-J`; the 462,166 others of
+that search are in the generated bank. `results/reduced_pieces_20261230/`.
