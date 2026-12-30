@@ -18,12 +18,12 @@ PCAP, PSIZE, RSIZE = 5 * 10 ** 9, 4, 1024
 OUT = os.path.join(ROOT, 'contribute', 'output')
 
 def groups(n):
-    """the priority pieces of a deck in groups of 4 of one class: name -> [pieces]"""
-    g = {}
+    """the priority pieces of a deck in groups of 4 of one class, the most promising first: name -> (class, pieces)"""
+    g, place = {}, {(c, q): i for i, (c, q, _, _) in enumerate(priority(n))}
     for cls in CLASSES:
         ps = [q for c, q, _, _ in priority(n) if c == cls]
         for i in range(0, len(ps), PSIZE): g['%d-P-%s%03d' % (n, cls, i // PSIZE)] = (cls, ps[i:i + PSIZE])
-    return g
+    return dict(sorted(g.items(), key=lambda t: min(place[t[1][0], q] for q in t[1][1])))
 
 def define(task, st):
     """task name -> (class, pieces, cuts name, settings, cap, seed)"""
@@ -95,7 +95,7 @@ def main():
     else:
         n = o.deck or random.choice([n for n in DECKS if n not in ON_HOLD]); st = State(n); ts = []
         while not ts: ts = open_tasks(n, o.kind or random.choices(list(WEIGHT), WEIGHT.values())[0], st)
-        task = random.choice(ts)
+        task = ts[int(len(ts) * random.random() ** (3 if '-P-' in ts[0] else 1))]     # promising: mostly from the top of the list
     if int(task.split('-')[0]) in ON_HOLD: raise SystemExit('this deck is on hold')
     cls, ps, cuts, env, cap, seed = define(task, st)
     print('Task %s: %s cards, class %s, %d pieces, cuts: %s, up to %s positions a piece' % (task, task.split('-')[0], cls, len(ps), cuts, format(cap, ',')))

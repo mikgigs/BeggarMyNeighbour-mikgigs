@@ -39,6 +39,11 @@ on 2026-12-30 break them. Only a piece finished without cuts is proved.
 The random order matters. The piece with C. D. Long's six-trick cycle needs more than 1,000 million positions in the fixed order with two
 of the cuts, but in small tests about one in five random rounds of 10 million positions reached the cycle.
 
+**How the promising list is ranked.** For every place we count in how many of the four decks one or two cards away it holds known
+cycles. Over the full pack at 28 to 40 cards (smallest hand 2) and 24 to 40 cards (3 and more), a place with one such deck held cycles itself in 15 % of the cases, with two in 53 %, with three in
+96 %, and with four always. These figures are somewhat too good, because many cycles were grown from one deck to the next. Places with a score of 3 or 4 and no known cycle
+come first, then the pieces that hold cycles, then the rest. P tasks are drawn mostly from the top of the list.
+
 ## How long does it take?
 
 At 36 cards an F task took 72 seconds on one core, and an R task 11 seconds. Larger decks and tasks without cuts take longer. A P task has up to
