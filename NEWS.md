@@ -18,6 +18,7 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 - **First infinite equal deals of the full pack at 54 to 62 cards:** 25,385 deals ([details](results/rings_fullpack_rewound_20261230/README.md)), and now 998 more at 54 to 60.
 - **Two new engines**, the big pieces that carry the rings reached from equal deals: `KAKAKAAJ` and `KQKQKQQJ`, eleven in all with one Jack ([details](results/rings_engines_20261230/README.md)).
 - **6,574 more full-pack cycles** at sizes other than 52, odd sizes included.
+- **Two, three or more packs shuffled together:** any cycles built from blocks for the standard pack join into an infinite game for 104 cards, 156 cards and so on ([paper 3, version 2, Section 10](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)).
 - **Packs with fewer courts:** 711,202 new cycles, 249,036 of them reached from 18.6 million equal deals ([details](results/reduced_pieces_20261230/README.md)).
 
 ## Earlier entries
