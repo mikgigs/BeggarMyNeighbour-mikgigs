@@ -10,7 +10,7 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 - They have a new form: a ring of two pieces, one of which holds **two Jacks and cannot be split**. All cycles of the census are rings of three pieces with one Jack each.
 - The census had missed them, because it skips games in which a Jack is answered at once by a court.
 
-[The deals](results/standard_pack/deals_cycle_F.txt) · [details](results/rings_engines_20261230/two_jack/README.md) · [paper 3, version 2, Section 10](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)
+[The deals](results/standard_pack/deals_cycle_F.txt) · [details](results/rings_engines_20261230/two_jack/README.md) · [paper 3, version 2, Section 9](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)
 
 ## 2026-12-30 — The ring theory extended: other pack sizes and other packs
 
