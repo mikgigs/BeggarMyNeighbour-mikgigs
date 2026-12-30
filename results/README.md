@@ -9,6 +9,8 @@ non-court card); `J`, `Q`, `K`, `A` are courts with penalties 1, 2, 3, 4.
 | `ALL_PACKS.txt` | every pack and size with a known cycle: number of cycles, how many are reached from equal deals, one example |
 | `rings_reduced_20261230/` | `NEW_DEALS_REDUCED.txt`: 163,556 infinite equal deals of packs with other courts, by pack |
 | `two_jack_reduced_20261230/` | `NEW_DEALS_TWO_JACK.txt`: 22,770 infinite equal deals of packs with fewer courts, from the two-Jack piece |
+| `long_blocks_20261230/` | `NEW_DEALS_FULL_PACK.txt`: 600 infinite equal deals of the full pack at 62 and 64 cards; `new_deals_all_packs.txt.gz`: 1,460,190 deals of 205 sets of courts |
+| `pooled_pieces_20261230/` | 165,771 cycles of the full pack at 53 to 78 cards, no equal deals known |
 | `rings_engines_20261230/` | `NEW_DEALS.txt`: 1,766 infinite equal deals of the full pack at 52 to 60 cards, by cycle |
 | `standard_pack/` | `deals_52_all.txt`, the 8,851 infinite equal deals; `deals_cycle_A.txt` to `deals_cycle_F.txt` (F: the twelve 56-trick cycles of December 2026; E: the six-trick cycle of C. D. Long, 2026, in `long_six_trick_20261229/`); `deals_cycle_F.txt`, the 768 deals of the 12 two-Jack cycles (`rings_engines_20261230/`) |
 | `cycles/` | cycles mined from the known decks |
