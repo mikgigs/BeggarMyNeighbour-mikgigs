@@ -2,6 +2,11 @@
 
 The searches are split into independent, resumable jobs, so a machine of any size can take a piece.
 
+## The easiest way: fill the map
+
+`python contribute/cycle_map/task.py --run` draws a small task at random and runs it: [`cycle_map/`](cycle_map/README.md), with
+[maps of all decks from 36 to 52 cards](../results/cycle_map/README.md). The other searches are below.
+
 ## How to take part
 
 1. Pick a size from `../docs/open_sizes_map.md`.

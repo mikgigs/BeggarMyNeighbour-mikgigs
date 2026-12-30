@@ -1,0 +1,113 @@
+"""Tasks of the cycle map. No packages needed.
+  python contribute/cycle_map/task.py                       draw a random task and show it
+  python contribute/cycle_map/task.py --run                 draw a task and run it
+  python contribute/cycle_map/task.py --run 36-P-S000       run this task (also to continue a stopped one)
+  python contribute/cycle_map/task.py --pack raw.txt TASK   make the result file from D and C lines of another program
+Options: --deck 36   --kind P|F|L|R   --threads 8   --list (what is open)
+Kinds:
+  P  promising: pieces that hold known cycles or lie next to them, without cuts, up to 5,000 million positions each
+  F  fast look: a chunk of the deck with all learned cuts
+  L  light pieces: a chunk of the deck without cuts, level 1, 2, 3 ... = up to 1, 4, 16 ... million positions a piece
+  R  random round: 1,024 open pieces, branches in a random order, one of four sets of cuts"""
+import subprocess, random, hashlib, argparse, time
+from state import *
+STRONG = {'J0CUT': 1, 'JSEQ': 1, 'JRUN': 1, 'JCC': 1, 'CC2': 3}
+MODES = [('strong', STRONG), ('J0CUT+JSEQ', {'J0CUT': 1, 'JSEQ': 1}), ('J0LEAD+JSEQ', {'J0LEAD': 1, 'JSEQ': 1}), ('none', {})]
+WEIGHT = {'P': 40, 'F': 20, 'L': 20, 'R': 20}
+PCAP, PSIZE, RSIZE = 5 * 10 ** 9, 4, 1024
+OUT = os.path.join(ROOT, 'contribute', 'output')
+
+def groups(n):
+    """the priority pieces of a deck in groups of 4 of one class: name -> [pieces]"""
+    g = {}
+    for cls in CLASSES:
+        ps = [q for c, q, _, _ in priority(n) if c == cls]
+        for i in range(0, len(ps), PSIZE): g['%d-P-%s%03d' % (n, cls, i // PSIZE)] = (cls, ps[i:i + PSIZE])
+    return g
+
+def define(task, st):
+    """task name -> (class, pieces, cuts name, settings, cap, seed)"""
+    n, kind, rest = task.split('-', 2)
+    if kind == 'P':
+        cls, ps = groups(int(n))[task]; return cls, [q for q in ps if not st.proved[cls][q]], 'none', {}, PCAP, 0
+    if kind == 'F':
+        cls, k = rest[0], int(rest[1:]); return cls, list(chunk_pieces(int(n), cls, k)), 'strong', STRONG, 20 * 10 ** 6, 0
+    if kind[0] == 'L':
+        cls, k, lv = rest[0], int(rest[1:]), int(kind[1:])
+        return cls, [q for q in chunk_pieces(int(n), cls, k) if not st.proved[cls][q]], 'none', {}, 10 ** 6 * 4 ** (lv - 1), 0
+    if kind == 'R':
+        seed = int(rest); r = random.Random(seed); cls = r.choices('SMB', (2, 5, 3))[0]
+        mode, env = MODES[r.randrange(4)]; m = count(int(n), cls)
+        ps = sorted(set(r.sample(range(m), min(RSIZE, m)))); return cls, [q for q in ps if not st.proved[cls][q]], mode, env, 10 ** 7, seed
+    raise SystemExit('unknown task ' + task)
+
+def open_tasks(n, kind, st):
+    if kind == 'P': return [t for t, (c, ps) in groups(n).items() if any(not st.proved[c][q] and st.tried.get((c, q), 0) < PCAP for q in ps)]
+    if kind == 'R': return ['%d-R-%d' % (n, random.randrange(1, 10 ** 9))]
+    names = lambda k: ['%d-%s-%s%04d' % (n, k, c, i) for c in CLASSES for i in range(chunks(n, c))]
+    if kind == 'F': return [t for t in names('F') if t not in st.files]
+    for lv in range(1, 12):
+        o = [t for t in names('L%d' % lv) if t not in st.files]
+        if o: return o
+    return []
+
+def program():
+    src = os.path.join(ROOT, 'code', 'linux', 'census_lazy', 'balanced', 'lcbal.c'); exe = os.path.join(OUT, 'lcbal'); os.makedirs(OUT, exist_ok=True)
+    if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src):
+        print('building the program ...'); subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-w', '-o', exe, src, '-lm'], check=True)
+    return exe
+
+def pack(task, cls, ps, cuts, cap, seed, raw, dst):
+    """raw output -> the result file; False if pieces are missing"""
+    D, C = {}, set()
+    for l in open(raw):
+        w = l.split()
+        if len(w) >= 6 and w[0] == 'D' and l.endswith('\n'): D[int(w[1])] = w
+        elif len(w) == 3 and w[0] == 'C' and len(w[2]) == int(task.split('-')[0]) + 1: C.add((int(w[1]), w[2]))
+    miss = [q for q in ps if q not in D]
+    if miss: print('%d of %d pieces are not done yet; run the task again to continue' % (len(miss), len(ps))); return False
+    n, kind, rest = task.split('-', 2); sweep = kind[0] in 'FL'
+    h = hashlib.sha256(''.join('%d %s\n' % (q, D[q][3]) for q in sorted(ps)).encode()).hexdigest()[:16]
+    with gzip.open(dst, 'wt') as f:
+        f.write('# task %s\n# class %s\n# cuts %s\n# cap %d\n# seed %d\n# pieces %d\n# positions %d\n# check %s\n' % (task, cls, cuts, cap, seed, len(ps), sum(int(D[q][3]) for q in ps), h))
+        if sweep:
+            k = int(rest[1:]); s = set(ps); f.write('F %s %d %d %s\n' % (cls, k, chunks(int(n), cls), pack_bits([q in s and D[q][-1] != 'T' for q in chunk_pieces(int(n), cls, k)])))
+        for q in sorted(ps):
+            if not sweep or D[q][4] != '0': f.write(' '.join(D[q]) + '\n')
+        for q, c in sorted(C): f.write('C %d %s\n' % (q, c))
+    fin = sum(D[q][-1] != 'T' for q in ps); known = {(c, q): k for c, q, _, k in priority(int(n))}; got = {}
+    for q, c in C: got[q] = got.get(q, 0) + 1
+    print('%s: %d of %d pieces finished%s, %d cycles' % (task, fin, len(ps), ' and proved' if cuts == 'none' else '', len(C)))
+    for q, k in sorted(got.items()):
+        if k > known.get((cls, q), 0): print('  *** piece %s%d: %d cycles, %d were known: POSSIBLY NEW CYCLES ***' % (cls, q, k, known.get((cls, q), 0)))
+    print('Send this file in a pull request, into results/cycle_map/%s/ :\n  %s' % (n, dst)); return True
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('task', nargs='?'); a.add_argument('--run', action='store_true'); a.add_argument('--deck', type=int, choices=[n for n in DECKS if n not in ON_HOLD])
+    a.add_argument('--pack'); a.add_argument('--kind', choices='PFLR'); a.add_argument('--threads', type=int, default=os.cpu_count()); a.add_argument('--list', action='store_true'); o = a.parse_args()
+    if o.list:
+        for n in DECKS:
+            if n in ON_HOLD: print(n, 'on hold'); continue
+            st = State(n); print(n, '  '.join('%s: %d open' % (k, len(open_tasks(n, k, st))) for k in 'PFL'), ' R: always'); 
+        return
+    if o.task: task = o.task; st = State(int(task.split('-')[0]))
+    else:
+        n = o.deck or random.choice([n for n in DECKS if n not in ON_HOLD]); st = State(n); ts = []
+        while not ts: ts = open_tasks(n, o.kind or random.choices(list(WEIGHT), WEIGHT.values())[0], st)
+        task = random.choice(ts)
+    if int(task.split('-')[0]) in ON_HOLD: raise SystemExit('this deck is on hold')
+    cls, ps, cuts, env, cap, seed = define(task, st)
+    print('Task %s: %s cards, class %s, %d pieces, cuts: %s, up to %s positions a piece' % (task, task.split('-')[0], cls, len(ps), cuts, format(cap, ',')))
+    if o.pack: os.makedirs(OUT, exist_ok=True); pack(task, cls, ps, cuts, cap, seed, o.pack, os.path.join(OUT, task + '.txt.gz')); return
+    if not o.run: print('Run it with:  python contribute/cycle_map/task.py --run %s' % task); return
+    if not ps: print('nothing left to do in this task'); return
+    exe = program(); base = os.path.join(OUT, task); raw = base + '.raw'
+    with open(base + '.pieces', 'w') as f: f.write('\n'.join(map(str, ps)) + '\n')
+    e = dict(os.environ); [e.pop(k, None) for k in ('J0CUT', 'J0LEAD', 'JSEQ', 'JRUN', 'JCC', 'CC2', 'SPLIT', 'ITEMS', 'DIP', 'UFIRST', 'ULAST', 'USTEP', 'UOFF', 'RETRY')]
+    lo, hi = CLASSES[cls]; e.update({k: str(v) for k, v in dict(env, M0MIN=lo, M0MAX=hi, SPLITK=SPLITK, NOWEIGHT=1, BUDGET=cap, SEED=seed, PIECES=base + '.pieces', OMP_NUM_THREADS=o.threads).items()})
+    if os.path.exists(raw): e['RESUME'] = raw
+    t = time.time()
+    with open(raw, 'a') as f, open(base + '.log', 'w') as g: subprocess.run([exe, task.split('-')[0]], env=e, stdout=f, stderr=g)
+    print('%.0f seconds' % (time.time() - t)); pack(task, cls, ps, cuts, cap, seed, raw, base + '.txt.gz')
+if __name__ == '__main__': main()

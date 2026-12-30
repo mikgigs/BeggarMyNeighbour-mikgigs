@@ -3,6 +3,10 @@
 Two kinds of work are open. Both split into independent pieces, and every result is checked by replay before it enters
 the lists. **Before you start, open an issue naming the task and the range you take**, so that no work is repeated.
 
+## The map of infinite games (new, 2026-12-30)
+
+Small random tasks for the full pack at 36 to 52 cards, no reservation needed: [`cycle_map/`](cycle_map/README.md).
+
 ## 0. The balanced census of the standard pack (new, 2026-12-29)
 
 Every cycle of the 52-card pack whose two hands both stay long (smaller hand at least 18 cards): the class of C. D. Long's

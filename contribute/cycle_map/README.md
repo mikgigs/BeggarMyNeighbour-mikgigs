@@ -1,0 +1,57 @@
+# Fill the map of infinite games
+
+Take a small task, run it on your computer, and paint a part of the [map](../../results/cycle_map/README.md). The full pack
+(4 A, 4 K, 4 Q, 4 J and blanks) from 36 to 52 cards is cut into 7 to 12 million pieces per deck. Every infinite cycle lies in exactly one piece.
+
+## Quick start
+
+You need Python 3 and gcc (Linux, macOS with OpenMP, or WSL). From the top folder of the repository:
+
+```bash
+python contribute/cycle_map/task.py --run
+```
+
+This draws a task at random and runs it on all cores. At the end it prints the name of a small result file. Send that file in a
+pull request, into `results/cycle_map/<cards>/`. You do not have to reserve a task. If two people run the same one, the second result
+checks the first. Stopped in the middle? Run the task again by its name, and it continues:
+
+```bash
+python contribute/cycle_map/task.py --run 36-F-M0005 --threads 4
+```
+
+Choose for yourself with `--deck 36` and `--kind P`, `F`, `L` or `R`; `--list` shows what is open.
+
+## Four kinds of task
+
+| Kind | What it does | What it gives |
+|---|---|---|
+| **P** promising | pieces that hold known cycles, or lie next to them, **without cuts** | the best chance of new cycles, and proved pieces |
+| **F** fast look | a chunk of the deck with all learned cuts | a quick first look everywhere |
+| **L** light pieces | a chunk of the deck **without cuts**, up to a limit that grows by 4 at every level | the proved area grows from light to heavy |
+| **R** random round | 1,024 random open pieces, branches tried in a random order, one of four sets of cuts | a chance at cycles that the other searches do not reach |
+
+**Why the mixture?** Known cycles crowd together: at 52 cards the 625,747 known cycles lie in 22 of 11.5 million pieces, and the
+neighbouring decks often point at the right piece. But many of the known cycles were grown from one deck to the next, so this can
+mislead, and at 42 cards the neighbours pointed at none of the pieces with a smallest hand of 3 to 17. So the whole deck gets its
+turn as well. The cuts are fast, but they were learned from known cycles: the twelve cycles behind 768 equal deals found
+on 2026-12-30 break them. Only a piece finished without cuts is proved.
+
+The random order matters. The piece with C. D. Long's six-trick cycle needs more than 1,000 million positions in the fixed order with two
+of the cuts, but in small tests about one in five random rounds of 10 million positions reached the cycle.
+
+## How long does it take?
+
+At 36 cards an F task took 72 seconds on one core, and an R task 11 seconds. Larger decks and tasks without cuts take longer. A P task has up to
+four pieces of up to 5,000 million positions, which can mean about 15 minutes a piece on one core, sometimes more.
+
+## New cycles
+
+The program tells you when a piece holds more cycles than we know. We replay every cycle until the position repeats
+before it enters the lists. A new cycle puts its piece and the neighbouring places at the top of the P list.
+
+## Files
+
+`task.py` gives out and runs tasks, `decks.py` holds the numbering, `state.py` reads the results, `paint.py` draws the maps,
+`priority.py` builds the lists in `priority/`. The search program is [`lcbal.c`](../../code/linux/census_lazy/balanced/README.md).
+A result holds a check value over the positions of all its pieces, so two runs of a task are easy to compare.
+The deck of 42 cards is on the map but gives out no tasks at the moment.

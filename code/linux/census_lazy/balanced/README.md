@@ -30,6 +30,9 @@ numbered start pieces, so that a long search can be shared between machines and 
 - `JRUNV=2` (with `JRUN=1`): a weaker JRUN that also allows runs of 1 and 3 blanks after a Jack. `J0LEAD JSEQ JRUN
   JRUNV=2 JCC` also keeps all 25,456 cycles at 34, with about a quarter fewer positions than `J0LEAD JSEQ`. The rule was
   fitted to those cycles, so it is less safe at other sizes. `JCC` works with `JSEQ`; it no longer needs `JRUN`.
+- `SEED=n`: tries the branches in another order (n = 1, 2, ...). The tree is the same, so a finished piece gives the same count and the same
+  cycles; a piece stopped by `BUDGET` reaches other parts of it. Checked at 24 cards (complete, 20 cycles) and on pieces at 52. Not with `SPLIT` or `ITEMS`.
+- `PIECES=file`: run only the pieces listed in the file, one number per line (used by [`contribute/cycle_map/`](../../../../contribute/cycle_map/README.md)).
 - `UNITOF="T0 T1 A F0 F1"`: print the piece that holds a given start (tail courts, split, first cards) and stop.
 
 - **Compact play (2026-12-30, exact):** the search now runs on a small state (court bits and court numbers) and plays court by court

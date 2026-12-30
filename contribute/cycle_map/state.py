@@ -1,0 +1,54 @@
+"""What has been searched: reads results/cycle_map/<deck>/*.txt.gz and the older runs, gives two sets of flags per class.
+Result file:  '# key value' lines, 'D piece m0 positions cycles seconds[ T]' (T = stopped at the cap), 'C piece cycle',
+'F class chunk chunks bits' (a sweep: which pieces of the chunk are finished; zlib + base64), always for one class."""
+import gzip, glob, zlib, base64
+from decks import *
+
+def chunks(n, cls): return -(-count(n, cls) // CHUNK)
+def chunk_pieces(n, cls, k): return range(k, count(n, cls), chunks(n, cls))
+def pack_bits(flags):
+    b = bytearray((len(flags) + 7) // 8)
+    for i, f in enumerate(flags):
+        if f: b[i >> 3] |= 1 << (i & 7)
+    return base64.b64encode(zlib.compress(bytes(b), 9)).decode()
+def unpack_bits(s, m):
+    b = zlib.decompress(base64.b64decode(s)); return [b[i >> 3] >> (i & 7) & 1 for i in range(m)]
+
+class State:
+    """proved[cls], cuts[cls]: bytearrays, 1 = finished without cuts / with cuts; tried: (class, piece) -> largest cap
+    reached without cuts; files: names of the tasks returned; cycles: {(class, piece): set of cycles}"""
+    def __init__(s, n, old=True, folder=None):
+        s.n = n; s.proved = {c: bytearray(count(n, c)) for c in CLASSES}; s.cuts = {c: bytearray(count(n, c)) for c in CLASSES}
+        s.tried, s.cycles, s.files, s.positions = {}, {}, set(), 0
+        for f in sorted(glob.glob(os.path.join(folder or RES, str(n), '*.txt.gz'))): s.read(f, os.path.basename(f)[:-7])
+        if old and n == 52:
+            for f in glob.glob(os.path.join(ROOT, 'results', 'balanced_hunt_52', 'returned', '*.txt')): s.lines(open(f), 'B', 'learned')
+            for f in glob.glob(os.path.join(ROOT, 'results', 'balanced_census_52', 'returned', '*.txt')): s.lines(open(f), 'B', 'none')
+            for f in glob.glob(os.path.join(ROOT, 'results', 'mid_hunt_52', 'returned', '*.txt')): s.lines(open(f), 'M', 'learned')
+        if old and n == 36:
+            for f in glob.glob(os.path.join(ROOT, 'results', 'mid_census_36', 'returned', '*.txt')): s.lines(open(f), 'M', 'learned')
+    def read(s, f, name):
+        with gzip.open(f, 'rt') as h: s.lines(h, None, None)
+        s.files.add(name)
+    def lines(s, h, cls, cuts):
+        for l in h:
+            w = l.split()
+            if not w: continue
+            if w[0] == '#' and len(w) > 2:
+                if w[1] == 'class': cls = w[2]
+                elif w[1] == 'cuts': cuts = w[2]
+                elif w[1] == 'positions': s.positions += int(w[2])
+            elif w[0] == 'D' and len(w) >= 6 and w[1].isdigit():
+                q = int(w[1])
+                if w[-1] == 'T':
+                    if cuts == 'none': s.tried[cls, q] = max(int(w[3]), s.tried.get((cls, q), 0))
+                else: (s.proved if cuts == 'none' else s.cuts)[cls][q] = 1
+            elif w[0] == 'F':
+                ps = chunk_pieces(s.n, w[1], int(w[2])); a = (s.proved if cuts == 'none' else s.cuts)[w[1]]
+                for q, b in zip(ps, unpack_bits(w[4], len(ps))):
+                    if b: a[q] = 1
+            elif w[0] == 'C' and len(w) == 3 and w[1].isdigit(): s.cycles.setdefault((cls, int(w[1])), set()).add(w[2])
+
+def priority(n):
+    f = os.path.join(HERE, 'priority', '%d.tsv' % n)
+    return [(r[1], int(r[2]), r[3], int(r[4])) for r in (l.split() for l in list(open(f))[1:])]

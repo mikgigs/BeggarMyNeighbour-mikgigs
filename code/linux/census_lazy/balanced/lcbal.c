@@ -197,10 +197,16 @@ static int skel_bad(const Job *j, St *s, int k) {   /* 1 = prune */
 typedef struct { St s; u64 qb, qc; unsigned char pile[64]; int ph, np, battle, paid, p, curk, curpen, sz0, sz1, pl0, pl1; } TS;
 static void run(Job *j, TS *T);
 /* v19: the last branch of a choice point reuses the caller's state in place (the caller never reads it again). */
+static u64 SEED = 0;   /* SEED=n: another order of the branches (same tree); 0 = the usual order. Not with SPLIT / ITEMS. */
+static inline int coinj(const Job *j) { u64 z = (j->cnt.pos + 1) * 0x9E3779B97F4A7C15ULL ^ SEED * 0xD1B54A32D192ED03ULL; z = (z ^ z >> 30) * 0xBF58476D1CE4E5B9ULL; z = (z ^ z >> 27) * 0x94D049BB133111EBULL; return (z ^ z >> 31) & 1; }
+#define coin(k) coinj((k)->j)
+static void br_rev(Job *j, TS *T, int k, int play, int w);
 static void br_reveal(Job *j, TS *T, int k, int play) {
+    if (SEED && coinj(j)) { TS t = *T; br_rev(j, &t, k, play, 2); br_rev(j, T, k, play, 1); } else br_rev(j, T, k, play, 3); }
+static void br_rev(Job *j, TS *T, int k, int play, int w) {   /* w: 1 = the blank, 2 = the court, 3 = both */
     St *v = &T->s;
     int canH = v->rJ + v->rQ + v->rK + v->rA > v->u[1] + v->u[2] + v->u[3] + v->u[4];
-    if (v->nB && !ch_skip(j, 0)) {
+    if ((w & 1) && v->nB && !ch_skip(j, 0)) {
         TS tmp, *y; if (canH) { tmp = *T; y = &tmp; } else y = T;
         y->s.val[k] = '-'; y->s.nB--; if (k < j->a) y->s.mb |= 1ULL << k;
         int r = JRUN ? jrun_fix(j, &y->s, backcourt(j, &y->s, k)) : 0;
@@ -208,7 +214,7 @@ static void br_reveal(Job *j, TS *T, int k, int play) {
         if (r == 0 && (CC2 & 1) && k < j->a && cc2_long(&y->s)) r = 1;
         if (r == 0 && GRAM && gbad(j, &y->s)) r = 1;
         if (r == 1) leaf(j, &y->s, 1); else if (r == 0 && ch_go(j)) { run(j, y); j->dep--; } }
-    if (canH && !ch_skip(j, 1)) {
+    if ((w & 2) && canH && !ch_skip(j, 1)) {
         /* v16: the card about to be played answers a known Jack at once: a court here is a J0 leaf, counted without play */
         if (play && J0CUT && T->battle && T->paid == 0 && (!J0LEAD || __builtin_popcountll(T->qc) == 1) && (T->curk < 0 ? T->curpen == 1 : v->val[T->curk] == 'J')) {
             v->u[1]++; if (feasible(v)) leaf(j, v, 1); return; }
@@ -231,7 +237,8 @@ static void br_reveal(Job *j, TS *T, int k, int play) {
 static void setrank(St *y, int k, int pe) { y->u[y->lb[k]]--; char r = RBYPEN[pe]; y->val[k] = r;
     if (r == 'J') y->rJ--; else if (r == 'Q') y->rQ--; else if (r == 'K') y->rK--; else y->rA--; }
 static void br_fix(Job *j, TS *T, int k) {
-    for (int pe = T->s.lb[k]; pe <= 4; pe++) { if (ch_skip(j, pe)) continue; TS tmp, *y; if (pe < 4) { tmp = *T; y = &tmp; } else y = T;
+    const int lo = T->s.lb[k], rv = SEED && coinj(j);
+    for (int z = lo; z <= 4; z++) { int pe = rv ? lo + 4 - z : z; if (ch_skip(j, pe)) continue; TS tmp, *y; if (z < 4) { tmp = *T; y = &tmp; } else y = T;
         setrank(&y->s, k, pe); if (feasible(&y->s)) { if ((JSEQ && pe == 1 && jbad(j, &y->s, k)) || (JRUN && pe == 1 && jrun_fix(j, &y->s, k) == 1) || (JCC && pe == 1 && jcc_fix(j, &y->s, k) == 1) || (GRAM && gbad(j, &y->s))) leaf(j, &y->s, 1); else if (ch_go(j)) { run(j, y); j->dep--; } } }
 }
 static void run(Job *j, TS *T) {
@@ -363,11 +370,16 @@ static inline u64 cins(u64 q, int i, int c) { u64 m = (1ULL << (4 * i)) - 1; ret
 static inline void cleaf(CJ *k) { k->j->cnt.pos++; k->j->cnt.sml++; }
 static void ccycle(CJ *k, const CS *s) { St t = *k->s0; t.nB = t.rJ = t.rQ = t.rK = t.rA = 0; memset(t.u, 0, sizeof t.u); int c = 0; for (int i = 0; i <= k->j->N; i++) { unsigned char tk = k->j->start[i]; if (tk == '/') continue; int v = '-'; if (s->sb >> i & 1) v = RBYPEN[clb(s, s->sq >> (4 * c++) & 15)]; if (tk >= 128) t.val[tk - 128] = v; } leaf(k->j, &t, 2); }
 static void crun(CJ *k, CS *s, int stage);                                     /* stage 0: new trick, 1: s->x answers s->cur, 2: compare after a trick, 3: inside the lead */
-static void cfix(CJ *k, CS *s, int c) { for (int pe = clb(s, c); pe <= 4; pe++) { if (pe == 4) { cset(s, c, 4); if (cfeas(s)) crun(k, s, 2); return; } CS y = *s; cset(&y, c, pe); if (cfeas(&y)) crun(k, &y, 2); } }
+static void cfix(CJ *k, CS *s, int c) { if (SEED && coin(k)) { int l = clb(s, c); for (int pe = 4; pe >= l; pe--) { CS y = *s; cset(&y, c, pe); if (cfeas(&y)) crun(k, &y, 2); } return; } for (int pe = clb(s, c); pe <= 4; pe++) { if (pe == 4) { cset(s, c, 4); if (cfeas(s)) crun(k, s, 2); return; } CS y = *s; cset(&y, c, pe); if (cfeas(&y)) crun(k, &y, 2); } }
+static void creveal(CJ *k, CS *s, int h, int i, int stage);
+static void ccourt(CJ *k, CS *s, int h, int i, int stage);
 static void creveal(CJ *k, CS *s, int h, int i, int stage) {                     /* the hidden card at place i of hand h: a blank, then a court */
     int wp = k->off[h] + s->pop[h] + i; u64 wb = 1ULL << wp, bb = 1ULL << i; int can = s->r[1] + s->r[2] + s->r[3] + s->r[4] > s->u[1] + s->u[2] + s->u[3] + s->u[4];
+    if (SEED && s->nB && can && coin(k)) { CS y = *s; ccourt(k, &y, h, i, stage); s->h[h] ^= bb; s->sh ^= wb; s->nB--; crun(k, s, stage); return; }
     if (s->nB) { if (!can) { s->h[h] ^= bb; s->sh ^= wb; s->nB--; crun(k, s, stage); return; } CS y = *s; y.h[h] ^= bb; y.sh ^= wb; y.nB--; crun(k, &y, stage); }
     if (!can) return;
+    ccourt(k, s, h, i, stage); }
+static void ccourt(CJ *k, CS *s, int h, int i, int stage) { int wp = k->off[h] + s->pop[h] + i; u64 wb = 1ULL << wp, bb = 1ULL << i;
     if (stage == 1 && J0CUT && s->paid == 0 && (!J0LEAD || s->pc == 1) && !(s->open >> s->cur & 1) && clb(s, s->cur) == 1) { s->u[1]++; if (cfeas(s)) cleaf(k); return; }
     int c = s->nid++; s->h[h] ^= bb; s->sh ^= wb; s->q[h] = cins(s->q[h], __builtin_popcountll(s->b[h] & (bb - 1)), c); s->b[h] |= bb; int si = __builtin_popcountll(s->sb & (wb - 1)); s->sq = cins(s->sq, si, c); s->sb |= wb;
     s->open |= 1 << c; s->lb |= 1ULL << (4 * c); s->u[1]++;
@@ -431,6 +443,8 @@ int main(int argc, char **argv) {
     for (int i = 0; i < 64; i++) { C[i][0] = 1; for (int k = 1; k <= i; k++) C[i][k] = C[i - 1][k - 1] + (k < i ? C[i - 1][k] : 0); }
     const char courts[4] = {'J', 'Q', 'K', 'A'}; const char F3[2] = {'-', 'H'};
     NOW = getenv("NOWEIGHT") != NULL; FOLLOW = getenv("FOLLOW"); if (getenv("M0MIN")) M0MIN = atoi(getenv("M0MIN")); TAILJ = getenv("TAILJ") != NULL; PRE3 = getenv("PRE3") != NULL; GRAM = getenv("GRAM") ? atoi(getenv("GRAM")) : 0; if (FOLLOW) fprintf(stderr, "FOLLOW %s\n", FOLLOW);
+    if (getenv("SEED")) SEED = strtoull(getenv("SEED"), 0, 10);
+    if (SEED && (getenv("SPLIT") || getenv("ITEMS"))) { fprintf(stderr, "SEED does not work with SPLIT or ITEMS\n"); return 1; }
     DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? strtoull(getenv("BUDGET"), 0, 10) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
     char SKT[2] = {0, 0};
     SKANY = getenv("SKANY") != NULL; if (getenv("SKEL")) { const char *w = getenv("SKEL"); const char *sl = strchr(w, '/'); SKON = 1;
@@ -492,6 +506,11 @@ int main(int argc, char **argv) {
             if (ln[0] == 'D' && L >= 2 && ln[L-1] == 'T' && ln[L-2] == ' ' && sscanf(ln + 1, "%d", &pq) == 1 && pq >= 0 && pq < nj && !want[pq]) { want[pq] = 1; nw++; } } fclose(rf); }
         for (int q = 0; q < nj; q++) if (!want[q]) skip[q] = 1;
         free(want); fprintf(stderr, "retry: %d pieces stopped by the budget\n", nw); }
+    /* PIECES=file: run only the pieces in that file, one number per line (tasks of the cycle map) */
+    if (getenv("PIECES")) { FILE *rf = fopen(getenv("PIECES"), "r"); int pq, nw = 0; char *want = calloc(nj, 1); if (!rf) { fprintf(stderr, "cannot read PIECES\n"); return 1; }
+        while (fscanf(rf, "%d", &pq) == 1) if (pq >= 0 && pq < nj && !want[pq]) { want[pq] = 1; nw++; } fclose(rf);
+        for (int q = 0; q < nj; q++) if (!want[q]) skip[q] = 1;
+        free(want); fprintf(stderr, "pieces from a file: %d\n", nw); }
     /* units: whole pieces, or (ITEMS=file) the "S piece path" lines written by a split run; RESUME skips the units that
        already have a D line (pieces) or an E line (items) in that file */
     typedef struct { int q; char *path; } Unit; Unit *units = malloc(sizeof(Unit) * (size_t)(nj + 1)); size_t nu = 0, ucap = nj + 1;

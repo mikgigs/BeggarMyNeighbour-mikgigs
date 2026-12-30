@@ -1,0 +1,19 @@
+# The map of infinite games: full pack, 36 to 52 cards
+
+Every infinite cycle has exactly one start position, and every start position lies in exactly one numbered **piece**. The maps show
+which pieces are searched. Anyone can take a piece: [how to take part](../../contribute/cycle_map/README.md).
+
+| Cards | Pieces | Proved | Finished with or without cuts | Promising pieces proved | Known cycles |
+|---|---:|---:|---:|---:|---:|
+@TABLE@
+
+- **Proved**: the piece was searched to the end without any cut. All its cycles are known, and it never has to be run again.
+- **Finished with cuts**: the search skipped positions by rules learned from known cycles. A cycle can still be hidden there.
+- **Promising**: the piece holds known cycles, or it lies next to such a piece on this map or on the map of a deck one or two cards away.
+- The percentages count pieces, not work: the light pieces finish first and the heavy ones take most of the time.
+
+On the maps the columns are the smallest hand of the cycle, and the rows are the first five cards of the longer hand (`-` = blank,
+`C` = court). The two rows at the bottom ("short") are the starts where the shorter hand moves first, or both hands are equal.
+A red dot or an orange square marks a field with at least one such piece.
+
+@MAPS@
