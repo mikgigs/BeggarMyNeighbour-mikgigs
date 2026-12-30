@@ -26,3 +26,8 @@ Jack, and 110 / 80 / 56 / 44 for 3 / 4 / 5 / 6, over all 5,401 orders of the cou
 ## Files
 `NEW_DEALS_FULL_PACK.txt` (600 deals), `new_deals_all_packs.txt.gz` (all deals, by cycle), `new_cycles.txt.gz`, `reached_by_pack.tsv`, `new_blocks.txt`.
 Programs: `code/linux/segments/blocks/long_blocks/`. These cycles are not in `cycle_bank/` yet.
+
+## Blocks with seven courts (search running since 2026-12-30)
+All orders of seven courts and a Jack, up to 36 blanks: 15,751 orders. The first 3 % gave four blocks, `--------Q----------A----Q----AQ-A-AJ` and the same with 1, 2 or 3 blanks
+before the Jack. Their rings are 372 new cycles; 37 are reached, from 543 equal deals. **Of the full pack: 8 cycles, 108 equal deals at 54, 56 and 58
+cards** (`NEW_DEALS_FULL_PACK_54_58.txt`; all packs: `deals_seven_courts.txt`). Checked by the same two programs.

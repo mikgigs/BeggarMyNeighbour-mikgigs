@@ -4,10 +4,10 @@ HERE=os.path.dirname(os.path.abspath(__file__))+"/"
 import random,sys,collections,math
 from multiprocessing import Pool
 V={'J':1,'Q':2,'K':3,'A':4}
-def rounds(B,maxl=400):
+def rounds(B,maxl=0):
     """play B followed by unreadable cards against J-; list of (cards read, output so far) at every lap end; None if a hand runs out/overruns"""
     tape=list(B);i=0;reg=['J','-'];won=[];ends=[];n=len(B);lead=0
-    for _ in range(3000):
+    for _ in range(3000+8*n):
         t=lead;pile=[];owe=0;last=None
         while 1:
             if t==0:
