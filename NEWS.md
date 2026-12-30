@@ -25,7 +25,7 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 
 ## Earlier entries
 
-**2026-12-30** — Fill the map of infinite games: small random tasks for volunteers, with maps of the full pack from 36 to 52 cards ([maps](results/cycle_map/README.md), [how to take part](contribute/cycle_map/README.md)).
+**2026-12-30** — Fill the map of infinite games: random tasks for volunteers, all without cuts, with maps of the full pack from 36 to 52 cards ([maps](results/cycle_map/README.md), [how to take part](contribute/cycle_map/README.md)).
 
 **2026-12-30** — The exact census program is about 1.7 times faster, with the same results; please rebuild it ([details](code/linux/census_lazy/balanced/README.md)).
 

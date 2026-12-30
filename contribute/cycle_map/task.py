@@ -4,6 +4,8 @@
   python contribute/cycle_map/task.py --run 36-P-S000       run this task (also to continue a stopped one)
   python contribute/cycle_map/task.py --pack raw.txt TASK   make the result file from D and C lines of another program
 Options: --deck 36   --kind P|F|L|R   --threads 8   --list (what is open)
+Volunteers draw only tasks WITHOUT cuts (P and L): a piece that finishes is proved and never has to be run again.
+The kinds F and R use learned cuts or random orders; they are run by the project and only when asked for with --kind.
 Kinds:
   P  promising: pieces that hold known cycles or lie next to them, without cuts, up to 5,000 million positions each
   F  fast look: a chunk of the deck with all learned cuts
@@ -13,7 +15,7 @@ import subprocess, random, hashlib, argparse, time
 from state import *
 STRONG = {'J0CUT': 1, 'JSEQ': 1, 'JRUN': 1, 'JCC': 1, 'CC2': 3}
 MODES = [('strong', STRONG), ('J0CUT+JSEQ', {'J0CUT': 1, 'JSEQ': 1}), ('J0LEAD+JSEQ', {'J0LEAD': 1, 'JSEQ': 1}), ('none', {})]
-WEIGHT = {'P': 40, 'F': 20, 'L': 20, 'R': 20}
+WEIGHT = {'P': 70, 'L': 30}                    # drawn at random: only searches without cuts
 PCAP, PSIZE, RSIZE = 5 * 10 ** 9, 4, 1024
 OUT = os.path.join(ROOT, 'contribute', 'output')
 
