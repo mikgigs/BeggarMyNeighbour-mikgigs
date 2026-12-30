@@ -21,6 +21,7 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 - **Two, three or more packs shuffled together:** any cycles built from blocks for the standard pack join into an infinite game for 104 cards, 156 cards and so on ([paper 3, version 2, Section 10](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)).
 - **Packs with fewer courts:** 711,202 new cycles, 249,036 of them reached from 18.6 million equal deals ([details](results/reduced_pieces_20261230/README.md)).
 - **And 207,436 more** in such packs, 6,111 of them reached from 163,556 equal deals ([details](results/rings_reduced_20261230/README.md)). A [table of all 394 packs](results/ALL_PACKS.txt) gives an example for each size.
+- **The two-Jack piece works in packs with fewer courts too:** 1,074 more cycles; every one of the 554 with an even size is reached, by 22,770 equal deals ([details](results/two_jack_reduced_20261230/README.md)).
 
 ## Earlier entries
 
