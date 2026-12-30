@@ -380,6 +380,22 @@ static inline int ffeas(const FS *s) { if ((s->r[1] | s->r[2] | s->r[3] | s->r[4
 static inline int flb(const FS *s, int c) { return s->lb >> (4 * c) & 15; }
 static inline void fset(FS *s, int c, int pe) { int l = flb(s, c); s->u[l]--; s->r[pe]--; s->lb += (u64)(pe - l) << (4 * c); s->open &= ~(1 << c); }
 static inline void fup(FS *s, int c, int l) { s->u[l]--; s->u[l + 1]++; s->lb += 1ULL << (4 * c); }
+/* RANKS (2026-12-30, exact): the comparison with the start opens cards and ranks early. If the position cannot equal the start, it can also go on undecided;
+   a cycle found that way is played once more at the end and dropped if another position of it is smaller than its start.
+   RANKS=1 (default): in a complete layout, a rank is opened only when more than half of its answers would be cut.
+   RANKS=2: also while cards are hidden, and a hidden card is opened only when one of its answers would be cut (good for light pieces, worse for some heavy ones).
+   RANKS=0: the earlier tree and its position counts. The cycles are the same in all three. */
+static int RANKS = 1; static char PLAY[5][2][5][2];      /* 1 = leave the ranks open */
+static void playtab(void) { for (int a = 1; a < 5; a++) for (int x = 0; x < 2; x++) for (int b = 1; b < 5; b++) for (int y = 0; y < 2; y++) { int cut = 0, all = 0; for (int i = a; i <= (x ? 4 : a); i++) for (int k = b; k <= (y ? 4 : b); k++) all++, cut += RBYPEN[i] < RBYPEN[k]; PLAY[a][x][b][y] = RANKS && 100 * cut <= 51 * all; } }
+/* 1 = no position of this cycle is smaller than its start (all ranks known) */
+static int fmin_ok(const FK *K, u64 lb) { FS s; memset(&s, 0, sizeof s); u64 lo = (1ULL << K->L0) - 1; int z = __builtin_popcountll(K->sb & lo); s.b[0] = K->sb & lo; s.b[1] = K->sb >> (K->L0 + 1); s.q[0] = z < 16 ? K->sq & ((1ULL << (4 * z)) - 1) : K->sq; s.q[1] = z < 16 ? K->sq >> (4 * z) : 0; s.n[0] = K->L0; s.n[1] = K->N - K->L0;
+    for (long t = 0; t < CAP; t++) { u64 pb = 0, pq = 0; int np = 0, pc = 0, x = s.p, pay = 0, own = -1;
+        for (;;) { if (!s.n[x]) return 0; int c = s.b[x] & 1, id = s.q[x] & 15; s.b[x] >>= 1; s.n[x]--; if (c) { s.q[x] >>= 4; pq |= (u64)id << (4 * pc++); pb |= 1ULL << np; np++; pay = lb >> (4 * id) & 15; own = x; x ^= 1; continue; } np++; if (own >= 0) { if (!--pay) break; } else x ^= 1; }
+        int w = own; s.q[w] |= pq << (4 * __builtin_popcountll(s.b[w])); s.b[w] |= pb << s.n[w]; s.n[w] += np; s.p = w; int m = s.n[0] < s.n[1] ? s.n[0] : s.n[1]; if (m < K->m0) return 0; if (m > K->m0) continue;
+        int p = s.p, o = p ^ 1, L = s.n[p]; char u[72], v[72]; u64 cb = s.b[p] | s.b[o] << (L + 1), cq = s.q[p]; np = __builtin_popcountll(s.b[p]); if (np < 16) cq |= s.q[o] << (4 * np); int g = 0, h = 0;
+        for (int i = 0; i <= K->N; i++) { u[i] = i == L ? '/' : cb >> i & 1 ? RBYPEN[lb >> (4 * (cq >> (4 * g++) & 15)) & 15] : '-'; v[i] = i == K->L0 ? '/' : K->sb >> i & 1 ? RBYPEN[lb >> (4 * (K->sq >> (4 * h++) & 15)) & 15] : '-'; }
+        int r = memcmp(u, v, K->N + 1); if (r < 0) return 0; if (!r) return 1; }
+    return 0; }
 static void frun(const FK *K, FS *s, int stage);
 static void ffix(const FK *K, FS *s, int c) { for (int pe = flb(s, c); pe <= 4; pe++) { if (pe == 4) { fset(s, c, 4); if (ffeas(s)) frun(K, s, 2); return; } FS y = *s; fset(&y, c, pe); if (ffeas(&y)) frun(K, &y, 2); } }
 static void frun(const FK *K, FS *s, int stage) {
@@ -410,11 +426,11 @@ static void frun(const FK *K, FS *s, int stage) {
         { int m = s->n[0] < s->n[1] ? s->n[0] : s->n[1]; if (m < m0) { cleaf(k); return; }
           if (m == m0) { int p = s->p, o = p ^ 1, L = s->n[p], np = __builtin_popcountll(s->b[p]); u64 cb = s->b[p] | s->b[o] << (L + 1), sl = 1ULL << L, s0 = 1ULL << K->L0, D = (cb ^ K->sb) | (sl ^ s0), cq = s->q[p] | (np < 16 ? s->q[o] << (4 * np) : 0), B = D & -D;
             u64 X = cq ^ K->sq; if (D) { int g = __builtin_popcountll(cb & (B - 1)); if (g < 16) X &= (1ULL << (4 * g)) - 1; } int r = 0;
-            while (X) { int g = __builtin_ctzll(X) >> 2, a = cq >> (4 * g) & 15, b = K->sq >> (4 * g) & 15; if (s->open >> a & 1) { ffix(K, s, a); return; } if (s->open >> b & 1) { ffix(K, s, b); return; }
+            while (X) { int g = __builtin_ctzll(X) >> 2, a = cq >> (4 * g) & 15, b = K->sq >> (4 * g) & 15; if (D && ((s->open >> a | s->open >> b) & 1) && PLAY[flb(s, a)][s->open >> a & 1][flb(s, b)][s->open >> b & 1]) { r = 2; break; } if (s->open >> a & 1) { ffix(K, s, a); return; } if (s->open >> b & 1) { ffix(K, s, b); return; }
                 char va = RBYPEN[flb(s, a)], vb = RBYPEN[flb(s, b)]; if (va != vb) { r = va < vb ? -1 : 1; break; } X &= ~(15ULL << (4 * g)); }
             if (!r && D) { int x = cb & B ? 2 : (sl & B) != 0, y = K->sb & B ? 2 : (s0 & B) != 0; r = x < y ? -1 : 1; }
             if (!r) { for (int g = 0, z = __builtin_popcountll(K->sb); g < z; g++) { int c = K->sq >> (4 * g) & 15; if (s->open >> c & 1) { ffix(K, s, c); return; } }
-                CS c; memset(&c, 0, sizeof c); c.sb = K->sb; c.sq = K->sq; c.lb = s->lb; ccycle(k, &c); return; }
+                CS c; memset(&c, 0, sizeof c); c.sb = K->sb; c.sq = K->sq; c.lb = s->lb; if (RANKS && !fmin_ok(K, s->lb)) { cleaf(k); return; } ccycle(k, &c); return; }
             if (r < 0) { cleaf(k); return; } } }
         if (s->t > CAP) { leaf(j, k->s0, 3); return; }
     }
@@ -479,15 +495,16 @@ static void crun(CJ *k, CS *s, int stage) {
     compare:
         { int m = s->n[0] < s->n[1] ? s->n[0] : s->n[1]; if (m < m0) { cleaf(k); return; }
           if (m == m0) { int p = s->p, o = p ^ 1, L = s->n[p], np = __builtin_popcountll(s->b[p]); u64 cb = s->b[p] | s->b[o] << (L + 1), ch = s->h[p] | s->h[o] << (L + 1), sl = 1ULL << L, s0 = 1ULL << k->L0, M = cb | s->sb | ch | s->sh | sl | s0, cq = s->q[p] | (np < 16 ? s->q[o] << (4 * np) : 0); int r = 0;
+            const int ne = RANKS > 1 && !SEED && (((cb ^ s->sb) & ~ch & ~s->sh) | (sl ^ s0));      /* 1 = this position cannot equal the start, whatever is hidden */
             while (M) { int i = __builtin_ctzll(M); u64 B = 1ULL << i; M &= M - 1;
-                if (ch & B) { int h = i < L ? p : o, a = i < L ? i : i - L - 1; if (k->off[h] + s->pop[h] + a == i) continue; if (SEED) { creveal(k, s, h, a, 2); return; } if (!inplace(k, s, h, a, 2)) return; goto compare; }
-                if (s->sh & B) { int h = i > k->L0, a = i - k->off[h] - s->pop[h]; if (SEED) { creveal(k, s, h, a, 2); return; } if (!inplace(k, s, h, a, 2)) return; goto compare; }
+                if (ch & B) { int h = i < L ? p : o, a = i < L ? i : i - L - 1; if (k->off[h] + s->pop[h] + a == i) continue; if (ne && !(s->sh & B) && !(s->sb & B) && i != k->L0) { r = 2; break; } if (SEED) { creveal(k, s, h, a, 2); return; } if (!inplace(k, s, h, a, 2)) return; goto compare; }
+                if (s->sh & B) { if (ne && (cb & B)) { r = 2; break; } int h = i > k->L0, a = i - k->off[h] - s->pop[h]; if (SEED) { creveal(k, s, h, a, 2); return; } if (!inplace(k, s, h, a, 2)) return; goto compare; }
                 int x = cb & B ? 2 : i == L, y = s->sb & B ? 2 : i == k->L0;
-                if (x == 2 && y == 2) { int a = cq >> (4 * __builtin_popcountll(cb & (B - 1))) & 15, b = s->sq >> (4 * __builtin_popcountll(s->sb & (B - 1))) & 15; if (a == b) continue; if (s->open >> a & 1) { cfix(k, s, a); return; } if (s->open >> b & 1) { cfix(k, s, b); return; }
+                if (x == 2 && y == 2) { int a = cq >> (4 * __builtin_popcountll(cb & (B - 1))) & 15, b = s->sq >> (4 * __builtin_popcountll(s->sb & (B - 1))) & 15; if (a == b) continue; if (ne && ((s->open >> a | s->open >> b) & 1) && PLAY[clb(s, a)][s->open >> a & 1][clb(s, b)][s->open >> b & 1]) { r = 2; break; } if (s->open >> a & 1) { cfix(k, s, a); return; } if (s->open >> b & 1) { cfix(k, s, b); return; }
                     int va = RBYPEN[clb(s, a)], vb = RBYPEN[clb(s, b)]; if (va != vb) { r = va < vb ? -1 : 1; break; } continue; }
                 if (x == y) continue; r = x < y ? -1 : 1; break; }
             if (!r) { int i = s->sh ? __builtin_ctzll(s->sh) : 99; for (int g = 0, z = __builtin_popcountll(s->sb); g < z; g++) { int c = s->sq >> (4 * g) & 15; if (!(s->open >> c & 1)) continue; u64 v = s->sb; for (int q = 0; q < g; q++) v &= v - 1; if (__builtin_ctzll(v) < i) { cfix(k, s, c); return; } break; }
-                if (i < 99) { int h = i > k->L0, a = i - k->off[h] - s->pop[h]; if (SEED) { creveal(k, s, h, a, 2); return; } if (!inplace(k, s, h, a, 2)) return; goto compare; } ccycle(k, s); return; }
+                if (i < 99) { int h = i > k->L0, a = i - k->off[h] - s->pop[h]; if (SEED) { creveal(k, s, h, a, 2); return; } if (!inplace(k, s, h, a, 2)) return; goto compare; } if (RANKS) { FK K = { k, s->sb, s->sq, k->m0, k->L0, j->N }; if (!fmin_ok(&K, s->lb)) { cleaf(k); return; } } ccycle(k, s); return; }
             if (r < 0) { cleaf(k); return; } } }
         if (s->t > CAP) { leaf(j, k->s0, 3); return; }
     }
@@ -509,7 +526,7 @@ int main(int argc, char **argv) {
     NOW = getenv("NOWEIGHT") != NULL; FOLLOW = getenv("FOLLOW"); if (getenv("M0MIN")) M0MIN = atoi(getenv("M0MIN")); TAILJ = getenv("TAILJ") != NULL; PRE3 = getenv("PRE3") != NULL; GRAM = getenv("GRAM") ? atoi(getenv("GRAM")) : 0; if (FOLLOW) fprintf(stderr, "FOLLOW %s\n", FOLLOW);
     if (getenv("SEED")) SEED = strtoull(getenv("SEED"), 0, 10);
     if (SEED && (getenv("SPLIT") || getenv("ITEMS"))) { fprintf(stderr, "SEED does not work with SPLIT or ITEMS\n"); return 1; }
-    DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? strtoull(getenv("BUDGET"), 0, 10) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
+    RANKS = getenv("RANKS") ? atoi(getenv("RANKS")) : 1; playtab(); DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? strtoull(getenv("BUDGET"), 0, 10) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
     char SKT[2] = {0, 0};
     SKANY = getenv("SKANY") != NULL; if (getenv("SKEL")) { const char *w = getenv("SKEL"); const char *sl = strchr(w, '/'); SKON = 1;
         int l0 = sl - w, l1 = strlen(sl + 1); memcpy(SK[0], w, l0 - 1); SKN[0] = l0 - 1; SKT[0] = w[l0 - 1];

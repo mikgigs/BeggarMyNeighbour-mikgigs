@@ -106,8 +106,8 @@ def main():
     if not ps: print('nothing left to do in this task'); return
     exe = program(); base = os.path.join(OUT, task); raw = base + '.raw'
     with open(base + '.pieces', 'w') as f: f.write('\n'.join(map(str, ps)) + '\n')
-    e = dict(os.environ); [e.pop(k, None) for k in ('J0CUT', 'J0LEAD', 'JSEQ', 'JRUN', 'JCC', 'CC2', 'SPLIT', 'ITEMS', 'DIP', 'UFIRST', 'ULAST', 'USTEP', 'UOFF', 'RETRY')]
-    lo, hi = CLASSES[cls]; e.update({k: str(v) for k, v in dict(env, M0MIN=lo, M0MAX=hi, SPLITK=SPLITK, NOWEIGHT=1, BUDGET=cap, SEED=seed, PIECES=base + '.pieces', OMP_NUM_THREADS=o.threads).items()})
+    e = dict(os.environ); [e.pop(k, None) for k in ('J0CUT', 'J0LEAD', 'JSEQ', 'JRUN', 'JCC', 'CC2', 'RANKS', 'SPLIT', 'ITEMS', 'DIP', 'UFIRST', 'ULAST', 'USTEP', 'UOFF', 'RETRY')]
+    lo, hi = CLASSES[cls]; e.update({k: str(v) for k, v in dict(env, RANKS=2 if task.split('-')[1][0] == 'L' else 1, M0MIN=lo, M0MAX=hi, SPLITK=SPLITK, NOWEIGHT=1, BUDGET=cap, SEED=seed, PIECES=base + '.pieces', OMP_NUM_THREADS=o.threads).items()})
     if os.path.exists(raw): e['RESUME'] = raw
     t = time.time()
     with open(raw, 'a') as f, open(base + '.log', 'w') as g: subprocess.run([exe, task.split('-')[0]], env=e, stdout=f, stderr=g)

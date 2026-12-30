@@ -45,6 +45,11 @@ numbered start pieces, so that a long search can be shared between machines and 
   going back to the start of the trick loop. Without cuts, and with `J0CUT JSEQ`, this is mostly 1.3 to 1.6 times as fast as the compact play alone; with `JRUN`, `JCC` or `CC2` it is not used, like the compact play. Finished pieces give
   the same positions and the same cycles. Checked against the build before: the complete pack at 24 cards, parts at 26, 28, 36 and 52, without cuts and with `J0CUT JSEQ` or `J0LEAD JSEQ`, and with `SEED`.
   Two things differ: the order of the `C` lines, and the part of the tree that a piece stopped by `BUDGET` has seen.
+- **`RANKS` (2026-12-30, exact):** the comparison with the start no longer opens every rank it meets; if the position cannot equal the start, the play may go on undecided,
+  and a cycle found that way is checked at the end for being its smallest start. The cycles are the same; the number of positions is not.
+  - `RANKS=1` (default): in complete layouts only. 2 to 8 % fewer positions in the pieces measured at 52, 11 to 18 % in three runs with cycles at 36.
+  - `RANKS=2`: also while cards are hidden. For light pieces: in some up to a quarter fewer. The piece of Long's cycle takes 17 % more, so not for heavy pieces.
+  - `RANKS=0`: the earlier tree. **Use it to compare position counts with older results or with the GPU program.**
 
 Build: `gcc -O3 -march=native -fopenmp -o lcbal lcbal.c -lm`. Used for the balanced census at 52 cards
 ([`contribute/BALANCED_52.md`](../../../../contribute/BALANCED_52.md)).
