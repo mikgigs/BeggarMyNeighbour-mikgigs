@@ -6,7 +6,7 @@ Classes by the smallest hand of the cycle:  S = 2 cards,  M = 3 to 17 cards,  B 
 import os
 PEN = {'J': 1, 'Q': 2, 'K': 3, 'A': 4}
 DECKS = [36, 38, 40, 42, 44, 46, 48, 50, 52]
-ON_HOLD = {42}                               # on the map, but no tasks are given out
+ON_HOLD = set()                              # decks on the map that give out no tasks
 CLASSES = {'S': (2, 2), 'M': (3, 17), 'B': (18, 99)}
 SPLITK = 14
 CHUNK = 8192                                 # pieces in one chunk of a sweep

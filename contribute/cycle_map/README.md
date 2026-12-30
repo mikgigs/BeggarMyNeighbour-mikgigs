@@ -59,4 +59,3 @@ before it enters the lists. A new cycle puts its piece and the neighbouring plac
 `task.py` gives out and runs tasks, `decks.py` holds the numbering, `state.py` reads the results, `paint.py` draws the maps,
 `priority.py` builds the lists in `priority/`. The search program is [`lcbal.c`](../../code/linux/census_lazy/balanced/README.md).
 A result holds a check value over the positions of all its pieces, so two runs of a task are easy to compare.
-The deck of 42 cards is on the map but gives out no tasks at the moment.
