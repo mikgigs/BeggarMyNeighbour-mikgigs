@@ -5,7 +5,7 @@
 [![Paper 3 DOI](https://img.shields.io/badge/paper%203-10.5281%2Fzenodo.25693775-blue)](https://doi.org/10.5281/zenodo.25693775)
 ![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C508%2C380-257de0)
 ![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-23%2C780%2C866-257de0)
-![Packs](https://img.shields.io/badge/packs%20studied-384-257de0)
+![Packs](https://img.shields.io/badge/packs%20studied-394-257de0)
 [![Balanced census 52](https://img.shields.io/badge/balanced%20census%2052-37%20of%204%2C194%2C880-orange)](results/balanced_census_52/PROGRESS.md)
 [![Balanced hunt 52](https://img.shields.io/badge/balanced%20hunt%2052-438%2C867%20of%204%2C194%2C880-red)](results/balanced_hunt_52/PROGRESS.md)
 [![Mid hunt 52](https://img.shields.io/badge/mid%20hunt%2052-41%20of%207%2C275%2C384-red)](results/mid_hunt_52/PROGRESS.md)
@@ -38,7 +38,7 @@ All news: [NEWS.md](NEWS.md).
 |---|---:|
 | Infinite decks in the master list, over all packs | **46,508,380** |
 | Distinct cycles in the cycle bank | **23,780,866** |
-| Packs covered (pack size, courts and ranks) | **384** |
+| Packs covered (different sets of courts, 6 to 78 cards) | **394** |
 | Standard pack, 26 cards each: infinite deals | **8,851** |
 | Cycles those deals enter | **271** |
 | Full-pack census, 24 to 52 cards: infinite deals | **132,957,058** |
@@ -57,7 +57,7 @@ the full pack in the census.
 
 ![Infinite deals by pack size](docs/readme/deals_by_size.png)
 
-### Every cycle, by pack size
+### Known cycles, by pack size
 
 ![Cycles by pack size](docs/readme/cycles_by_size.png)
 

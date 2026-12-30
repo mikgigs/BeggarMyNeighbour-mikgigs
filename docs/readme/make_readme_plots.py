@@ -1,4 +1,4 @@
-"""Plots for the repository front page (README.md). Numbers are those of paper 2 (full pack, census and Table full).
+"""Plots for the repository front page (README.md). Deals and cycles: all known, 2026-12-30. Hierarchy: the census of paper 2.
 Usage: python3 docs/readme/make_readme_plots.py  -> docs/readme/*.png"""
 import os, matplotlib
 matplotlib.use('Agg')
@@ -11,8 +11,8 @@ plt.rcParams.update({'font.size': 11, 'axes.edgecolor': TXT2, 'axes.labelcolor':
 def fmt(v):
     return f'{v/1e6:.1f} M' if v >= 1e6 else (f'{v/1e3:.0f} k' if v >= 1e4 else f'{v:,.0f}')
 sizes = list(range(24, 53, 2))
-deals = [700, 4690, 139510, 1781500, 3049970, 8769184, 118969092, 74123, 26325, 119865, 8848, 1338, 1464, 2385, 8064]
-cycles = [10, 20, 6304, 183336, 627272, 603849, 417833, 696912, 625290, 212478, 32894, 15981, 214889, 677587, 625686]
+deals = [700, 4690, 139510, 1781500, 3049970, 8769184, 118969092, 74123, 26695, 120955, 8848, 1338, 1464, 2385, 8851]  # results/infinite_counts.tsv
+cycles = [10, 20, 6304, 183336, 627272, 603849, 417833, 696912, 625296, 212494, 32894, 15981, 214895, 677623, 625747]  # all known full-pack cycles: the three cycle banks
 
 def bars(vals, title, ylabel, fname, hi):
     fig, ax = plt.subplots(figsize=(9, 4.2), dpi=150)
@@ -27,10 +27,10 @@ def bars(vals, title, ylabel, fname, hi):
     fig.tight_layout(); fig.savefig(os.path.join(O, fname)); plt.close(fig)
 
 bars(deals, 'Infinite deals with equal hands, by pack size', 'infinite deals (log scale)', 'deals_by_size.png', [24, 36, 52])
-bars(cycles, 'Every cycle of the full pack, by pack size (exhaustive census)', 'cycles (log scale)', 'cycles_by_size.png', [24, 38, 52])
+bars(cycles, 'Known cycles of the full pack, by pack size', 'cycles (log scale)', 'cycles_by_size.png', [24, 38, 52])
 
 # the hierarchy: how much each level compresses the one below (full pack, 24-52 cards)
-lv = [('infinite deals', sum(deals)), ('cycles', 4940341), ('skeletons', 9165), ('patterns', 179), ('frames', 32)]
+lv = [('infinite deals', 132957058), ('cycles', 4940341), ('skeletons', 9165), ('patterns', 179), ('frames', 32)]
 fig, ax = plt.subplots(figsize=(9, 3.4), dpi=150)
 y = list(range(len(lv)))[::-1]
 ax.barh(y, [v for _, v in lv], height=0.62, color=BLUE, edgecolor='white', linewidth=2, zorder=3)
@@ -38,7 +38,7 @@ ax.set_xscale('log'); ax.set_yticks(y); ax.set_yticklabels([n for n, _ in lv], c
 ax.grid(axis='x', color=GRID, zorder=0); ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: fmt(v)))
 for yy, (_, v) in zip(y, lv):
     ax.text(v * 1.25, yy, f'{v:,}', va='center', color=TXT, fontsize=10)
-ax.set_xlim(10, sum(deals) * 30)
+ax.set_xlim(10, 132957058 * 30)
 ax.set_title('From deals to a grammar: the full pack, 24 to 52 cards', loc='left', color=TXT, fontsize=13, pad=12)
 fig.tight_layout(); fig.savefig(os.path.join(O, 'hierarchy.png')); plt.close(fig)
 

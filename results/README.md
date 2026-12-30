@@ -6,7 +6,7 @@ non-court card); `J`, `Q`, `K`, `A` are courts with penalties 1, 2, 3, 4.
 | Path | Contents |
 |---|---|
 | `decks/cN_nZZ.txt.gz` | infinite decks with N copies of each court and ZZ cards. Columns: `courts size score deck source_file` |
-| `standard_pack/` | `deals_52_all.txt`, the 8,851 infinite equal deals; `deals_cycle_A.txt` to `deals_cycle_E.txt` (E: the six-trick cycle of C. D. Long, 2026, in `long_six_trick_20261229/`); `deals_cycle_F.txt`, the 768 deals of the 12 two-Jack cycles (`rings_engines_20261230/`) |
+| `standard_pack/` | `deals_52_all.txt`, the 8,851 infinite equal deals; `deals_cycle_A.txt` to `deals_cycle_F.txt` (F: the twelve 56-trick cycles of December 2026; E: the six-trick cycle of C. D. Long, 2026, in `long_six_trick_20261229/`); `deals_cycle_F.txt`, the 768 deals of the 12 two-Jack cycles (`rings_engines_20261230/`) |
 | `cycles/` | cycles mined from the known decks |
 | `words/` | block words of known cycles (`code/gpu_bmn/plan/mol8.txt` and `mol10.txt` are the solver dictionaries) |
 | `reduced_packs/` | infinite deals for packs with fewer court ranks |

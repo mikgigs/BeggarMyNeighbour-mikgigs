@@ -1,6 +1,9 @@
-"""Independent check of the deals in deals_cycle_A.txt to deals_cycle_D.txt and deals_52_all.txt (all 8,064 known equal deals).
+"""Independent check of infinite equal deals of the full pack (4 J, 4 Q, 4 K, 4 A and blanks), any even pack size.
 
-Each line is `player1hand/player2hand`, top card first, Player 1 leads; `-` is a non-court card. For every deal
+Usage: python3 code/verify_deals.py results/standard_pack/deals_52_all.txt results/rings_engines_20261230/NEW_DEALS.txt
+
+Each line is `player1hand/player2hand`, top card first, Player 1 leads; `-` is a non-court card;
+empty lines and lines starting with `#` are skipped. For every deal
 this plays the game and reports the trick at which a position first repeats, and the cycle length. A repeated
 position (both hands and the player to move) proves that the game never ends, because the rules are deterministic.
 """
@@ -39,17 +42,18 @@ def play_until_repeat(deal):
 
 
 def check(path):
-    deals = [line.strip() for line in open(path) if line.strip()]
+    deals = [line.strip() for line in open(path) if line.strip() and not line.startswith("#")]
     results = Counter()
     for deal in deals:
         cards = deal.replace("/", "")
-        assert len(deal.split("/")[0]) == 26 and len(deal.split("/")[1]) == 26, deal
-        assert all(cards.count(c) == 4 for c in "JQKA") and cards.count("-") == 36, deal
+        first, second = deal.split("/")
+        assert len(first) == len(second), deal
+        assert all(cards.count(c) == 4 for c in "JQKA") and cards.count("-") == len(cards) - 16, deal
         outcome = play_until_repeat(deal)
         assert outcome is not None, deal
         lead_in, length = outcome
-        results[(lead_in, length)] += 1
-    print(f"{path}: {len(deals)} deals, every one repeats. (tricks before entry, cycle length): {sorted(results.items())}")
+        results[(len(cards), length)] += 1
+    print(f"{path}: {len(deals)} deals, every one repeats. (cards, cycle length in tricks): number of deals = {sorted(results.items())}")
 
 
 if __name__ == "__main__":

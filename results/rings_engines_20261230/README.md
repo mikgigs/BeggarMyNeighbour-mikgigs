@@ -29,3 +29,14 @@ Done: all orders one court away from the known ones (22-26 blanks), and the know
 Part done: all orders with 7 courts (26 blanks) and 8 courts (24 blanks), and short orders with two or three Jacks.
 
 Files: `new_cycles_all.txt` (`cycle tricks`), `even_rewound.txt` (`cycle deals`), `NEW_DEALS.txt`, `blocks_known_32417.txt`, `new_blocks_1.txt`, programs.
+
+## Check the deals
+
+From the top folder of the repository (plain Python, no packages needed):
+
+```
+python3 code/verify_deals.py results/rings_engines_20261230/NEW_DEALS.txt
+python3 code/verify_deals.py results/standard_pack/deals_52_all.txt
+```
+
+It plays every deal until a position repeats, and stops with an error at any deal that does not repeat.
