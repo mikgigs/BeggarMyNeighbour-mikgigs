@@ -3,8 +3,8 @@
 The search for periodic blocks (paper 3) had stopped at 28 blanks for blocks with few courts. Continued to 120 blanks for up to 2 courts besides the
 Jack, and 110 / 80 / 56 / 44 for 3 / 4 / 5 / 6, over all 5,401 orders of the courts with one Jack, it gives **56 blocks we did not know** (`new_blocks.txt`), of 37 to 93 cards.
 
-- **A series.** The blocks that hold only one Jack have 3, 9, 21, 45, 93, 189 and 381 cards: each is twice the one before plus 3. Checked by replay,
-  not proved for all lengths. The last two are found by the rule, not by the search.
+- **A series.** The blocks that hold only one Jack have 3, 9, 21, 45, 93, 189 and 381 cards: each is twice the one before plus 3. The last two are found by the rule, not
+  by the search. It is part of a family with a formula: `code/linux/segments/blocks/theory/levels.py`.
 - The largest short hand on these blocks is 24, 25 or 49 cards; no block known before went above 23. So the hands of their cycles are more even.
 
 ## Rings with these blocks, all packs, up to 64 cards

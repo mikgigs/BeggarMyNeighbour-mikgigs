@@ -1,7 +1,7 @@
 """The level family of periodic blocks. For 2^m > 2^a1 > ... > 2^ak >= 1 let W(m; a1..ak) be the word with the blank gaps
     3(2^m-2^a1)-4,  3(2^a1-2^a2)-2,  ...,  3*2^ak-2       (k = 0: one gap 3*2^m-4)
-followed by Q, Q, ..., Q, J in this order. Observed: the block map sends W(m; a) to W(m; a+1 mod m), so every W is a periodic
-block with a period that divides m. With one King in the place of one Queen the last gap is 3*2^a1-3.
+followed by Q, Q, ..., Q, J in this order. The block map sends W(m; a) to W(m; a+1 mod m) (proved in paper 3), so every W is a periodic
+block with a period that divides m. With one King instead of one Queen, k = 1, the last gap is 3*2^a1-3 (checked, not proved).
 Usage: python3 levels.py [M]     checks every word up to level M (default 8, up to 768 cards)"""
 import sys,itertools,collections
 from blocks import T

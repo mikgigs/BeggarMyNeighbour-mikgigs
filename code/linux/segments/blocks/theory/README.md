@@ -14,5 +14,6 @@
 - `two_pack_cycles_300.txt`: 300 cycles of two standard packs (104 cards). None is reached from an equal deal; the smaller hand gets to 32 cards at most.
 - `levels.py`: a family of blocks given by a formula (2026-12-30). One Jack and any number of Queens; the distances between the courts are 3 times
   differences of powers of two, and the block map raises every power by one, in a circle. All 543 words up to 768 cards agree. **The periods 5, 7 and 8
-  occur, so the periods do not divide 12**, as we had thought from the shorter blocks. Not proved. `block_peaks.txt` does not hold the blocks
+  occur, so the periods do not divide 12**, as we had thought from the shorter blocks. The proof is in version 3 of paper 3; `levels_proof.py` compares
+  every trick of the proof with real play for the 1,021 words up to 1,536 cards. `block_peaks.txt` does not hold the blocks
   above 40 cards; those are in `results/long_blocks_20261230/new_blocks.txt`.
