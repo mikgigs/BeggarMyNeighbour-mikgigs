@@ -18,6 +18,10 @@ Jack, and 110 / 80 / 56 / 44 for 3 / 4 / 5 / 6, over all 5,401 orders of the cou
 - The smallest full-pack ring with such a block has 60 cards, so there is nothing new at 52 for the full pack. The 3,074 full-pack rings at 66 cards are not reached.
 - 595 pairs of courts and size have their first known equal deals here, 19 of them at 52 cards or fewer (`reached_by_pack.tsv`).
 
+- **66, 68 and 70 cards** (even sizes, all packs): 180,720, 209,435 and 109,851 new cycles; 546, 16 and 0 are reached. None of the reached ones is a full pack.
+- `more_deals.txt`: 3,699 more equal deals in 588 cycles, from 66 and 68 cards, from one more seven-court block (`--------K---------A----K---AKAA---J`, 15 cycles) and from
+  `results/pooled_pieces_20261230/`.
+
 ## Checks
 - All 1,460,190 deals are different, and all were replayed by two programs written from the rules: `dealck.c` (`results/rings_engines_20261230/`) and `enter.py`
   (`results/rings_reduced_20261230/`), which also checks that the deal enters the cycle it is listed under. No failure.
@@ -25,7 +29,7 @@ Jack, and 110 / 80 / 56 / 44 for 3 / 4 / 5 / 6, over all 5,401 orders of the cou
 
 ## Files
 `NEW_DEALS_FULL_PACK.txt` (600 deals), `new_deals_all_packs.txt.gz` (all deals, by cycle), `new_cycles.txt.gz`, `reached_by_pack.tsv`, `new_blocks.txt`.
-Programs: `code/linux/segments/blocks/long_blocks/`. These cycles are not in `cycle_bank/` yet.
+Programs: `code/linux/segments/blocks/long_blocks/`. The cycles are in `cycle_bank/` (reached) and `cycle_bank_generated/`.
 
 ## Blocks with seven courts (search running since 2026-12-30)
 All orders of seven courts and a Jack, up to 36 blanks: 15,751 orders. The first 3 % gave four blocks, `--------Q----------A----Q----AQ-A-AJ` and the same with 1, 2 or 3 blanks

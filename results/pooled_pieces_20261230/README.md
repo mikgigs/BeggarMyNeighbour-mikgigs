@@ -15,8 +15,8 @@ Pieces with the same states at both ends were then exchanged between cycles.
 
 - **No new cycle at 52 cards or fewer.** There are 4,375 new skeletons with 16 courts at 52, but none can be filled: they need more high courts than the
   pack has. A second round of swaps, up to 52 cards, gave none either.
-- **No new equal deal.** The 10,695 even cycles up to 62 cards were played backwards completely; none is reached. The 74,065 even ones at 64-78 are
-  not rewound.
+- **No new equal deal.** The 10,695 even cycles up to 62 cards were played backwards completely; none is reached. The 74,065 even ones at 64-78
+  were rewound later the same day; none is reached either.
 - All the new full-pack cycles are cut at constant states.
 - Not all rank fillings were listed (at most 3,000 for one skeleton), and only one piece was exchanged at a time.
 
@@ -38,7 +38,7 @@ Pieces with the same states at both ends were then exchanged between cycles.
 - `new_cycles_full_pack_53_78.txt.gz`: one cycle per line, leader's hand / other hand, top card first.
 - `new_cycles_reduced_exact_ranks.txt`: the 303 of packs with fewer courts.
 - `new_skeletons.txt.gz`, `interchangeable_pieces.txt.gz` (states before, after, one lap later, period, piece).
-- Programs: `code/linux/segments/pooling/`. These cycles are not in `cycle_bank/` yet.
+- Programs: `code/linux/segments/pooling/`. The cycles are in the banks.
 
 ## New cycles by size
 | Cards | Cycles |

@@ -7,7 +7,8 @@
 # 4,664,518 distinct cycles after 2026-12-30: + 462,166 cycles of reduced packs from loop pieces (results/reduced_pieces_20261230/), 355,916 odd, 106,250 no
 # 4,671,024 distinct cycles after 2026-12-30: + 6,506 full-pack cycles from new loop pieces (results/rings_engines_20261230/), 6,442 odd, 64 no
 # 4,872,349 distinct cycles after 2026-12-30: + 201,325 cycles of reduced packs from rings of blocks (results/rings_reduced_20261230/), 110,290 odd, 91,035 no
+# 5,707,262 distinct cycles after 2026-12-30: + 834,913 cycles (results/long_blocks_20261230/, pooled_pieces_20261230/, two_jack_reduced_20261230/), 170,946 odd, 663,967 no
 bank_00.txt.gz 1500000 n=9..31
 bank_01.txt.gz 1500000 n=31..40
 bank_02.txt.gz 1500000 n=40..49
-bank_03.txt.gz 372349 n=49..78
+bank_03.txt.gz 1207262 n=49..78

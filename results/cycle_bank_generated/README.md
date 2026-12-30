@@ -29,3 +29,6 @@ Reach `unknown`. This bank now has sizes up to 78.
 
 ## 2026-12-30: 4,872,349 cycles (+201,325)
 +201,325 cycles of reduced packs at 18-40 cards (`results/rings_reduced_20261230/`): 110,290 `odd`, 91,035 `no`.
+
+## 2026-12-30: 5,707,262 cycles (+834,913)
++834,913 cycles, 170,946 `odd`, 663,967 `no` (`results/long_blocks_20261230/`, `results/pooled_pieces_20261230/`, `results/two_jack_reduced_20261230/`).
