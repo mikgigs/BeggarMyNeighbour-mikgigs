@@ -17,4 +17,4 @@
   occur, so the periods do not divide 12**, as we had thought from the shorter blocks. The proof is in version 3 of paper 3; `levels_proof.py` compares
   every trick of the proof with real play for the 1,021 words up to 1,536 cards. `block_peaks.txt` does not hold the blocks
   above 40 cards; those are in `results/long_blocks_20261230/new_blocks.txt`.
-- `levels_other_courts.py`: the same chain with Jacks, Queens, Kings and Aces mixed: beside products, only Queens or one King give periodic blocks.
+- `levels_other_courts.py`: the same chain with Jacks, Queens, Kings and Aces mixed: beside products and `--Q-KJ`, only Queens or one King give periodic blocks.

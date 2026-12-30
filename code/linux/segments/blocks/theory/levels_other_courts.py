@@ -1,5 +1,5 @@
 """The chain of levels.py with any courts in the place of the Queens (a court of penalty r gets the gap 3(2^a-2^b)-r). Up to level 6 and four courts,
-only the words with Queens, or with one King, are periodic, apart from products of such words."""
+only the words with Queens, or with one King, are periodic, apart from --Q-KJ and from products of periodic blocks."""
 import itertools,collections,sys
 from blocks import T
 from multiprocessing import Pool
