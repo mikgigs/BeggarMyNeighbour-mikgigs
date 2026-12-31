@@ -84,13 +84,18 @@ It includes the known historical records. **Anyone can improve it:** a game long
 
 - 🃏 **9,055** infinite deals for the standard pack with equal hands, in **273** cycles of 6, 31, 39, 52, 56, 62, 78, 81 and 156 tricks
   (the 6-trick cycle is C. D. Long's, 2026, the shortest possible; see [NEWS.md](NEWS.md)).
-- 🔁 A census of cycles for every even pack size from 24 to 52 cards, built from the smallest hand of a cycle. It does not
-  reach cycles whose two hands both stay long, such as the six-trick cycle of C. D. Long.
+- 🔁 A **complete census of cycles** for every full pack of even size up to **34 cards**, without any shortcut: 603,849 cycles at 34, and no
+  other exists. From 36 to 52 cards the census used rules learned from known cycles, so it can miss some: it missed Long's six-trick cycle
+  and the 14 cycles of 56 and 81 tricks at 52 cards, all found in other ways. These decks are now searched piece by piece without
+  shortcuts, the most promising pieces first ([map and progress](results/cycle_map/README.md)).
+- ⚡ A **fast search mode that keeps every known cycle**: all 183,336 cycles of the 30-card pack in 26 seconds. It is learned from known cycles,
+  so it finds more of their kinds but proves nothing ([details](code/linux/census_lazy/balanced/README.md)).
 - 🧬 A **generative grammar**: frames → patterns → skeletons → cycles → deals.
 - 🧱 A **combination theorem**: long cycles are built by joining short periodic pieces, cut wherever the state of play is the same on
   every lap. A direct search for the pieces gave 130,414 new full-pack cycles, 48 of them at 52 cards
   ([details](code/linux/segments/crossing/README.md)). A piece with two Jacks gave 12 new cycles of the standard pack, reached from 768
-  equal deals ([details](results/rings_engines_20261230/two_jack/README.md)).
+  equal deals ([details](results/rings_engines_20261230/two_jack/README.md)), and adding courts one at a time gave 2 more, reached from
+  204 ([details](results/court_growth_20261231/README.md)).
 - ✅ Every listed deck has been replayed by an independent checker written from the rules alone.
 
 ## Papers
