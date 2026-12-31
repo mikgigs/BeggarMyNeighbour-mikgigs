@@ -6,7 +6,10 @@
 infinite deals of the standard pack rise from 8,851 to **9,055**, and the cycles they enter from 271 to **273**.
 
 - One of the deals: `-------------JQ-A-J-----KK/Q----AQ-A-A-J--KKQJ-------`
-- They repeat every 81 tricks, a length not seen before in the standard pack.
+- **81 tricks, never seen before:** no known infinite game of the standard pack repeated after 81 tricks until now.
+- **Always on the brink:** in every round of 81 tricks, one player is down to **two cards, a Jack and a blank, against 50**. This happens
+  twelve times, always to the same player, and each time the Jack saves the game. In all 204 deals it is the player who was dealt fewer courts,
+  sometimes only 4 of the 16. In 60 of the deals the other player even starts with all four Aces, and still never wins.
 - They were found without assuming any form: courts were added one at a time to infinite games of smaller packs.
 - They turned out to be rings of two pieces. One is a **new piece with two Jacks that cannot be split**, the longest of its kind so far.
 
