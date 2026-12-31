@@ -64,6 +64,9 @@ numbered start pieces, so that a long search can be shared between machines and 
     The lost ones: 74 at 56 cards, both at 54, two at 55 and one at 53.
   - **What it does not find:** kinds unlike all others. A list made without the cycles in which a Jack is answered at once by a court finds none of those 78 again at 9 or more places, and 12 at 8 places.
     So it finds more of the known kinds quickly; new kinds need shorter windows, or no cut. It is **not for volunteer tasks**, which always run without cuts, and a finished piece is not proved.
+  - **Early window check (2026-12-31, on by default with `PATTERNS`; `PART=0` switches it off):** a window that still has hidden cards is cut as soon as no window of the file agrees with its known places.
+    It loses no cycle that the complete windows keep. Complete packs: 28 cards 362,653 positions instead of 1,843,772, the same 6,304 cycles; 30 cards all 183,336. Three pieces at 52 that took 12,000 million positions
+    before (M829568, M895104, M862336) now end at once: no window of the list fits their fixed cards. The position counts above and the estimates of complete packs are those without this check.
   - New list: `cutaudit`, last column, then `patterns/mkpat.c`.
 - **How heavy is a piece? `piece_size.c`** estimates the positions of a piece without cuts in seconds, by random probes. Checked on five pieces of known size
   (43 million to 11,000 million positions): all within about 2 % after 20 seconds.

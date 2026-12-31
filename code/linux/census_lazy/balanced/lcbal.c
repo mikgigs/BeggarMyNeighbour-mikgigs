@@ -365,9 +365,16 @@ typedef struct { Job *j; const St *s0; int L0, m0, off[2]; u64 *pt[72]; } CJ;
 static int PATW = 0; static u64 (*PATS)[25][2][256] = 0;      /* [places before the word][place of '/'][ends with the word][bits] */
 static void patload(const char *f) { FILE *h = fopen(f, "r"); int a, b, c, d; if (!h || fscanf(h, "W %d", &PATW) != 1 || PATW < 2 || PATW > 14) { fprintf(stderr, "cannot read PATTERNS\n"); exit(1); }
     PATS = calloc(24, sizeof *PATS); while (fscanf(h, "%d %d %d %d", &a, &b, &c, &d) == 4) PATS[a][b][c][d >> 6] |= 1ULL << (d & 63); fclose(h); }
-static void patinit(CJ *k) { if (!PATW) return; for (int i = 0; i <= k->j->N + 1; i++) { int e = i - PATW + 1, lp = e < 0 ? -e : 0, sl = k->L0 >= e && k->L0 <= i ? k->L0 - e : PATW; k->pt[i] = PATS[lp][sl][i == k->j->N + 1]; } }
+static u64 *PT3[24][25][2]; static unsigned T3[1 << 14]; static int PART = 0;
+/* Early window check (default; PART=0 switches it off): a window with hidden cards is cut when no window of the file agrees with its known places.
+   It loses no cycle that the check of complete windows keeps. Table index: base 3 (0 blank, 1 court, 2 hidden). */
+static void ppinit(void) { int n = 1 << PATW; long z = 1; for (int i = 0; i < PATW; i++) z *= 3; for (int x = 0; x < n; x++) { unsigned t = 0; for (int i = PATW - 1; i >= 0; i--) t = 3 * t + (x >> i & 1); T3[x] = t; }
+    for (int a = 0; a < 24; a++) for (int b = 0; b < 25; b++) for (int c = 0; c < 2; c++) { int any = 0; for (int q = 0; q < 256; q++) any |= PATS[a][b][c][q] != 0; u64 *T = calloc(z / 64 + 1, 8); PT3[a][b][c] = T; if (!any) continue;
+        for (int w = 0; w < n; w++) if (PATS[a][b][c][w >> 6] >> (w & 63) & 1) for (int h = 0; h < n; h++) { unsigned t = T3[w & ~h] + 2 * T3[h]; T[t >> 6] |= 1ULL << (t & 63); } } }
+static __thread u64 *pt3[72];
+static void patinit(CJ *k) { if (PART) for (int i = 0; i <= k->j->N + 1; i++) { int e = i - PATW + 1, lp = e < 0 ? -e : 0, sl = k->L0 >= e && k->L0 <= i ? k->L0 - e : PATW; pt3[i] = PT3[lp][sl][i == k->j->N + 1]; } if (!PATW) return; for (int i = 0; i <= k->j->N + 1; i++) { int e = i - PATW + 1, lp = e < 0 ? -e : 0, sl = k->L0 >= e && k->L0 <= i ? k->L0 - e : PATW; k->pt[i] = PATS[lp][sl][i == k->j->N + 1]; } }
 /* 1 = one of the windows ending at the places a..b is complete and not in the file */
-static inline int patbad(const CJ *k, const CS *s, int a, int b) { const int top = k->j->N + 1; if (b > top) b = top; const u64 m = (1ULL << PATW) - 1; for (int i = a; i <= b; i++) { int e = i - PATW + 1; u64 h = e < 0 ? s->sh << -e : s->sh >> e; if (h & m) continue; u64 w = (e < 0 ? s->sb << -e : s->sb >> e) & m; if (!(k->pt[i][w >> 6] >> (w & 63) & 1)) return 1; } return 0; }
+static inline int patbad(const CJ *k, const CS *s, int a, int b) { const int top = k->j->N + 1; if (b > top) b = top; const u64 m = (1ULL << PATW) - 1; for (int i = a; i <= b; i++) { int e = i - PATW + 1; u64 h = e < 0 ? s->sh << -e : s->sh >> e; h &= m; u64 w = (e < 0 ? s->sb << -e : s->sb >> e) & m; if (h) { if (PART) { unsigned t = T3[w & ~h] + 2 * T3[h]; if (!(pt3[i][t >> 6] >> (t & 63) & 1)) return 1; } continue; } if (!(k->pt[i][w >> 6] >> (w & 63) & 1)) return 1; } return 0; }
 #define PATALL(k, s) (PATW && patbad(k, s, 0, 99))
 #define PATAT(k, s, wp) (PATW && patbad(k, s, wp, (wp) + PATW - 1))
 static inline int cfeas(const CS *s) { if ((s->r[1] | s->r[2] | s->r[3] | s->r[4]) < 0) return 0; int a = s->u[4], b = a + s->u[3], c = b + s->u[2], d = c + s->u[1], R = s->r[4];
@@ -551,7 +558,7 @@ int main(int argc, char **argv) {
     NOW = getenv("NOWEIGHT") != NULL; FOLLOW = getenv("FOLLOW"); if (getenv("M0MIN")) M0MIN = atoi(getenv("M0MIN")); TAILJ = getenv("TAILJ") != NULL; PRE3 = getenv("PRE3") != NULL; GRAM = getenv("GRAM") ? atoi(getenv("GRAM")) : 0; if (FOLLOW) fprintf(stderr, "FOLLOW %s\n", FOLLOW);
     if (getenv("SEED")) SEED = strtoull(getenv("SEED"), 0, 10);
     if (SEED && (getenv("SPLIT") || getenv("ITEMS"))) { fprintf(stderr, "SEED does not work with SPLIT or ITEMS\n"); return 1; }
-    if (getenv("PATTERNS")) patload(getenv("PATTERNS"));
+    if (getenv("PATTERNS")) { patload(getenv("PATTERNS")); PART = !(getenv("PART") && atoi(getenv("PART")) == 0); if (PART) ppinit(); }
     RANKS = getenv("RANKS") ? atoi(getenv("RANKS")) : 1; playtab(); DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? strtoull(getenv("BUDGET"), 0, 10) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
     char SKT[2] = {0, 0};
     SKANY = getenv("SKANY") != NULL; if (getenv("SKEL")) { const char *w = getenv("SKEL"); const char *sl = strchr(w, '/'); SKON = 1;
