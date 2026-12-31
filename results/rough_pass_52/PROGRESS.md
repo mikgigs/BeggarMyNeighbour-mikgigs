@@ -5,8 +5,8 @@ known cycle is skipped.
 
 | Class | Chunks finished | Pieces | Positions | Cycles found | Pieces stopped at the limit | Hours | Left (estimate) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| smaller hand 3 to 17 | **649 of 1024** | 4,611,059 | 4,528,332,094,057 | 48 | 0 | 4.9 | 2.9 hours |
+| smaller hand 3 to 17 | **656 of 1024** | 4,660,793 | 5,034,323,199,852 | 48 | 0 | 5.4 | 3.0 hours |
 
-Running now: smaller hand 3 to 17, chunk 581, pieces finished 0 of 18 (open 18), positions 1.6919e+10, 0.00e+00 a second, cycles 0, pool 455659, rounds 153
+Running now: smaller hand 3 to 17, chunk 37, pieces finished 0 of 0 (open 0), positions 0.0000e+00, 0.00e+00 a second, cycles 0, pool 0, rounds 0
 
-Updated 2026-12-31 22:45.
+Updated 2026-12-31 23:12.
