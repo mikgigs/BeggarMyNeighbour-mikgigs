@@ -360,7 +360,16 @@ static void dfs(Job *j, St *s) { TS T; T.s = *s; T.ph = 0; run(j, &T); }
    Used when only the cuts J0CUT, J0LEAD, JSEQ are on and nothing needs branch paths (SPLIT, ITEMS); NOCOMPACT=1 switches it off. */
 static int COMPACT = 0;
 typedef struct { u64 b[2], h[2], q[2], pb, pq, sb, sh, sq, lb; int t; unsigned short open; signed char n[2], pop[2], u[5], r[5], nB, nid, p, np, pc, x, cur, paid; } CS;
-typedef struct { Job *j; const St *s0; int L0, m0, off[2]; } CJ;
+typedef struct { Job *j; const St *s0; int L0, m0, off[2]; u64 *pt[72]; } CJ;
+/* PATTERNS=file: a start is searched only if every window of PATW places of its blank / court word (with '/' and the ends) occurs in the file. */
+static int PATW = 0; static u64 (*PATS)[25][2][256] = 0;      /* [places before the word][place of '/'][ends with the word][bits] */
+static void patload(const char *f) { FILE *h = fopen(f, "r"); int a, b, c, d; if (!h || fscanf(h, "W %d", &PATW) != 1 || PATW < 2 || PATW > 14) { fprintf(stderr, "cannot read PATTERNS\n"); exit(1); }
+    PATS = calloc(24, sizeof *PATS); while (fscanf(h, "%d %d %d %d", &a, &b, &c, &d) == 4) PATS[a][b][c][d >> 6] |= 1ULL << (d & 63); fclose(h); }
+static void patinit(CJ *k) { if (!PATW) return; for (int i = 0; i <= k->j->N + 1; i++) { int e = i - PATW + 1, lp = e < 0 ? -e : 0, sl = k->L0 >= e && k->L0 <= i ? k->L0 - e : PATW; k->pt[i] = PATS[lp][sl][i == k->j->N + 1]; } }
+/* 1 = one of the windows ending at the places a..b is complete and not in the file */
+static inline int patbad(const CJ *k, const CS *s, int a, int b) { const int top = k->j->N + 1; if (b > top) b = top; const u64 m = (1ULL << PATW) - 1; for (int i = a; i <= b; i++) { int e = i - PATW + 1; u64 h = e < 0 ? s->sh << -e : s->sh >> e; if (h & m) continue; u64 w = (e < 0 ? s->sb << -e : s->sb >> e) & m; if (!(k->pt[i][w >> 6] >> (w & 63) & 1)) return 1; } return 0; }
+#define PATALL(k, s) (PATW && patbad(k, s, 0, 99))
+#define PATAT(k, s, wp) (PATW && patbad(k, s, wp, (wp) + PATW - 1))
 static inline int cfeas(const CS *s) { if ((s->r[1] | s->r[2] | s->r[3] | s->r[4]) < 0) return 0; int a = s->u[4], b = a + s->u[3], c = b + s->u[2], d = c + s->u[1], R = s->r[4];
     if (a > R) return 0; R += s->r[3]; if (b > R) return 0; R += s->r[2]; if (c > R) return 0; return d <= R + s->r[1]; }
 static inline int clb(const CS *s, int c) { return s->lb >> (4 * c) & 15; }
@@ -461,7 +470,7 @@ static inline void sall(CS *s) { if (s->r[1] + s->r[2] + s->r[3] + s->r[4] <= s-
 static void creveal(CJ *k, CS *s, int h, int i, int stage) {                     /* the hidden card at place i of hand h: a blank, then a court */
     int wp = k->off[h] + s->pop[h] + i; u64 wb = 1ULL << wp, bb = 1ULL << i; int can = s->r[1] + s->r[2] + s->r[3] + s->r[4] > s->u[1] + s->u[2] + s->u[3] + s->u[4];
     if (SEED && s->nB && can && coin(k)) { CS y = *s; ccourt(k, &y, h, i, stage); s->h[h] ^= bb; s->sh ^= wb; s->nB--; crun(k, s, stage); return; }
-    if (s->nB) { if (!can) { s->h[h] ^= bb; s->sh ^= wb; s->nB--; crun(k, s, stage); return; } CS y = *s; y.h[h] ^= bb; y.sh ^= wb; y.nB--; crun(k, &y, stage); }
+    if (s->nB) { if (!can) { s->h[h] ^= bb; s->sh ^= wb; s->nB--; crun(k, s, stage); return; } CS y = *s; y.h[h] ^= bb; y.sh ^= wb; y.nB--; if (!PATAT(k, &y, wp)) crun(k, &y, stage); }
     if (!can) return;
     ccourt(k, s, h, i, stage); }
 static void ccourt(CJ *k, CS *s, int h, int i, int stage) { int wp = k->off[h] + s->pop[h] + i; u64 wb = 1ULL << wp, bb = 1ULL << i;
@@ -470,14 +479,14 @@ static void ccourt(CJ *k, CS *s, int h, int i, int stage) { int wp = k->off[h] +
     s->open |= 1 << c; s->lb |= 1ULL << (4 * c); s->u[1]++; sall(s);
     if (JSEQ) { if (wp > k->off[h] && (s->sb & wb >> 1)) { int a = s->sq >> (4 * (si - 1)) & 15; if (clb(s, a) == 1) { if (!(s->open >> a & 1)) { if (cfeas(s)) cleaf(k); return; } cup(s, a, 1); } }
         if (s->sb & wb << 1) cup(s, c, 1); }
-    if (cfeas(s)) crun(k, s, stage); }
+    if (cfeas(s) && !(PATW && (s->sh ? patbad(k, s, wp, wp + PATW - 1) : patbad(k, s, 0, 99)))) crun(k, s, stage); }
 /* The hidden card at place i of hand h: the court is searched on a copy, then the card becomes a blank in place and the caller goes on (1), or
    nothing is left to do (0). */
 static inline int inplace(CJ *k, CS *s, int h, int i, int stage) {
     int can = s->r[1] + s->r[2] + s->r[3] + s->r[4] > s->u[1] + s->u[2] + s->u[3] + s->u[4];
     if (!s->nB) { if (can) ccourt(k, s, h, i, stage); return 0; }
     if (can) { CS y = *s; ccourt(k, &y, h, i, stage); if (k->j->trunc) return 0; }
-    s->h[h] ^= 1ULL << i; s->sh ^= 1ULL << (k->off[h] + s->pop[h] + i); s->nB--; return 1; }
+    s->h[h] ^= 1ULL << i; s->sh ^= 1ULL << (k->off[h] + s->pop[h] + i); s->nB--; return !PATAT(k, s, k->off[h] + s->pop[h] + i); }
 static void crun(CJ *k, CS *s, int stage) {
     if (!SEED && !(s->h[0] | s->h[1])) { full(k, s, stage); return; }
     Job *j = k->j; const int m0 = k->m0; if (BUDGET && j->cnt.pos >= BUDGET) { j->trunc = 1; return; }
@@ -528,7 +537,7 @@ static void crun(CJ *k, CS *s, int stage) {
 static void compact(Job *j, const St *s) { CJ k; CS c; memset(&c, 0, sizeof c); k.j = j; k.s0 = s; k.m0 = j->m0; k.off[0] = 0; int h = 0, i0 = 0;
     for (int i = 0; i <= j->N; i++) { unsigned char tk = j->start[i]; if (tk == '/') { k.L0 = i; k.off[1] = i + 1; h = 1; i0 = i + 1; continue; } c.n[h]++; int v = res(s, tk); if (v == '-') continue; if (!v) { c.sh |= 1ULL << i; c.h[h] |= 1ULL << (i - i0); continue; }
         int d = c.nid++, l = v == 'H' ? s->lb[tk - 128] : pen((char)v); c.sq |= (u64)d << (4 * __builtin_popcountll(c.sb)); c.sb |= 1ULL << i; c.q[h] |= (u64)d << (4 * __builtin_popcountll(c.b[h])); c.b[h] |= 1ULL << (i - i0); if (v == 'H') c.open |= 1 << d; c.lb |= (u64)l << (4 * d); }
-    c.nB = s->nB; for (int i = 1; i <= 4; i++) c.u[i] = s->u[i]; c.r[1] = s->rJ; c.r[2] = s->rQ; c.r[3] = s->rK; c.r[4] = s->rA; c.p = s->p; sall(&c); crun(&k, &c, 0); }
+    c.nB = s->nB; for (int i = 1; i <= 4; i++) c.u[i] = s->u[i]; c.r[1] = s->rJ; c.r[2] = s->rQ; c.r[3] = s->rK; c.r[4] = s->rA; c.p = s->p; sall(&c); patinit(&k); if (!PATALL(&k, &c)) crun(&k, &c, 0); }
 int main(int argc, char **argv) {
     if (getenv("SIZES")) szprint();
     int n = atoi(argv[1]); MIDCUT = getenv("NOMIDCUT") == NULL; QSHORT = getenv("NOQSHORT") == NULL; if (getenv("COURTS")) CC = atoi(getenv("COURTS")); LEADCUT = getenv("NOLEADCUT") == NULL;
@@ -542,6 +551,7 @@ int main(int argc, char **argv) {
     NOW = getenv("NOWEIGHT") != NULL; FOLLOW = getenv("FOLLOW"); if (getenv("M0MIN")) M0MIN = atoi(getenv("M0MIN")); TAILJ = getenv("TAILJ") != NULL; PRE3 = getenv("PRE3") != NULL; GRAM = getenv("GRAM") ? atoi(getenv("GRAM")) : 0; if (FOLLOW) fprintf(stderr, "FOLLOW %s\n", FOLLOW);
     if (getenv("SEED")) SEED = strtoull(getenv("SEED"), 0, 10);
     if (SEED && (getenv("SPLIT") || getenv("ITEMS"))) { fprintf(stderr, "SEED does not work with SPLIT or ITEMS\n"); return 1; }
+    if (getenv("PATTERNS")) patload(getenv("PATTERNS"));
     RANKS = getenv("RANKS") ? atoi(getenv("RANKS")) : 1; playtab(); DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? strtoull(getenv("BUDGET"), 0, 10) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
     char SKT[2] = {0, 0};
     SKANY = getenv("SKANY") != NULL; if (getenv("SKEL")) { const char *w = getenv("SKEL"); const char *sl = strchr(w, '/'); SKON = 1;

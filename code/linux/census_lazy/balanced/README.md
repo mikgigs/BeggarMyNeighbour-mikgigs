@@ -53,6 +53,18 @@ numbered start pieces, so that a long search can be shared between machines and 
 - **Complete layouts in registers (2026-12-31, exact):** the same tree and the same counts, written so that the whole state stays in registers and nothing is called or copied.
   Without cuts 1.1 to 1.5 times as fast as the build before in 13 pieces at 36 to 52 cards, mostly about 1.3. Checked against it: complete packs at 20 and 24 cards, parts at 28, 36, 42 and 52,
   without cuts, with `J0CUT JSEQ` and `J0LEAD JSEQ`, with `RANKS` 0, 1 and 2, with `SEED`, and the piece of Long's cycle. Only a piece stopped by `BUDGET` ends up to three positions earlier. `piece_size.c` has it too: the same probes give the same estimate, 1.7 times as many probes a second.
+- **`PATTERNS=file` (2026-12-31, learned, not exact): the fast mode that keeps every known cycle.** Take the start position as a word of blanks and courts, with `/` between the hands, and slide a window
+  over it. `patterns/start_12.txt` lists the 12-place windows that occur in any known cycle of the full pack up to 52 cards (`start_10.txt`: 10 places). A start with any other window is skipped, as soon as
+  the window is complete. The known cycles cannot be lost, because the list is made from them; the question is what else is lost.
+  - Piece M19173 at 42: 25,722,952 positions without cuts, 2,640 with `start_12`, the same 1,552 cycles. Piece M485733 at 36: 4,570 million, 50 million, the same 5 cycles.
+  - The complete packs of 24, 26, 28 and 30 cards: all 10, 20, 6,304 and 183,336 cycles, the last in 26 seconds on two threads.
+  - Estimated size of complete packs with `start_12`: about 4e10 positions at 36 cards, 1.5e11 at 38, 5e11 at 40 (without cuts: 9e14 at 36).
+  - `start_12_all.txt` is made from the cycles of all sizes up to 78 cards. It opens more places (for example the pieces S20616 and S16520 at 52, which `start_12` skips at once) and costs several times more.
+  - **Blind test:** lists made before 2026-12-31 were tried on the 143,319 cycles found that day without assuming a form. They keep 143,240 at 12 places, among them both at 52 cards, which `J0CUT` loses.
+    The lost ones: 74 at 56 cards, both at 54, two at 55 and one at 53.
+  - **What it does not find:** kinds unlike all others. A list made without the cycles in which a Jack is answered at once by a court finds none of those 78 again at 9 or more places, and 12 at 8 places.
+    So it finds more of the known kinds quickly; new kinds need shorter windows, or no cut. It is **not for volunteer tasks**, which always run without cuts, and a finished piece is not proved.
+  - New list: `cutaudit`, last column, then `patterns/mkpat.c`.
 - **How heavy is a piece? `piece_size.c`** estimates the positions of a piece without cuts in seconds, by random probes. Checked on five pieces of known size
   (43 million to 11,000 million positions): all within about 2 % after 20 seconds.
 
