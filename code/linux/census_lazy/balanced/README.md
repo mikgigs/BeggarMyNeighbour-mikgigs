@@ -56,7 +56,7 @@ numbered start pieces, so that a long search can be shared between machines and 
 - **`PATTERNS=file` (2026-12-31, learned, not exact): the fast mode that keeps every known cycle.** Take the start position as a word of blanks and courts, with `/` between the hands, and slide a window
   over it. `patterns/start_12.txt` lists the 12-place windows that occur in any known cycle of the full pack up to 52 cards (`start_10.txt`: 10 places). A start with any other window is skipped, as soon as
   the window is complete. The known cycles cannot be lost, because the list is made from them; the question is what else is lost.
-  - Piece M19173 at 42: 25,722,952 positions without cuts, 2,640 with `start_12`, the same 1,552 cycles. Piece M485733 at 36: 4,570 million, 50 million, the same 5 cycles.
+  - Piece M19173 at 42: 25,722,952 positions without cuts, 2,613 with `start_12`, the same 1,552 cycles. The piece of Long's cycle at 52: 116,454, instead of 1,273 million with `J0CUT JSEQ`. Piece M485733 at 36: 4,570 million, 50 million, the same 5 cycles.
   - The complete packs of 24, 26, 28 and 30 cards: all 10, 20, 6,304 and 183,336 cycles, the last in 26 seconds on two threads.
   - Estimated size of complete packs with `start_12`: about 4e10 positions at 36 cards, 1.5e11 at 38, 5e11 at 40 (without cuts: 9e14 at 36).
   - `start_12_all.txt` is made from the cycles of all sizes up to 78 cards. It opens more places (for example the pieces S20616 and S16520 at 52, which `start_12` skips at once) and costs several times more.

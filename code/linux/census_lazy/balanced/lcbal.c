@@ -512,7 +512,7 @@ static void crun(CJ *k, CS *s, int stage) {
             if (s->n[x] - 1 < m0 && s->n[x ^ 1] < m0) { cleaf(k); return; }
             if (s->h[x] & 1) { if (SEED) { creveal(k, s, x, 0, 1); return; }
                 if (!op && l - s->paid == 1 && s->n[x] <= m0 && s->nB) {                  /* last chance: a blank here ends the trick with a hand below m0 */
-                    int can = s->r[1] + s->r[2] + s->r[3] + s->r[4] > s->u[1] + s->u[2] + s->u[3] + s->u[4]; cleaf(k); if (can) ccourt(k, s, x, 0, 1); return; }
+                    int can = s->r[1] + s->r[2] + s->r[3] + s->r[4] > s->u[1] + s->u[2] + s->u[3] + s->u[4]; int cut = 0; if (PATW) { CS y = *s; int wp = k->off[x] + s->pop[x]; y.sh ^= 1ULL << wp; cut = patbad(k, &y, wp, wp + PATW - 1); } if (!cut) cleaf(k); if (can) ccourt(k, s, x, 0, 1); return; }
                 if (!inplace(k, s, x, 0, 1)) return; continue; }
             if (J0CUT && s->paid == 0 && l == 1 && (!J0LEAD || s->pc == 1)) { if (!op) { cleaf(k); return; } cup(s, c, 1); if (!cfeas(s)) return; }
             int d = s->q[x] & 15; s->q[x] >>= 4; s->b[x] >>= 1; s->h[x] >>= 1; s->n[x]--; s->pop[x]++; s->pb |= 1ULL << s->np++; s->pq |= (u64)d << (4 * s->pc); s->pc++; s->cur = d; s->x = x ^ 1; s->paid = 0; }
