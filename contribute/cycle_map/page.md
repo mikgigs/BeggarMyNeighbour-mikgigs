@@ -3,7 +3,7 @@
 Every infinite cycle has exactly one start position, and every start position lies in exactly one numbered **piece**. The maps show
 which pieces are searched. Anyone can take a piece: [how to take part](../../contribute/cycle_map/README.md).
 
-**Promising pieces solved: @PROMISING@.**
+**Promising pieces solved: @PROMISING@.** Promising subpieces of the heavy pieces solved: @SUBPIECES@ ([list](subpieces.tsv)).
 
 ## Which decks are solved?
 

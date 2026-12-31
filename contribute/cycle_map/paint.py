@@ -26,7 +26,7 @@ def draw(ax, frac, marks, n):
     ax.tick_params(length=0, labelsize=7, colors=MUTED); [s.set_visible(False) for s in ax.spines.values()]; return im
 
 def main():
-    decks = [int(x) for x in sys.argv[1:]] or DECKS; os.makedirs(RES, exist_ok=True); lines, over = [], []; good = [0, 0]; uns = []
+    decks = [int(x) for x in sys.argv[1:]] or DECKS; os.makedirs(RES, exist_ok=True); lines, over = [], []; good = [0, 0]; sb = [0, 0]; uns = []
     for n in decks:
         st = State(n); W = n // 2 - 1; tot = np.zeros((ROWS, W)); pr = tot.copy(); an = tot.copy(); marks = {}; cc = []
         for c in CLASSES:
@@ -46,11 +46,12 @@ def main():
         cb = fig.colorbar(im, ax=ax, shrink=.6, format=lambda v, _: '%d%%' % round(100 * v)); cb.outline.set_visible(False); cb.ax.tick_params(length=0, labelsize=7, colors=MUTED); cb.set_label('pieces finished', fontsize=8, color=MUTED)
         ax[1].legend(handles=[plt.Line2D([], [], ls='', marker='o', mfc=CYC, mec='white', label='known cycles here'), plt.Line2D([], [], ls='', marker='s', mfc='none', mec=PRI, label='promising, no known cycle')], loc='upper center', bbox_to_anchor=(.5, -.1), ncols=2, fontsize=8, frameon=False)
         fig.suptitle('%d cards: %s pieces' % (n, format(N, ',')), x=.01, ha='left', fontsize=13, color=INK); fig.savefig(os.path.join(RES, 'map_%d.png' % n), dpi=110); plt.close(fig)
+        sp = subpieces(n); sb[0] += sum(w in st.subs.get((c, q), {}) or st.proved[c][q] for _, c, q, w, _ in sp); sb[1] += len(sp)
         lines.append('| [%d](#%d-cards)%s | %s | %s | %s | %s | %d of %d | %s |' % (n, n, ' (on hold)' if n in ON_HOLD else '', format(N, ','), pct(P, N), pct(U, N), format(heavy, ','), done, len(pri), format(sum(r[3] for r in pri), ',')))
         good[0] += done; good[1] += len(pri); uns.append('| %d | %s | %s known | promising pieces solved: %d of %d |' % (n, '**solved**' if P == N else 'unsolved', format(sum(r[3] for r in pri), ','), done, len(pri)))
         over.append('## %d cards\n\n![Map of the %d-card pack](map_%d.png)\n' % (n, n, n)); print(lines[-1], flush=True)
     if len(decks) == len(DECKS):
-        with open(os.path.join(RES, 'README.md'), 'w') as f: f.write(open(os.path.join(HERE, 'page.md')).read().replace('@PROMISING@', '%s of %s' % (format(good[0], ','), format(good[1], ','))).replace('@UNSOLVED@', '\n'.join(uns)).replace('@TABLE@', '\n'.join(lines)).replace('@MAPS@', '\n'.join(over)))
+        with open(os.path.join(RES, 'README.md'), 'w') as f: f.write(open(os.path.join(HERE, 'page.md')).read().replace('@SUBPIECES@', '%s of %s' % (format(sb[0], ','), format(sb[1], ','))).replace('@PROMISING@', '%s of %s' % (format(good[0], ','), format(good[1], ','))).replace('@UNSOLVED@', '\n'.join(uns)).replace('@TABLE@', '\n'.join(lines)).replace('@MAPS@', '\n'.join(over)))
         fn = os.path.join(ROOT, 'README.md'); s = open(fn, encoding='utf-8').read(); a, b = '<!-- map status -->', '<!-- end map status -->'      # the front page
         if a in s and b in s:
             solved = [n for n, l in zip(decks, uns) if '**solved**' in l]; open_ = [str(n) for n in decks if n not in solved]

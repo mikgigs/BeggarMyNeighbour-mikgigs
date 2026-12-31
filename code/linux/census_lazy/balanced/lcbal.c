@@ -5,6 +5,8 @@
      D <piece> <m0> <positions> <cycles> <seconds>      (piece done)
      C <piece> <cycle start>                            (a cycle, in its census start form)
    UNITOF="TAIL0 TAIL1 A F0 F1": print the piece numbers with these values and stop (used to find the piece of a known start).
+   SUB=bccb...: only one subpiece of one piece (UFIRST = ULAST): the letters fix the next places of the first hand after the SPLITK preset ones, b = blank, c = court.
+   All words of the same length together are the whole piece.
    Build: gcc -O3 -march=native -fopenmp -o lcbal lcbal.c -lm
    Original header follows. */
 /* lazycensus22f = lazycensus21f + TAILJ + GRAM. Build: gcc -O3 -march=native -fopenmp -o lazycensus22f lazycensus22f.c -lm
@@ -604,6 +606,8 @@ int main(int argc, char **argv) {
     if (getenv("UNITOF")) { char t0, t1; int ua, uf0, uf1; if (sscanf(getenv("UNITOF"), " %c %c %d %d %d", &t0, &t1, &ua, &uf0, &uf1) == 5)
         for (int q = 0; q < nj; q++) if (courts[jobs[q][0]] == t0 && courts[jobs[q][1]] == t1 && jobs[q][2] == ua && jobs[q][3] == uf0 && jobs[q][4] == uf1) printf("piece %d\n", q);
         return 0; }
+    const char *SUB = getenv("SUB"); const int KSUB = SUB ? (int)strlen(SUB) : 0;      /* a subpiece: the next places of the first hand after the SPLITK preset ones */
+    if (SUB) { if (KSUB < 1 || KSUB > 30 || strspn(SUB, "bc") != (size_t)KSUB || !getenv("UFIRST") || !getenv("ULAST") || atoi(getenv("UFIRST")) != atoi(getenv("ULAST"))) { fprintf(stderr, "SUB needs 1 to 30 letters b or c, and one piece (UFIRST = ULAST)\n"); return 1; } fprintf(stderr, "SUB %s\n", SUB); }
     int USTEP = getenv("USTEP") ? atoi(getenv("USTEP")) : 1;
     int UOFF = getenv("UOFF") ? atoi(getenv("UOFF")) : 0;
     int UF = getenv("UFIRST") ? atoi(getenv("UFIRST")) : 0, UL = getenv("ULAST") ? atoi(getenv("ULAST")) : nj - 1;
@@ -663,7 +667,7 @@ int main(int argc, char **argv) {
         for (int i = a; i < ls; i++) { push(&s.H[1], 128 + i); j.start[k++] = 128 + i; }
         push(&s.H[1], c2); j.start[k++] = c2; for (int i = 0; i < pen(c2); i++) { push(&s.H[1], '-'); j.start[k++] = '-'; }
         int ok = 1;
-        if (f0 >= 0) for (int i = 0; i < K0; i++) { char v = F3[(f0 >> i) & 1]; s.val[i] = v;
+        if (f0 >= 0) for (int i = 0; i < K0 + (KSUB < a - K0 ? KSUB : a - K0); i++) { char v = i < K0 ? F3[(f0 >> i) & 1] : F3[SUB[i - K0] == 'c']; s.val[i] = v;
             if (v == '-') { if (!s.nB--) ok = 0; } else { s.lb[i] = 1; s.u[1]++; if (!feasible(&s)) ok = 0; } }
         if (f1 >= 0) { char v = F3[f1]; s.val[a] = v;
             if (v == '-') { if (!s.nB--) ok = 0; } else { s.lb[a] = 1; s.u[1]++; if (!feasible(&s)) ok = 0; } }

@@ -28,16 +28,17 @@ checks the first. Stopped in the middle? Run the task again by its name, and it 
 python contribute/cycle_map/task.py --run 36-L1-M0005 --threads 4
 ```
 
-Choose for yourself with `--deck 36` and `--kind P` or `L`; `--list` shows what is open.
+Choose for yourself with `--deck 36` and `--kind P`, `L` or `H`; `--list` shows what is open.
 
 ## The tasks
 
-**Volunteers always search without cuts.** Take what you like, a promising place or any other piece: every piece that finishes is proved, and nobody has to run it again. The tool draws a P task in 70 %
-and an L task in 30 % of the cases. The kinds F and R are quick looks that the project runs itself; they prove nothing and are not for volunteers.
+**Volunteers always search without cuts.** Take what you like, a promising place or any other piece: every piece that finishes is proved, and nobody has to run it again. The tool draws a P task in 60 %,
+an L task in 25 % and an H task in 15 % of the cases. The kinds F and R are quick looks that the project runs itself; they prove nothing and are not for volunteers.
 
 | Kind | What it does | What it gives |
 |---|---|---|
 | **P** promising | pieces that hold known cycles, or lie next to them, **without cuts** | the best chance of new cycles, and proved pieces |
+| **H** heavy | one subpiece of a heavy promising piece, **without cuts**, on all cores | a look where most known cycles are |
 | **F** fast look | a chunk of the deck with all learned cuts | a quick first look everywhere |
 | **L** light pieces | a chunk of the deck **without cuts**, up to a limit that grows by 4 at every level | the proved area grows from light to heavy |
 | **R** random round | 1,024 random open pieces, branches tried in a random order, one of four sets of cuts | a chance at cycles that the other searches do not reach |
@@ -53,15 +54,32 @@ of the cuts, but in small tests about one in five random rounds of 10 million po
 
 **How the promising list is ranked.** For every place we count in how many of the four decks one or two cards away it holds known
 cycles. Places with a score of 3 or 4 and no known cycle come first, then the pieces that hold cycles, then the rest. P tasks are drawn mostly from the top of the list.
-Pieces estimated above 5,000 million positions ([sizes](../../results/cycle_map/sizes/README.md)) are left out: they are heavy, and a graphics card works on them.
+Pieces estimated above 5,000 million positions ([sizes](../../results/cycle_map/sizes/README.md)) are left out: they are heavy. The H tasks open them in portions.
 
-**What the promising places gave so far (2026-12-31).** 194 of 1,135 are solved. The 21 with known cycles held exactly the cycles we knew. The other 173, chosen
+**Heavy pieces in portions (H).** From 44 cards up, nearly all known cycles lie in pieces of more than 1,000,000 million positions. Such a piece is
+cut into up to 1,024 subpieces: each fixes the next 10 places of the first hand, `b` for a blank and `c` for a court card. The known cycles sit in very few of them, at 52 cards
+in 126 of about 43,000. [`subpieces.tsv`](../../results/cycle_map/subpieces.tsv) lists the subpieces worth a search first:
+
+- those that hold known cycles;
+- those that hold them at the same place of a deck two or four cards away;
+- the neighbours: subpieces, also of adjoining pieces, that differ by one blank more or less from at least two subpieces with known cycles (`close`: from three or more).
+
+```bash
+python contribute/cycle_map/task.py --run --kind H --deck 46
+```
+
+The program shows the size before it starts, cuts the subpiece again into up to 128 parts, and prints a line after each part. Stop it with Ctrl+C and
+start it again by its name: finished parts are kept. A finished subpiece is proved for good. The whole piece counts as solved only when all its subpieces are.
+The project's graphics card starts with 52 and 50 cards, so without `--deck` the tool draws H tasks from 42 to 48 cards.
+
+**What the promising places gave so far (2026-12-31).** 300 of 1,135 are solved. The 42 with known cycles held exactly the cycles we knew. The other 258, chosen
 because a neighbour holds cycles, were all empty. So a neighbour is a hint, not a promise. An empty piece is a result too: it is closed for good.
 
 ## How long does it take?
 
 A light task (L) of the first level at 36 cards takes roughly 20 minutes on one core, and less on more cores. A P task has up to
 four pieces of up to 5,000 million positions, which can mean about 15 minutes a piece on one core, sometimes more. One piece runs on one core.
+The time of an H task depends on its size, which is shown first: 8 cores search roughly 15 million positions a second in these pieces, so 10,000 million take about 10 minutes and 100,000 million about 2 hours.
 You can stop at any time and continue later.
 
 ## New cycles

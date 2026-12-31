@@ -51,6 +51,8 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 
 ## Earlier entries
 
+**2026-12-31** — The heavy promising pieces, where most known cycles lie, are now cut into portions: 2,930 subpieces to search first, open to volunteers ([details](contribute/cycle_map/README.md)).
+
 **2026-12-31** — Paper 2, version 2, corrected again: all 9,055 known infinite deals of the standard pack with the cycles of 56 and 81 tricks, and more references ([PDF](papers/Georgiev_BMN_generative_grammar_preprint.pdf)).
 
 **2026-12-31** — Volunteer pages brought up to date: one command to start, always without cuts, and what the promising places gave so far ([how to take part](contribute/cycle_map/README.md)).

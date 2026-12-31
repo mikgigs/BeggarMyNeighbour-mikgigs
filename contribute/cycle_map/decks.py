@@ -9,6 +9,7 @@ DECKS = [36, 38, 40, 42, 44, 46, 48, 50, 52]
 ON_HOLD = set()                              # decks on the map that give out no tasks
 CLASSES = {'S': (2, 2), 'M': (3, 17), 'B': (18, 99)}
 SPLITK = 14
+SUBK = 10                                    # a subpiece fixes the next 10 places of the first hand (b = blank, c = court)
 CHUNK = 8192                                 # pieces in one chunk of a sweep
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
