@@ -48,6 +48,8 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 
 ## Earlier entries
 
+**2026-12-31** — Volunteer pages brought up to date: one command to start, always without cuts, and what the promising places gave so far ([how to take part](contribute/cycle_map/README.md)).
+
 **2026-12-31** — A fast search mode that keeps every known cycle: all 183,336 cycles of the 30-card pack in 26 seconds. It is learned from known cycles, so it proves nothing ([details](code/linux/census_lazy/balanced/README.md)).
 
 **2026-12-31** — Which decks are solved: every full pack of even size up to 34 cards; the page now also counts the promising pieces solved above that ([map](results/cycle_map/README.md)).

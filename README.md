@@ -123,20 +123,29 @@ python contribute/check_deals.py results/standard_pack/deals_cycle_B.txt  # any 
 
 ## 🙋 Volunteers wanted
 
-**We are looking for volunteers with heavy computing power**, such as large GPUs, many-core CPUs or cluster time, to help
-with searches that are too big for a consumer PC. The searches split into independent, resumable pieces, and every result is
+**Any computer helps, from a laptop to a cluster.** The searches split into independent, resumable pieces, and every cycle is
 checked by replay before it enters the lists.
+
+**The easiest way: fill the map.** One command draws a small task and runs it, with no reservation ([how to](contribute/cycle_map/README.md)):
+
+```bash
+python contribute/cycle_map/task.py --run
+```
+
+**Volunteers always search without cuts.** We run the fast searches ourselves; they show where to look, but they prove nothing. What you finish is
+proved for good, and nobody has to run it again.
 
 **Open tasks** ([full list with sizes and instructions](contribute/TASKS.md)):
 
 | Task | Pieces | Size of the work |
 |---|---|---|
+| **[Fill the map](contribute/cycle_map/README.md)** of the full pack at 36 to 52 cards ([which pieces are solved](results/cycle_map/README.md)) | small random tasks | any CPU; minutes to a few hours a task |
 | **Balanced census of the standard pack** ([instructions](contribute/BALANCED_52.md)): every cycle whose two hands both stay long, the class of Long's six-trick cycle | **4,097 chunks** of 1,024 pieces | any CPU; most pieces take under a second, a few take hours on one thread |
 | Complete searches of reduced packs (two or three court ranks) | 101 searches in **13,150 chunks** (about 158,000 GPU-hours) | about 12 GPU-hours per chunk on an RTX 5070 Ti |
 | Longer games for the top 100,000 list | open-ended | any machine; one game over 3,354 cards counts |
 
-Every search plays every equal deal of its pack. It gives an exact count of the infinite deals and the longest finite game,
-and it splits into ranges that any number of machines can share. Open an issue to claim a range, or write to
+The searches of reduced packs play every equal deal of the pack: they give the exact count of the infinite deals and the longest finite game.
+For the balanced census and the reduced packs, open an issue to claim a range, or write to
 **mikgigs@gmail.com**. The general contributor guide is in [`contribute/README.md`](contribute/README.md).
 
 ## Find your way around

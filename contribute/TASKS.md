@@ -1,11 +1,13 @@
 # Open tasks for volunteers
 
-Two kinds of work are open. Both split into independent pieces, and every result is checked by replay before it enters
-the lists. **Before you start, open an issue naming the task and the range you take**, so that no work is repeated.
+All tasks split into independent pieces, and every result is checked by replay before it enters the lists. **Volunteers always search without
+cuts**, so what you finish is proved. For the map no reservation is needed; for the other tasks, **open an issue naming the task and the range you take**, so
+that no work is repeated.
 
-## The map of infinite games (new, 2026-12-30)
+## The map of infinite games: start here
 
-Small random tasks for the full pack at 36 to 52 cards, no reservation needed: [`cycle_map/`](cycle_map/README.md).
+Small tasks for the full pack at 36 to 52 cards: [`cycle_map/`](cycle_map/README.md). Up to 34 cards every full pack of even size is
+[solved](../results/cycle_map/README.md); from 36 on the pieces are still open.
 
 ## 0. The balanced census of the standard pack (new, 2026-12-29)
 
@@ -13,18 +15,10 @@ Every cycle of the 52-card pack whose two hands both stay long (smaller hand at 
 six-trick cycle, which all our earlier searches missed. 4,097 chunks of 1,024 pieces, any CPU. Instructions, claims and
 the check of your build: [`BALANCED_52.md`](BALANCED_52.md).
 
-### 0b. The mid-hand census of the standard pack (exact census: open idea; the project runs a hunt)
+### 0b. Smallest hand of 3 to 17 cards
 
-The complementary class: 52-card cycles whose smaller hand has 3 to 17 cards. We know 48 such cycles,
-all with the smallest hand `Q--`. Same program, same piece numbering, other bounds:
-
-    env M0MIN=3 M0MAX=17 SPLITK=14 NOWEIGHT=1 USTEP=7105 UOFF=<k> ./lcbal 52 > X<k>.txt
-
-7,275,384 pieces in 7,105 interleaved chunks (k = 0 … 7104), about 1,024 pieces each. The pieces are much heavier than
-in the balanced census. The project does not run this exact census; if you want to, open an issue first, so that a quick
-check piece and a claim list can be set up. The project runs a **hunt** of this class instead (chunks `M0000` to `M7104`,
-the learned cuts and a budget per piece, not exhaustive; **on hold since 2026-12-30**): see [`BALANCED_52.md`](BALANCED_52.md#the-mid-hand-hunt) and
-[`results/mid_hunt_52/PROGRESS.md`](../results/mid_hunt_52/PROGRESS.md).
+The other large class of the standard pack is now part of the map: `python contribute/cycle_map/task.py --run --deck 52` draws pieces of all classes. The
+earlier chunks `M0000` to `M7104` are not given out any more.
 
 ## 1. Complete (brute-force) searches of reduced packs
 
@@ -106,7 +100,7 @@ JJJJQQQQKKKK and QQQQKKKKAAAA. These are the real volunteer work, for many GPUs 
 
 [`results/longest_games/top100k_turns_tricks_deck.txt`](../results/longest_games/top100k_turns_tricks_deck.txt) holds the
 100,000 longest finite games of the standard pack that we know. Each line is `cards tricks deck`. The list runs from the
-record of 8,344 cards down to 3,308 cards. Any game longer than the last entry improves it.
+record of 8,344 cards down to 3,354 cards. Any game longer than the last entry improves it.
 
 Find long games with any program you like. Then replay them and merge them into the list:
 

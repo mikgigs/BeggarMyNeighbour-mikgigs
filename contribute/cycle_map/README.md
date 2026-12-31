@@ -45,27 +45,34 @@ and an L task in 30 % of the cases. The kinds F and R are quick looks that the p
 **Why not only the promising pieces?** Known cycles crowd together: at 52 cards the 625,749 known cycles lie in 22 of 11.5 million pieces, and the
 neighbouring decks often point at the right piece. But many of the known cycles were grown from one deck to the next, so this can
 mislead, and at 42 cards the neighbours pointed at none of the pieces with a smallest hand of 3 to 17. So the whole deck gets its
-turn as well. The cuts are fast, but they were learned from known cycles: the twelve cycles behind 768 equal deals found
-on 2026-12-30 break them. Only a piece finished without cuts is proved.
+turn as well. The cuts are fast, but they were learned from known cycles: the 14 cycles behind 972 equal deals found
+on 2026-12-30 and 31 break them. Only a piece finished without cuts is proved.
 
 The random order matters. The piece with C. D. Long's six-trick cycle needs more than 1,000 million positions in the fixed order with two
 of the cuts, but in small tests about one in five random rounds of 10 million positions reached the cycle.
 
 **How the promising list is ranked.** For every place we count in how many of the four decks one or two cards away it holds known
-cycles. Over the full pack at 28 to 40 cards (smallest hand 2) and 24 to 40 cards (3 and more), a place with one such deck held cycles itself in 15 % of the cases, with two in 53 %, with three in
-96 %, and with four always. These figures are somewhat too good, because many cycles were grown from one deck to the next. Places with a score of 3 or 4 and no known cycle
-come first, then the pieces that hold cycles, then the rest. P tasks are drawn mostly from the top of the list.
+cycles. Places with a score of 3 or 4 and no known cycle come first, then the pieces that hold cycles, then the rest. P tasks are drawn mostly from the top of the list.
 Pieces estimated above 5,000 million positions ([sizes](../../results/cycle_map/sizes/README.md)) are left out: they are heavy, and a graphics card works on them.
+
+**What the promising places gave so far (2026-12-31).** 194 of 1,135 are solved. The 21 with known cycles held exactly the cycles we knew. The other 173, chosen
+because a neighbour holds cycles, were all empty. So a neighbour is a hint, not a promise. An empty piece is a result too: it is closed for good.
 
 ## How long does it take?
 
-At 36 cards an F task took 72 seconds on one core, and an R task 11 seconds. Larger decks and tasks without cuts take longer. A P task has up to
-four pieces of up to 5,000 million positions, which can mean about 15 minutes a piece on one core, sometimes more.
+A light task (L) of the first level at 36 cards takes roughly 20 minutes on one core, and less on more cores. A P task has up to
+four pieces of up to 5,000 million positions, which can mean about 15 minutes a piece on one core, sometimes more. One piece runs on one core.
+You can stop at any time and continue later.
 
 ## New cycles
 
 The program tells you when a piece holds more cycles than we know. We replay every cycle until the position repeats
 before it enters the lists. A new cycle puts its piece and the neighbouring places at the top of the P list.
+
+## What the project runs itself
+
+The project looks at whole decks with a [fast mode](../../code/linux/census_lazy/balanced/README.md) that keeps every known cycle but proves nothing, and runs the heavy promising pieces without cuts on a
+graphics card. The volunteer tasks close the pieces for good, whatever the fast mode finds.
 
 ## Files
 

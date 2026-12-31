@@ -5,9 +5,12 @@ The searches are split into independent, resumable jobs, so a machine of any siz
 ## The easiest way: fill the map
 
 `python contribute/cycle_map/task.py --run` draws a small task at random and runs it: [`cycle_map/`](cycle_map/README.md), with
-[maps of all decks from 36 to 52 cards](../results/cycle_map/README.md). The other searches are below.
+[maps of all decks from 36 to 52 cards](../results/cycle_map/README.md). No reservation is needed, and the search runs without any cut, so every
+piece you finish is proved. The other open searches are in [`TASKS.md`](TASKS.md).
 
-## How to take part
+## Block-solver jobs
+
+An older kind of work: building cycles from words of tricks.
 
 1. Pick a size from `../docs/open_sizes_map.md`.
 2. Open an issue saying which size or job range you are taking, so that work is not repeated.
@@ -37,7 +40,7 @@ the game never ends.
 The repository is public: anyone can read it, copy it, open issues and send pull requests, but only the maintainer can
 change it. A pull request changes nothing until it is reviewed and merged.
 
-- A **result** pull request may only **add result files** (for the balanced census: one file under
+- A **result** pull request may only **add result files** (for the map: one file under `results/cycle_map/<cards>/`; for the balanced census: one file under
   `results/balanced_census_52/returned/`, and your lines in `contribute/balanced_52/claims.tsv`). A pull request that
   also changes code, scripts or other files is not merged as a result; send code changes separately, with a reason.
 - Results are **data, not trusted claims**. Every cycle is replayed to an exact repeat before it enters a list or the

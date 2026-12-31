@@ -11,4 +11,4 @@ Chunks I take (from `python contribute/balanced_52/next.py`):
 
 Machine (optional, for our time estimates):
 
-I checked my build on piece 3252868 (it printed Long's cycle): yes / no
+I checked my build on piece 19173 at 42 cards (25722952 positions, 1552 cycles): yes / no

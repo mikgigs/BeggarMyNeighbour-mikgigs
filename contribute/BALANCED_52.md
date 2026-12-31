@@ -27,7 +27,13 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
    gcc -O3 -march=native -fopenmp -o lcbal code/linux/census_lazy/balanced/lcbal.c -lm
    ```
 
-2. **Check your build** on the piece that holds Long's cycle (about 16 minutes on one thread):
+2. **Check your build** on a small piece with many cycles (a few seconds):
+
+   ```bash
+   env M0MIN=3 M0MAX=17 SPLITK=14 NOWEIGHT=1 UFIRST=19173 ULAST=19173 OMP_NUM_THREADS=1 ./lcbal 42 | grep '^D '
+   ```
+
+   It must print `D 19173 17 25722952 1552` and the seconds. If you like, run also the piece that holds Long's cycle (much longer):
 
    ```bash
    env M0MIN=18 SPLITK=14 NOWEIGHT=1 UFIRST=3252868 ULAST=3252868 OMP_NUM_THREADS=1 ./lcbal 52 | grep -E '^[CD] '
@@ -116,15 +122,14 @@ cycles of that kind. `JRUN` also loses all 48 known cycles at 52 cards with the 
 the smallest hand in the middle of a trick (`DIP=-1`, a third of the smallest hand). Known cycles fall further (2 cards
 at a smallest hand of 3, 3 at 4, 5 at 9), so that limit is dropped; the chunks run with it are kept in
 [`returned_dip/`](../results/balanced_hunt_52/returned_dip/) and are run again. Everything else works as above with `--hunt` added to the
-scripts: `python contribute/balanced_52/next.py 5 --hunt` prints the free hunt chunks and their commands, claims go to
-[`balanced_52/hunt_claims.tsv`](balanced_52/hunt_claims.tsv) (issue title `claim H0123`), results to
+scripts: `python contribute/balanced_52/next.py 5 --hunt` prints the free hunt chunks and their commands, the project's claims go to
+[`balanced_52/hunt_claims.tsv`](balanced_52/hunt_claims.tsv), results to
 [`results/balanced_hunt_52/returned/`](../results/balanced_hunt_52/returned/), progress in
 [`results/balanced_hunt_52/PROGRESS.md`](../results/balanced_hunt_52/PROGRESS.md). The project takes hunt chunks from
 the top (`H4096` downward).
 
-**Volunteers: the exact census (the chunks `C0000` to `C4096` above) is the one that counts as proof, so it is the
-first choice.** The hunt is run mainly by the project, so that early finds come quickly while the exact census goes on;
-if you prefer the hunt, you are welcome to it: claim `H` chunks from the middle.
+**Volunteers run only the exact census (the chunks `C0000` to `C4096` above).** It is the one that counts as proof. The hunt uses learned cuts and a budget,
+and the project runs it itself; please do not claim `H` chunks.
 
 ## How results are accepted
 
