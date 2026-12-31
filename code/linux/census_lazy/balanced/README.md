@@ -50,6 +50,8 @@ numbered start pieces, so that a long search can be shared between machines and 
   - `RANKS=1` (default): in complete layouts only. 2 to 8 % fewer positions in the pieces measured at 52, 11 to 18 % in three runs with cycles at 36.
   - `RANKS=2`: also while cards are hidden. For light pieces: in some up to a quarter fewer. The piece of Long's cycle takes 17 % more, so not for heavy pieces.
   - `RANKS=0`: the earlier tree. **Use it to compare position counts with older results or with the GPU program.**
+- **How heavy is a piece? `piece_size.c`** estimates the positions of a piece without cuts in seconds, by random probes. Checked on five pieces of known size
+  (43 million to 11,000 million positions): all within about 2 % after 20 seconds.
 
 Build: `gcc -O3 -march=native -fopenmp -o lcbal lcbal.c -lm`. Used for the balanced census at 52 cards
 ([`contribute/BALANCED_52.md`](../../../../contribute/BALANCED_52.md)).
