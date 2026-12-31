@@ -42,7 +42,7 @@ and an L task in 30 % of the cases. The kinds F and R are quick looks that the p
 | **L** light pieces | a chunk of the deck **without cuts**, up to a limit that grows by 4 at every level | the proved area grows from light to heavy |
 | **R** random round | 1,024 random open pieces, branches tried in a random order, one of four sets of cuts | a chance at cycles that the other searches do not reach |
 
-**Why not only the promising pieces?** Known cycles crowd together: at 52 cards the 625,747 known cycles lie in 22 of 11.5 million pieces, and the
+**Why not only the promising pieces?** Known cycles crowd together: at 52 cards the 625,749 known cycles lie in 22 of 11.5 million pieces, and the
 neighbouring decks often point at the right piece. But many of the known cycles were grown from one deck to the next, so this can
 mislead, and at 42 cards the neighbours pointed at none of the pieces with a smallest hand of 3 to 17. So the whole deck gets its
 turn as well. The cuts are fast, but they were learned from known cycles: the twelve cycles behind 768 equal deals found

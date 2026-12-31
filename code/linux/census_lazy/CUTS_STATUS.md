@@ -7,8 +7,8 @@ A learned cut is only as good as its checks. Sources: the totals files in this f
 
 ## Baseline
 
-- **No cuts at all (v11, exact):** full pack closed at **30** (183,336 cycles = the bank, one for one). 32 without
-  cuts was estimated at ~12 days on 8 threads (old engine) and never run.
+- **No cuts at all (exact):** full pack closed at **34** (2026-12-27): 183,336 cycles at 30, 627,272 at 32 and 603,849 at 34, each equal to the bank.
+  32 and 34 were run in two parts: smallest hand 2 (`results/census_nj0_20261211/`) and 3 or more (`results/census_nj0m3_20261215/`, `results/census_nj0m3_34_20261227/`).
 
 ## Proved
 
@@ -72,7 +72,7 @@ cycles"), with the 24-28 family and the other packs' J0 cycles as the reason.
   40/42 checks, 48/50/52). Without any cut it is exact only to 30 (v11: 0 cycles at 30). And the known J0 family lives
   in THIS class (26: `M0MAX=2` without J0CUT finds 0 cycles, all classes find the 20). So "no J0 cycle above 28" holds
   for the `J-` class to 34, but for the m0 >= 3 class only to 30 - except the family's own skeleton (next point).
-  Open: m0 >= 3 without J0CUT at 32 / 34.
+  (Written before the runs of m0 >= 3 without J0CUT: 32 finished on 2026-12-14, 34 on 2026-12-27.)
   2026-12-25: 34 (near the end, 0 cycles at 50.9% on 2026-12-23) treated as checked by the author; paper 2
   now states J0 checked to 34 without a mark. Complete run: `results/census_nj0m3_34_20261227/`.
 - **m0 >= 3 without J0CUT at 30, timed (2026-12-13, `v22f_m0ge3_noJ0CUT_30_totals.txt`):** 0 cycles (= v11);

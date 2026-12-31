@@ -3,6 +3,27 @@
 Every infinite cycle has exactly one start position, and every start position lies in exactly one numbered **piece**. The maps show
 which pieces are searched. Anyone can take a piece: [how to take part](../../contribute/cycle_map/README.md).
 
+**Promising pieces solved: @PROMISING@.**
+
+## Which decks are solved?
+
+Full pack: four Jacks, Queens, Kings and Aces, the rest blanks. *Solved* means that the search without any cut has finished, so every infinite cycle of the deck is known.
+
+| Cards | State | Infinite cycles | |
+|---|---|---:|---|
+| 18, 20, 22 | **solved** | 0 | |
+| 24 | **solved** | 10 | |
+| 26 | **solved** | 20 | |
+| 28 | **solved** | 6,304 | |
+| 30 | **solved** | 183,336 | |
+| 32 | **solved** | 627,272 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_20261215/README.md) |
+| 34 | **solved** | 603,849 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_34_20261227/README.md) |
+@UNSOLVED@
+
+Odd decks are not listed: they cannot be dealt equally.
+
+## The unsolved decks
+
 | Cards | Pieces | Proved | Finished with or without cuts | Marked heavy | Promising pieces proved | Known cycles |
 |---|---:|---:|---:|---:|---:|---:|
 @TABLE@

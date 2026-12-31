@@ -29,6 +29,12 @@ We want to go further and **map every infinite game**:
 Our search does not play deals at random. We search for the loops themselves, then play each loop backwards to the deals that
 reach it. All of this ran as light background jobs on two consumer PCs.
 
+## Which decks are solved?
+
+<!-- map status -->
+Full packs of every even size up to 34 cards are **solved**: all their infinite cycles are known. Unsolved: 36, 38, 40, 42, 44, 46, 48, 50, 52 cards. Promising pieces solved so far: **194 of 1,135** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).
+<!-- end map status -->
+
 ## The cycle bank in numbers
 
 **New, 31 December 2026: [204 more infinite deals of the standard 52-card pack](NEWS.md)**, in 2 new cycles of 81 tricks, after 768 in 12 new cycles the day before.

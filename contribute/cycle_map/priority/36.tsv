@@ -19,7 +19,7 @@ row	class	piece	why	known_cycles	score
 17	S	2710	holds	3668	4
 18	S	15014	holds	3396	4
 19	S	13654	holds	3206	4
-20	M	404197	holds	3050	1
+20	M	404197	holds	3050	2
 21	S	6822	holds	3027	4
 22	S	11094	holds	2948	4
 23	S	9878	holds	2882	4
@@ -79,7 +79,7 @@ row	class	piece	why	known_cycles	score
 77	M	427237	holds	42	2
 78	S	3910	holds	40	3
 79	S	5270	holds	26	0
-80	M	416485	holds	26	1
+80	M	416485	holds	26	3
 81	S	8790	holds	15	3
 82	S	15638	holds	14	2
 83	M	465573	holds	14	2
@@ -99,7 +99,7 @@ row	class	piece	why	known_cycles	score
 97	M	485733	holds	5	2
 98	S	10054	holds	4	1
 99	S	1862	holds	2	1
-100	M	460197	holds	2	1
+100	M	460197	holds	2	2
 101	S	14886	holds	1	2
 102	M	314085	points	0	2
 103	M	305893	points	0	2
