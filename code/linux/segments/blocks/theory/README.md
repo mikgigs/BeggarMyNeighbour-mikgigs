@@ -18,3 +18,9 @@
   every trick of the proof with real play for the 1,021 words up to 1,536 cards. `block_peaks.txt` does not hold the blocks
   above 40 cards; those are in `results/long_blocks_20261230/new_blocks.txt`.
 - `levels_other_courts.py`: the same chain with Jacks, Queens, Kings and Aces mixed: beside products and `--Q-KJ`, only Queens or one King give periodic blocks.
+
+* `gap_formula.py`: **infinite games for every choice of two or more courts.** The short hand is `i` blanks, a court and its penalty `p` in blanks. Each
+  trick it wins over blanks doubles `i + p`, which gives an exact formula for the gaps between the courts of the long hand. 18,226 random cases with up to
+  8 courts and four levels: all return as stated. So any two or more courts, of any ranks, have infinite games in infinitely many pack sizes.
+* `gap_formula_smallest.py`: the smallest pack the formula gives for some sets of courts: 12 cards for four Jacks, 27 for four Aces, 31 for one court of
+  each rank, 133 for the full pack (cycles of the full pack with fewer cards need courts that answer courts).
