@@ -32,7 +32,8 @@ def main():
                 if t not in st.files and all(q in d[c] or st.proved[c][q] for q in ps): only(n, c, ps, t)
         return
     known = {(n, c, q): k for n in decks for c, q, w, k in priority(n)}; z = {n: sizes(n) for n in decks}; have = {(n, c): done(n, c, o.cap) for n in decks for c in CLASSES}
-    todo = sorted((z[n].get((c, q), 1e18), n, c, q) for n, c, q in known if q not in have[n, c] and o.piece in (None, c + str(q)))[:o.max]
+    st = {n: State(n) for n in decks}                                # pieces already proved in results/cycle_map/ are skipped
+    todo = sorted((z[n].get((c, q), 1e18), n, c, q) for n, c, q in known if q not in have[n, c] and not st[n].proved[c][q] and o.piece in (None, c + str(q)))[:o.max]
     work = sum(min(e, o.cap) for e, *_ in todo); print('%d pieces to do, at most %.2e positions, %d threads' % (len(todo), work, o.threads), flush=True)
     exe = T.program(); lock = threading.Lock(); s = dict(pos=0, n=0, fin=0, err=0); t0 = time.time(); it = iter(todo)
     def worker():
