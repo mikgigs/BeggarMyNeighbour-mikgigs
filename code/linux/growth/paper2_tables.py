@@ -8,20 +8,17 @@ for l in open(R + 'docs/known_counts.md'):
     x = [s.strip() for s in l.split('|')[1:-1]]
     if len(x) == 5 and x[0].isdigit(): known[(int(x[0]), int(x[1]))] = (x[3], x[4])
 cnt = {}
-for f in glob.glob(R + 'results/decks/c*_n*.txt.gz'):
+for f in glob.glob(R + 'results/decks/c[123]_n*.txt.gz'):
     c, n = map(int, re.search(r'c(\d)_n(\d+)', f).groups())
     if n > 52: continue
     cnt[(c, n)] = sum(1 for l in gzip.open(f, 'rt') if l[0] != '#' and len(l.split()[3].split('/')[0]) == len(l.split()[3].split('/')[1]))
 # c = 4 (full pack): the same counts as Table full of the paper - results/infinite_counts.tsv (rank-blind layouts
-# counted with all their deals, not only those listed) + the deals of the cycles with smallest hand >= 3 at 36-42
+# counted with all their deals, not only those listed)
 for r in csv.DictReader(open(R + 'results/infinite_counts.tsv'), delimiter='\t'):
     if r['courts'] == '4': cnt[(4, int(r['size']))] = int(r['infinite_deals'])
-for f in glob.glob(R + 'results/census20_20261208/m0ge3_*_deals.txt.gz'):
-    n = int(re.search(r'm0ge3_(\d+)_', f).group(1))
-    cnt[(4, n)] += sum(1 for l in gzip.open(f, 'rt') if l[0] != '#')
-# + the deals of the second J0 family (census 34 without learned cuts, 2026-12-25): 282 at 34, 294 at 36
-for n in (34, 36):
-    cnt[(4, n)] += sum(1 for l in open(R + f'results/new_frame_20261225/deals_{n}.txt') if l[0] != '#' and '/' in l)
+# results/infinite_counts.tsv already holds the deals of the cycles with smallest hand >= 3 (36-42), of the second J0
+# family (34, 36) and of the cycles found after the census; the paper lists the sizes up to 52.
+cnt = {k: v for k, v in cnt.items() if k[1] <= 52}
 with open(O + 'table_courts.tex', 'w') as o:
     for c in (1, 2, 3, 4):
         cells = []
