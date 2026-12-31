@@ -55,6 +55,7 @@ of the cuts, but in small tests about one in five random rounds of 10 million po
 cycles. Over the full pack at 28 to 40 cards (smallest hand 2) and 24 to 40 cards (3 and more), a place with one such deck held cycles itself in 15 % of the cases, with two in 53 %, with three in
 96 %, and with four always. These figures are somewhat too good, because many cycles were grown from one deck to the next. Places with a score of 3 or 4 and no known cycle
 come first, then the pieces that hold cycles, then the rest. P tasks are drawn mostly from the top of the list.
+Pieces estimated above 5,000 million positions ([sizes](../../results/cycle_map/sizes/README.md)) are left out: they are heavy, and a graphics card works on them.
 
 ## How long does it take?
 

@@ -3,12 +3,14 @@
 Every infinite cycle has exactly one start position, and every start position lies in exactly one numbered **piece**. The maps show
 which pieces are searched. Anyone can take a piece: [how to take part](../../contribute/cycle_map/README.md).
 
-| Cards | Pieces | Proved | Finished with or without cuts | Promising pieces proved | Known cycles |
-|---|---:|---:|---:|---:|---:|
+| Cards | Pieces | Proved | Finished with or without cuts | Marked heavy | Promising pieces proved | Known cycles |
+|---|---:|---:|---:|---:|---:|---:|
 @TABLE@
 
 - **Proved**: the piece was searched to the end without any cut. All its cycles are known, and it never has to be run again.
 - **Finished with cuts**: the search skipped positions by rules learned from known cycles. A cycle can still be hidden there.
+- **Marked heavy**: the search without cuts did not finish after a million positions or more, or the piece is estimated above 5,000 million ([sizes](sizes/README.md)). We come back to these with faster
+  searches first, and without cuts only where a cycle is likely.
 - **Promising**: the piece holds known cycles, or it lies next to such a piece on this map or on the map of a deck one or two cards away.
 - The percentages count pieces, not work: the light pieces finish first and the heavy ones take most of the time.
 

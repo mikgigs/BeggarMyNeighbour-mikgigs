@@ -27,11 +27,12 @@ def groups(n):
         for i in range(0, len(ps), PSIZE): g['%d-P-%s%03d' % (n, cls, i // PSIZE)] = (cls, ps[i:i + PSIZE])
     return dict(sorted(g.items(), key=lambda t: min(place[t[1][0], q] for q in t[1][1])))
 
-def define(task, st):
+def define(task, st, heavy=False):
     """task name -> (class, pieces, cuts name, settings, cap, seed)"""
     n, kind, rest = task.split('-', 2)
     if kind == 'P':
-        cls, ps = groups(int(n))[task]; return cls, [q for q in ps if not st.proved[cls][q]], 'none', {}, PCAP, 0
+        cls, ps = groups(int(n))[task]; z = sizes(int(n))          # pieces known to be heavier than the cap are left to the GPU
+        return cls, [q for q in ps if not st.proved[cls][q] and (heavy or z.get((cls, q), 0) <= PCAP)], 'none', {}, PCAP, 0
     if kind == 'F':
         cls, k = rest[0], int(rest[1:]); return cls, list(chunk_pieces(int(n), cls, k)), 'strong', STRONG, 20 * 10 ** 6, 0
     if kind[0] == 'L':
@@ -44,7 +45,7 @@ def define(task, st):
     raise SystemExit('unknown task ' + task)
 
 def open_tasks(n, kind, st):
-    if kind == 'P': return [t for t, (c, ps) in groups(n).items() if any(not st.proved[c][q] and st.tried.get((c, q), 0) < PCAP for q in ps)]
+    if kind == 'P': z = sizes(n); return [t for t, (c, ps) in groups(n).items() if any(not st.proved[c][q] and st.tried.get((c, q), 0) < PCAP and z.get((c, q), 0) <= PCAP for q in ps)]
     if kind == 'R': return ['%d-R-%d' % (n, random.randrange(1, 10 ** 9))]
     names = lambda k: ['%d-%s-%s%04d' % (n, k, c, i) for c in CLASSES for i in range(chunks(n, c))]
     if kind == 'F': return [t for t in names('F') if t not in st.files]
@@ -99,7 +100,7 @@ def main():
         while not ts: ts = open_tasks(n, o.kind or random.choices(list(WEIGHT), WEIGHT.values())[0], st)
         task = ts[int(len(ts) * random.random() ** (3 if '-P-' in ts[0] else 1))]     # promising: mostly from the top of the list
     if int(task.split('-')[0]) in ON_HOLD: raise SystemExit('this deck is on hold')
-    cls, ps, cuts, env, cap, seed = define(task, st)
+    cls, ps, cuts, env, cap, seed = define(task, st, heavy=bool(o.pack))
     print('Task %s: %s cards, class %s, %d pieces, cuts: %s, up to %s positions a piece' % (task, task.split('-')[0], cls, len(ps), cuts, format(cap, ',')))
     if o.pack: os.makedirs(OUT, exist_ok=True); pack(task, cls, ps, cuts, cap, seed, o.pack, os.path.join(OUT, task + '.txt.gz')); return
     if not o.run: print('Run it with:  python contribute/cycle_map/task.py --run %s' % task); return

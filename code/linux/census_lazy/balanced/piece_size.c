@@ -1,6 +1,6 @@
 /* piece_size.c = lcbal.c with random probes instead of the full search: it ESTIMATES how many positions a piece has, without cuts, in seconds. Every branch while
-   cards are hidden is drawn at random and weighted by 1 / its chance; each complete layout reached is searched in full. Prints "EST positions x +- y%" before the D line of
-   a piece (the numbers on the D and C lines mean nothing here). SECS = seconds a piece (default 20), PROBES = most probes (default 20000).
+   cards are hidden is drawn at random and weighted by 1 / its chance; each complete layout reached is searched in full. Prints
+   "W piece positions error%" for each piece (the D and C lines mean nothing here); pieces without a W line end at once. SECS = seconds a piece (default 20), PROBES = most probes (default 20000).
    Usage: RANKS=0 SPLITK=14 NOWEIGHT=1 M0MIN=2 M0MAX=2 UFIRST=8802 ULAST=8802 PROBES=100000000 SECS=20 OMP_NUM_THREADS=1 ./piece_size 42
    Build: gcc -O3 -march=native -fopenmp -o piece_size piece_size.c -lm */
 /* lcbal: the exact lazy census (lazycensus_skel.c, no learned cut) cut into numbered pieces, for long shared runs.
@@ -520,8 +520,8 @@ static void compact(Job *j, const St *s) { CJ k; CS c; memset(&c, 0, sizeof c); 
     for (int i = 0; i <= j->N; i++) { unsigned char tk = j->start[i]; if (tk == '/') { k.L0 = i; k.off[1] = i + 1; h = 1; i0 = i + 1; continue; } c.n[h]++; int v = res(s, tk); if (v == '-') continue; if (!v) { c.sh |= 1ULL << i; c.h[h] |= 1ULL << (i - i0); continue; }
         int d = c.nid++, l = v == 'H' ? s->lb[tk - 128] : pen((char)v); c.sq |= (u64)d << (4 * __builtin_popcountll(c.sb)); c.sb |= 1ULL << i; c.q[h] |= (u64)d << (4 * __builtin_popcountll(c.b[h])); c.b[h] |= 1ULL << (i - i0); if (v == 'H') c.open |= 1 << d; c.lb |= (u64)l << (4 * d); }
     c.nB = s->nB; for (int i = 1; i <= 4; i++) c.u[i] = s->u[i]; c.r[1] = s->rJ; c.r[2] = s->rQ; c.r[3] = s->rK; c.r[4] = s->rA; c.p = s->p; sall(&c); int NP = getenv("PROBES") ? atoi(getenv("PROBES")) : 20000; double lim = getenv("SECS") ? atof(getenv("SECS")) : 20, t0 = omp_get_wtime(), a = 0, b = 0, la = 0, mx = 0; int n = 0;
-    while (n < NP && omp_get_wtime() - t0 < lim) { CS y = c; W = 1; EST = ELAY = 0; crun(&k, &y, 0); a += EST; b += EST * EST; la += ELAY; if (EST > mx) mx = EST; n++; }
-    a /= n; b = b / n - a * a; printf("EST positions %.3g +- %.0f%%  layouts %.3g  probes %d  largest probe %.0f%% of the sum  %.0f s\n", a, 100 * sqrt(b / n) / a, la / n, n, 100 * mx / (a * n), omp_get_wtime() - t0); }
+    while (n < NP && (n < 30 || (n & 15) || omp_get_wtime() - t0 < lim)) { CS y = c; W = 1; EST = ELAY = 0; crun(&k, &y, 0); a += EST; b += EST * EST; la += ELAY; if (EST > mx) mx = EST; n++; }
+    a /= n; b = b / n - a * a; printf("W %d %.2e %.0f\n", j->q, a, a > 0 ? 100 * sqrt(b / n) / a : 0.0); if (getenv("SECS") && atof(getenv("SECS")) >= 0.5) printf("EST positions %.3g +- %.0f%%  layouts %.3g  probes %d  largest probe %.0f%% of the sum  %.0f s\n", a, 100 * sqrt(b / n) / a, la / n, n, 100 * mx / (a * n), omp_get_wtime() - t0); }
 int main(int argc, char **argv) {
     if (getenv("SIZES")) szprint();
     int n = atoi(argv[1]); MIDCUT = getenv("NOMIDCUT") == NULL; QSHORT = getenv("NOQSHORT") == NULL; if (getenv("COURTS")) CC = atoi(getenv("COURTS")); LEADCUT = getenv("NOLEADCUT") == NULL;

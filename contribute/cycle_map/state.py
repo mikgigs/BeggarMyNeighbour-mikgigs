@@ -49,6 +49,12 @@ class State:
                     if b: a[q] = 1
             elif w[0] == 'C' and len(w) == 3 and w[1].isdigit(): s.cycles.setdefault((cls, int(w[1])), set()).add(w[2])
 
+def sizes(n):
+    """estimated positions without cuts of the priority pieces: (class, piece) -> number (results/cycle_map/sizes/)"""
+    f = os.path.join(ROOT, 'results', 'cycle_map', 'sizes', '%d.tsv' % n)
+    if not os.path.exists(f): return {}
+    return {(r[0], int(r[1])): float(r[5]) for r in (l.split() for l in list(open(f))[1:])}
+
 def priority(n):
     f = os.path.join(HERE, 'priority', '%d.tsv' % n)
     return [(r[1], int(r[2]), r[3], int(r[4])) for r in (l.split() for l in list(open(f))[1:])]

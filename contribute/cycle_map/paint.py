@@ -36,7 +36,7 @@ def main():
             for cl, q, why, k in priority(n):
                 if cl == c: key = (int(row[q]), int(col[q])); marks[key] = marks.get(key, 0) + k
         with np.errstate(invalid='ignore', divide='ignore'): fp, fa = pr / tot, an / tot
-        P = sum(x[1] for x in cc); U = sum(x[2] for x in cc); N = sum(x[0] for x in cc); pri = priority(n); done = sum(st.proved[c][q] for c, q, _, _ in pri)
+        P = sum(x[1] for x in cc); U = sum(x[2] for x in cc); N = sum(x[0] for x in cc); pri = priority(n); done = sum(st.proved[c][q] for c, q, _, _ in pri); heavy = {k for k, v in st.tried.items() if v >= 10 ** 6} | {k for k, v in sizes(n).items() if v > 5e9}; heavy = sum(not st.proved[c][q] for c, q in heavy)
         pct = lambda a, b: ('%.4f%%' if 0 < a < b / 1000 else '%.2f%%') % (100 * a / b)
         fig, ax = plt.subplots(1, 2, figsize=(11, 5), sharey=True, layout='constrained'); fig.patch.set_facecolor('white')
         draw(ax[0], fp, marks, n); im = draw(ax[1], fa, marks, n)
@@ -46,7 +46,7 @@ def main():
         cb = fig.colorbar(im, ax=ax, shrink=.6, format=lambda v, _: '%d%%' % round(100 * v)); cb.outline.set_visible(False); cb.ax.tick_params(length=0, labelsize=7, colors=MUTED); cb.set_label('pieces finished', fontsize=8, color=MUTED)
         ax[1].legend(handles=[plt.Line2D([], [], ls='', marker='o', mfc=CYC, mec='white', label='known cycles here'), plt.Line2D([], [], ls='', marker='s', mfc='none', mec=PRI, label='promising, no known cycle')], loc='upper center', bbox_to_anchor=(.5, -.1), ncols=2, fontsize=8, frameon=False)
         fig.suptitle('%d cards: %s pieces' % (n, format(N, ',')), x=.01, ha='left', fontsize=13, color=INK); fig.savefig(os.path.join(RES, 'map_%d.png' % n), dpi=110); plt.close(fig)
-        lines.append('| [%d](#%d-cards)%s | %s | %s | %s | %d of %d | %s |' % (n, n, ' (on hold)' if n in ON_HOLD else '', format(N, ','), pct(P, N), pct(U, N), done, len(pri), format(sum(r[3] for r in pri), ',')))
+        lines.append('| [%d](#%d-cards)%s | %s | %s | %s | %s | %d of %d | %s |' % (n, n, ' (on hold)' if n in ON_HOLD else '', format(N, ','), pct(P, N), pct(U, N), format(heavy, ','), done, len(pri), format(sum(r[3] for r in pri), ',')))
         over.append('## %d cards\n\n![Map of the %d-card pack](map_%d.png)\n' % (n, n, n)); print(lines[-1], flush=True)
     if len(decks) == len(DECKS):
         with open(os.path.join(RES, 'README.md'), 'w') as f: f.write(open(os.path.join(HERE, 'page.md')).read().replace('@TABLE@', '\n'.join(lines)).replace('@MAPS@', '\n'.join(over)))
