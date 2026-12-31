@@ -22,6 +22,15 @@ which pieces are searched. Anyone can take a piece: [how to take part](../../con
 - **Promising**: the piece holds known cycles, or it lies next to such a piece on this map or on the map of a deck one or two cards away.
 - The percentages count pieces, not work: the light pieces finish first and the heavy ones take most of the time.
 
+## How heavy is each field?
+
+![Heat map of the weight, all decks](weights/all_decks.png)
+
+The colour is the median number of positions of up to 12 random pieces of each field, estimated without cuts; a pale field can still hold a few heavy pieces. One picture per deck and
+the numbers: [`weights/`](weights/), drawn by [`weights.py`](../../contribute/cycle_map/weights.py).
+
+## What is searched
+
 On the maps the columns are the smallest hand of the cycle, and the rows are the first five cards of the longer hand (`-` = blank,
 `C` = court). The two rows at the bottom ("short") are the starts where the shorter hand moves first, or both hands are equal.
 A red dot or an orange square marks a field with at least one such piece.

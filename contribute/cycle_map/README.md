@@ -70,6 +70,6 @@ before it enters the lists. A new cycle puts its piece and the neighbouring plac
 ## Files
 
 `task.py` gives out and runs tasks, `decks.py` holds the numbering, `state.py` reads the results, `paint.py` draws the maps,
-`priority.py` builds the lists in `priority/`. The search program is [`lcbal.c`](../../code/linux/census_lazy/balanced/README.md).
+`priority.py` builds the lists in `priority/`, `weights.py` draws the heat maps of the weight. The search program is [`lcbal.c`](../../code/linux/census_lazy/balanced/README.md).
 A result holds a check value over the positions of all its pieces, so two runs of a task with the same version of the program are easy to compare.
 The light pieces (L) run with `RANKS=2` and the others with `RANKS=1`: the same cycles, but a different number of positions.
