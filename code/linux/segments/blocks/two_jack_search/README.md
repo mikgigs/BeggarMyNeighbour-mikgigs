@@ -17,3 +17,7 @@ checks that each was searched up to the blanks that 52 cards allow (`orders_sear
 
 **Result: only the 14 cycles already published** (12 of 56 tricks, 2 of 81), and the search finds all 14 by itself. It covers pieces in which no lap ends
 between the two Jacks, and known one-Jack blocks. Pieces with 12 or more courts are not complete.
+
+**12 courts, 18 blanks: none.** This is the smallest 12-court case that a known block completes to 52 cards (piece with 2 Q, 4 K, 4 A and 2 J, joined with a
+block with one Jack, two Queens and 16 blanks). All 34,650 orders were searched and no piece exists; they are in `orders_searched.txt.gz` too. The other
+12-court cases need 28 to 31 blanks and are open.
