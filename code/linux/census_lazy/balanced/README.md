@@ -50,6 +50,9 @@ numbered start pieces, so that a long search can be shared between machines and 
   - `RANKS=1` (default): in complete layouts only. 2 to 8 % fewer positions in the pieces measured at 52, 11 to 18 % in three runs with cycles at 36.
   - `RANKS=2`: also while cards are hidden. For light pieces: in some up to a quarter fewer. The piece of Long's cycle takes 17 % more, so not for heavy pieces.
   - `RANKS=0`: the earlier tree. **Use it to compare position counts with older results or with the GPU program.**
+- **Complete layouts in registers (2026-12-31, exact):** the same tree and the same counts, written so that the whole state stays in registers and nothing is called or copied.
+  Without cuts 1.1 to 1.5 times as fast as the build before in 13 pieces at 36 to 52 cards, mostly about 1.3. Checked against it: complete packs at 20 and 24 cards, parts at 28, 36, 42 and 52,
+  without cuts, with `J0CUT JSEQ` and `J0LEAD JSEQ`, with `RANKS` 0, 1 and 2, with `SEED`, and the piece of Long's cycle. Only a piece stopped by `BUDGET` ends up to three positions earlier. `piece_size.c` has it too: the same probes give the same estimate, 1.7 times as many probes a second.
 - **How heavy is a piece? `piece_size.c`** estimates the positions of a piece without cuts in seconds, by random probes. Checked on five pieces of known size
   (43 million to 11,000 million positions): all within about 2 % after 20 seconds.
 

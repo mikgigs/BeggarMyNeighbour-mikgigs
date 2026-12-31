@@ -28,6 +28,8 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 
 ## Earlier entries
 
+**2026-12-31** — The exact census program is mostly about 1.3 times faster again without cuts, with the same results; please rebuild it ([details](code/linux/census_lazy/balanced/README.md)).
+
 **2026-12-31** — How much work an exact map is: a program that estimates the size of any piece in seconds, and the sizes for 36, 42 and 52 cards ([details](results/cycle_map/sizes/README.md)).
 
 **2026-12-30** — The exact census program is 1.3 to 1.5 times faster again, with the same results; please rebuild it ([details](code/linux/census_lazy/balanced/README.md)).

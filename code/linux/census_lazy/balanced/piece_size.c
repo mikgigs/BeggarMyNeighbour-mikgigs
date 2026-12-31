@@ -382,11 +382,7 @@ static void crun(CJ *k, CS *s, int stage);                                     /
    whole words: the first place where the kinds of card differ, then the first court before it with another number. */
 typedef struct { u64 b[2], q[2], pb, pq, lb; unsigned short open; short t; signed char n[2], u[5], r[5]; unsigned char p, np, pc, x, cur, paid; } FS;
 typedef struct { CJ *k; u64 sb, sq; int m0, L0, N; } FK;
-static inline int ffeas(const FS *s) { if ((s->r[1] | s->r[2] | s->r[3] | s->r[4]) < 0) return 0; int a = s->u[4], b = a + s->u[3], c = b + s->u[2], d = c + s->u[1], R = s->r[4];
-    if (a > R) return 0; R += s->r[3]; if (b > R) return 0; R += s->r[2]; if (c > R) return 0; return d <= R + s->r[1]; }
 static inline int flb(const FS *s, int c) { return s->lb >> (4 * c) & 15; }
-static inline void fset(FS *s, int c, int pe) { int l = flb(s, c); s->u[l]--; s->r[pe]--; s->lb += (u64)(pe - l) << (4 * c); s->open &= ~(1 << c); }
-static inline void fup(FS *s, int c, int l) { s->u[l]--; s->u[l + 1]++; s->lb += 1ULL << (4 * c); }
 /* RANKS (2026-12-30, exact): the comparison with the start opens cards and ranks early. If the position cannot equal the start, it can also go on undecided;
    a cycle found that way is played once more at the end and dropped if another position of it is smaller than its start.
    RANKS=1 (default): in a complete layout, a rank is opened only when more than half of its answers would be cut.
@@ -403,47 +399,68 @@ static int fmin_ok(const FK *K, u64 lb) { FS s; memset(&s, 0, sizeof s); u64 lo 
         for (int i = 0; i <= K->N; i++) { u[i] = i == L ? '/' : cb >> i & 1 ? RBYPEN[lb >> (4 * (cq >> (4 * g++) & 15)) & 15] : '-'; v[i] = i == K->L0 ? '/' : K->sb >> i & 1 ? RBYPEN[lb >> (4 * (K->sq >> (4 * h++) & 15)) & 15] : '-'; }
         int r = memcmp(u, v, K->N + 1); if (r < 0) return 0; if (!r) return 1; }
     return 0; }
-static void frun(const FK *K, FS *s, int stage);
-static void ffix(const FK *K, FS *s, int c) { for (int pe = flb(s, c); pe <= 4; pe++) { if (pe == 4) { fset(s, c, 4); if (ffeas(s)) frun(K, s, 2); return; } FS y = *s; fset(&y, c, pe); if (ffeas(&y)) frun(K, &y, 2); } }
-static void frun(const FK *K, FS *s, int stage) {
-    CJ *k = K->k; Job *j = k->j; const int m0 = K->m0; if (BUDGET && j->cnt.pos >= BUDGET) { j->trunc = 1; return; }
-    if (stage == 1) goto answer; if (stage == 2) goto compare; if (stage == 3) goto lead;
-    for (;;) {
-        s->np = 0; s->pb = 0; s->pc = 0; s->x = s->p;
-    lead: { int x = s->x, o = x ^ 1; int ix = s->b[x] ? __builtin_ctzll(s->b[x]) : 98, io = s->b[o] ? __builtin_ctzll(s->b[o]) : 98, f, kx, ko; if (ix <= io) f = x, kx = ko = ix; else f = o, kx = io + 1, ko = io;
-          if (s->n[x] < kx || s->n[o] < ko || !s->n[f]) { cleaf(k); return; }
-          s->b[x] >>= kx; s->n[x] -= kx; s->b[o] >>= ko; s->n[o] -= ko; s->np += kx + ko; s->x = f;
-          if (s->n[f] - 1 < m0 && s->n[f ^ 1] < m0) { cleaf(k); return; }
-          s->pb = 1ULL << s->np++; s->pq = s->cur = s->q[f] & 15; s->pc = 1; s->q[f] >>= 4; s->b[f] >>= 1; s->n[f]--; s->x = f ^ 1; s->paid = 0; }
-    answer:
-        for (;;) { int x = s->x, c = s->cur, l = flb(s, c), op = s->open >> c & 1, need = l - s->paid; int b = s->b[x] ? __builtin_ctzll(s->b[x]) : 99;
-            if (b >= need) { if (s->n[x] < need) { cleaf(k); return; }
-                s->b[x] >>= need; s->n[x] -= need; s->np += need; s->paid = l; if (s->n[0] < m0 && s->n[1] < m0) { cleaf(k); return; }
-                if (!op) break;
-                if (l == 4) { fset(s, c, 4); if (!ffeas(s)) return; break; }
-                if (s->n[x] < m0) { s->u[l]--; s->r[l]--; int ok = ffeas(s); s->u[l]++; s->r[l]++; if (ok) cleaf(k); }
-                else { FS y = *s; fset(&y, c, l); if (ffeas(&y)) { int w = x ^ 1; y.b[w] |= y.pb << y.n[w]; y.q[w] |= y.pq << (4 * __builtin_popcountll(s->b[w])); y.n[w] += y.np; y.p = w; y.t++; frun(K, &y, 2); if (j->trunc) return; } }
-                fup(s, c, l); if (!ffeas(s)) return; continue; }
-            s->b[x] >>= b; s->n[x] -= b; s->np += b; s->paid += b;
-            if (s->n[x] - 1 < m0 && s->n[x ^ 1] < m0) { cleaf(k); return; }
-            if (J0CUT && s->paid == 0 && l == 1 && (!J0LEAD || s->pc == 1)) { if (!op) { cleaf(k); return; } fup(s, c, 1); if (!ffeas(s)) return; }
-            int d = s->q[x] & 15; s->q[x] >>= 4; s->b[x] >>= 1; s->n[x]--; s->pb |= 1ULL << s->np++; s->pq |= (u64)d << (4 * s->pc); s->pc++; s->cur = d; s->x = x ^ 1; s->paid = 0; }
-        { int w = s->x ^ 1; s->q[w] |= s->pq << (4 * __builtin_popcountll(s->b[w])); s->b[w] |= s->pb << s->n[w]; s->n[w] += s->np; s->p = w; s->t++; }
-    compare:
-        { int m = s->n[0] < s->n[1] ? s->n[0] : s->n[1]; if (m < m0) { cleaf(k); return; }
-          if (m == m0) { int p = s->p, o = p ^ 1, L = s->n[p], np = __builtin_popcountll(s->b[p]); u64 cb = s->b[p] | s->b[o] << (L + 1), sl = 1ULL << L, s0 = 1ULL << K->L0, D = (cb ^ K->sb) | (sl ^ s0), cq = s->q[p] | (np < 16 ? s->q[o] << (4 * np) : 0), B = D & -D;
-            u64 X = cq ^ K->sq; if (D) { int g = __builtin_popcountll(cb & (B - 1)); if (g < 16) X &= (1ULL << (4 * g)) - 1; } int r = 0;
-            while (X) { int g = __builtin_ctzll(X) >> 2, a = cq >> (4 * g) & 15, b = K->sq >> (4 * g) & 15; if (D && ((s->open >> a | s->open >> b) & 1) && PLAY[flb(s, a)][s->open >> a & 1][flb(s, b)][s->open >> b & 1]) { r = 2; break; } if (s->open >> a & 1) { ffix(K, s, a); return; } if (s->open >> b & 1) { ffix(K, s, b); return; }
-                char va = RBYPEN[flb(s, a)], vb = RBYPEN[flb(s, b)]; if (va != vb) { r = va < vb ? -1 : 1; break; } X &= ~(15ULL << (4 * g)); }
-            if (!r && D) { int x = cb & B ? 2 : (sl & B) != 0, y = K->sb & B ? 2 : (s0 & B) != 0; r = x < y ? -1 : 1; }
-            if (!r) { for (int g = 0, z = __builtin_popcountll(K->sb); g < z; g++) { int c = K->sq >> (4 * g) & 15; if (s->open >> c & 1) { ffix(K, s, c); return; } }
-                CS c; memset(&c, 0, sizeof c); c.sb = K->sb; c.sq = K->sq; c.lb = s->lb; if (RANKS && !fmin_ok(K, s->lb)) { cleaf(k); return; } ccycle(k, &c); return; }
-            if (r < 0) { cleaf(k); return; } } }
-        if (s->t > CAP) { leaf(j, k->s0, 3); return; }
-    }
+/* COMPLETE LAYOUTS in registers. A = the player who must act, B = the other one; which of them is player 0 does not matter, because the start word begins with the
+   hand that leads. One hand = court bits, court numbers (4 bits each, in order), cards, courts. u (courts with an open rank, by lower bound) and r (ranks not yet given away)
+   are four bytes each, rank 4 in the lowest byte: one multiplication gives the sums from above, one subtraction compares all four. No recursion: a branch stores the rest
+   of its answers on a small stack. Same order, same tree, same counts as before. */
+typedef struct { u64 Ab, Bb, Aq, Bq, pb, pq, lb; unsigned U, R; int t; unsigned short open; unsigned char An, Bn, Ac, Bc, np, pc, cur, paid, stage; } FR;
+#define SH(l) (32 - 8 * (l))
+static inline int rfeas(unsigned U, unsigned R) { return ((((R * 0x01010101u) | 0x80808080u) - U * 0x01010101u) & 0x80808080u) == 0x80808080u; }
+#ifdef __BMI__
+#define TZ(x) ((int)__builtin_ia32_tzcnt_u64(x))
+#else
+#define TZ(x) ((x) ? __builtin_ctzll(x) : 64)
+#endif
+#define PUT(y) { (y)->Ab = Ab; (y)->Bb = Bb; (y)->Aq = Aq; (y)->Bq = Bq; (y)->pb = pb; (y)->pq = pq; (y)->lb = lb; (y)->U = U; (y)->R = R; (y)->t = t; (y)->open = open; (y)->An = An; (y)->Bn = Bn; (y)->Ac = Ac; (y)->Bc = Bc; (y)->np = np; (y)->pc = pc; (y)->cur = cur; (y)->paid = paid; }
+#define SWAP { u64 z_ = Ab; Ab = Bb; Bb = z_; z_ = Aq; Aq = Bq; Bq = z_; int y_ = An; An = Bn; Bn = y_; y_ = Ac; Ac = Bc; Bc = y_; }
+#define LB(c) ((int)(lb >> (4 * (c))) & 15)
+static void layout(CJ *k, const CS *c, int stage) {
+    static __thread FR st[52]; int ns = 0; Job *j = k->j; const int m0 = k->m0, L0 = k->L0; const u64 sb = c->sb, sq = c->sq, s0 = 1ULL << L0; u64 pos = 0; const int j0 = J0CUT, j0l = J0LEAD; const u64 lim = BUDGET ? (BUDGET > j->cnt.pos ? BUDGET - j->cnt.pos : 0) : ~0ULL;
+    int x = c->x; if (stage == 0 || stage == 2) x = c->p;                  /* A: who acts next; stage 0 / 2: who leads */
+    u64 Ab = c->b[x], Bb = c->b[x ^ 1], Aq = c->q[x], Bq = c->q[x ^ 1], pb = c->pb, pq = c->pq, lb = c->lb; int An = c->n[x], Bn = c->n[x ^ 1], Ac = __builtin_popcountll(Ab), Bc = __builtin_popcountll(Bb);
+    int np = c->np, pc = c->pc, cur = c->cur, paid = c->paid, t = c->t; unsigned open = c->open, U = 0, R = 0; for (int i = 1; i < 5; i++) { U |= (unsigned)c->u[i] << SH(i); if (c->r[i] < 0) return; R |= (unsigned)c->r[i] << SH(i); }
+    if (stage == 1) goto answer; if (stage == 2) goto compare; if (stage == 3) goto lead; goto trick;
+leaf: pos++;
+next: if (!ns || pos >= lim) { if (ns) j->trunc = 1; j->cnt.pos += pos; j->cnt.sml += pos; return; }
+    { FR *y = &st[--ns]; Ab = y->Ab; Bb = y->Bb; Aq = y->Aq; Bq = y->Bq; pb = y->pb; pq = y->pq; lb = y->lb; U = y->U; R = y->R; t = y->t; open = y->open; An = y->An; Bn = y->Bn; Ac = y->Ac; Bc = y->Bc; np = y->np; pc = y->pc; cur = y->cur; paid = y->paid; if (y->stage == 4) goto fix; }
+answer:
+    for (;;) { int l = LB(cur), need = l - paid, b = TZ(Ab);
+        if (__builtin_expect(b < need, 1)) { Ab >>= b; An -= b; np += b; paid += b; if (An <= m0 && Bn < m0) goto leaf;
+            if (j0 && paid == 0 && l == 1 && (!j0l || pc == 1)) { if (!(open >> cur & 1)) goto leaf; U += (1u << SH(2)) - (1u << SH(1)); lb += 1ULL << (4 * cur); if (!rfeas(U, R)) goto next; }
+            int d = Aq & 15; Aq >>= 4; Ab >>= 1; An--; Ac--; pb |= 1ULL << np++; pq |= (u64)d << (4 * pc++); cur = d; paid = 0; SWAP; continue; }
+        if (An < need) goto leaf;
+        Ab >>= need; An -= need; np += need; paid = l; if (An < m0 && Bn < m0) goto leaf;
+        if (open >> cur & 1) { unsigned one = 1u << SH(l);
+            if (l == 4) { if (!(R & 0xff)) goto next; U -= one; R -= one; open &= ~(1u << cur); if (!rfeas(U, R)) goto next; }
+            else { unsigned U1 = U - one, R1 = R - one, U2 = U1 + (one >> 8); int ok = (R & (0xffu << SH(l))) && rfeas(U1, R1), hi = rfeas(U2, R);
+                if (ok && An < m0) { pos++; ok = 0; }
+                if (!ok) { if (!hi) goto next; if (pos >= lim) { j->trunc = 1; j->cnt.pos += pos; j->cnt.sml += pos; return; } U = U2; lb += 1ULL << (4 * cur); continue; }
+                if (hi) { FR *y = &st[ns++]; PUT(y); y->U = U2; y->lb += 1ULL << (4 * cur); y->stage = 1; }
+                U = U1; R = R1; open &= ~(1u << cur); } }
+        break; }
+    if (Bc < 16) Bq |= pq << (4 * Bc); Bb |= pb << Bn; Bn += np; Bc += pc; t++; SWAP;       /* B wins the trick and leads: A = leader */
+compare:
+    { int m = An < Bn ? An : Bn; if (m < m0) goto leaf;
+      if (m == m0) { u64 cb = Ab | Bb << (An + 1), sl = 1ULL << An, D = (cb ^ sb) | (sl ^ s0), cq = Aq | (Ac < 16 ? Bq << (4 * Ac) : 0), B = D & -D, X = cq ^ sq; int r = 0;
+        if (D) { int g = __builtin_popcountll(cb & (B - 1)); if (g < 16) X &= (1ULL << (4 * g)) - 1; }
+        while (X) { int g = TZ(X) >> 2, a = cq >> (4 * g) & 15, e = sq >> (4 * g) & 15, oa = open >> a & 1, oe = open >> e & 1, la = LB(a), le = LB(e);
+            if (oa | oe) { if (D && PLAY[la][oa][le][oe]) { r = 2; break; } cur = oa ? a : e; goto fix; }
+            if (la != le) { r = RBYPEN[la] < RBYPEN[le] ? -1 : 1; break; } X &= ~(15ULL << (4 * g)); }
+        if (!r && D) { int xx = cb & B ? 2 : (sl & B) != 0, yy = sb & B ? 2 : (s0 & B) != 0; r = xx < yy ? -1 : 1; }
+        if (!r) { for (int g = 0, z = __builtin_popcountll(sb); g < z; g++) { int e = sq >> (4 * g) & 15; if (open >> e & 1) { cur = e; goto fix; } }
+            if (RANKS) { FK K = { k, sb, sq, m0, L0, j->N }; if (!fmin_ok(&K, lb)) goto leaf; }
+            CS q; memset(&q, 0, sizeof q); q.sb = sb; q.sq = sq; q.lb = lb; ccycle(k, &q); goto next; }
+        if (r < 0) goto leaf; } }
+    if (t > CAP) { leaf(j, k->s0, 3); goto next; }
+trick: np = 0; pb = 0; pc = 0; pq = 0;
+lead: { int ix = TZ(Ab), io = TZ(Bb);
+        if (ix <= io) { if (An <= ix || Bn < ix) goto leaf; Ab >>= ix; An -= ix; Bb >>= ix; Bn -= ix; np += 2 * ix; if (An <= m0 && Bn < m0) goto leaf; }
+        else { if (An < io + 1 || Bn <= io) goto leaf; Ab >>= io + 1; An -= io + 1; Bb >>= io; Bn -= io; np += 2 * io + 1; if (Bn <= m0 && An < m0) goto leaf; SWAP; }
+        pb = 1ULL << np++; pq = cur = Aq & 15; pc = 1; Aq >>= 4; Ab >>= 1; An--; Ac--; paid = 0; SWAP; goto answer; }
+fix: { int l = LB(cur); unsigned one = 1u << SH(l); if (l < 4) { FR *y = &st[ns++]; PUT(y); y->U = U - one + (one >> 8); y->lb += 1ULL << (4 * cur); y->stage = 4; }
+       if (!(R & (0xffu << SH(l)))) goto next; U -= one; R -= one; open &= ~(1u << cur); if (!rfeas(U, R)) goto next; goto compare; }
 }
-static void full(CJ *k, const CS *c, int stage) { FK K = { k, c->sb, c->sq, k->m0, k->L0, k->j->N }; FS s; for (int i = 0; i < 2; i++) { s.b[i] = c->b[i]; s.q[i] = c->q[i]; s.n[i] = c->n[i]; } s.pb = c->pb; s.pq = c->pq; s.lb = c->lb; s.open = c->open; s.t = c->t;
-    memcpy(s.u, c->u, 5); memcpy(s.r, c->r, 5); s.p = c->p; s.np = c->np; s.pc = c->pc; s.x = c->x; s.cur = c->cur; s.paid = c->paid; u64 p0 = k->j->cnt.pos; double e0 = EST; frun(&K, &s, stage); EST = e0 + W * (double)(k->j->cnt.pos - p0); ELAY += W; }
+static void full(CJ *k, const CS *c, int stage) { u64 p0 = k->j->cnt.pos; double e0 = EST; layout(k, c, stage); EST = e0 + W * (double)(k->j->cnt.pos - p0); ELAY += W; }
 static void cfix(CJ *k, CS *s, int c) { { int l = clb(s, c), m = 5 - l, pe = l + (int)(rnd() * m); double w0 = W; W *= m; cset(s, c, pe); if (cfeas(s)) crun(k, s, 2); W = w0; return; } if (SEED && coin(k)) { int l = clb(s, c); for (int pe = 4; pe >= l; pe--) { CS y = *s; cset(&y, c, pe); if (cfeas(&y)) crun(k, &y, 2); } return; } for (int pe = clb(s, c); pe <= 4; pe++) { if (pe == 4) { cset(s, c, 4); if (cfeas(s)) crun(k, s, 2); return; } CS y = *s; cset(&y, c, pe); if (cfeas(&y)) crun(k, &y, 2); } }
 static void creveal(CJ *k, CS *s, int h, int i, int stage);
 static void ccourt(CJ *k, CS *s, int h, int i, int stage);
