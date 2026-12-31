@@ -559,7 +559,7 @@ int main(int argc, char **argv) {
     if (getenv("SEED")) SEED = strtoull(getenv("SEED"), 0, 10);
     if (SEED && (getenv("SPLIT") || getenv("ITEMS"))) { fprintf(stderr, "SEED does not work with SPLIT or ITEMS\n"); return 1; }
     if (getenv("PATTERNS")) { patload(getenv("PATTERNS")); PART = !(getenv("PART") && atoi(getenv("PART")) == 0); if (PART) ppinit(); }
-    RANKS = getenv("RANKS") ? atoi(getenv("RANKS")) : 1; playtab(); DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? strtoull(getenv("BUDGET"), 0, 10) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
+    RANKS = getenv("RANKS") ? atoi(getenv("RANKS")) : 1; playtab(); DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? (strpbrk(getenv("BUDGET"), "eE.") ? (u64)atof(getenv("BUDGET")) : strtoull(getenv("BUDGET"), 0, 10)) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
     char SKT[2] = {0, 0};
     SKANY = getenv("SKANY") != NULL; if (getenv("SKEL")) { const char *w = getenv("SKEL"); const char *sl = strchr(w, '/'); SKON = 1;
         int l0 = sl - w, l1 = strlen(sl + 1); memcpy(SK[0], w, l0 - 1); SKN[0] = l0 - 1; SKT[0] = w[l0 - 1];
