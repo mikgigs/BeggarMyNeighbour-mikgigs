@@ -149,3 +149,6 @@ are in the generated bank. `results/rings_engines_20261230/`.
 
 ## Nineteenth batch 2026-12-30: 10,500,886 cycles (+52,208)
 52,208 reachable cycles, 102 of them of the full pack at 54-64 cards. `results/long_blocks_20261230/`, `results/two_jack_reduced_20261230/`.
+
+## Twentieth batch 2026-12-31: 10,644,205 cycles (+143,319)
+Full pack, 47-61 cards; 4 reachable (2 at 52, 2 at 54), 74 at 56 cards not reachable, 143,241 of odd size. `results/court_growth_20261231/`.

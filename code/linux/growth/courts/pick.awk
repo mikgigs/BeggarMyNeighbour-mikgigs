@@ -1,0 +1,1 @@
+{k=$1;n=length(k)-1;if(n<46||n>62)next;i=index(k,"/");t=k;j=gsub(/J/,"",t);q=gsub(/Q/,"",t);h=gsub(/K/,"",t);a=gsub(/A/,"",t);if(j>4||q>4||h>4||a>4)next;c=j+q+h+a;if(c<8)next;m=i-1<n-i+1?i-1:n-i;print c,n,k}

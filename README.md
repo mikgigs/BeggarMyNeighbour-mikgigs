@@ -31,16 +31,16 @@ reach it. All of this ran as light background jobs on two consumer PCs.
 
 ## The cycle bank in numbers
 
-**New, 30 December 2026: [768 new infinite deals of the standard 52-card pack](NEWS.md)**, in 12 new cycles of a new form.
+**New, 31 December 2026: [204 more infinite deals of the standard 52-card pack](NEWS.md)**, in 2 new cycles of 81 tricks, after 768 in 12 new cycles the day before.
 All news: [NEWS.md](NEWS.md).
 
 | | |
 |---|---:|
-| Infinite decks in the master list, over all packs | **46,508,380** |
-| Distinct cycles in the cycle bank | **24,875,423** |
+| Infinite decks in the master list, over all packs | **46,509,436** |
+| Distinct cycles in the cycle bank | **25,018,742** |
 | [Packs covered](results/ALL_PACKS.txt) (different sets of courts, 6 to 78 cards) | **400** |
-| Standard pack, 26 cards each: infinite deals | **8,851** |
-| Cycles those deals enter | **271** |
+| Standard pack, 26 cards each: infinite deals | **9,055** |
+| Cycles those deals enter | **273** |
 | Full-pack census, 24 to 52 cards: infinite deals | **132,957,058** |
 | … cycles found by the census | **4,940,341** |
 | … reduced to skeletons → patterns → frames | **9,165 → 179 → 32** |
@@ -76,7 +76,7 @@ It includes the known historical records. **Anyone can improve it:** a game long
 
 ## Highlights
 
-- 🃏 **8,851** infinite deals for the standard pack with equal hands, in **271** cycles of 6, 31, 39, 52, 56, 62, 78 and 156 tricks
+- 🃏 **9,055** infinite deals for the standard pack with equal hands, in **273** cycles of 6, 31, 39, 52, 56, 62, 78, 81 and 156 tricks
   (the 6-trick cycle is C. D. Long's, 2026, the shortest possible; see [NEWS.md](NEWS.md)).
 - 🔁 A census of cycles for every even pack size from 24 to 52 cards, built from the smallest hand of a cycle. It does not
   reach cycles whose two hands both stay long, such as the six-trick cycle of C. D. Long.

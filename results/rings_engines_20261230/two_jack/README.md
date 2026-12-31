@@ -16,6 +16,6 @@ at 52, compared in both orders) or in a bank, which had no 52-card full-pack cyc
 - **Checked:** all 1,296 deals by `dealck.c`; the 768 at 52 also by a third program: full pack, 26 v 26, infinite.
 
 **Why the census missed them:** in all 12 cycles a Jack is answered at once by a court, and the census above 34 cards skips such games (cut J0).
-They are the only ones of the 625,747 known full-pack cycles at 52 cards that do this. So the census count, 625,686, is a lower bound.
+They were the only ones of the 625,747 full-pack cycles then known at 52 cards that do this; two more came on 31 December (`results/court_growth_20261231/`). So the census count, 625,686, is a lower bound.
 
 Files: `new_cycles_52.txt`, `equal_deals_52.txt.gz`, `pieces.txt`, programs.

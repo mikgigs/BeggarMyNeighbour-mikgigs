@@ -1,5 +1,22 @@
 # News
 
+## 2026-12-31 — 204 more infinite deals of the standard 52-card pack
+
+**2 new infinite cycles of the real game: 52 cards, 26 each, four of every court.** 204 equal deals fall into them, 102 each. The known
+infinite deals of the standard pack rise from 8,851 to **9,055**, and the cycles they enter from 271 to **273**.
+
+- One of the deals: `-------------JQ-A-J-----KK/Q----AQ-A-A-J--KKQJ-------`
+- They repeat every 81 tricks, a length not seen before in the standard pack.
+- They were found without assuming any form: courts were added one at a time to infinite games of smaller packs.
+- They turned out to be rings of two pieces. One is a **new piece with two Jacks that cannot be split**, the longest of its kind so far.
+
+[The deals](results/standard_pack/deals_cycle_G.txt) · [details](results/court_growth_20261231/README.md)
+
+## 2026-12-31 — The full pack at other sizes
+
+- **54 cards:** the same new piece gives 2 more cycles with 144 equal deals.
+- **143,319 new cycles of the full pack** at 47 to 61 cards, most of them at 53 and 55. The cycle bank now holds more than **25 million** ([details](results/court_growth_20261231/README.md)).
+
 ## 2026-12-30 — 768 new infinite deals of the standard 52-card pack
 
 **12 new infinite cycles of the real game: 52 cards, 26 each, four of every court.** 768 equal deals fall into them, 64 each. The known
