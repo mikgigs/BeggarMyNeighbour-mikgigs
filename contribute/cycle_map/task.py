@@ -3,9 +3,9 @@
   python contribute/cycle_map/task.py --run                 draw a task and run it
   python contribute/cycle_map/task.py --run 36-P-S000       run this task (also to continue a stopped one)
   python contribute/cycle_map/task.py --pack raw.txt TASK   make the result file from D and C lines of another program
-Options: --deck 36   --kind P|F|L|R   --threads 8   --list (what is open)
-Volunteers draw only tasks WITHOUT cuts (P and L): a piece that finishes is proved and never has to be run again.
-The kinds F and R use learned cuts or random orders; they are run by the project and only when asked for with --kind.
+Options: --deck 36   --kind P|L   --threads 8   --list (what is open)
+Volunteers ALWAYS search WITHOUT cuts (P and L, take what you like): a piece that finishes is proved and never has to be run again.
+The kinds F and R use learned cuts or random orders and prove nothing; they are for the project itself and need --project.
 Kinds:
   P  promising: pieces that hold known cycles or lie next to them, without cuts, up to 5,000 million positions each
   F  fast look: a chunk of the deck with all learned cuts
@@ -88,7 +88,7 @@ def pack(task, cls, ps, cuts, cap, seed, raw, dst):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('task', nargs='?'); a.add_argument('--run', action='store_true'); a.add_argument('--deck', type=int, choices=[n for n in DECKS if n not in ON_HOLD])
-    a.add_argument('--pack'); a.add_argument('--kind', choices='PFLR'); a.add_argument('--threads', type=int, default=os.cpu_count()); a.add_argument('--list', action='store_true'); o = a.parse_args()
+    a.add_argument('--pack'); a.add_argument('--kind', choices='PFLR'); a.add_argument('--threads', type=int, default=os.cpu_count()); a.add_argument('--list', action='store_true'); a.add_argument('--project', action='store_true', help='allow the kinds F and R (not for volunteers)'); o = a.parse_args()
     if o.list:
         for n in DECKS:
             if n in ON_HOLD: print(n, 'on hold'); continue
@@ -100,6 +100,7 @@ def main():
         while not ts: ts = open_tasks(n, o.kind or random.choices(list(WEIGHT), WEIGHT.values())[0], st)
         task = ts[int(len(ts) * random.random() ** (3 if '-P-' in ts[0] else 1))]     # promising: mostly from the top of the list
     if int(task.split('-')[0]) in ON_HOLD: raise SystemExit('this deck is on hold')
+    if o.run and task.split('-')[1] in 'FR' and not o.project: raise SystemExit('F and R are not for volunteers: please take a P or an L task (searches without cuts)')
     cls, ps, cuts, env, cap, seed = define(task, st, heavy=bool(o.pack))
     print('Task %s: %s cards, class %s, %d pieces, cuts: %s, up to %s positions a piece' % (task, task.split('-')[0], cls, len(ps), cuts, format(cap, ',')))
     if o.pack: os.makedirs(OUT, exist_ok=True); pack(task, cls, ps, cuts, cap, seed, o.pack, os.path.join(OUT, task + '.txt.gz')); return

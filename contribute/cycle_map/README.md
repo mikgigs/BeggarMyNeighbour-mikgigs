@@ -25,15 +25,15 @@ pull request, into `results/cycle_map/<cards>/`. You do not have to reserve a ta
 checks the first. Stopped in the middle? Run the task again by its name, and it continues:
 
 ```bash
-python contribute/cycle_map/task.py --run 36-F-M0005 --threads 4
+python contribute/cycle_map/task.py --run 36-L1-M0005 --threads 4
 ```
 
 Choose for yourself with `--deck 36` and `--kind P` or `L`; `--list` shows what is open.
 
 ## The tasks
 
-**Volunteers run only searches without cuts**: every piece that finishes is proved, and nobody has to run it again. The tool draws a P task in 70 %
-and an L task in 30 % of the cases. The kinds F and R are quick looks that the project runs itself; they prove nothing, and you get them only if you ask with `--kind`.
+**Volunteers always search without cuts.** Take what you like, a promising place or any other piece: every piece that finishes is proved, and nobody has to run it again. The tool draws a P task in 70 %
+and an L task in 30 % of the cases. The kinds F and R are quick looks that the project runs itself; they prove nothing and are not for volunteers.
 
 | Kind | What it does | What it gives |
 |---|---|---|
