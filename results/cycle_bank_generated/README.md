@@ -32,3 +32,6 @@ Reach `unknown`. This bank now has sizes up to 78.
 
 ## 2026-12-30: 5,707,262 cycles (+834,913)
 +834,913 cycles, 170,946 `odd`, 663,967 `no` (`results/long_blocks_20261230/`, `results/pooled_pieces_20261230/`, `results/two_jack_reduced_20261230/`).
+
+## 2026-12-31, twenty-first batch: 5,707,487 cycles (+225)
+rings of the new two-Jack pieces in 22 or more sets of courts, results/two_jack_pieces_20261231/, and 135 full-pack cycles of odd size.

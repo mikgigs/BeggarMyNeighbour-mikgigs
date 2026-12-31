@@ -20,6 +20,9 @@ infinite deals of the standard pack rise from 8,851 to **9,055**, and the cycles
 - **54 cards:** the same new piece gives 2 more cycles with 144 equal deals.
 - **143,319 new cycles of the full pack** at 47 to 61 cards, most of them at 53 and 55. The cycle bank now holds more than **25 million** ([details](results/court_growth_20261231/README.md)).
 
+- **Packs with fewer courts:** new pieces with two Jacks, and one with three, give 432 more cycles; every one of the 207 with an even size is reached, by 7,438 equal deals ([details](results/two_jack_pieces_20261231/README.md)).
+- **A formula for every choice of courts:** any two or more courts, of any ranks, have infinite games, in infinitely many pack sizes ([program](code/linux/segments/blocks/theory/gap_formula.py)).
+
 ## 2026-12-30 — 768 new infinite deals of the standard 52-card pack
 
 **12 new infinite cycles of the real game: 52 cards, 26 each, four of every court.** 768 equal deals fall into them, 64 each. The known

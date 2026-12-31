@@ -45,3 +45,4 @@ generated bank to the main bank). Main 9,805,709, bridge 8,667,265, generated 4,
 2026-12-30: eighteenth batch, +6,111 reachable cycles of reduced packs; generated bank +201,325 (rings_reduced_20261230). Main 10,448,678; generated 4,872,349; all banks 23,988,302.
 2026-12-30: nineteenth batch, +52,208 reachable cycles; generated bank +834,913. Main 10,500,886; generated 5,707,262; all banks 24,875,423.
 2026-12-31: twentieth batch, +143,319 full-pack cycles at 47-61 (court_growth_20261231): 4 yes, 74 no, 143,241 odd. Main 10,644,205; all banks 25,018,742.
+2026-12-31: twenty-first batch, +342 in the main bank, +225 in the generated bank (rings of the new two-Jack pieces in 22 or more sets of courts, results/two_jack_pieces_20261231/, and 135 full-pack cycles of odd size). Main 10,644,547; generated 5,707,487; all banks 25,019,309.
