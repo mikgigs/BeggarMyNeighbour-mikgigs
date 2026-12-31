@@ -29,7 +29,7 @@ def main():
         for n in decks:
             d = {c: done(n, c, o.cap) for c in CLASSES}; st = State(n)
             for t, (c, ps) in T.groups(n).items():
-                if t not in st.files and all(q in d[c] or st.proved[c][q] for q in ps): only(n, c, ps, t)
+                if t not in st.files and all(q in d[c] or st.proved[c][q] for q in ps) and any(q in d[c] and not st.proved[c][q] for q in ps): only(n, c, ps, t)      # only with something new
         return
     known = {(n, c, q): k for n in decks for c, q, w, k in priority(n)}; z = {n: sizes(n) for n in decks}; have = {(n, c): done(n, c, o.cap) for n in decks for c in CLASSES}
     st = {n: State(n) for n in decks}                                # pieces already proved in results/cycle_map/ are skipped
