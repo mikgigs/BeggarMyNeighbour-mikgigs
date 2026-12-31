@@ -7,3 +7,13 @@
 - `verify.py`: checks cycles (`nr`) and deals (`rd`) from the rules.
 
 Results: `results/two_jack_pieces_20261231/`.
+
+## Complete at 52 cards for pieces with up to 11 courts
+
+A full-pack ring with a two-Jack piece has the piece, one known block with one Jack, and the fourth Jack in the short hand. So each known block fixes the
+courts of the piece and the number of its blanks. `coverage.py` lists all orders of courts that arise in this way, **38,417 orders of 2 to 11 courts**, and
+checks that each was searched up to the blanks that 52 cards allow (`orders_searched.txt.gz`: order, blanks, pieces found; `*` = any rank;
+`blocks_known.txt.gz`: the 32,951 blocks used). All were.
+
+**Result: only the 14 cycles already published** (12 of 56 tricks, 2 of 81), and the search finds all 14 by itself. It covers pieces in which no lap ends
+between the two Jacks, and known one-Jack blocks. Pieces with 12 or more courts are not complete.

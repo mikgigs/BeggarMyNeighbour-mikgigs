@@ -24,3 +24,4 @@
   8 courts and four levels: all return as stated. So any two or more courts, of any ranks, have infinite games in infinitely many pack sizes.
 * `gap_formula_smallest.py`: the smallest pack the formula gives for some sets of courts: 12 cards for four Jacks, 27 for four Aces, 31 for one court of
   each rank, 133 for the full pack (cycles of the full pack with fewer cards need courts that answer courts).
+* `fig_sizes.py`: the figure of paper 3 with the known cycles by number of cards, from `results/ALL_PACKS.txt`.
