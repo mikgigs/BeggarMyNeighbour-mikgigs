@@ -158,3 +158,6 @@ rings of the new two-Jack pieces in 22 or more sets of courts, results/two_jack_
 
 ## 2027-01-01, twenty-second batch: 10,644,598 cycles (+51)
 Full pack: 33 cycles of 12 or 24 tricks at 45-47 and 55-57 cards, 15 of them reached (`results/court_orders_20261230/tricks_12/`), and 18 at 33 cards (`results/census_odd_33/`).
+
+## 2027-01-01, twenty-third batch: 11,121,048 cycles (+476,450)
+full pack at odd sizes 35-69: combinations of three known blocks against J-, results/rings_odd_20270101/.

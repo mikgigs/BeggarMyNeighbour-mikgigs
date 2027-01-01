@@ -1,5 +1,16 @@
 # News
 
+## 2027-01-01 — 476,450 new infinite cycles of the full pack at odd sizes
+
+Four Jacks, Queens, Kings and Aces, with 35 to 69 cards in all. They are built from pieces we already knew: put any three that fit next to each other,
+add a blank, and the game never ends. More than half of them have **53 cards**, one more than the real pack.
+
+- **Why only now?** An odd pack cannot be dealt into two equal hands, so nobody had combined the pieces there.
+- At even sizes up to 68 cards, the real pack included, the same pieces give nothing new: those lists already hold every combination.
+- The cycle bank now holds **25,495,810** cycles.
+
+[Details](results/rings_odd_20270101/README.md)
+
 ## 2026-12-31 — 204 more infinite deals of the standard 52-card pack
 
 **2 new infinite cycles of the real game: 52 cards, 26 each, four of every court.** 204 equal deals fall into them, 102 each. The known

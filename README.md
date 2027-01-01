@@ -86,7 +86,7 @@ All news: [NEWS.md](NEWS.md).
 | | |
 |---|---:|
 | Infinite decks in the master list, over all packs | **[46,510,566](results/decks)** |
-| Distinct cycles in the cycle bank | **25,019,360** |
+| Distinct cycles in the cycle bank | **25,495,810** |
 | [Packs covered](results/ALL_PACKS.txt) (different sets of courts, 6 to 78 cards) | **400** |
 | Standard pack, 26 cards each: infinite deals | **[9,055](results/standard_pack/deals_52_all.txt)** |
 | Cycles those deals enter | **273** |
