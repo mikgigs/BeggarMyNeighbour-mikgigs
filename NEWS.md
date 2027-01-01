@@ -51,6 +51,8 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 
 ## Earlier entries
 
+**2027-01-01** — Proved: the full pack has infinite cycles at infinitely many pack sizes ([details](results/added_blanks_20270101/README.md)).
+
 **2027-01-01** — 1,377,876 new cycles of the full pack at 72, 74 and 76 cards, made by adding blanks to cycles of smaller packs ([details](results/added_blanks_20270101/README.md)).
 
 **2027-01-01** — New picture: how long the infinite cycles are, for every even pack of 24 to 52 cards. The largest groups come back in larger packs when blanks are added to the long hand ([details](results/cycle_map/README.md#how-long-the-cycles-are)).
