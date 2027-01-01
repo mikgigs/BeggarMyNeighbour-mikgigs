@@ -1,5 +1,15 @@
 # News
 
+## 2027-01-01 — Fourteen packs shuffled together: an equal deal that never ends
+
+**728 cards, 364 for each player, and the game repeats every 78 tricks.** Until now no infinite deal with equal hands was known for more than one standard pack.
+
+- It comes from a new rule: **every** infinite game can be made longer. Give a player the next round of their own cards in advance, and every trick stays the same.
+- The rule also works for games in which both hands stay long, such as Long's shortest cycle of six tricks.
+- Can it be done with fewer packs? With the pieces known today and this construction, 2 to 13 packs do not work.
+
+[The deal, the rule and its proof](results/several_packs_20270101/README.md)
+
 ## 2027-01-01 — 476,450 new infinite cycles of the full pack at odd sizes
 
 Four Jacks, Queens, Kings and Aces, with 35 to 69 cards in all. They are built from pieces we already knew: put any three that fit next to each other,
