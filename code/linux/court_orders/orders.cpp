@@ -125,20 +125,36 @@ static void halves(vector<Half> &v, int w, int n, int L, int t, Li &l, int a, bo
     l.head[W_] = a0; l.head[o] = b0; l.end[W_] = e0; }
 static void make(vector<Half> &v, int w, int n, int a, bool swp, int L) { Li l; for (int h = 0; h < 2; h++) { int c = h ? 16 - a : a; l.head[h] = 0; l.end[h] = c; for (int i = 0; i < c; i++) l.lab[h][i] = h ? a + i : i; } u8 ev[16] = {0}; halves(v, w, n, L, 0, l, a, swp, ev); }
 static bool nocut = getenv("NOBALANCE") != NULL;
+static int OR_[16]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
 struct Trie { vector<int> b[17]; vector<u8> val[17]; };                   // level k: nodes with k slots fixed; children of node i: b[k][i] .. b[k][i+1]
 static void build(Trie &T, const vector<Half> &v) {                       // v sorted by P; level 16 node i holds v[b[16][i]..b[16][i+1])
-    int n = v.size(); vector<int> cut(n); for (int i = 1; i < n; i++) { int k = 0; while (k < 16 && v[i].P[k] == v[i - 1].P[k]) k++; cut[i] = k; }   // common prefix
+    int n = v.size(); vector<int> cut(n); for (int i = 1; i < n; i++) { int k = 0; while (k < 16 && v[i].P[OR_[k]] == v[i - 1].P[OR_[k]]) k++; cut[i] = k; }   // common prefix
     for (int k = 0; k <= 16; k++) { T.b[k].clear(); T.val[k].clear(); }
-    for (int i = 0; i < n; i++) { int c = i ? cut[i] : -1; for (int k = 0; k <= 16; k++) if (c < k) { T.b[k].push_back(k < 16 ? (int)T.b[k + 1].size() : i); T.val[k].push_back(k ? v[i].P[k - 1] : 0); } }
+    for (int i = 0; i < n; i++) { int c = i ? cut[i] : -1; for (int k = 0; k <= 16; k++) if (c < k) { T.b[k].push_back(k < 16 ? (int)T.b[k + 1].size() : i); T.val[k].push_back(k ? v[i].P[OR_[k - 1]] : 0); } }
     for (int k = 0; k <= 16; k++) T.b[k].push_back(k < 16 ? (int)T.b[k + 1].size() : n); }
 struct Join { const Trie *T; const u8 *P1; u8 tail[16], start[16], len[16], ev[16]; long long nodes; vector<int> hit; };   // chains: tail[head], start[tail], len[head]
 static void walk(Join &J, int k, int nd, int c1, int c2, int c3) {       // c1..c3: closed cycles of that length
     if (k == 16) { int o = c1 - c3; if (o < 0 || (c2 % 2 && o < 2)) return; J.hit.push_back(nd); return; }
     const Trie &T = *J.T; for (int i = T.b[k][nd]; i < T.b[k][nd + 1]; i++) { int v2 = T.val[k + 1][i], x = J.P1[v2 & 15], e_ = (v2 | x) & 112; x &= 15; J.nodes++;   // court k comes back as court x
-        int h = J.start[k]; if (h == x) { int L = J.len[h]; e_ |= J.ev[h]; if (!nocut && (((e_ & INC) && !(e_ & DEC)) || ((e_ & STR) && !(e_ & INC)))) continue; walk(J, k + 1, i, c1 + (L == 1), c2 + (L == 2), c3 + (L == 3)); continue; }
+        int kk = OR_[k], h = J.start[kk]; if (h == x) { int L = J.len[h]; e_ |= J.ev[h]; if (!nocut && (((e_ & INC) && !(e_ & DEC)) || ((e_ & STR) && !(e_ & INC)))) continue; walk(J, k + 1, i, c1 + (L == 1), c2 + (L == 2), c3 + (L == 3)); continue; }
         int L = J.len[h] + J.len[x]; if (L > 4) continue; int e = J.tail[x], ol = J.len[h], ot = J.tail[h]; u8 oe = J.ev[h]; J.ev[h] |= e_ | J.ev[x]; J.tail[h] = e; J.start[e] = h; J.len[h] = L;
         walk(J, k + 1, i, c1, c2, c3); J.tail[h] = ot; J.start[e] = x; J.len[h] = ol; J.ev[h] = oe; } }
-int main(int ac, char **av) { p = atoi(av[1]); Bmin = atoi(av[2]); Bmax = atoi(av[3]); nogap = ac > 4; MIR = getenv("MIRROR") != NULL; vector<int> words; int N = 1 << p;
+static bool nohalf = getenv("NOHALF") != NULL;
+static bool halfok(const Half &h, int w, int n, int L0) { if (!TS) TS = new St; St &s = *TS; memset(&s, 0, sizeof(int) * 2 * W); s.top = 36; memset(s.kind, 0, sizeof s.kind); memset(s.lo, 0, sizeof s.lo); memset(s.hi, 0, sizeof s.hi); int a[2] = {h.a, 16 - h.a};
+    for (int i = 0; i < 36; i++) memset(s.r[i], 0, W * 4);
+    for (int i = 0; i < K; i++) { s.r[i][i] = 1; s.kind[i] = i < NG ? 2 : 1; s.lo[i] = i < NG ? 0 : 1; s.hi[i] = i < NG ? Bmax : 4; }
+    s.kind[34] = s.kind[35] = 2; for (int i = 0; i < NG; i++) s.r[34][i] = -1, s.r[35][i] = 1; s.r[34][K] = Bmax; s.r[35][K] = -Bmin;
+    for (int q = 0; q < 2; q++) { s.head[q] = 0; s.end[q] = a[q]; for (int i = 0; i <= a[q]; i++) { if (i < a[q]) s.lab[q][i] = q ? a[0] + i : i; int g = newrow(s, 1); cpy(s.r[g], s.r[q ? a[0] + 1 + i : i]); s.gap[q][i] = g; } }
+    int L = L0; for (int t = 0; t < n; t++) { int w_ = w >> (n - 1 - t) & 1, m = h.m[t], X = (m & 1) ? w_ : w_ ^ 1, d = X != L; int pg[16], pl[16];
+        int x = s.gap[X][s.head[X]], y = s.gap[X ^ 1][s.head[X ^ 1]]; pl[0] = s.lab[X][s.head[X]++];
+        for (int j = 0; j < W; j++) s.r[y][j] -= s.r[x][j]; s.r[y][K] -= d; if (!ge(s, s.r[y])) return false; for (int j = 0; j < W; j++) s.r[x][j] *= 2; s.r[x][K] += d; pg[0] = x;
+        for (int i = 1; i < m; i++) { X ^= 1; int hh = s.head[X]++; pl[i] = s.lab[X][hh]; pg[i] = s.gap[X][hh]; int e[W]; for (int j = 0; j < W; j++) e[j] = s.r[NG + pl[i - 1]][j] - s.r[pg[i]][j]; e[K]--; if (!ge(s, e)) return false; }
+        int Y = w_ ^ 1, z = NG + pl[m - 1], g = s.gap[Y][s.head[Y]]; for (int j = 0; j < W; j++) s.r[g][j] -= s.r[z][j]; if (!ge(s, s.r[g])) return false;
+        g = s.gap[w_][s.end[w_]]; for (int j = 0; j < W; j++) s.r[g][j] += s.r[pg[0]][j]; s.kind[pg[0]] = 0; int tl = newrow(s, 1); cpy(s.r[tl], s.r[z]);
+        for (int i = 0; i < m; i++) { int idx = s.end[w_]; if (i) s.gap[w_][idx] = pg[i]; s.lab[w_][idx] = pl[i]; s.end[w_]++; }
+        s.gap[w_][s.end[w_]] = tl; L = w_; if (!prop(s)) return false; }
+    return lpok(s); }
+int main(int ac, char **av) { if (getenv("ORD")) { const char *q = getenv("ORD"); for (int i = 0; i < 16; i++) OR_[i] = strtol(q, (char **)&q, 10), q += *q == ','; } p = atoi(av[1]); Bmin = atoi(av[2]); Bmax = atoi(av[3]); nogap = ac > 4; MIR = getenv("MIRROR") != NULL; vector<int> words; int N = 1 << p;
     if (!MIR) for (int w = 1; w < N - 1; w++) { int m = N; for (int sw = 0; sw < 2; sw++) for (int i = 0; i < p; i++) { int v = sw ? N - 1 - w : w; v = ((v << i) | (v >> (p - i))) & (N - 1); if (!(v & 1) && v < m) m = v; } if (m == w) words.push_back(w); }
     else for (int w = 1; w < N; w += 2) { long long full = ((long long)w << p) | (N - 1 - w), F2 = (1LL << 2 * p) - 1; long long m = F2; for (int i = 0; i < 2 * p; i++) { long long v = ((full << i) | (full >> (2 * p - i))) & F2; if ((v >> p & 1) && v < m) m = v; } if (m == full) words.push_back(w); }
     int part = 0, np = 1; if (getenv("PART")) sscanf(getenv("PART"), "%d/%d", &part, &np); int n1 = p / 2, n2 = p - n1; double t0 = omp_get_wtime(); long long nodes = 0, leaves = 0, sols = 0, feas = 0; vector<long long> lw(N); set<string> out; int wi = 0, from = getenv("FROM") ? atoi(getenv("FROM")) : 0;   // FROM=k: start at winner word k
@@ -146,11 +162,11 @@ int main(int ac, char **av) { p = atoi(av[1]); Bmin = atoi(av[2]); Bmax = atoi(a
     for (int w : words) { if (wi++ % np != part || wi < from) continue; int w1 = w >> n2, w2 = w & ((1 << n2) - 1);                               // A = 0 leads first; the second half starts with leader w1 & 1
         vector<vector<Half>> F(16 * 16), G(16 * 16); 
         #pragma omp parallel for schedule(dynamic, 1)
-        for (int a = 1; a < 16; a++) { vector<Half> v; make(v, w1, n1, a, false, 0); for (auto &h : v) F[a * 16 + h.z].push_back(h); v.clear(); make(v, w2, n2, a, MIR, w1 & 1); for (auto &h : v) {
+        for (int a = 1; a < 16; a++) { vector<Half> v; make(v, w1, n1, a, false, 0); if (!nohalf) v.erase(remove_if(v.begin(), v.end(), [&](const Half &h) { return !halfok(h, w1, n1, 0); }), v.end()); for (auto &h : v) F[a * 16 + h.z].push_back(h); v.clear(); make(v, w2, n2, a, MIR, w1 & 1); if (!nohalf) v.erase(remove_if(v.begin(), v.end(), [&](const Half &h) { return !halfok(h, w2, n2, w1 & 1); }), v.end()); for (auto &h : v) {
                 #pragma omp critical
                 G[h.z * 16 + a].push_back(h); } }                          // F[start][middle], G[start again][middle]
         #pragma omp parallel for schedule(dynamic, 1)
-        for (int i = 0; i < 256; i++) if (F[i].size()) { auto f = [](const Half &x, const Half &y) { return memcmp(&x, &y, 24) < 0; }; sort(F[i].begin(), F[i].end(), f); sort(G[i].begin(), G[i].end(), f); }
+        for (int i = 0; i < 256; i++) if (F[i].size()) { auto f = [](const Half &x, const Half &y) { return memcmp(&x, &y, 24) < 0; }; sort(F[i].begin(), F[i].end(), f); sort(G[i].begin(), G[i].end(), [](const Half &x, const Half &y) { for (int k = 0; k < 16; k++) { int u = x.P[OR_[k]], v = y.P[OR_[k]]; if (u != v) return u < v; } return memcmp(&x, &y, 24) < 0; }); }
         for (int i = 0; i < 256; i++) { auto &A = F[i], &B = G[i]; if (A.empty() || B.empty()) continue; Trie T; build(T, B); vector<int> g; for (size_t x = 0; x < A.size(); x++) if (!x || memcmp(A[x].P, A[x - 1].P, 16)) g.push_back(x); g.push_back(A.size());
             #pragma omp parallel for schedule(dynamic, 8) reduction(+ : nodes, leaves, sols, feas)
             for (size_t x = 0; x < g.size() - 1; x++) { Join J; J.T = &T; J.P1 = A[g[x]].P; J.nodes = 0; for (int k = 0; k < 16; k++) J.tail[k] = J.start[k] = k, J.len[k] = 1, J.ev[k] = 0; walk(J, 0, 0, 0, 0, 0); nodes += J.nodes; if (J.hit.empty()) continue;

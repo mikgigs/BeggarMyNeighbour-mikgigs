@@ -23,9 +23,11 @@ Output: `C size cycle tricks`, then a `TOTAL` line. A run without the `TOTAL` li
 | `PART=i/n` | only the winner words i, i+n, i+2n, ... (from 0) |
 | `FROM=k` | only the words from number k on |
 | `NOBALANCE=1`, `NOLP=1` | switch off the balance cut or the linear test |
+| `NOHALF=1` | switch off the test of each half of the period (2027-01-01, exact: a half that no choice of ranks and blanks can play is dropped) |
 
 For long runs, `python run_words.py ./orders 11 0 62 out11` runs one winner word at a time, skips finished words when started
-again and prints the time left (add `mirror` for the exchanged case).
+again and prints the time left (add `mirror` for the exchanged case). With `first` it begins with the winner words most like those of the known cycles
+(6 runs of equal winners, then 7 or 8, no run longer than 4) and takes all others afterwards; the complete result is the same.
 
 In `orders_ref`, `PART` splits the starting points instead, and `ROOTS=file` gives a list of them.
 
