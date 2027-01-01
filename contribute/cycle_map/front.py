@@ -27,14 +27,14 @@ def bar(name, share, color):
 def pct(x): return '100%' if x >= 1 else '0%' if x <= 0 else '<1%' if x < .01 else '%d%%' % min(99, round(100 * x))
 
 def deck_table(decks, ok, good, known):
-    q = quick(); L = ['| Cards | State | Quick search, whole deck | Full search, most promising places | Known cycles |', '|---:|---|---|---|---:|']
+    q = quick(); L = ['| Cards | State | Quick search, whole deck | Full search, most promising places | Known cycles |', '|---:|:---:|---|---|---:|']
     for n in decks:
         if n in ok: a, b = '–', bar('full_%d' % n, 1, GREEN) + ' 100%, whole deck'
         else:
             d, N, run = q.get(n, (0, 1, False)); a = bar('quick_%d' % n, (d or 0) / N, ORANGE) + ' ' + ('running' if d is None else pct(d / N) + (', running' if run else ', done' if d == N else ''))
             g, m = good[n]; b = bar('full_%d' % n, g / m, BLUE) + ' %s (%d of %d)' % (pct(g / m), g, m)
         a, b = [re.sub(r'(?<=>) .*', lambda m: m.group().replace(' ', '&nbsp;'), x) for x in (a, b)]        # bar and text stay on one line
-        L.append('| **%d** | %s | %s | %s | %s |' % (n, '✅&nbsp;solved' if n in ok else '🔍&nbsp;open', a, b, format(known[n], ',')))
-    return '\n'.join(L) + '\n\n- **Quick search:** goes through the whole deck fast, by rules learned from the known cycles. It can miss cycles, so it does not solve a deck.\n' \
+        L.append('| **%d** | %s | %s | %s | %s |' % (n, '✅' if n in ok else '🔍', a, b, format(known[n], ',')))
+    return '\n'.join(L) + '\n\n✅ solved · 🔍 open\n\n- **Quick search:** goes through the whole deck fast, by rules learned from the known cycles. It can miss cycles, so it does not solve a deck.\n' \
         '- **Full search:** leaves nothing out. In the open decks it starts with the most promising places, because known cycles point to them. A deck counts as solved only when the full search has finished every other place too.\n\n' \
         'The quick search counts pieces of the deck, and some pieces take much longer than others.'
