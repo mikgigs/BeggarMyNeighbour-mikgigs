@@ -13,6 +13,7 @@ No learned cut is used. Program: [`code/linux/court_orders/`](../../code/linux/c
 | 9 | none | 34: 30 known at 42 cards, **4 new** at 64, 68, 68 and 72 |
 | 10 | 480 at 28 to 43 cards, **8 new** at 40 to 43 | none |
 | 11 | 472 at 34 to 47 cards, all known | none |
+| 12 (running) | so far **6 new** at 45, 47, 55 and 57; 33 with their relatives ([details](tricks_12/README.md)) | none |
 
 "Players exchanged": after these tricks each player holds the hand the other had, so the full period is twice as long.
 

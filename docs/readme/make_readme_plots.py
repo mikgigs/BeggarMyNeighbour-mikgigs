@@ -13,8 +13,8 @@ plt.rcParams.update({'font.size': 11, 'axes.edgecolor': TXT2, 'axes.labelcolor':
 def fmt(v):
     return f'{v/1e6:.1f} M' if v >= 1e6 else (f'{v/1e3:.0f} k' if v >= 1e4 else f'{v:,.0f}')
 sizes = list(range(24, 53, 2))
-deals = [700, 4690, 139510, 1781500, 3049970, 8769184, 118969092, 74123, 26695, 120955, 8848, 1338, 1464, 2385, 9055]  # results/infinite_counts.tsv
-cycles = [10, 20, 6304, 183336, 627272, 603849, 417833, 696912, 625296, 212494, 32894, 15981, 214895, 677623, 625749]  # all known full-pack cycles: the three cycle banks
+deals = [700, 4690, 139510, 1781500, 3049970, 8769184, 118969092, 74123, 26695, 120955, 8848, 2028, 1464, 2385, 9055]  # results/infinite_counts.tsv
+cycles = [10, 20, 6304, 183336, 627272, 603849, 417833, 696912, 625296, 212494, 32894, 15991, 214895, 677623, 625749]  # all known full-pack cycles: the three cycle banks
 
 def bars(vals, title, ylabel, fname, hi):
     fig, ax = plt.subplots(figsize=(9, 4.5), dpi=150)

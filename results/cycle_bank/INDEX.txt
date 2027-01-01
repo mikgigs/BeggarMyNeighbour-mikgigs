@@ -20,6 +20,7 @@
 # 10,500,886 distinct cycles after 2026-12-30: + 52,208 reachable cycles from long blocks and other pieces (nineteenth batch; results/long_blocks_20261230/, pooled_pieces_20261230/, two_jack_reduced_20261230/)
 # 10,644,205 distinct cycles after 2026-12-31 (twentieth batch): + 143,319 full-pack cycles at 47-61 cards from adding courts and moving cards (results/court_growth_20261231/): 4 yes, 74 no, 143,241 odd
 # 10,644,547 distinct cycles after 2026-12-31: + 342 cycles (rings of the new two-Jack pieces in 22 or more sets of courts, results/two_jack_pieces_20261231/, and 135 full-pack cycles of odd size)
+# 10,644,598 distinct cycles after 2027-01-01 (twenty-second batch): + 33 full-pack cycles of 12 or 24 tricks at 45-47 and 55-57 cards (results/court_orders_20261230/tricks_12/) and 18 at 33 cards (results/census_odd_33/): 15 yes, 36 odd
 bank_00.txt.gz 1500000 n=6..32
 bank_01.txt.gz 1500000 n=32..34
 bank_02.txt.gz 1500000 n=34..38
@@ -27,4 +28,4 @@ bank_03.txt.gz 1500000 n=38..40
 bank_04.txt.gz 1500000 n=40..48
 bank_05.txt.gz 1500000 n=48..51
 bank_06.txt.gz 1500000 n=51..62
-bank_07.txt.gz 144547 n=62..78
+bank_07.txt.gz 144598 n=62..78

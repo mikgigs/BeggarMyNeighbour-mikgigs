@@ -3,7 +3,7 @@
 [![Paper 1 DOI](https://img.shields.io/badge/paper%201-10.5281%2Fzenodo.25635177-blue)](https://doi.org/10.5281/zenodo.25635177)
 [![Paper 2 DOI](https://img.shields.io/badge/paper%202-10.5281%2Fzenodo.25693402-blue)](https://doi.org/10.5281/zenodo.25693402)
 [![Paper 3 DOI](https://img.shields.io/badge/paper%203-10.5281%2Fzenodo.25693775-blue)](https://doi.org/10.5281/zenodo.25693775)
-![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C509%2C436-257de0)
+![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C510%2C566-257de0)
 ![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-25%2C019%2C309-257de0)
 ![Packs](https://img.shields.io/badge/packs%20studied-400-257de0)
 [![Pack sizes solved](https://img.shields.io/badge/pack%20sizes%20solved-6%20of%2015%20%2840%25%29-brightgreen)](#which-decks-are-solved)
@@ -39,7 +39,7 @@ reach it. All of this ran as light background jobs on two consumer PCs.
 ## Which decks are solved?
 
 <!-- map status -->
-Full packs of every even size up to 34 cards are **solved**: all their infinite cycles are known. Unsolved: 36, 38, 40, 42, 44, 46, 48, 50, 52 cards. Most promising places searched so far: **500 of 1,135** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).
+Full packs of every even size up to 34 cards are **solved**: all their infinite cycles are known. Unsolved: 36, 38, 40, 42, 44, 46, 48, 50, 52 cards. Most promising places searched so far: **500 of 1,152** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).
 
 | Cards | State | Quick search, whole deck | Full search, most promising places | Known cycles |
 |---:|:---:|---|---|---:|
@@ -53,11 +53,11 @@ Full packs of every even size up to 34 cards are **solved**: all their infinite 
 | **38** | 🔍 | <img src="docs/readme/bars/quick_38.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_38.svg" width="90" height="12" alt="57%">&nbsp;57%&nbsp;(132&nbsp;of&nbsp;231) | 696,912 |
 | **40** | 🔍 | <img src="docs/readme/bars/quick_40.svg" width="90" height="12" alt="0%">&nbsp;running | <img src="docs/readme/bars/full_40.svg" width="90" height="12" alt="31%">&nbsp;31%&nbsp;(55&nbsp;of&nbsp;175) | 625,296 |
 | **42** | 🔍 | <img src="docs/readme/bars/quick_42.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_42.svg" width="90" height="12" alt="38%">&nbsp;38%&nbsp;(51&nbsp;of&nbsp;136) | 212,494 |
-| **44** | 🔍 | <img src="docs/readme/bars/quick_44.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_44.svg" width="90" height="12" alt="20%">&nbsp;20%&nbsp;(19&nbsp;of&nbsp;93) | 32,894 |
-| **46** | 🔍 | <img src="docs/readme/bars/quick_46.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_46.svg" width="90" height="12" alt="11%">&nbsp;11%&nbsp;(8&nbsp;of&nbsp;76) | 15,981 |
-| **48** | 🔍 | <img src="docs/readme/bars/quick_48.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_48.svg" width="90" height="12" alt="0%">&nbsp;0%&nbsp;(0&nbsp;of&nbsp;68) | 214,895 |
+| **44** | 🔍 | <img src="docs/readme/bars/quick_44.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_44.svg" width="90" height="12" alt="19%">&nbsp;19%&nbsp;(19&nbsp;of&nbsp;99) | 32,894 |
+| **46** | 🔍 | <img src="docs/readme/bars/quick_46.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_46.svg" width="90" height="12" alt="10%">&nbsp;10%&nbsp;(8&nbsp;of&nbsp;83) | 15,991 |
+| **48** | 🔍 | <img src="docs/readme/bars/quick_48.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_48.svg" width="90" height="12" alt="0%">&nbsp;0%&nbsp;(0&nbsp;of&nbsp;72) | 214,895 |
 | **50** | 🔍 | <img src="docs/readme/bars/quick_50.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_50.svg" width="90" height="12" alt="5%">&nbsp;5%&nbsp;(3&nbsp;of&nbsp;59) | 677,623 |
-| **52** | 🔍 | <img src="docs/readme/bars/quick_52.svg" width="90" height="12" alt="77%">&nbsp;77%,&nbsp;running | <img src="docs/readme/bars/full_52.svg" width="90" height="12" alt="2%">&nbsp;2%&nbsp;(1&nbsp;of&nbsp;57) | 625,749 |
+| **52** | 🔍 | <img src="docs/readme/bars/quick_52.svg" width="90" height="12" alt="82%">&nbsp;82%,&nbsp;running | <img src="docs/readme/bars/full_52.svg" width="90" height="12" alt="2%">&nbsp;2%&nbsp;(1&nbsp;of&nbsp;57) | 625,749 |
 
 ✅ solved · 🔍 open
 
@@ -85,12 +85,12 @@ All news: [NEWS.md](NEWS.md).
 
 | | |
 |---|---:|
-| Infinite decks in the master list, over all packs | **[46,509,436](results/decks)** |
-| Distinct cycles in the cycle bank | **25,019,309** |
+| Infinite decks in the master list, over all packs | **[46,510,566](results/decks)** |
+| Distinct cycles in the cycle bank | **25,019,360** |
 | [Packs covered](results/ALL_PACKS.txt) (different sets of courts, 6 to 78 cards) | **400** |
 | Standard pack, 26 cards each: infinite deals | **[9,055](results/standard_pack/deals_52_all.txt)** |
 | Cycles those deals enter | **273** |
-| Full-pack census, 24 to 52 cards: infinite deals | **132,957,058** |
+| Full-pack census, 24 to 52 cards: infinite deals | **132,957,748** |
 | … cycles found by the census | **4,940,341** |
 | … reduced to skeletons → patterns → frames | **9,165 → 179 → 32** |
 | Packs with one, two or three court ranks: searched exhaustively at every even size from 24 to 52 cards | **42 of 56** (75%) |

@@ -155,3 +155,6 @@ Full pack, 47-61 cards; 4 reachable (2 at 52, 2 at 54), 74 at 56 cards not reach
 
 ## 2026-12-31, twenty-first batch: 10,644,547 cycles (+342)
 rings of the new two-Jack pieces in 22 or more sets of courts, results/two_jack_pieces_20261231/, and 135 full-pack cycles of odd size.
+
+## 2027-01-01, twenty-second batch: 10,644,598 cycles (+51)
+Full pack: 33 cycles of 12 or 24 tricks at 45-47 and 55-57 cards, 15 of them reached (`results/court_orders_20261230/tricks_12/`), and 18 at 33 cards (`results/census_odd_33/`).

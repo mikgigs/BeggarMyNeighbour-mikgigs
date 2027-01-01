@@ -51,6 +51,10 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 
 ## Earlier entries
 
+**2027-01-01** — 33 new cycles of the full pack at 45 to 47 and 55 to 57 cards, of a new kind in which both hands stay long, and 1,130 new infinite deals: 690 with 46 cards, 440 with 56 ([details](results/court_orders_20261230/tricks_12/README.md)).
+
+**2027-01-01** — 27 cards: all cycles known, there are 10 ([details](results/census_odd_27/README.md)). 33 cards: 18 new cycles ([details](results/census_odd_33/README.md)).
+
 **2027-01-01** — Proved: the full pack has infinite cycles at infinitely many pack sizes ([details](results/added_blanks_20270101/README.md)).
 
 **2027-01-01** — 1,377,876 new cycles of the full pack at 72, 74 and 76 cards, made by adding blanks to cycles of smaller packs ([details](results/added_blanks_20270101/README.md)).

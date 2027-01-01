@@ -76,6 +76,8 @@ numbered start pieces, so that a long search can be shared between machines and 
   - **Early window check (2026-12-31, on by default with `PATTERNS`; `PART=0` switches it off):** a window that still has hidden cards is cut as soon as no window of the file agrees with its known places.
     It loses no cycle that the complete windows keep. Complete packs: 28 cards 362,653 positions instead of 1,843,772, the same 6,304 cycles; 30 cards all 183,336. Three pieces at 52 that took 12,000 million positions
     before (M829568, M895104, M862336) now end at once: no window of the list fits their fixed cards. The position counts above and the estimates of complete packs are those without this check.
+  - **Second lists, `start_12_v2.txt` and `start_12_all_v2.txt` (2027-01-01):** the first lists miss all 33 cycles of a new kind (`results/court_orders_20261230/tricks_12/`); the second ones contain their windows as well
+    (2,789 and 3,700 windows). Second blind test, the same day: of 476,450 new ring cycles at the odd sizes 35 to 69 the first lists lose none.
   - New list: `cutaudit`, last column, then `patterns/mkpat.c`.
 - **How heavy is a piece? `piece_size.c`** estimates the positions of a piece without cuts in seconds, by random probes. Checked on five pieces of known size
   (43 million to 11,000 million positions): all within about 2 % after 20 seconds.

@@ -1,4 +1,4 @@
-# Every pack with a known infinite cycle, by size (2026-12-31): 11,175 pack sizes, 400 sets of courts, 25,019,309 cycles.
+# Every pack with a known infinite cycle, by size (2027-01-01): 11,175 pack sizes, 400 sets of courts, 25,019,360 cycles.
 # reached = cycles known to be entered from a deal with equal hands (0 at odd sizes, where hands cannot be equal).
 # example = one cycle, a reached one if there is one: hand of the player who leads / other hand, top card first, "-" = blank card.
 # The cycles themselves: results/cycle_bank/, cycle_bank_generated/, cycle_bank_bridge/ (gzip text).
@@ -3781,7 +3781,7 @@ courts	cards	cycles	reached	tricks	example
 4A 4K 4Q 3J	33	86165	0	36	--------A-K-AQ-A-J-/KQ-A-KQKQJ--J-
 4A 3K 4Q 4J	33	4969	0	66	-----KA-J-/KAA---J--A-K-Q-QQQJ--J-
 3A 4K 4Q 4J	33	6761	0	66	-----KA-J-/KAA---J--J--K-K-Q-QQQJ-
-4A 4K 4Q 4J	33	699425	0	132	--------A-KKA-K-J-/KAQQAQQJ--J--J-
+4A 4K 4Q 4J	33	699443	0	132	--------A-KKA-K-J-/KAQQAQQJ--J--J-
 2A	34	2	2	12	-----------------------A----/-A----
 1A 1J	34	2	2	12	--------------------------J-/-A----
 1A 1K	34	2	2	12	------------------------K---/-A----
@@ -7091,7 +7091,7 @@ courts	cards	cycles	reached	tricks	example
 4A 4K 4Q 3J	45	317	0	35	-----------K---Q-A-J-/KQ-Q-AQ-A-A---J--K-K--J-
 4A 3K 4Q 4J	45	3049	0	28	-----------K---Q-A-J-/KQ----AQ-A-A-J--J--K-QJ-
 3A 4K 4Q 4J	45	2593	0	56	-----------K---Q-A-J-/KQ----AQ-A-K-J--J--K-QJ-
-4A 4K 4Q 4J	45	7851	0	29	-----------------KA-J-/KK---AKAAJ--Q-QJ--Q-QJ-
+4A 4K 4Q 4J	45	7857	0	29	-----------------KA-J-/KK---AKAAJ--Q-QJ--Q-QJ-
 2A	46	1	1	11	----------------------------------A----/--A----
 1A 1J	46	4	4	11	---------------------------------------A----/J-
 1A 1K	46	2	2	11	-----------------------------------K---/--A----
@@ -7362,7 +7362,7 @@ courts	cards	cycles	reached	tricks	example
 5A 4K 3Q 4J	46	388	0	29	-----------------KA-J-/KK---AKAA-J--A-QJ--Q-QJ-
 5A 3K 4Q 4J	46	194	0	82	-----------K---Q-A-J-/KQ-Q-AQ-A-A---J--A-KJ--J-
 4A 5K 3Q 4J	46	308	0	29	-----------------KA-J-/KK---AKAA-J--K-QJ--Q-QJ-
-4A 4K 4Q 4J	46	15981	167	29	-----------------KA-J-/KK---AKAA-J--Q-QJ--Q-QJ-
+4A 4K 4Q 4J	46	15991	177	29	-----------------KA-J-/KK---AKAA-J--Q-QJ--Q-QJ-
 4A 3K 5Q 4J	46	62	0	82	-----------K---Q-A-J-/KQ-Q-AQ-A-A---J--J--K-QJ-
 3A 5K 4Q 4J	46	129	0	58	-----------------KA-J-/KK---AKKA-J--Q-QJ--Q-QJ-
 3A 4K 5Q 4J	46	67	0	58	-----------------KA-J-/KK---AKQA-J--Q-QJ--Q-QJ-
@@ -7617,7 +7617,7 @@ courts	cards	cycles	reached	tricks	example
 4A 4K 4Q 3J	47	77	0	132	--------------------J--K---A----AKK-KAQQAQQJ-/J-
 4A 3K 4Q 4J	47	695	0	39	--------------------J--A-AA-AKQJ--K---Q-KQQJ-/J-
 3A 4K 4Q 4J	47	968	0	78	--------------------J--A-AA-KKQJ--K---Q-KQQJ-/J-
-4A 4K 4Q 4J	47	67576	0	72	--------------------J--A-A-A-AKKJ--K-KQ-QQQJ-/J-
+4A 4K 4Q 4J	47	67582	0	72	--------------------J--A-A-A-AKKJ--K-KQ-QQQJ-/J-
 2A	48	3	3	5	--------------------------------------A----/A----
 1A 1J	48	8	8	5	-----------------------------------------A----/J-
 1A 1K	48	6	6	10	---------------------------------------A----/K---
@@ -9277,7 +9277,7 @@ courts	cards	cycles	reached	tricks	example
 4A 4K 3Q 4J	55	8	0	14	-----------------Q-A-J-/---Q----AQ-A-A---J--K-K-J--K-KJ-
 4A 4K 4Q 3J	55	1	0	39	-----------------Q-A-J-/---Q----AQ-A-A---J--K---K-KKQ-J-
 4A 3K 4Q 4J	55	10	0	28	-----------------Q-A-J-/---Q----AQ-A-A---J--K-K-J--K-QJ-
-4A 4K 4Q 4J	55	14029	0	54	-------J----A--A-A--AKKQ-------Q-------Q---J-JK-K-Q--/J-
+4A 4K 4Q 4J	55	14032	0	54	-------J----A--A-A--AKKQ-------Q-------Q---J-JK-K-Q--/J-
 1A 1K 1Q 1J	56	4	4	21	-----------------------------A----/-------Q-----J----K---
 1Q 3J	56	2	2	17	--------------------------------------------J-----Q-J-/J-
 2A 3J	56	1	0	8	--------------------------------------------J--A-A--J-/J-
@@ -9393,7 +9393,7 @@ courts	cards	cycles	reached	tricks	example
 4A 4K 3Q 4J	56	6114	0	39	--------------------J--A-A---K-A--K--A--J--K---Q-KQQJ-/J-
 4A 3K 4Q 4J	56	4937	0	28	--------------------J--------A-KAAJ--A-K--Q-K--Q--QQJ-/J-
 3A 4K 4Q 4J	56	4374	0	28	--------------------J--------A-KAAJ--K-K--Q-K--Q--QQJ-/J-
-4A 4K 4Q 4J	56	30232	516	52	--------------------J--J--K---Q----A-A-A-KQ-A-KQ-K-QJ-/J-
+4A 4K 4Q 4J	56	30237	521	52	--------------------J--J--K---Q----A-A-A-KQ-A-KQ-K-QJ-/J-
 3J	57	1	0	8	--------------------------------------------J--------J-/J-
 1A 3J	57	1	0	18	--------------------------------------------J-----A--J-/J-
 2A 3J	57	1	0	8	--------------------------------------------J--A-A---J-/J-
@@ -9525,7 +9525,7 @@ courts	cards	cycles	reached	tricks	example
 4A 4K 3Q 4J	57	123	0	78	--------------------A----------A---AJ--A-KJ--K-KK-QQQJ-/J-
 4A 3K 4Q 4J	57	124	0	26	--------------------A----------A---AJ--A-KJ--K-KQ-QQQJ-/J-
 3A 4K 4Q 4J	57	36	0	26	--------------------A----------A---AJ--K-KJ--K-KQ-QQQJ-/J-
-4A 4K 4Q 4J	57	2309	0	19	----------AK---J-/K-AKKJ------Q---A-AJ------Q---Q---Q---J-
+4A 4K 4Q 4J	57	2312	0	19	----------AK---J-/K-AKKJ------Q---A-AJ------Q---Q---Q---J-
 1K 4J	58	4	0	21	--------------------------------------------J-----KJ--J-/J-
 2A 4J	58	2	0	10	--------------------------------------------J--A-A-J--J-/J-
 1A 1K 4J	58	6	0	20	--------------------------------------------J--A-K-J--J-/J-
