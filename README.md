@@ -80,7 +80,12 @@ One row for each kind of start, one column for each pack; the numbers are infini
 
 ## The cycle bank in numbers
 
-**New, 31 December 2026: [204 more infinite deals of the standard 52-card pack](NEWS.md)**, in 2 new cycles of 81 tricks, after 768 in 12 new cycles the day before.
+**Newest, 1 January 2027: [more than half a million new infinite cycles in one day](NEWS.md)!** The full pack now has 522,451 more of them, at 33 to 78 cards.
+Among them is a new family in which both hands stay long, and it gives 1,130 new infinite deals with equal hands, at 46 and 56 cards.
+And 14 standard packs shuffled together can be dealt into two equal hands so that the game never ends.
+
+**Last infinite deals found for the standard 52-card pack: 31 December 2026.** [204 new deals](NEWS.md#2026-12-31--204-more-infinite-deals-of-the-standard-52-card-pack), in 2 new cycles of 81 tricks. Known in all: [9,055 deals](results/standard_pack/deals_52_all.txt) in 273 cycles.
+
 All news: [NEWS.md](NEWS.md).
 
 | | |
