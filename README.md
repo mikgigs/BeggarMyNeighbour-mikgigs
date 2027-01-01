@@ -9,7 +9,7 @@
 [![Balanced census 52](https://img.shields.io/badge/balanced%20census%2052-37%20of%204%2C194%2C880-orange)](results/balanced_census_52/PROGRESS.md)
 [![Balanced hunt 52](https://img.shields.io/badge/balanced%20hunt%2052-1%2C585%2C728%20of%204%2C194%2C880-red)](results/balanced_hunt_52/PROGRESS.md)
 [![Mid hunt 52](https://img.shields.io/badge/mid%20hunt%2052-41%20of%207%2C275%2C384-red)](results/mid_hunt_52/PROGRESS.md)
-[![Census maps](https://img.shields.io/badge/census%20maps-36%20to%2052%20cards-257de0)](results/cycle_map/README.md)
+[![Census maps](https://img.shields.io/badge/census%20maps-24%20to%2052%20cards-257de0)](results/cycle_map/README.md)
 ![Volunteers wanted](https://img.shields.io/badge/volunteers-wanted-orange)
 
 > **Can a game of Beggar-My-Neighbour go on forever?** Yes, and not only once.
@@ -36,9 +36,15 @@ reach it. All of this ran as light background jobs on two consumer PCs.
 Full packs of every even size up to 34 cards are **solved**: all their infinite cycles are known. Unsolved: 36, 38, 40, 42, 44, 46, 48, 50, 52 cards. Promising pieces solved so far: **300 of 1,135** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).
 <!-- end map status -->
 
-**[➡ The census maps: what is solved and what is open](results/cycle_map/README.md)**
+**[➡ The census maps: what is solved, what is open, and where the cycles are](results/cycle_map/README.md)**
 
-One map for each open deck, by number of cards: [36](results/cycle_map/map_36.png) · [38](results/cycle_map/map_38.png) · [40](results/cycle_map/map_40.png) · [42](results/cycle_map/map_42.png) · [44](results/cycle_map/map_44.png) · [46](results/cycle_map/map_46.png) · [48](results/cycle_map/map_48.png) · [50](results/cycle_map/map_50.png) · [52](results/cycle_map/map_52.png)
+[![Where the infinite cycles start, all decks](results/cycle_map/cycles/all_decks.png)](results/cycle_map/README.md)
+
+One row for each kind of start, one column for each pack; the numbers are infinite cycles. Maps deck by deck:
+
+- **Solved**, all cycles that exist: [24](results/cycle_map/cycles/map_24.png) · [26](results/cycle_map/cycles/map_26.png) · [28](results/cycle_map/cycles/map_28.png) · [30](results/cycle_map/cycles/map_30.png) · [32](results/cycle_map/cycles/map_32.png) · [34](results/cycle_map/cycles/map_34.png)
+- **Open**, the known cycles: [36](results/cycle_map/cycles/map_36.png) · [38](results/cycle_map/cycles/map_38.png) · [40](results/cycle_map/cycles/map_40.png) · [42](results/cycle_map/cycles/map_42.png) · [44](results/cycle_map/cycles/map_44.png) · [46](results/cycle_map/cycles/map_46.png) · [48](results/cycle_map/cycles/map_48.png) · [50](results/cycle_map/cycles/map_50.png) · [52](results/cycle_map/cycles/map_52.png)
+- **Open**, what is searched: [36](results/cycle_map/map_36.png) · [38](results/cycle_map/map_38.png) · [40](results/cycle_map/map_40.png) · [42](results/cycle_map/map_42.png) · [44](results/cycle_map/map_44.png) · [46](results/cycle_map/map_46.png) · [48](results/cycle_map/map_48.png) · [50](results/cycle_map/map_50.png) · [52](results/cycle_map/map_52.png)
 
 ## The cycle bank in numbers
 

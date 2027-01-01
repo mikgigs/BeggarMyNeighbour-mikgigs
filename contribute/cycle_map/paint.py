@@ -51,7 +51,8 @@ def main():
         good[0] += done; good[1] += len(pri); uns.append('| %d | %s | %s known | promising pieces solved: %d of %d |' % (n, '**solved**' if P == N else 'unsolved', format(sum(r[3] for r in pri), ','), done, len(pri)))
         over.append('## %d cards\n\n![Map of the %d-card pack](map_%d.png)\n' % (n, n, n)); print(lines[-1], flush=True)
     if len(decks) == len(DECKS):
-        with open(os.path.join(RES, 'README.md'), 'w') as f: f.write(open(os.path.join(HERE, 'page.md')).read().replace('@SUBPIECES@', '%s of %s' % (format(sb[0], ','), format(sb[1], ','))).replace('@PROMISING@', '%s of %s' % (format(good[0], ','), format(good[1], ','))).replace('@UNSOLVED@', '\n'.join(uns)).replace('@TABLE@', '\n'.join(lines)).replace('@MAPS@', '\n'.join(over)))
+        import cycles; cycles.main()                                                                       # the maps of the cycles
+        with open(os.path.join(RES, 'README.md'), 'w') as f: f.write(open(os.path.join(HERE, 'page.md')).read().replace('@SUBPIECES@', '%s of %s' % (format(sb[0], ','), format(sb[1], ','))).replace('@PROMISING@', '%s of %s' % (format(good[0], ','), format(good[1], ','))).replace('@SOLVEDLINKS@', ' · '.join('[%d](cycles/map_%d.png)' % (n, n) for n in range(24, 35, 2))).replace('@OPENLINKS@', ' · '.join('[%d](cycles/map_%d.png)' % (n, n) for n in DECKS)).replace('@UNSOLVED@', '\n'.join(uns)).replace('@TABLE@', '\n'.join(lines)).replace('@MAPS@', '\n'.join(over)))
         fn = os.path.join(ROOT, 'README.md'); s = open(fn, encoding='utf-8').read(); a, b = '<!-- map status -->', '<!-- end map status -->'      # the front page
         if a in s and b in s:
             solved = [n for n, l in zip(decks, uns) if '**solved**' in l]; open_ = [str(n) for n in decks if n not in solved]

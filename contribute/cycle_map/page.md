@@ -1,4 +1,4 @@
-# The map of infinite games: full pack, 36 to 52 cards
+# The map of infinite games: full pack, 24 to 52 cards
 
 Every infinite cycle has exactly one start position, and every start position lies in exactly one numbered **piece**. The maps show
 which pieces are searched. Anyone can take a piece: [how to take part](../../contribute/cycle_map/README.md).
@@ -21,6 +21,26 @@ Full pack: four Jacks, Queens, Kings and Aces, the rest blanks. *Solved* means t
 @UNSOLVED@
 
 Odd decks are not listed: they cannot be dealt equally.
+
+## Where the cycles are
+
+![Where the infinite cycles start, all decks](cycles/all_decks.png)
+
+Every cycle is counted once, at its start: the position with the smallest hand. Each row is one kind of start: the first five cards of the longer hand
+(`-` = blank, `C` = court) and the number of cards in the smallest hand.
+
+- **Every known cycle starts with a blank in the longer hand.** In the solved decks this holds for all cycles that exist.
+- **Most cycles come down to a hand of two cards.** The other kinds appear in a few decks each, and their smallest hand can be as large as 22 cards.
+- **The kinds change with the pack.** From 28 to 36 cards the most common starts have their first court as the third card. From 38 cards on, a run of at least five blanks leads.
+- In the open decks the picture shows what is known, and the searches so far went mostly to the places where cycles were expected. An empty field there is not proved empty.
+
+One map for each deck, with the number of cycles in every field:
+
+| Solved | Open |
+|---|---|
+| @SOLVEDLINKS@ | @OPENLINKS@ |
+
+Drawn by [`cycles.py`](../../contribute/cycle_map/cycles.py).
 
 ## The unsolved decks
 

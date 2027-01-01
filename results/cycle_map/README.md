@@ -1,4 +1,4 @@
-# The map of infinite games: full pack, 36 to 52 cards
+# The map of infinite games: full pack, 24 to 52 cards
 
 Every infinite cycle has exactly one start position, and every start position lies in exactly one numbered **piece**. The maps show
 which pieces are searched. Anyone can take a piece: [how to take part](../../contribute/cycle_map/README.md).
@@ -29,6 +29,26 @@ Full pack: four Jacks, Queens, Kings and Aces, the rest blanks. *Solved* means t
 | 52 | unsolved | 625,749 known | promising pieces solved: 1 of 57 |
 
 Odd decks are not listed: they cannot be dealt equally.
+
+## Where the cycles are
+
+![Where the infinite cycles start, all decks](cycles/all_decks.png)
+
+Every cycle is counted once, at its start: the position with the smallest hand. Each row is one kind of start: the first five cards of the longer hand
+(`-` = blank, `C` = court) and the number of cards in the smallest hand.
+
+- **Every known cycle starts with a blank in the longer hand.** In the solved decks this holds for all cycles that exist.
+- **Most cycles come down to a hand of two cards.** The other kinds appear in a few decks each, and their smallest hand can be as large as 22 cards.
+- **The kinds change with the pack.** From 28 to 36 cards the most common starts have their first court as the third card. From 38 cards on, a run of at least five blanks leads.
+- In the open decks the picture shows what is known, and the searches so far went mostly to the places where cycles were expected. An empty field there is not proved empty.
+
+One map for each deck, with the number of cycles in every field:
+
+| Solved | Open |
+|---|---|
+| [24](cycles/map_24.png) · [26](cycles/map_26.png) · [28](cycles/map_28.png) · [30](cycles/map_30.png) · [32](cycles/map_32.png) · [34](cycles/map_34.png) | [36](cycles/map_36.png) · [38](cycles/map_38.png) · [40](cycles/map_40.png) · [42](cycles/map_42.png) · [44](cycles/map_44.png) · [46](cycles/map_46.png) · [48](cycles/map_48.png) · [50](cycles/map_50.png) · [52](cycles/map_52.png) |
+
+Drawn by [`cycles.py`](../../contribute/cycle_map/cycles.py).
 
 ## The unsolved decks
 
