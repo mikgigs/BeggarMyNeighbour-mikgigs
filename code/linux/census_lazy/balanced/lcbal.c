@@ -511,13 +511,19 @@ static int twback(const CJ *k, u64 rb, u64 rq, TW *s) {
         /* T, PT, nt, ct: what is left of X plus the cards given back to it; own = 1: the court c in hand belongs to w */
         int left = nt;                                     /* cards of T that are not given back */
         for (;;) {
-            if (own) { T |= 1ULL << nt++; PT |= (u64)c << (4 * ct++); } else { U |= 1ULL << nu++; QU |= (u64)c << (4 * cu++); }
-            int r = TZ(T); if (r >= left) { if (left < i) return 1; bl = left - i; left = i; T >>= bl; nt -= bl; break; }        /* only blanks are left: they follow the last court */
+            { T |= 1ULL << nt++; PT |= (u64)c << (4 * ct++);
+            int r = TZ(T); if (r >= left) { if (left < i) return 1; own = 1; bl = left - i; left = i; T >>= bl; nt -= bl; break; }
             int d = PT & 15, l = LB(d);
-            if (r >= l) { if (open >> d & 1) { s->st = 1; s->c = d; s->r = r; goto out; } bl = r - l; T >>= bl; nt -= bl; break; }
-            T >>= r; T >>= 1; PT >>= 4; ct--; nt -= r + 1; left -= r + 1; if (own) nt += r; else nu += r; own ^= 1; c = d; }
-        { int a = (bl + 1) >> 1, b = bl >> 1; if (own) nu += a, nt += b; else nt += a, nu += b; } TWB++;
-        X = T; Y = U; P = PT; Q = QU; nx = nt; ny = nu; cx = ct; cy = cu; if (!(own ^ (bl & 1))) { u64 z = X; X = Y; Y = z; z = P; P = Q; Q = z; int y = nx; nx = ny; ny = y; y = cx; cx = cy; cy = y; w ^= 1; }
+            if (r >= l) { if (open >> d & 1) { s->st = 1; s->c = d; s->r = r; goto out; } own = 1; bl = r - l; T >>= bl; nt -= bl; break; }
+            T >>= r; T >>= 1; PT >>= 4; ct--; nt -= r + 1; left -= r + 1; nt += r; c = d; }
+            { U |= 1ULL << nu++; QU |= (u64)c << (4 * cu++);
+            int r = TZ(T); if (r >= left) { if (left < i) return 1; own = 0; bl = left - i; left = i; T >>= bl; nt -= bl; break; }
+            int d = PT & 15, l = LB(d);
+            if (r >= l) { if (open >> d & 1) { s->st = 1; s->c = d; s->r = r; goto out; } own = 0; bl = r - l; T >>= bl; nt -= bl; break; }
+            T >>= r; T >>= 1; PT >>= 4; ct--; nt -= r + 1; left -= r + 1; nu += r; c = d; }
+        }
+        { int a = (bl + 1) >> 1, b = bl >> 1; { const int v = -own & (bl & 1); nu += b + v; nt += b + (bl & 1) - v; } (void)a; } TWB++;
+        X = T; Y = U; P = PT; Q = QU; nx = nt; ny = nu; cx = ct; cy = cu; { const u64 h = -(u64)(1 ^ own ^ (bl & 1)); const int hi = (int)h; u64 z = (X ^ Y) & h; X ^= z; Y ^= z; z = (P ^ Q) & h; P ^= z; Q ^= z; int y = (nx ^ ny) & hi; nx ^= y; ny ^= y; y = (cx ^ cy) & hi; cx ^= y; cy ^= y; w ^= hi & 1; }
         const int m = nx < ny ? nx : ny; if (m < m0) return 1; if (m > m0) continue;
         const int z = twbcmp(k, s, rb, rq, X << ny << 1 | Y, 1ULL << ny, qup(P, cy) | Q, 0); if (z < 0) return 1; if (!z) { s->st = 2; goto out; } }
 out: s->p = w; s->b[w] = X; s->b[w ^ 1] = Y; s->q[w] = P; s->q[w ^ 1] = Q; s->n[w] = nx; s->n[w ^ 1] = ny; s->z[w] = cx; s->z[w ^ 1] = cy; return 0; }
