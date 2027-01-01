@@ -7,7 +7,7 @@ f = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.a
 G = collections.defaultdict(list)
 for l in gzip.open(f, 'rt'):
     b = l.strip()
-    if b: G[(b.count('A'), b.count('K'), b.count('Q'), len(b))].append(b)
+    if b.count('J') == 1: G[(b.count('A'), b.count('K'), b.count('Q'), len(b))].append(b)
 n = int(sys.argv[1]); L = n - 3; out = sys.stdout
 for s1 in list(G):
     for s2 in list(G):
