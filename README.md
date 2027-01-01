@@ -36,25 +36,28 @@ reach it. All of this ran as light background jobs on two consumer PCs.
 <!-- map status -->
 Full packs of every even size up to 34 cards are **solved**: all their infinite cycles are known. Unsolved: 36, 38, 40, 42, 44, 46, 48, 50, 52 cards. Most promising places searched so far: **500 of 1,135** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).
 
-| Cards | State | Most promising places searched | Known cycles |
-|---:|---|---:|---:|
-| **24** | ✅ solved | 100% | 10 |
-| **26** | ✅ solved | 100% | 20 |
-| **28** | ✅ solved | 100% | 6,304 |
-| **30** | ✅ solved | 100% | 183,336 |
-| **32** | ✅ solved | 100% | 627,272 |
-| **34** | ✅ solved | 100% | 603,849 |
-| **36** | 🔍 open | 231 of 240 (96%) | 417,833 |
-| **38** | 🔍 open | 132 of 231 (57%) | 696,912 |
-| **40** | 🔍 open | 55 of 175 (31%) | 625,296 |
-| **42** | 🔍 open | 51 of 136 (38%) | 212,494 |
-| **44** | 🔍 open | 19 of 93 (20%) | 32,894 |
-| **46** | 🔍 open | 8 of 76 (11%) | 15,981 |
-| **48** | 🔍 open | 0 of 68 (0%) | 214,895 |
-| **50** | 🔍 open | 3 of 59 (5%) | 677,623 |
-| **52** | 🔍 open | 1 of 57 (2%) | 625,749 |
+| Cards | State | Quick search, whole deck | Full search, most promising places | Known cycles |
+|---:|---|---|---|---:|
+| **24** | ✅ solved | – | <img src="docs/readme/bars/full_24.svg" width="120" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 10 |
+| **26** | ✅ solved | – | <img src="docs/readme/bars/full_26.svg" width="120" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 20 |
+| **28** | ✅ solved | – | <img src="docs/readme/bars/full_28.svg" width="120" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 6,304 |
+| **30** | ✅ solved | – | <img src="docs/readme/bars/full_30.svg" width="120" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 183,336 |
+| **32** | ✅ solved | – | <img src="docs/readme/bars/full_32.svg" width="120" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 627,272 |
+| **34** | ✅ solved | – | <img src="docs/readme/bars/full_34.svg" width="120" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 603,849 |
+| **36** | 🔍 open | <img src="docs/readme/bars/quick_36.svg" width="120" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_36.svg" width="120" height="12" alt="96%">&nbsp;96%&nbsp;(231&nbsp;of&nbsp;240) | 417,833 |
+| **38** | 🔍 open | <img src="docs/readme/bars/quick_38.svg" width="120" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_38.svg" width="120" height="12" alt="57%">&nbsp;57%&nbsp;(132&nbsp;of&nbsp;231) | 696,912 |
+| **40** | 🔍 open | <img src="docs/readme/bars/quick_40.svg" width="120" height="12" alt="0%">&nbsp;running | <img src="docs/readme/bars/full_40.svg" width="120" height="12" alt="31%">&nbsp;31%&nbsp;(55&nbsp;of&nbsp;175) | 625,296 |
+| **42** | 🔍 open | <img src="docs/readme/bars/quick_42.svg" width="120" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_42.svg" width="120" height="12" alt="38%">&nbsp;38%&nbsp;(51&nbsp;of&nbsp;136) | 212,494 |
+| **44** | 🔍 open | <img src="docs/readme/bars/quick_44.svg" width="120" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_44.svg" width="120" height="12" alt="20%">&nbsp;20%&nbsp;(19&nbsp;of&nbsp;93) | 32,894 |
+| **46** | 🔍 open | <img src="docs/readme/bars/quick_46.svg" width="120" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_46.svg" width="120" height="12" alt="11%">&nbsp;11%&nbsp;(8&nbsp;of&nbsp;76) | 15,981 |
+| **48** | 🔍 open | <img src="docs/readme/bars/quick_48.svg" width="120" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_48.svg" width="120" height="12" alt="0%">&nbsp;0%&nbsp;(0&nbsp;of&nbsp;68) | 214,895 |
+| **50** | 🔍 open | <img src="docs/readme/bars/quick_50.svg" width="120" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_50.svg" width="120" height="12" alt="5%">&nbsp;5%&nbsp;(3&nbsp;of&nbsp;59) | 677,623 |
+| **52** | 🔍 open | <img src="docs/readme/bars/quick_52.svg" width="120" height="12" alt="77%">&nbsp;77%,&nbsp;running | <img src="docs/readme/bars/full_52.svg" width="120" height="12" alt="2%">&nbsp;2%&nbsp;(1&nbsp;of&nbsp;57) | 625,749 |
 
-In the open decks these places are searched first, because known cycles point to them. A deck counts as solved only when every other place is searched too.
+- **Quick search:** goes through the whole deck fast, by rules learned from the known cycles. It can miss cycles, so it does not solve a deck.
+- **Full search:** leaves nothing out. In the open decks it starts with the most promising places, because known cycles point to them. A deck counts as solved only when the full search has finished every other place too.
+
+The quick search counts pieces of the deck, and some pieces take much longer than others.
 <!-- end map status -->
 
 **[➡ The census maps: what is solved, what is open, and where the cycles are](results/cycle_map/README.md)**

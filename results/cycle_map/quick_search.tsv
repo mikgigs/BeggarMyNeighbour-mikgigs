@@ -1,0 +1,7 @@
+# the quick search of whole decks: pieces finished (this file is read by contribute/cycle_map/front.py)
+# cards	smallest hand	finished (all, running, or a number; rough_pass = read from results/rough_pass_<cards>/PROGRESS.md)
+36	all	all
+38	all	all
+40	all	running
+52	18-26	all
+52	3-17	rough_pass

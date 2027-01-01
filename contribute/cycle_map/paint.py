@@ -58,8 +58,8 @@ def main():
             solved = [n for n, l in zip(decks, uns) if '**solved**' in l]; open_ = [str(n) for n in decks if n not in solved]
             t = 'Full packs of every even size up to 34 cards%s are **solved**: all their infinite cycles are known. Unsolved: %s cards. Promising pieces solved so far: **%s of %s** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).' % (''.join(', %d' % n for n in solved), ', '.join(open_), format(good[0], ','), format(good[1], ','))
             old = {n: sum(int(l.split('\t')[2]) for l in open(os.path.join(RES, 'cycles', '%d.tsv' % n)).read().split('\n')[2:] if l) for n in cycles.SOLVED}; al = cycles.SOLVED + decks; ok = [n for n in al if n in old or front[n][0]]
-            t = t.replace('Promising pieces solved so far', 'Most promising places searched so far') + '\n\n| Cards | State | Most promising places searched | Known cycles |\n|---:|---|---:|---:|\n' + '\n'.join('| **%d** | %s | %s | %s |' % (n, '✅ solved' if n in ok else '🔍 open', '100%' if n in ok else '%d of %d (%.0f%%)' % (front[n][1], front[n][2], 100 * front[n][1] / front[n][2]), format(old[n] if n in old else front[n][3], ',')) for n in al)
-            t += '\n\nIn the open decks these places are searched first, because known cycles point to them. A deck counts as solved only when every other place is searched too.'
+            from front import deck_table
+            t = t.replace('Promising pieces solved so far', 'Most promising places searched so far') + '\n\n' + deck_table(al, ok, {n: front[n][1:3] for n in decks}, {n: old[n] if n in old else front[n][3] for n in al})
             s = re.sub(r'badge/pack%20sizes%20solved-[^)]*-brightgreen', lambda m: 'badge/pack%%20sizes%%20solved-%d%%20of%%20%d%%20%%28%.0f%%25%%29-brightgreen' % (len(ok), len(al), 100 * len(ok) / len(al)), s)
             open(fn, 'w', encoding='utf-8', newline='\n').write(s[:s.index(a) + len(a)] + '\n' + t + '\n' + s[s.index(b):])
 if __name__ == '__main__': main()
