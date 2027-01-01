@@ -50,7 +50,7 @@ The same known cycles, sorted by the number of tricks until the same position re
 
 - **Six lengths hold 93 % of all known cycles:** 60, 66 and 72 tricks, and half of each, 30, 33 and 36.
 - **The large groups come back in larger packs.** Put six more blanks in front of the long hand, and a cycle of 60 tricks becomes one of 66. Twelve more make it 72.
-  This was checked for every cycle of 60 tricks at 30, 32 and 34 cards: each one gives a different cycle at 36, 38 and 40 cards, and again at 48, 50 and 52.
+  This was checked for every cycle of 60 tricks at 30, 32 and 34 cards: each one gives a different cycle at 36, 38 and 40 cards, and again at 48, 50 and 52. The next step gives [1,377,876 new cycles at 72, 74 and 76 cards](../added_blanks_20270101/README.md).
 - **The very long cycles are at 36 cards**, with up to 8,658 tricks.
 
 The numbers are in [`lengths.tsv`](cycles/lengths.tsv); [`add_blanks.c`](../../contribute/cycle_map/add_blanks.c) repeats the check.
