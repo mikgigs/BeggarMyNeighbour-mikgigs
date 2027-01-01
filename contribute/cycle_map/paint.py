@@ -1,6 +1,6 @@
 """Draws the map of every deck and writes results/cycle_map/README.md from the returned results. Needs numpy and matplotlib.
 Usage: python contribute/cycle_map/paint.py [deck ...]"""
-import sys
+import re, sys
 import numpy as np, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
@@ -26,7 +26,7 @@ def draw(ax, frac, marks, n):
     ax.tick_params(length=0, labelsize=7, colors=MUTED); [s.set_visible(False) for s in ax.spines.values()]; return im
 
 def main():
-    decks = [int(x) for x in sys.argv[1:]] or DECKS; os.makedirs(RES, exist_ok=True); lines, over = [], []; good = [0, 0]; sb = [0, 0]; uns = []
+    decks = [int(x) for x in sys.argv[1:]] or DECKS; os.makedirs(RES, exist_ok=True); lines, over = [], []; good = [0, 0]; front = {}; sb = [0, 0]; uns = []
     for n in decks:
         st = State(n); W = n // 2 - 1; tot = np.zeros((ROWS, W)); pr = tot.copy(); an = tot.copy(); marks = {}; cc = []
         for c in CLASSES:
@@ -48,7 +48,7 @@ def main():
         fig.suptitle('%d cards: %s pieces' % (n, format(N, ',')), x=.01, ha='left', fontsize=13, color=INK); fig.savefig(os.path.join(RES, 'map_%d.png' % n), dpi=110); plt.close(fig)
         sp = subpieces(n); sb[0] += sum(w in st.subs.get((c, q), {}) or st.proved[c][q] for _, c, q, w, _ in sp); sb[1] += len(sp)
         lines.append('| [%d](#%d-cards)%s | %s | %s | %s | %s | %d of %d | %s |' % (n, n, ' (on hold)' if n in ON_HOLD else '', format(N, ','), pct(P, N), pct(U, N), format(heavy, ','), done, len(pri), format(sum(r[3] for r in pri), ',')))
-        good[0] += done; good[1] += len(pri); uns.append('| %d | %s | %s known | promising pieces solved: %d of %d |' % (n, '**solved**' if P == N else 'unsolved', format(sum(r[3] for r in pri), ','), done, len(pri)))
+        front[n] = (P == N, done, len(pri), sum(r[3] for r in pri)); good[0] += done; good[1] += len(pri); uns.append('| %d | %s | %s known | promising pieces solved: %d of %d |' % (n, '**solved**' if P == N else 'unsolved', format(sum(r[3] for r in pri), ','), done, len(pri)))
         over.append('## %d cards\n\n![Map of the %d-card pack](map_%d.png)\n' % (n, n, n)); print(lines[-1], flush=True)
     if len(decks) == len(DECKS):
         import cycles; cycles.main()                                                                       # the maps of the cycles
@@ -57,5 +57,9 @@ def main():
         if a in s and b in s:
             solved = [n for n, l in zip(decks, uns) if '**solved**' in l]; open_ = [str(n) for n in decks if n not in solved]
             t = 'Full packs of every even size up to 34 cards%s are **solved**: all their infinite cycles are known. Unsolved: %s cards. Promising pieces solved so far: **%s of %s** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).' % (''.join(', %d' % n for n in solved), ', '.join(open_), format(good[0], ','), format(good[1], ','))
+            old = {n: sum(int(l.split('\t')[2]) for l in open(os.path.join(RES, 'cycles', '%d.tsv' % n)).read().split('\n')[2:] if l) for n in cycles.SOLVED}; al = cycles.SOLVED + decks; ok = [n for n in al if n in old or front[n][0]]
+            t = t.replace('Promising pieces solved so far', 'Most promising places searched so far') + '\n\n| Cards | State | Most promising places searched | Known cycles |\n|---:|---|---:|---:|\n' + '\n'.join('| **%d** | %s | %s | %s |' % (n, '✅ solved' if n in ok else '🔍 open', '100%' if n in ok else '%d of %d (%.0f%%)' % (front[n][1], front[n][2], 100 * front[n][1] / front[n][2]), format(old[n] if n in old else front[n][3], ',')) for n in al)
+            t += '\n\nIn the open decks these places are searched first, because known cycles point to them. A deck counts as solved only when every other place is searched too.'
+            s = re.sub(r'badge/pack%20sizes%20solved-[^)]*-brightgreen', lambda m: 'badge/pack%%20sizes%%20solved-%d%%20of%%20%d%%20%%28%.0f%%25%%29-brightgreen' % (len(ok), len(al), 100 * len(ok) / len(al)), s)
             open(fn, 'w', encoding='utf-8', newline='\n').write(s[:s.index(a) + len(a)] + '\n' + t + '\n' + s[s.index(b):])
 if __name__ == '__main__': main()

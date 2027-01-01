@@ -6,9 +6,10 @@
 ![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C509%2C436-257de0)
 ![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-25%2C019%2C309-257de0)
 ![Packs](https://img.shields.io/badge/packs%20studied-400-257de0)
-[![Balanced census 52](https://img.shields.io/badge/balanced%20census%2052-37%20of%204%2C194%2C880-orange)](results/balanced_census_52/PROGRESS.md)
-[![Balanced hunt 52](https://img.shields.io/badge/balanced%20hunt%2052-1%2C585%2C728%20of%204%2C194%2C880-red)](results/balanced_hunt_52/PROGRESS.md)
-[![Mid hunt 52](https://img.shields.io/badge/mid%20hunt%2052-41%20of%207%2C275%2C384-red)](results/mid_hunt_52/PROGRESS.md)
+[![Pack sizes solved](https://img.shields.io/badge/pack%20sizes%20solved-6%20of%2015%20%2840%25%29-brightgreen)](#which-decks-are-solved)
+[![52 cards, long hands, full search](https://img.shields.io/badge/52%20cards%2C%20long%20hands%2C%20full%20search-37%20of%204%2C194%2C880%20%28%3C0.1%25%29-orange)](results/balanced_census_52/PROGRESS.md)
+[![52 cards, long hands, quick search](https://img.shields.io/badge/52%20cards%2C%20long%20hands%2C%20quick%20search-1%2C585%2C728%20of%204%2C194%2C880%20%2837.8%25%29-red)](results/balanced_hunt_52/PROGRESS.md)
+[![52 cards, medium hands, quick search](https://img.shields.io/badge/52%20cards%2C%20medium%20hands%2C%20quick%20search-41%20of%207%2C275%2C384%20%28%3C0.1%25%29-red)](results/mid_hunt_52/PROGRESS.md)
 [![Census maps](https://img.shields.io/badge/census%20maps-24%20to%2052%20cards-257de0)](results/cycle_map/README.md)
 ![Volunteers wanted](https://img.shields.io/badge/volunteers-wanted-orange)
 
@@ -33,7 +34,27 @@ reach it. All of this ran as light background jobs on two consumer PCs.
 ## Which decks are solved?
 
 <!-- map status -->
-Full packs of every even size up to 34 cards are **solved**: all their infinite cycles are known. Unsolved: 36, 38, 40, 42, 44, 46, 48, 50, 52 cards. Promising pieces solved so far: **300 of 1,135** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).
+Full packs of every even size up to 34 cards are **solved**: all their infinite cycles are known. Unsolved: 36, 38, 40, 42, 44, 46, 48, 50, 52 cards. Most promising places searched so far: **500 of 1,135** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).
+
+| Cards | State | Most promising places searched | Known cycles |
+|---:|---|---:|---:|
+| **24** | ✅ solved | 100% | 10 |
+| **26** | ✅ solved | 100% | 20 |
+| **28** | ✅ solved | 100% | 6,304 |
+| **30** | ✅ solved | 100% | 183,336 |
+| **32** | ✅ solved | 100% | 627,272 |
+| **34** | ✅ solved | 100% | 603,849 |
+| **36** | 🔍 open | 231 of 240 (96%) | 417,833 |
+| **38** | 🔍 open | 132 of 231 (57%) | 696,912 |
+| **40** | 🔍 open | 55 of 175 (31%) | 625,296 |
+| **42** | 🔍 open | 51 of 136 (38%) | 212,494 |
+| **44** | 🔍 open | 19 of 93 (20%) | 32,894 |
+| **46** | 🔍 open | 8 of 76 (11%) | 15,981 |
+| **48** | 🔍 open | 0 of 68 (0%) | 214,895 |
+| **50** | 🔍 open | 3 of 59 (5%) | 677,623 |
+| **52** | 🔍 open | 1 of 57 (2%) | 625,749 |
+
+In the open decks these places are searched first, because known cycles point to them. A deck counts as solved only when every other place is searched too.
 <!-- end map status -->
 
 **[➡ The census maps: what is solved, what is open, and where the cycles are](results/cycle_map/README.md)**
@@ -151,12 +172,12 @@ proved for good, and nobody has to run it again.
 | Task | Pieces | Size of the work |
 |---|---|---|
 | **[Fill the map](contribute/cycle_map/README.md)** of the full pack at 36 to 52 cards ([which pieces are solved](results/cycle_map/README.md)) | small random tasks | any CPU; minutes to a few hours a task |
-| **Balanced census of the standard pack** ([instructions](contribute/BALANCED_52.md)): every cycle in which neither hand ever drops below 18 cards | **4,097 chunks** of 1,024 pieces | any CPU; most pieces take under a second, a few take hours on one thread |
+| **52 cards, long hands, full search** ([instructions](contribute/BALANCED_52.md)): every cycle in which neither hand ever drops below 18 cards | **4,097 chunks** of 1,024 pieces | any CPU; most pieces take under a second, a few take hours on one thread |
 | Complete searches of reduced packs (two or three court ranks) | 101 searches in **13,150 chunks** (about 158,000 GPU-hours) | about 12 GPU-hours per chunk on an RTX 5070 Ti |
 | Longer games for the top 100,000 list | open-ended | any machine; one game over 3,354 cards counts |
 
 The searches of reduced packs play every equal deal of the pack: they give the exact count of the infinite deals and the longest finite game.
-For the balanced census and the reduced packs, open an issue to claim a range, or write to
+For the 52-card search and the reduced packs, open an issue to claim a range, or write to
 **mikgigs@gmail.com**. The general contributor guide is in [`contribute/README.md`](contribute/README.md).
 
 ## Find your way around

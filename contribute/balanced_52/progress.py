@@ -199,7 +199,8 @@ if __name__ == '__main__':
         badge = f'{nd:,}'.replace(',', '%2C')
         rp = os.path.join(ROOT, 'README.md'); s = open(rp).read()
         import re
-        lab = 'mid%20census%2036' if MID36 else 'mid%20hunt%2052' if MID else 'balanced%20hunt%2052' if HUNT else 'balanced%20census%2052'
-        tot = f'{PIECES:,}'.replace(',', '%2C')
-        s = re.sub(lab + r'-[0-9%C]+%20of%20' + tot, f'{lab}-{badge}%20of%20{tot}', s)
+        name = '36 cards, medium hands, full search' if MID36 else '52 cards, medium hands, quick search' if MID else '52 cards, long hands, quick search' if HUNT else '52 cards, long hands, full search'
+        lab = name.replace(',', '%2C').replace(' ', '%20'); tot = f'{PIECES:,}'.replace(',', '%2C'); x = 100 * nd / PIECES
+        pc = '0%25' if not nd else '%3C0.1%25' if x < .1 else f'{x:.1f}%25'                     # the text of the badge: 1,234 of 5,678 (21.7%)
+        s = re.sub('badge/' + re.escape(lab) + r'-[0-9%A-Fa-z.]+-(?=[a-z]+\))', lambda m: f'badge/{lab}-{badge}%20of%20{tot}%20%28{pc}%29-', s)
         open(rp, 'w').write(s)
