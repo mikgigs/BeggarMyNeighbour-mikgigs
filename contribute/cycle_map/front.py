@@ -34,7 +34,7 @@ def deck_table(decks, ok, good, known):
             d, N, run = q.get(n, (0, 1, False)); a = bar('quick_%d' % n, (d or 0) / N, ORANGE) + ' ' + ('running' if d is None else pct(d / N) + (', running' if run else ', done' if d == N else ''))
             g, m = good[n]; b = bar('full_%d' % n, g / m, BLUE) + ' %s (%d of %d)' % (pct(g / m), g, m)
         a, b = [re.sub(r'(?<=>) .*', lambda m: m.group().replace(' ', '&nbsp;'), x) for x in (a, b)]        # bar and text stay on one line
-        L.append('| **%d** | %s | %s | %s | %s |' % (n, '✅' if n in ok else '🔍', a, b, format(known[n], ',')))
+        L.append('| **%d** | %s | %s | %s | %s |' % (n, '✅' if n in ok else '🔍', a, b, ('**%s**' if n in ok else '%s') % format(known[n], ',')))
     return '\n'.join(L) + '\n\n✅ solved · 🔍 open\n\n- **Quick search:** goes through the whole deck fast, by rules learned from the known cycles. It can miss cycles, so it does not solve a deck. In the solved decks the full search covers it.\n' \
         '- **Full search:** leaves nothing out. In the open decks it starts with the most promising places, because known cycles point to them. A deck counts as solved only when the full search has finished every other place too.\n\n' \
         'The quick search counts pieces of the deck, and some pieces take much longer than others.'

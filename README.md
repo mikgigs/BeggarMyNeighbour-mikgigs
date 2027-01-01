@@ -43,12 +43,12 @@ Full packs of every even size up to 34 cards are **solved**: all their infinite 
 
 | Cards | State | Quick search, whole deck | Full search, most promising places | Known cycles |
 |---:|:---:|---|---|---:|
-| **24** | ✅ | <img src="docs/readme/bars/quick_24.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 10 |
-| **26** | ✅ | <img src="docs/readme/bars/quick_26.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_26.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 20 |
-| **28** | ✅ | <img src="docs/readme/bars/quick_28.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_28.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 6,304 |
-| **30** | ✅ | <img src="docs/readme/bars/quick_30.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_30.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 183,336 |
-| **32** | ✅ | <img src="docs/readme/bars/quick_32.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_32.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 627,272 |
-| **34** | ✅ | <img src="docs/readme/bars/quick_34.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_34.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | 603,849 |
+| **24** | ✅ | <img src="docs/readme/bars/quick_24.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **10** |
+| **26** | ✅ | <img src="docs/readme/bars/quick_26.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_26.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **20** |
+| **28** | ✅ | <img src="docs/readme/bars/quick_28.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_28.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **6,304** |
+| **30** | ✅ | <img src="docs/readme/bars/quick_30.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_30.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **183,336** |
+| **32** | ✅ | <img src="docs/readme/bars/quick_32.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_32.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **627,272** |
+| **34** | ✅ | <img src="docs/readme/bars/quick_34.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_34.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **603,849** |
 | **36** | 🔍 | <img src="docs/readme/bars/quick_36.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_36.svg" width="90" height="12" alt="96%">&nbsp;96%&nbsp;(231&nbsp;of&nbsp;240) | 417,833 |
 | **38** | 🔍 | <img src="docs/readme/bars/quick_38.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_38.svg" width="90" height="12" alt="57%">&nbsp;57%&nbsp;(132&nbsp;of&nbsp;231) | 696,912 |
 | **40** | 🔍 | <img src="docs/readme/bars/quick_40.svg" width="90" height="12" alt="0%">&nbsp;running | <img src="docs/readme/bars/full_40.svg" width="90" height="12" alt="31%">&nbsp;31%&nbsp;(55&nbsp;of&nbsp;175) | 625,296 |
