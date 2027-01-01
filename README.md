@@ -75,10 +75,10 @@ All news: [NEWS.md](NEWS.md).
 
 | | |
 |---|---:|
-| Infinite decks in the master list, over all packs | **46,509,436** |
+| Infinite decks in the master list, over all packs | **[46,509,436](results/decks)** |
 | Distinct cycles in the cycle bank | **25,019,309** |
 | [Packs covered](results/ALL_PACKS.txt) (different sets of courts, 6 to 78 cards) | **400** |
-| Standard pack, 26 cards each: infinite deals | **9,055** |
+| Standard pack, 26 cards each: infinite deals | **[9,055](results/standard_pack/deals_52_all.txt)** |
 | Cycles those deals enter | **273** |
 | Full-pack census, 24 to 52 cards: infinite deals | **132,957,058** |
 | … cycles found by the census | **4,940,341** |
@@ -115,7 +115,7 @@ It includes the known historical records. **Anyone can improve it:** a game long
 
 ## Highlights
 
-- 🃏 **9,055** infinite deals for the standard pack with equal hands, in **273** cycles of 6, 31, 39, 52, 56, 62, 78, 81 and 156 tricks; 6 tricks
+- 🃏 **[9,055](results/standard_pack/deals_52_all.txt)** infinite deals for the standard pack with equal hands, in **273** cycles of 6, 31, 39, 52, 56, 62, 78, 81 and 156 tricks; 6 tricks
   is proved to be the shortest possible [12].
 - 🔁 A **complete census of cycles** for every full pack of even size up to **34 cards**, without any shortcut: 603,849 cycles at 34, and no
   other exists. Decks of 36 to 52 cards were searched with rules learned from known cycles, which is much faster but not complete. They are
