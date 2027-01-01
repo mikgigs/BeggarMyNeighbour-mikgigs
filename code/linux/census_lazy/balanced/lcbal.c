@@ -625,7 +625,7 @@ static void crun(CJ *k, CS *s, int stage) {
                 if (!op) break;
                 if (l == 4) { cset(s, c, 4); if (!cfeas(s)) return; break; }
                 if (s->n[x] < m0) { s->u[l]--; s->r[l]--; int ok = cfeas(s); s->u[l]++; s->r[l]++; if (ok) cleaf(k); }       /* paid in full: the payer is too short */
-                else { CS y = *s; cset(&y, c, l); if (cfeas(&y)) { int w = x ^ 1; y.b[w] |= y.pb << y.n[w]; y.q[w] |= y.pq << (4 * __builtin_popcountll(s->b[w])); y.n[w] += y.np; y.p = w; y.t++; crun(k, &y, 2); } }
+                else { CS y = *s; cset(&y, c, l); if (cfeas(&y) && !(OPN && opnbad(y.pb, y.pq, y.np, y.lb, y.open) && (cleaf(k), 1))) { int w = x ^ 1; y.b[w] |= y.pb << y.n[w]; y.q[w] |= y.pq << (4 * __builtin_popcountll(s->b[w])); y.n[w] += y.np; y.p = w; y.t++; crun(k, &y, 2); } }
                 cup(s, c, l); if (!cfeas(s)) return; if (BUDGET && j->cnt.pos >= BUDGET) { j->trunc = 1; return; } continue; }
             s->b[x] >>= b; s->h[x] >>= b; s->n[x] -= b; s->pop[x] += b; s->np += b; s->paid += b;
             if (s->n[x] - 1 < m0 && s->n[x ^ 1] < m0) { cleaf(k); return; }
