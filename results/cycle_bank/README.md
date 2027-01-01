@@ -161,3 +161,6 @@ Full pack: 33 cycles of 12 or 24 tricks at 45-47 and 55-57 cards, 15 of them rea
 
 ## 2027-01-01, twenty-third batch: 11,121,048 cycles (+476,450)
 full pack at odd sizes 35-69: combinations of three known blocks against J-, results/rings_odd_20270101/.
+
+## 2027-01-01, twenty-fourth batch: 11,166,998 cycles (+45,950)
+Full pack, 35-78 cards, neighbours of the known cycles (`results/neighbours_20270101/`).

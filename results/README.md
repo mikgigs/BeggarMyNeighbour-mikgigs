@@ -12,6 +12,7 @@ non-court card); `J`, `Q`, `K`, `A` are courts with penalties 1, 2, 3, 4.
 | `long_blocks_20261230/` | `NEW_DEALS_FULL_PACK.txt`: 600 infinite equal deals of the full pack at 62 and 64 cards; `new_deals_all_packs.txt.gz`: 1,460,190 deals of 205 sets of courts |
 | `court_orders_20261230/tricks_12/` | 33 new cycles of the full pack at 45 to 47 and 55 to 57 cards, and 1,130 infinite equal deals at 46 and 56 cards |
 | `census_odd_27/`, `census_odd_33/` | the full pack with 27 cards (complete, 10 cycles) and 33 cards (18 new cycles) |
+| `neighbours_20270101/` | 45,950 new cycles of the full pack at 35 to 78 cards, neighbours of the known ones |
 | `court_growth_20261231/` | `NEW_DEALS_FULL_PACK_52_54.txt`: 348 infinite equal deals of the full pack at 52 and 54 cards; 143,319 new cycles at 47 to 61 cards |
 | `two_jack_pieces_20261231/` | `NEW_DEALS_REDUCED.txt`: 7,438 infinite equal deals of 22 packs with fewer courts; `pieces.txt`: new pieces with two and three Jacks |
 | `pooled_pieces_20261230/` | 165,771 cycles of the full pack at 53 to 78 cards, no equal deals known |
