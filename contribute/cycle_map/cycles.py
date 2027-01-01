@@ -1,6 +1,7 @@
 """Draws where the infinite cycles are: one map for each deck of 24 to 52 cards, and one overview of all decks. Needs numpy and matplotlib.
 Solved decks: results/cycle_map/cycles/<deck>.tsv (row as on the other maps, smallest hand, cycles; counted from the cycle bank, every cycle at its start).
 Open decks: the known cycles of the list of promising pieces (priority/).
+Lengths: results/cycle_map/cycles/lengths.tsv (cards, tricks in one round of the cycle, cycles; column "tricks" of the cycle bank).
 Usage: python contribute/cycle_map/cycles.py"""
 import numpy as np
 from paint import cells, plt, LinearSegmentedColormap, ROWS, INK, MUTED, OPEN
@@ -38,8 +39,25 @@ def overview(D):
     ax.set_title('Where the infinite cycles start: pack size, state and number of known cycles', loc='left', fontsize=12, color=INK, pad=10)
     ax.set_xlabel('Empty on grey: searched completely, no cycle exists. Empty on white: none known yet.', fontsize=8, color=MUTED); fig.savefig(os.path.join(OUTD, 'all_decks.png'), dpi=120); plt.close(fig)
 
+def lengths(least=1000):
+    """all decks: the length of the cycles (rows) against the decks (columns); lengths with fewer cycles than least are put together"""
+    T = [tuple(map(int, l.split('\t'))) for l in open(os.path.join(OUTD, 'lengths.tsv')).read().split('\n')[1:] if l]; N = sorted({n for n, _, _ in T}); A = {}
+    for _, t, v in T: A[t] = A.get(t, 0) + v
+    P = sorted(t for t in A if A[t] >= least); rest = len(A) - len(P); num = np.zeros((len(P) + 1, len(N)))
+    for n, t, v in T: num[P.index(t) if t in P else len(P), N.index(n)] += v
+    fig, ax = plt.subplots(figsize=(12, .27 * len(num) + 1.6), layout='constrained'); ax.set_xlim(-.5, len(N) - .5); ax.set_ylim(len(num) - .5, -.5)
+    ax.imshow(np.ma.masked_equal(num, 0), cmap=CM, norm=LogNorm(1, 1e6), aspect='auto', interpolation='nearest')
+    for i, j in zip(*np.nonzero(num)): ax.text(j, i, format(int(num[i, j]), ','), ha='center', va='center_baseline', fontsize=7.5, color='white' if num[i, j] >= 100 else INK)
+    for j in range(len(N)): ax.axvline(j + .5, color='white', lw=2)
+    for i in range(1, len(num)): ax.axhline(i - .5, color='#e4e2da', lw=1)
+    ax.set_yticks(range(len(num)), [format(t, ',') for t in P] + ['%d other lengths' % rest], fontsize=8)
+    ax.set_xticks(range(len(N)), ['%d\n%s' % (n, format(sum(v for m, _, v in T if m == n), ',')) for n in N], fontsize=8); ax.xaxis.tick_top(); ax.tick_params(length=0, colors=MUTED); [x.set_visible(False) for x in ax.spines.values()]
+    ax.set_ylabel('tricks in one round of the cycle', fontsize=8, color=MUTED); ax.set_title('How long the infinite cycles are: pack size and number of known cycles', loc='left', fontsize=12, color=INK, pad=10)
+    fig.savefig(os.path.join(OUTD, 'lengths.png'), dpi=120); plt.close(fig); return {n: sum(v for m, _, v in T if m == n) for n in N}
+
 def main():
-    D = {n: load(n) for n in SOLVED + DECKS}; overview(D)
+    L = lengths()
+    D = {n: load(n) for n in SOLVED + DECKS}; overview(D); print('decks whose two totals differ:', {n: (L[n], sum(v for _, _, v in D[n][0])) for n in D if L[n] != sum(v for _, _, v in D[n][0])})
     for n, (F, hit, pieces) in D.items():
         W = n // 2 - 1
         there = np.zeros((ROWS, W)); num = np.zeros((ROWS, W))

@@ -51,6 +51,8 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 
 ## Earlier entries
 
+**2027-01-01** — New picture: how long the infinite cycles are, for every even pack of 24 to 52 cards. The largest groups come back in larger packs when blanks are added to the long hand ([details](results/cycle_map/README.md#how-long-the-cycles-are)).
+
 **2027-01-01** — New maps: where the infinite cycles start, for every even pack of 24 to 52 cards, with the number of cycles ([details](results/cycle_map/README.md)).
 
 **2027-01-01** — The search without cuts is faster: it now also plays backward from the start, up to 3.5 times as fast in the heavy pieces measured, with the same cycles ([details](code/linux/census_lazy/balanced/README.md)).

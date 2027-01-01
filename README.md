@@ -45,6 +45,7 @@ One row for each kind of start, one column for each pack; the numbers are infini
 - **Solved**, all cycles that exist: [24](results/cycle_map/cycles/map_24.png) · [26](results/cycle_map/cycles/map_26.png) · [28](results/cycle_map/cycles/map_28.png) · [30](results/cycle_map/cycles/map_30.png) · [32](results/cycle_map/cycles/map_32.png) · [34](results/cycle_map/cycles/map_34.png)
 - **Open**, the known cycles: [36](results/cycle_map/cycles/map_36.png) · [38](results/cycle_map/cycles/map_38.png) · [40](results/cycle_map/cycles/map_40.png) · [42](results/cycle_map/cycles/map_42.png) · [44](results/cycle_map/cycles/map_44.png) · [46](results/cycle_map/cycles/map_46.png) · [48](results/cycle_map/cycles/map_48.png) · [50](results/cycle_map/cycles/map_50.png) · [52](results/cycle_map/cycles/map_52.png)
 - **Open**, what is searched: [36](results/cycle_map/map_36.png) · [38](results/cycle_map/map_38.png) · [40](results/cycle_map/map_40.png) · [42](results/cycle_map/map_42.png) · [44](results/cycle_map/map_44.png) · [46](results/cycle_map/map_46.png) · [48](results/cycle_map/map_48.png) · [50](results/cycle_map/map_50.png) · [52](results/cycle_map/map_52.png)
+- **All decks**: [how long the cycles are](results/cycle_map/README.md#how-long-the-cycles-are), in tricks
 
 ## The cycle bank in numbers
 
