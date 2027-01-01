@@ -19,10 +19,10 @@ def quick():
     return out
 
 def bar(name, share, color):
-    d = os.path.join(ROOT, 'docs', 'readme', 'bars'); os.makedirs(d, exist_ok=True); w = 120; x = 0 if share <= 0 else max(4, w * share)
+    d = os.path.join(ROOT, 'docs', 'readme', 'bars'); os.makedirs(d, exist_ok=True); w = 90; x = 0 if share <= 0 else max(4, w * share)
     with open(os.path.join(d, name + '.svg'), 'w', newline='\n') as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="12" viewBox="0 0 %d 12"><clipPath id="c"><rect width="%d" height="12" rx="6"/></clipPath><g clip-path="url(#c)"><rect width="%d" height="12" fill="#8c959f" fill-opacity=".3"/><rect width="%.1f" height="12" fill="%s"/></g></svg>\n' % (w, w, w, w, x, color))
-    return '<img src="docs/readme/bars/%s.svg" width="120" height="12" alt="%s">' % (name, pct(share))
+    return '<img src="docs/readme/bars/%s.svg" width="90" height="12" alt="%s">' % (name, pct(share))
 
 def pct(x): return '100%' if x >= 1 else '0%' if x <= 0 else '<1%' if x < .01 else '%d%%' % min(99, round(100 * x))
 
@@ -34,7 +34,7 @@ def deck_table(decks, ok, good, known):
             d, N, run = q.get(n, (0, 1, False)); a = bar('quick_%d' % n, (d or 0) / N, ORANGE) + ' ' + ('running' if d is None else pct(d / N) + (', running' if run else ', done' if d == N else ''))
             g, m = good[n]; b = bar('full_%d' % n, g / m, BLUE) + ' %s (%d of %d)' % (pct(g / m), g, m)
         a, b = [re.sub(r'(?<=>) .*', lambda m: m.group().replace(' ', '&nbsp;'), x) for x in (a, b)]        # bar and text stay on one line
-        L.append('| **%d** | %s | %s | %s | %s |' % (n, '✅ solved' if n in ok else '🔍 open', a, b, format(known[n], ',')))
+        L.append('| **%d** | %s | %s | %s | %s |' % (n, '✅&nbsp;solved' if n in ok else '🔍&nbsp;open', a, b, format(known[n], ',')))
     return '\n'.join(L) + '\n\n- **Quick search:** goes through the whole deck fast, by rules learned from the known cycles. It can miss cycles, so it does not solve a deck.\n' \
         '- **Full search:** leaves nothing out. In the open decks it starts with the most promising places, because known cycles point to them. A deck counts as solved only when the full search has finished every other place too.\n\n' \
         'The quick search counts pieces of the deck, and some pieces take much longer than others.'
