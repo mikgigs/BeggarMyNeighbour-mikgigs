@@ -6,6 +6,7 @@
 
 - It comes from a new rule: **every** infinite game can be made longer. Give a player the next round of their own cards in advance, and every trick stays the same.
 - The rule also works for games in which both hands stay long, such as Long's shortest cycle of six tricks.
+- **One full pack with 120 cards, 60 each:** four of every court and 104 blanks. This deal never ends either, and it repeats after only four tricks.
 - Can it be done with fewer packs? With the pieces known today and this construction, 2 to 13 packs do not work.
 
 [The deal, the rule and its proof](results/several_packs_20270101/README.md)

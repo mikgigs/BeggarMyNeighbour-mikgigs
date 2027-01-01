@@ -22,5 +22,6 @@ Replayed by three programs: `replay.c`, `docs/explained/play.py`, and the one in
 
 ## Full pack with 120 cards
 `full_pack_120_and_more.txt`: 44 cycles with four Jacks, Queens, Kings and Aces and 120 to 214 cards, from cycles with fewer courts. Loops of 4 or 6 tricks.
+One of those with 120 cards has 60 in each hand, so it is an infinite equal deal of the full pack: `---------Q---A---------Q---A---------Q---A---------Q---A----/---K------J--------K------J--------K------J--------K------J-`.
 
 `lengthen.c`: `lengthen t < KEYS` prints the longer games, `lengthen f < KEYS` only those with four courts of each rank.
