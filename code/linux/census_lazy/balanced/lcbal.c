@@ -361,24 +361,36 @@ static void dfs(Job *j, St *s) { TS T; T.s = *s; T.ph = 0; run(j, &T); }
    The start word is kept the same way. Same branches in the same order, so the D and C lines are identical to run()'s.
    Used when only the cuts J0CUT, J0LEAD, JSEQ are on and nothing needs branch paths (SPLIT, ITEMS); NOCOMPACT=1 switches it off. */
 static int COMPACT = 0;
-typedef struct { u64 b[2], h[2], q[2], pb, pq, sb, sh, sq, lb; int t; unsigned short open; signed char n[2], pop[2], u[5], r[5], nB, nid, p, np, pc, x, cur, paid; } CS;
-typedef struct { Job *j; const St *s0; int L0, m0, off[2]; u64 *pt[72]; } CJ;
+typedef struct { u64 b[2], h[2], q[2], pb, pq, sb, sh, sq, lb, bad[2]; int t; unsigned short open; signed char n[2], pop[2], u[5], r[5], nB, nid, p, np, pc, x, cur, paid; } CS;
+typedef struct { Job *j; const St *s0; int L0, m0, off[2]; u64 *pt[2][72]; } CJ;
 /* PATTERNS=file: a start is searched only if every window of PATW places of its blank / court word (with '/' and the ends) occurs in the file. */
-static int PATW = 0; static u64 (*PATS)[25][2][256] = 0;      /* [places before the word][place of '/'][ends with the word][bits] */
-static void patload(const char *f) { FILE *h = fopen(f, "r"); int a, b, c, d; if (!h || fscanf(h, "W %d", &PATW) != 1 || PATW < 2 || PATW > 14) { fprintf(stderr, "cannot read PATTERNS\n"); exit(1); }
-    PATS = calloc(24, sizeof *PATS); while (fscanf(h, "%d %d %d %d", &a, &b, &c, &d) == 4) PATS[a][b][c][d >> 6] |= 1ULL << (d & 63); fclose(h); }
-static u64 *PT3[24][25][2]; static unsigned T3[1 << 14]; static int PART = 0;
-/* Early window check (default; PART=0 switches it off): a window with hidden cards is cut when no window of the file agrees with its known places.
+/* Up to two lists, PATTERNS and PATTERNS2. PMISS, PMISS2 (default 0): a start may have that many windows that are not in the list. */
+/* OPENINGS=file (learned, not exact): the first cards of every trick, up to 6, as a word of _ (blank), J and c (Q, K or A). A line ends as soon as a trick begins with a word of the file.
+   patterns/openings_full_6.txt: the words that occur in no known cycle of the full pack (four J, Q, K, A). Only for the full pack. */
+static unsigned char FB[7][4096]; static int OPN = 0;
+static void opnload(const char *f) { FILE *h = fopen(f, "r"); char w[32]; static unsigned char m[7][4096]; if (!h) exit(3); while (fscanf(h, "%31s", w) == 1) { int L = strlen(w); if (L > 6) continue; int x = 0; for (int i = 0; i < L; i++) x |= (w[i] == '_' ? 0 : w[i] == 'J' ? 1 : 2) << (2 * i); m[L][x] = 1; }
+    for (int L = 1; L < 7; L++) for (int x = 0; x < 1 << (2 * L); x++) { int all = 1, or = 0; for (int i = 0; i < L; i++) if ((x >> (2 * i) & 3) == 3) or |= 1 << i; for (int q = or;; q = (q - 1) & or) { int y = x; for (int i = 0; i < L; i++) if (or >> i & 1) y = (y & ~(3 << (2 * i))) | (q >> i & 1 ? 1 : 2) << (2 * i); int bad = 0; for (int P = 1; P <= L; P++) bad |= m[P][y & ((1 << (2 * P)) - 1)]; if (!bad) { all = 0; break; } if (!q) break; } FB[L][x] = all; }
+    OPN = 1; fclose(h); }
+/* 1 = the first cards of the pile are an opening that is never seen, whatever the open ranks are */
+static inline int opnbad(u64 pb, u64 pq, int np, u64 lb, unsigned open) { int L = np < 6 ? np : 6, x = 0; for (u64 m = pb & ((1ULL << L) - 1); m; m &= m - 1) { int i = __builtin_ctzll(m), c = pq & 15, l = lb >> (4 * c) & 15; pq >>= 4; x |= (l > 1 ? 2 : open >> c & 1 ? 3 : 1) << (2 * i); } return FB[L][x]; }
+static int PATW = 0, NLIST = 0, PW[2], PMAX[2]; static u64 (*PATS[2])[25][2][256];      /* [places before the word][place of '/'][ends with the word][bits] */
+static void patload(const char *f, int miss) { int q = NLIST++; FILE *h = fopen(f, "r"); int a, b, c, d; if (!h || fscanf(h, "W %d", &PW[q]) != 1 || PW[q] < 2 || PW[q] > 14) { fprintf(stderr, "cannot read PATTERNS\n"); exit(1); }
+    PATW = PW[q]; PMAX[q] = miss; PATS[q] = calloc(24, sizeof *PATS[q]); while (fscanf(h, "%d %d %d %d", &a, &b, &c, &d) == 4) PATS[q][a][b][c][d >> 6] |= 1ULL << (d & 63); fclose(h); }
+static u64 *PT3[2][24][25][2]; static unsigned T3[1 << 14]; static int PART = 0;
+/* Early window check (default; PART=0 switches it off): a window with hidden cards counts as unknown when no window of the file agrees with its known places.
    It loses no cycle that the check of complete windows keeps. Table index: base 3 (0 blank, 1 court, 2 hidden). */
-static void ppinit(void) { int n = 1 << PATW; long z = 1; for (int i = 0; i < PATW; i++) z *= 3; for (int x = 0; x < n; x++) { unsigned t = 0; for (int i = PATW - 1; i >= 0; i--) t = 3 * t + (x >> i & 1); T3[x] = t; }
-    for (int a = 0; a < 24; a++) for (int b = 0; b < 25; b++) for (int c = 0; c < 2; c++) { int any = 0; for (int q = 0; q < 256; q++) any |= PATS[a][b][c][q] != 0; u64 *T = calloc(z / 64 + 1, 8); PT3[a][b][c] = T; if (!any) continue;
-        for (int w = 0; w < n; w++) if (PATS[a][b][c][w >> 6] >> (w & 63) & 1) for (int h = 0; h < n; h++) { unsigned t = T3[w & ~h] + 2 * T3[h]; T[t >> 6] |= 1ULL << (t & 63); } } }
-static __thread u64 *pt3[72];
-static void patinit(CJ *k) { if (PART) for (int i = 0; i <= k->j->N + 1; i++) { int e = i - PATW + 1, lp = e < 0 ? -e : 0, sl = k->L0 >= e && k->L0 <= i ? k->L0 - e : PATW; pt3[i] = PT3[lp][sl][i == k->j->N + 1]; } if (!PATW) return; for (int i = 0; i <= k->j->N + 1; i++) { int e = i - PATW + 1, lp = e < 0 ? -e : 0, sl = k->L0 >= e && k->L0 <= i ? k->L0 - e : PATW; k->pt[i] = PATS[lp][sl][i == k->j->N + 1]; } }
-/* 1 = one of the windows ending at the places a..b is complete and not in the file */
-static inline int patbad(const CJ *k, const CS *s, int a, int b) { const int top = k->j->N + 1; if (b > top) b = top; const u64 m = (1ULL << PATW) - 1; for (int i = a; i <= b; i++) { int e = i - PATW + 1; u64 h = e < 0 ? s->sh << -e : s->sh >> e; h &= m; u64 w = (e < 0 ? s->sb << -e : s->sb >> e) & m; if (h) { if (PART) { unsigned t = T3[w & ~h] + 2 * T3[h]; if (!(pt3[i][t >> 6] >> (t & 63) & 1)) return 1; } continue; } if (!(k->pt[i][w >> 6] >> (w & 63) & 1)) return 1; } return 0; }
+static void ppinit(void) { for (int x = 0; x < 1 << 14; x++) { unsigned t = 0; for (int i = 13; i >= 0; i--) t = 3 * t + (x >> i & 1); T3[x] = t; }
+    for (int l = 0; l < NLIST; l++) { int n = 1 << PW[l]; long z = 1; for (int i = 0; i < PW[l]; i++) z *= 3; for (int a = 0; a < 24; a++) for (int b = 0; b < 25; b++) for (int c = 0; c < 2; c++) { int any = 0; for (int q = 0; q < 256; q++) any |= PATS[l][a][b][c][q] != 0; u64 *T = calloc(z / 64 + 1, 8); PT3[l][a][b][c] = T; if (!any) continue;
+        for (int w = 0; w < n; w++) if (PATS[l][a][b][c][w >> 6] >> (w & 63) & 1) for (int h = 0; h < n; h++) { unsigned t = T3[w & ~h] + 2 * T3[h]; T[t >> 6] |= 1ULL << (t & 63); } } } }
+static __thread u64 *pt3[2][72];
+static void patinit(CJ *k) { for (int q = 0; q < NLIST; q++) for (int i = 0; i <= k->j->N + 1; i++) { int w = PW[q], e = i - w + 1, lp = e < 0 ? -e : 0, sl = k->L0 >= e && k->L0 <= i ? k->L0 - e : w, en = i == k->j->N + 1; pt3[q][i] = PT3[q][lp][sl][en]; k->pt[q][i] = PATS[q][lp][sl][en]; } }
+/* 1 = too many of the windows are not in the list. s->bad keeps the unknown windows found so far; the windows ending at the places a..b are looked at again. An unknown window stays unknown when more cards are turned over. */
+static inline int patbad(const CJ *k, CS *s, int a, int b0) { const int top = k->j->N + 1; for (int q = 0; q < NLIST; q++) { const int W = PW[q]; int b = b0 == 99 ? 99 : a + W - 1; if (b > top) b = top; const u64 m = (1ULL << W) - 1; u64 B = b0 == 99 ? 0 : s->bad[q];
+    for (int i = a; i <= b; i++) { if (B >> i & 1) continue; int e = i - W + 1; u64 h = e < 0 ? s->sh << -e : s->sh >> e; h &= m; u64 w = (e < 0 ? s->sb << -e : s->sb >> e) & m; int no = 0;
+        if (h) { if (PART) { unsigned t = T3[w & ~h] + 2 * T3[h]; no = !(pt3[q][i][t >> 6] >> (t & 63) & 1); } } else no = !(k->pt[q][i][w >> 6] >> (w & 63) & 1);
+        if (no) { B |= 1ULL << i; if (__builtin_popcountll(B) > PMAX[q]) return 1; } } s->bad[q] = B; } return 0; }
 #define PATALL(k, s) (PATW && patbad(k, s, 0, 99))
-#define PATAT(k, s, wp) (PATW && patbad(k, s, wp, (wp) + PATW - 1))
+#define PATAT(k, s, wp) (PATW && patbad(k, s, wp, 0))
 static inline int cfeas(const CS *s) { if ((s->r[1] | s->r[2] | s->r[3] | s->r[4]) < 0) return 0; int a = s->u[4], b = a + s->u[3], c = b + s->u[2], d = c + s->u[1], R = s->r[4];
     if (a > R) return 0; R += s->r[3]; if (b > R) return 0; R += s->r[2]; if (c > R) return 0; return d <= R + s->r[1]; }
 static inline int clb(const CS *s, int c) { return s->lb >> (4 * c) & 15; }
@@ -438,7 +450,7 @@ answer:
     for (;;) { int l = LB(cur), need = l - paid, b = TZ(Ab);
         if (__builtin_expect(b < need, 1)) { Ab >>= b; An -= b; np += b; paid += b; if (An <= m0 && Bn < m0) goto leaf;
             if (j0 && paid == 0 && l == 1 && (!j0l || pc == 1)) { if (!(open >> cur & 1)) goto leaf; U += (1u << SH(2)) - (1u << SH(1)); lb += 1ULL << (4 * cur); if (!rfeas(U, R)) goto next; }
-            int d = Aq & 15; Aq >>= 4; Ab >>= 1; An--; Ac--; pb |= 1ULL << np++; pq |= (u64)d << (4 * pc++); cur = d; paid = 0; SWAP; continue; }
+            int d = Aq & 15; Aq >>= 4; Ab >>= 1; An--; Ac--; pb |= 1ULL << np++; pq |= (u64)d << (4 * pc++); cur = d; paid = 0; if (OPN && np < 12 && opnbad(pb, pq, np, lb, open)) goto leaf; SWAP; continue; }
         if (An < need) goto leaf;
         Ab >>= need; An -= need; np += need; paid = l; if (An < m0 && Bn < m0) goto leaf;
         if (open >> cur & 1) { unsigned one = 1u << SH(l);
@@ -449,6 +461,7 @@ answer:
                 if (hi) { FR *y = &st[ns++]; PUT(y); y->U = U2; y->lb += 1ULL << (4 * cur); y->stage = 1; }
                 U = U1; R = R1; open &= ~(1u << cur); } }
         break; }
+    if (OPN && opnbad(pb, pq, np, lb, open)) goto leaf;
     if (Bc < 16) Bq |= pq << (4 * Bc); Bb |= pb << Bn; Bn += np; Bc += pc; t++; SWAP;       /* B wins the trick and leads: A = leader */
 compare:
     { int m = An < Bn ? An : Bn; if (m < m0) goto leaf;
@@ -534,9 +547,10 @@ static int twplay(const CJ *k, u64 sb, u64 sq, TW *s) {
 answer:
     for (;;) { int l = LB(cur), need = l - paid, b = TZ(Ab);
         if (b < need) { Ab >>= b; An -= b; np += b; paid += b; if (An <= m0 && Bn < m0) return 1;
-            int d = Aq & 15; Aq >>= 4; Ab >>= 1; An--; Ac--; pb |= 1ULL << np++; pq |= (u64)d << (4 * pc++); cur = d; paid = 0; SWAP; continue; }
+            int d = Aq & 15; Aq >>= 4; Ab >>= 1; An--; Ac--; pb |= 1ULL << np++; pq |= (u64)d << (4 * pc++); cur = d; paid = 0; if (OPN && np < 12 && opnbad(pb, pq, np, lb, open)) return 1; SWAP; continue; }
         if (An < need) return 1; Ab >>= need; An -= need; np += need; paid = l; if (An < m0 && Bn < m0) return 1;
         if (open >> cur & 1) { stage = 5; goto out; } break; }
+    if (OPN && opnbad(pb, pq, np, lb, open)) return 1;
     if (Bc < 16) Bq |= pq << (4 * Bc); Bb |= pb << Bn; Bn += np; Bc += pc; t++; TWF++; SWAP;
 compare:
     { int m = An < Bn ? An : Bn; if (m < m0) return 1; if (m == m0) { int ask, z = twcmp(k, sb, sq, s, Ab | Bb << (An + 1), 1ULL << An, Aq | qup(Bq, Ac), &ask); if (z < 0) return 1;
@@ -620,7 +634,8 @@ static void crun(CJ *k, CS *s, int stage) {
                     int can = s->r[1] + s->r[2] + s->r[3] + s->r[4] > s->u[1] + s->u[2] + s->u[3] + s->u[4]; int cut = 0; if (PATW) { CS y = *s; int wp = k->off[x] + s->pop[x]; y.sh ^= 1ULL << wp; cut = patbad(k, &y, wp, wp + PATW - 1); } if (!cut) cleaf(k); if (can) ccourt(k, s, x, 0, 1); return; }
                 if (!inplace(k, s, x, 0, 1)) return; continue; }
             if (J0CUT && s->paid == 0 && l == 1 && (!J0LEAD || s->pc == 1)) { if (!op) { cleaf(k); return; } cup(s, c, 1); if (!cfeas(s)) return; }
-            int d = s->q[x] & 15; s->q[x] >>= 4; s->b[x] >>= 1; s->h[x] >>= 1; s->n[x]--; s->pop[x]++; s->pb |= 1ULL << s->np++; s->pq |= (u64)d << (4 * s->pc); s->pc++; s->cur = d; s->x = x ^ 1; s->paid = 0; }
+            int d = s->q[x] & 15; s->q[x] >>= 4; s->b[x] >>= 1; s->h[x] >>= 1; s->n[x]--; s->pop[x]++; s->pb |= 1ULL << s->np++; s->pq |= (u64)d << (4 * s->pc); s->pc++; s->cur = d; s->x = x ^ 1; s->paid = 0; if (OPN && s->np < 12 && opnbad(s->pb, s->pq, s->np, s->lb, s->open)) { cleaf(k); return; } }
+        if (OPN && opnbad(s->pb, s->pq, s->np, s->lb, s->open)) { cleaf(k); return; }
         { int w = s->x ^ 1; s->q[w] |= s->pq << (4 * __builtin_popcountll(s->b[w])); s->b[w] |= s->pb << s->n[w]; s->n[w] += s->np; s->p = w; s->t++; }
     compare:
         { int m = s->n[0] < s->n[1] ? s->n[0] : s->n[1]; if (m < m0) { cleaf(k); return; }
@@ -656,7 +671,8 @@ int main(int argc, char **argv) {
     NOW = getenv("NOWEIGHT") != NULL; FOLLOW = getenv("FOLLOW"); if (getenv("M0MIN")) M0MIN = atoi(getenv("M0MIN")); TAILJ = getenv("TAILJ") != NULL; PRE3 = getenv("PRE3") != NULL; GRAM = getenv("GRAM") ? atoi(getenv("GRAM")) : 0; if (FOLLOW) fprintf(stderr, "FOLLOW %s\n", FOLLOW);
     if (getenv("SEED")) SEED = strtoull(getenv("SEED"), 0, 10);
     if (SEED && (getenv("SPLIT") || getenv("ITEMS"))) { fprintf(stderr, "SEED does not work with SPLIT or ITEMS\n"); return 1; }
-    if (getenv("PATTERNS")) { patload(getenv("PATTERNS")); PART = !(getenv("PART") && atoi(getenv("PART")) == 0); if (PART) ppinit(); }
+    if (getenv("OPENINGS")) opnload(getenv("OPENINGS"));
+    if (getenv("PATTERNS")) { patload(getenv("PATTERNS"), getenv("PMISS") ? atoi(getenv("PMISS")) : 0); if (getenv("PATTERNS2")) patload(getenv("PATTERNS2"), getenv("PMISS2") ? atoi(getenv("PMISS2")) : 0); PART = !(getenv("PART") && atoi(getenv("PART")) == 0); if (PART) ppinit(); }
     if (getenv("TWOWAY")) TWOWAY = atoi(getenv("TWOWAY")); if (J0CUT || J0LEAD) TWOWAY = 0; if (getenv("ARM")) ARM = atoi(getenv("ARM")); RANKS = getenv("RANKS") ? atoi(getenv("RANKS")) : 1; playtab(); DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? (strpbrk(getenv("BUDGET"), "eE.") ? (u64)atof(getenv("BUDGET")) : strtoull(getenv("BUDGET"), 0, 10)) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
     char SKT[2] = {0, 0};
     SKANY = getenv("SKANY") != NULL; if (getenv("SKEL")) { const char *w = getenv("SKEL"); const char *sl = strchr(w, '/'); SKON = 1;

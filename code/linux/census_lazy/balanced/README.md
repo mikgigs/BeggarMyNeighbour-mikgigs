@@ -79,6 +79,21 @@ numbered start pieces, so that a long search can be shared between machines and 
   - **Second lists, `start_12_v2.txt` and `start_12_all_v2.txt` (2027-01-01):** the first lists miss all 33 cycles of a new kind (`results/court_orders_20261230/tricks_12/`); the second ones contain their windows as well
     (2,789 and 3,700 windows). Second blind test, the same day: of 476,450 new ring cycles at the odd sizes 35 to 69 the first lists lose none.
   - New list: `cutaudit`, last column, then `patterns/mkpat.c`.
+- **The wide fast mode (2027-01-01, learned, not exact): `PATTERNS=patterns/start_12_all_v2.txt PMISS=6 OPENINGS=patterns/openings_full_6.txt`.** It keeps every known cycle and finds far more of the kinds it has not seen. Only for the full pack.
+  - `PMISS=n`: a start may have up to n windows that are not in the list (default 0, the strict mode). `PATTERNS2`, `PMISS2`: a second list with its own number.
+  - `OPENINGS=file`: a line ends as soon as a trick begins with cards (up to 6, as blank, `J`, or `c` for Q, K, A) that begin no trick of any known cycle. In all 12,077,074 known cycles of the full pack (24 to 78 cards) only 170 such words of 1 to 6 cards occur.
+  - Complete packs of 24 to 34 cards: every known cycle is found, one by one (603,849 at 34, with 7.8e9 positions, 43 minutes of one thread), and no others.
+  - **Hidden families:** each of the 562 orders of Jacks and other courts was left out in turn, and its cycles were tried on rules made from the rest. Cycles found again:
+
+    | Smallest hand | strict windows | wide mode | openings alone |
+    |---|---:|---:|---:|
+    | 2 | 99.33 % | 99.99 % | 100 % |
+    | 3 to 13 | 86.29 % | 99.88 % | 99.98 % |
+    | 14 and more | 0 % (0 of 6 families) | 94.64 % (2 of 6) | 99.23 % (4 of 6) |
+
+  - So a new family with two long hands can still be missed. Nothing is proved by it, and it is **not for volunteer tasks**.
+  - A heavy piece, M485733 at 36: 36 million positions with strict windows, 20 million in the wide mode, 1.3 million with strict windows and openings; the same 5 cycles. In light pieces and in complete packs the wide mode has more positions than the strict one (11 times at 28).
+  - Tests: `patterns/starts.c` (start of each cycle), `patterns/openings_test.c`, `patterns/hidden_family_test.c`.
 - **How heavy is a piece? `piece_size.c`** estimates the positions of a piece without cuts in seconds, by random probes. Checked on five pieces of known size
   (43 million to 11,000 million positions): all within about 2 % after 20 seconds.
 
