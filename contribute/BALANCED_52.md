@@ -2,10 +2,9 @@
 
 ## Why
 
-In 2026 C. D. Long proved that the shortest cycle of the standard pack has 6 tricks and that it is unique
-([NEWS](../NEWS.md), [`results/long_six_trick_20261229/`](../results/long_six_trick_20261229/README.md)). Our searches had
-missed it: both of its hands always hold at least 22 cards, and every search we ran starts from a short hand. Nobody has
-searched the cycles of the standard pack whose two hands both stay long.
+In most known cycles of the standard pack one hand becomes very short at some point, and most searches start from such a short
+hand. Cycles in which both hands stay long need a search of their own. One is known to exist: the shortest cycle of the standard
+pack, with 6 tricks ([details and source](../results/long_six_trick_20261229/README.md)).
 
 This task does it with our exact census (no learned cut, nothing assumed about the cycles): **every cycle of the
 52-card pack whose smaller hand never drops below 18 cards**. Each cycle is found exactly once, from one start position.
@@ -33,7 +32,7 @@ all chunks (free, claimed, done and how heavy, where cycles were found) and a ma
    env M0MIN=3 M0MAX=17 SPLITK=14 NOWEIGHT=1 UFIRST=19173 ULAST=19173 OMP_NUM_THREADS=1 ./lcbal 42 | grep '^D '
    ```
 
-   It must print `D 19173 17 25722952 1552` and the seconds. If you like, run also the piece that holds Long's cycle (much longer):
+   It must print `D 19173 17 25722952 1552` and the seconds. If you like, run also the piece that holds the six-trick cycle (much longer):
 
    ```bash
    env M0MIN=18 SPLITK=14 NOWEIGHT=1 UFIRST=3252868 ULAST=3252868 OMP_NUM_THREADS=1 ./lcbal 52 | grep -E '^[CD] '
@@ -80,7 +79,7 @@ out as a work item, a line `S piece path` (the path is the branch taken at each 
 its `D` line ends in `T`. `ITEMS=H0123.txt` runs the items of a returned file: each item replays its path and then
 searches in full, and writes `E piece path m0 positions cycles seconds` (with `T` and new `S` lines if it reaches the
 budget again). The items of a piece divide its search exactly: nothing is searched twice, and their positions and cycles
-add up to those of the unsplit piece (checked on Long's piece, 160 items in 5 rounds, and on 25 pieces at 36 cards
+add up to those of the unsplit piece (checked on the piece of the six-trick cycle, 160 items in 5 rounds, and on 25 pieces at 36 cards
 without the learned cuts, 198,044 items in 15 rounds). So the hunt goes in passes: the first pass runs every chunk and
 gives a picture of the whole census (about 60 % of the pieces finish in it); later passes run the open items, the most
 promising first (the command for round `r` of chunk `k` is `items_command(k, r)` in
@@ -88,11 +87,11 @@ promising first (the command for round `r` of chunk `k` is `items_command(k, r)`
 On a GPU, which searches a piece as tens of thousands of parallel branches, splitting would write far too many items, so
 the project's GPU passes use a plain budget instead: pass 1 at 60 million positions per piece (a `T` without `S` lines). In
 a sample of 42 pieces, 81 % finish within 30 million, 88 % within 60 million, and no more within 300 million. Pass 1 is therefore a
-filter for the easy pieces, not a search for cycles that lie deep, such as Long's. A later pass reruns the stopped pieces from their
+filter for the easy pieces, not a search for cycles that lie deep. A later pass reruns the stopped pieces from their
 start with a larger budget (`RETRY`; `retry_command(k, budget)` in `chunks.py`); its budget is decided when pass 1 is complete. A piece counts as
 finished when one of its runs ends without `T`.
 
-Long's cycle is found by the hunt in its piece:
+The six-trick cycle is found by the hunt in its piece:
 
 ```bash
 env M0MIN=18 SPLITK=14 NOWEIGHT=1 J0CUT=1 JSEQ=1 BUDGET=3000000000 UFIRST=3252868 ULAST=3252868 OMP_NUM_THREADS=1 ./lcbal 52 | grep -E '^[CD] '
@@ -106,7 +105,7 @@ once by a court. We replayed all 9.86 million full-pack cycles of the bank again
 ([table](../code/linux/census_lazy/CUTS_STATUS.md#every-cut-against-the-bank-2026-12-30)): `CC2` loses 6 of the 13 balanced cycles
 we know, `JRUN` loses many cycles of the other classes, and `JCC` loses none but saves only about 1 %. Without the three, the first
 pass takes about 1.6 times as many positions at the same budget ([42 sample pieces](../results/balanced_hunt_52/sample_j0cut_jseq.txt)).
-Long's piece takes 1,272,651,724 positions ([output](../results/balanced_hunt_52/long_piece_j0cut_jseq.txt)); with the budget of
+The piece of the six-trick cycle takes 1,272,651,724 positions ([output](../results/balanced_hunt_52/long_piece_j0cut_jseq.txt)); with the budget of
 300 million its cycle was already missed with `JCC CC2=3`, so the budget of the second pass is still open. The project started
 the first pass again from zero with these settings.
 

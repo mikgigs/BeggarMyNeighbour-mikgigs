@@ -49,7 +49,7 @@ mislead, and at 42 cards the neighbours pointed at none of the pieces with a sma
 turn as well. The cuts are fast, but they were learned from known cycles: the 14 cycles behind 972 equal deals found
 on 2026-12-30 and 31 break them. Only a piece finished without cuts is proved.
 
-The random order matters. The piece with C. D. Long's six-trick cycle needs more than 1,000 million positions in the fixed order with two
+The random order matters. The piece with the six-trick cycle at 52 cards needs more than 1,000 million positions in the fixed order with two
 of the cuts, but in small tests about one in five random rounds of 10 million positions reached the cycle.
 
 **How the promising list is ranked.** For every place we count in how many of the four decks one or two cards away it holds known

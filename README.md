@@ -82,12 +82,11 @@ It includes the known historical records. **Anyone can improve it:** a game long
 
 ## Highlights
 
-- 🃏 **9,055** infinite deals for the standard pack with equal hands, in **273** cycles of 6, 31, 39, 52, 56, 62, 78, 81 and 156 tricks
-  (the 6-trick cycle is C. D. Long's, 2026, the shortest possible; see [NEWS.md](NEWS.md)).
+- 🃏 **9,055** infinite deals for the standard pack with equal hands, in **273** cycles of 6, 31, 39, 52, 56, 62, 78, 81 and 156 tricks; 6 tricks
+  is proved to be the shortest possible [12].
 - 🔁 A **complete census of cycles** for every full pack of even size up to **34 cards**, without any shortcut: 603,849 cycles at 34, and no
-  other exists. From 36 to 52 cards the census used rules learned from known cycles, so it can miss some: it missed Long's six-trick cycle
-  and the 14 cycles of 56 and 81 tricks at 52 cards, all found in other ways. These decks are now searched piece by piece without
-  shortcuts, the most promising pieces first ([map and progress](results/cycle_map/README.md)).
+  other exists. Decks of 36 to 52 cards were searched with rules learned from known cycles, which is much faster but not complete. They are
+  now searched again piece by piece without shortcuts, the most promising pieces first ([map and progress](results/cycle_map/README.md)).
 - ⚡ A **fast search mode that keeps every known cycle**: all 183,336 cycles of the 30-card pack in 26 seconds. It is learned from known cycles,
   so it finds more of their kinds but proves nothing ([details](code/linux/census_lazy/balanced/README.md)).
 - 🧬 A **generative grammar**: frames → patterns → skeletons → cycles → deals.
@@ -140,7 +139,7 @@ proved for good, and nobody has to run it again.
 | Task | Pieces | Size of the work |
 |---|---|---|
 | **[Fill the map](contribute/cycle_map/README.md)** of the full pack at 36 to 52 cards ([which pieces are solved](results/cycle_map/README.md)) | small random tasks | any CPU; minutes to a few hours a task |
-| **Balanced census of the standard pack** ([instructions](contribute/BALANCED_52.md)): every cycle whose two hands both stay long, the class of Long's six-trick cycle | **4,097 chunks** of 1,024 pieces | any CPU; most pieces take under a second, a few take hours on one thread |
+| **Balanced census of the standard pack** ([instructions](contribute/BALANCED_52.md)): every cycle in which neither hand ever drops below 18 cards | **4,097 chunks** of 1,024 pieces | any CPU; most pieces take under a second, a few take hours on one thread |
 | Complete searches of reduced packs (two or three court ranks) | 101 searches in **13,150 chunks** (about 158,000 GPU-hours) | about 12 GPU-hours per chunk on an RTX 5070 Ti |
 | Longer games for the top 100,000 list | open-ended | any machine; one game over 3,354 cards counts |
 

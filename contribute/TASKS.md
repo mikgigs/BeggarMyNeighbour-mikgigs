@@ -11,8 +11,7 @@ Small tasks for the full pack at 36 to 52 cards: [`cycle_map/`](cycle_map/README
 
 ## 0. The balanced census of the standard pack (new, 2026-12-29)
 
-Every cycle of the 52-card pack whose two hands both stay long (smaller hand at least 18 cards): the class of C. D. Long's
-six-trick cycle, which all our earlier searches missed. 4,097 chunks of 1,024 pieces, any CPU. Instructions, claims and
+Every cycle of the 52-card pack whose two hands both stay long (smaller hand at least 18 cards). 4,097 chunks of 1,024 pieces, any CPU. Instructions, claims and
 the check of your build: [`BALANCED_52.md`](BALANCED_52.md).
 
 ### 0b. Smallest hand of 3 to 17 cards

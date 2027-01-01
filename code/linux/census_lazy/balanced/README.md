@@ -10,8 +10,8 @@ numbered start pieces, so that a long search can be shared between machines and 
 - Output, as each piece ends: `D piece m0 positions cycles seconds`, and `C piece cycle` for each cycle (census start form).
 - Hunt mode (not exhaustive): `DIP=d` stops a line when a hand falls more than d cards below the smallest hand in the
   middle of a trick (`DIP=-1`: d = ceil(m0/3)); `BUDGET=n` stops a piece after n positions and marks its D line with `T`.
-  With learned cuts (`J0CUT JSEQ` since 2026-12-30), which keep C. D. Long's six-trick cycle, these give the hunt of
-  [`contribute/BALANCED_52.md`](../../../../contribute/BALANCED_52.md). Long's cycle appears in its piece at position
+  With learned cuts (`J0CUT JSEQ` since 2026-12-30), which keep the six-trick cycle, these give the hunt of
+  [`contribute/BALANCED_52.md`](../../../../contribute/BALANCED_52.md). The six-trick cycle appears in its piece at position
   214,164,624 with `DIP=-1` and at 256,393,917 without it. `DIP` is not used by the hunt any more: known cycles
   with a smallest hand of 3-17 cards fall further than ceil(m0/3) in the middle of a trick.
 - `SPLIT=1` with `BUDGET=n`: a unit that reaches n positions writes every branch it has not entered as a work item
@@ -38,7 +38,7 @@ numbered start pieces, so that a long search can be shared between machines and 
 - **Compact play (2026-12-30, exact):** the search now runs on a small state (court bits and court numbers) and plays court by court
   instead of card by card: about 1.7 times as fast without learned cuts. The tree is the same, so the `D` and `C` lines are the same
   apart from the seconds. Checked against the old play: complete packs at 24 cards, parts at 26, 28 and 36, all 25,456 cycles of 18
-  pieces at 34, and the piece of Long's cycle at 52. It is used when no other cut than `J0CUT`, `J0LEAD`, `JSEQ` is on, with `NOWEIGHT=1` and without
+  pieces at 34, and the piece of the six-trick cycle at 52. It is used when no other cut than `J0CUT`, `J0LEAD`, `JSEQ` is on, with `NOWEIGHT=1` and without
   `SPLIT` or `ITEMS`; `NOCOMPACT=1` switches it off. Results of older builds stay valid.
 - **Complete layouts (2026-12-30, exact):** without cuts, 93 to 96 % of the positions of the heavy pieces measured at 52 come after all 16 courts have a place and only
   ranks are open. All other hidden cards then become blanks at once, and a smaller state plays on. In addition, a hidden card is now turned over without
@@ -48,11 +48,11 @@ numbered start pieces, so that a long search can be shared between machines and 
 - **`RANKS` (2026-12-30, exact):** the comparison with the start no longer opens every rank it meets; if the position cannot equal the start, the play may go on undecided,
   and a cycle found that way is checked at the end for being its smallest start. The cycles are the same; the number of positions is not.
   - `RANKS=1` (default): in complete layouts only. 2 to 8 % fewer positions in the pieces measured at 52, 11 to 18 % in three runs with cycles at 36.
-  - `RANKS=2`: also while cards are hidden. For light pieces: in some up to a quarter fewer. The piece of Long's cycle takes 17 % more, so not for heavy pieces.
+  - `RANKS=2`: also while cards are hidden. For light pieces: in some up to a quarter fewer. The piece of the six-trick cycle takes 17 % more, so not for heavy pieces.
   - `RANKS=0`: the earlier tree. **Use it to compare position counts with older results or with the GPU program.**
 - **Complete layouts in registers (2026-12-31, exact):** the same tree and the same counts, written so that the whole state stays in registers and nothing is called or copied.
   Without cuts 1.1 to 1.5 times as fast as the build before in 13 pieces at 36 to 52 cards, mostly about 1.3. Checked against it: complete packs at 20 and 24 cards, parts at 28, 36, 42 and 52,
-  without cuts, with `J0CUT JSEQ` and `J0LEAD JSEQ`, with `RANKS` 0, 1 and 2, with `SEED`, and the piece of Long's cycle. Only a piece stopped by `BUDGET` ends up to three positions earlier. `piece_size.c` has it too: the same probes give the same estimate, 1.7 times as many probes a second.
+  without cuts, with `J0CUT JSEQ` and `J0LEAD JSEQ`, with `RANKS` 0, 1 and 2, with `SEED`, and the piece of the six-trick cycle. Only a piece stopped by `BUDGET` ends up to three positions earlier. `piece_size.c` has it too: the same probes give the same estimate, 1.7 times as many probes a second.
 - **Two ways (2027-01-01, exact):** in heavy pieces nearly all the time goes into complete layouts where only ranks are open. Such a layout is now played on from the start and
   also undone before it, on the same open ranks. On a cycle every hand at a trick boundary ends with a complete won pile, that is with its last court and exactly that court's penalty in blanks.
   So the last pile of the leader is determined: going up from its last court, an earlier court belongs to the same pile exactly when fewer blanks follow it than its penalty. A position before
@@ -65,7 +65,7 @@ numbered start pieces, so that a long search can be shared between machines and 
 - **`PATTERNS=file` (2026-12-31, learned, not exact): the fast mode that keeps every known cycle.** Take the start position as a word of blanks and courts, with `/` between the hands, and slide a window
   over it. `patterns/start_12.txt` lists the 12-place windows that occur in any known cycle of the full pack up to 52 cards (`start_10.txt`: 10 places). A start with any other window is skipped, as soon as
   the window is complete. The known cycles cannot be lost, because the list is made from them; the question is what else is lost.
-  - Piece M19173 at 42: 25,722,952 positions without cuts, 2,613 with `start_12`, the same 1,552 cycles. The piece of Long's cycle at 52: 116,454, instead of 1,273 million with `J0CUT JSEQ`. Piece M485733 at 36: 4,570 million, 50 million, the same 5 cycles.
+  - Piece M19173 at 42: 25,722,952 positions without cuts, 2,613 with `start_12`, the same 1,552 cycles. The piece of the six-trick cycle at 52: 116,454, instead of 1,273 million with `J0CUT JSEQ`. Piece M485733 at 36: 4,570 million, 50 million, the same 5 cycles.
   - The complete packs of 24, 26, 28 and 30 cards: all 10, 20, 6,304 and 183,336 cycles, the last in 26 seconds on two threads.
   - Estimated size of complete packs with `start_12`: about 4e10 positions at 36 cards, 1.5e11 at 38, 5e11 at 40 (without cuts: 9e14 at 36).
   - `start_12_all.txt` is made from the cycles of all sizes up to 78 cards. It opens more places (for example the pieces S20616 and S16520 at 52, which `start_12` skips at once) and costs several times more.
