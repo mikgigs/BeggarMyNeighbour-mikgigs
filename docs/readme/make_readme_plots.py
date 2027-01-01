@@ -4,8 +4,10 @@ import os, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
+from matplotlib.patches import Patch
 O = os.path.dirname(os.path.abspath(__file__))
-BLUE, ORANGE, TXT, TXT2, GRID = '#257de0', '#f47230', '#191919', '#666666', '#e6e6e6'
+BLUE, GREEN, ORANGE, TXT, TXT2, GRID = '#257de0', '#2e9e4f', '#f47230', '#191919', '#666666', '#e6e6e6'
+SOLVED = 34  # largest pack size that is completely searched: all its cycles are known, its bars are green
 plt.rcParams.update({'font.size': 11, 'axes.edgecolor': TXT2, 'axes.labelcolor': TXT, 'xtick.color': TXT2,
                      'ytick.color': TXT2, 'axes.spines.top': False, 'axes.spines.right': False, 'font.family': 'DejaVu Sans'})
 def fmt(v):
@@ -15,12 +17,14 @@ deals = [700, 4690, 139510, 1781500, 3049970, 8769184, 118969092, 74123, 26695, 
 cycles = [10, 20, 6304, 183336, 627272, 603849, 417833, 696912, 625296, 212494, 32894, 15981, 214895, 677623, 625749]  # all known full-pack cycles: the three cycle banks
 
 def bars(vals, title, ylabel, fname, hi):
-    fig, ax = plt.subplots(figsize=(9, 4.2), dpi=150)
-    ax.bar(sizes, vals, width=1.5, color=BLUE, edgecolor='white', linewidth=2, zorder=3)
+    fig, ax = plt.subplots(figsize=(9, 4.5), dpi=150)
+    ax.bar(sizes, vals, width=1.5, color=[GREEN if n <= SOLVED else BLUE for n in sizes], edgecolor='white', linewidth=2, zorder=3)
     ax.set_yscale('log'); ax.grid(axis='y', color=GRID, zorder=0); ax.set_xticks(sizes)
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: fmt(v)))
     ax.set_xlabel('cards in the pack (four Jacks, Queens, Kings and Aces; the rest blank)'); ax.set_ylabel(ylabel)
-    ax.set_title(title, loc='left', color=TXT, fontsize=13, pad=12)
+    ax.set_title(title, loc='left', color=TXT, fontsize=13, pad=36)
+    ax.legend(handles=[Patch(color=GREEN, label='solved: all cycles known'), Patch(color=BLUE, label='open: still being searched')],
+              loc='lower left', bbox_to_anchor=(-0.01, 1.03), borderaxespad=0, ncol=2, frameon=False, fontsize=10, labelcolor=TXT)
     for n in hi:
         v = vals[sizes.index(n)]
         ax.annotate(f'{v:,}', (n, v), xytext=(0, 5), textcoords='offset points', ha='center', color=TXT, fontsize=9.5)
