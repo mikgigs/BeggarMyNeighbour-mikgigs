@@ -93,7 +93,7 @@ All news: [NEWS.md](NEWS.md).
 | Full-pack census, 24 to 52 cards: infinite deals | **132,957,058** |
 | … cycles found by the census | **4,940,341** |
 | … reduced to skeletons → patterns → frames | **9,165 → 179 → 32** |
-| Exhaustive searches of reduced packs | **66** |
+| [Exhaustive searches](results/brute_exact_20261223/README.md) of packs with one, two or three court ranks (each pack at each even size, 4 to 52 cards) | **1,187 of 1,350** (88%) |
 
 ### From millions of deals to a grammar of 32 frames
 
