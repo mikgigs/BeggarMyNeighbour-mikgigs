@@ -53,6 +53,15 @@ numbered start pieces, so that a long search can be shared between machines and 
 - **Complete layouts in registers (2026-12-31, exact):** the same tree and the same counts, written so that the whole state stays in registers and nothing is called or copied.
   Without cuts 1.1 to 1.5 times as fast as the build before in 13 pieces at 36 to 52 cards, mostly about 1.3. Checked against it: complete packs at 20 and 24 cards, parts at 28, 36, 42 and 52,
   without cuts, with `J0CUT JSEQ` and `J0LEAD JSEQ`, with `RANKS` 0, 1 and 2, with `SEED`, and the piece of Long's cycle. Only a piece stopped by `BUDGET` ends up to three positions earlier. `piece_size.c` has it too: the same probes give the same estimate, 1.7 times as many probes a second.
+- **Two ways (2027-01-01, exact):** in heavy pieces nearly all the time goes into complete layouts where only ranks are open. Such a layout is now played on from the start and
+  also undone before it, on the same open ranks. On a cycle every hand at a trick boundary ends with a complete won pile, that is with its last court and exactly that court's penalty in blanks.
+  So the last pile of the leader is determined: going up from its last court, an earlier court belongs to the same pile exactly when fewer blanks follow it than its penalty. A position before
+  the start must obey the same rules as one after it: no hand smaller than the smallest hand of the start, and no position smaller than the start. Both sides ask the same kind of question (is the
+  rank of this court its lower bound, or higher?), and the choice whose question is answered next decides much of the gain. Every 128th layout is measured with five choices; the others take the
+  best one so far, or the earlier engine where the gain is small (light pieces).
+  - Time on the same sampled layouts of heavy subpieces: class M at 48, 50 and 52 cards 2.1 to 3.5 times as fast, class S at 44 to 52 cards 1.0 to 1.4 times.
+  - Checks: the complete pack at 24 cards and whole pieces at 30, 40 and 42 cards give the same cycles as before; every eighth known cycle of the full pack up to 62 cards (1,235,212) passes all rules with each of the choices.
+  - The cycles are the same, **the position counts are not** (fewer in heavy pieces). `TWOWAY=0` gives the earlier engine and its counts; the estimated sizes and the graphics card program count that way. Not used with `J0CUT` or `J0LEAD`.
 - **`PATTERNS=file` (2026-12-31, learned, not exact): the fast mode that keeps every known cycle.** Take the start position as a word of blanks and courts, with `/` between the hands, and slide a window
   over it. `patterns/start_12.txt` lists the 12-place windows that occur in any known cycle of the full pack up to 52 cards (`start_10.txt`: 10 places). A start with any other window is skipped, as soon as
   the window is complete. The known cycles cannot be lost, because the list is made from them; the question is what else is lost.

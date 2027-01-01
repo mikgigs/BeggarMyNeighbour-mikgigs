@@ -51,6 +51,8 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 
 ## Earlier entries
 
+**2027-01-01** — The search without cuts is faster: it now also plays backward from the start, up to 3.5 times as fast in the heavy pieces measured, with the same cycles ([details](code/linux/census_lazy/balanced/README.md)).
+
 **2026-12-31** — The heavy promising pieces, where most known cycles lie, are now cut into portions: 2,930 subpieces to search first, open to volunteers ([details](contribute/cycle_map/README.md)).
 
 **2026-12-31** — Paper 2, version 2, corrected again: all 9,055 known infinite deals of the standard pack with the cycles of 56 and 81 tricks, and more references ([PDF](papers/Georgiev_BMN_generative_grammar_preprint.pdf)).

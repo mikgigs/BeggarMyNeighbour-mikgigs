@@ -471,6 +471,96 @@ lead: { int ix = TZ(Ab), io = TZ(Bb);
 fix: { int l = LB(cur); unsigned one = 1u << SH(l); if (l < 4) { FR *y = &st[ns++]; PUT(y); y->U = U - one + (one >> 8); y->lb += 1ULL << (4 * cur); y->stage = 4; }
        if (!(R & (0xffu << SH(l)))) goto next; U -= one; R -= one; open &= ~(1u << cur); if (!rfeas(U, R)) goto next; goto compare; }
 }
+/* TWO WAYS (2026-12-31, exact): in a complete layout the game is played on from the start and also undone before it, on the same open ranks.
+   Undoing: on a cycle every hand at a trick boundary ends with a complete won pile, i.e. with its last court and exactly that court's penalty in blanks. So the last
+   pile of the leader's hand is determined: going up from its last court, an earlier court belongs to the same pile exactly when fewer blanks follow it than its
+   penalty. A position before the start must obey the same rules: no hand below m0, and not smaller than the start.
+   Both sides stop at the same kind of question: is the rank of an open court equal to its lower bound, or higher? The next question is the one of the undone side,
+   unless the smaller hand of the played side is smaller by more than TWBIAS cards. TWOWAY=0: the earlier engine and its position counts. */
+static int TWOWAY = 1; static __thread u64 TWF, TWB, TWS; static u64 TWA[3];
+/* the ways to go: 0 the earlier engine, 1 the played side asks, 2 / 3 / 4 the undone side asks unless the played hand is smaller by more than 0 / 7 / 99 cards.
+   After the first 1,023 layouts of a piece every 128th one (later, if the earlier engine is the best, every 2,048th) is measured with all of them; the others take the one with the least work so far (the earlier engine unless another needs less than 3/4 of its work).
+   The cycles do not depend on the choice, the position counts do. ARM=0..4 fixes it. */
+#define NARM 5
+static const int ARMB[NARM] = {0, -99, 0, 7, 99}; static int ARM = -1; static __thread u64 ARMW[NARM], ARMN; static __thread int ARMA; static u64 ARMU[NARM];
+typedef struct { u64 Ab, Bb, Aq, Bq, pb, pq, lb, b[2], q[2]; unsigned U, R; int t; unsigned short open; signed char An, Bn, Ac, Bc, np, pc, cur, paid, stage, n[2], z[2], p, c, r, st; } TW;   /* stage 1 answer, 2 compare, 4 the comparison asks, 0 trick, 3 lead, 5 paid in full? */
+#define TLB(c) ((int)(s->lb >> (4 * (c))) & 15)
+static inline u64 qlow(u64 q, int z) { return z < 16 ? q & ((1ULL << (4 * z)) - 1) : q; }
+static inline u64 qup(u64 q, int z) { return z < 16 ? q << (4 * z) : 0; }
+/* the word (cb, sl, cq) of a position against the start: -1 smaller, 0 equal, 1 larger, 2 may stay open, 3 needs the rank of *ask */
+static inline int twcmp(const CJ *k, u64 sb, u64 sq, const TW *s, u64 cb, u64 sl, u64 cq, int *ask) {
+    const u64 s0 = 1ULL << k->L0, D = (cb ^ sb) | (sl ^ s0), B = D & -D; u64 X = cq ^ sq; if (D) X = qlow(X, __builtin_popcountll(cb & (B - 1)));
+    while (X) { int g = TZ(X) >> 2, a = cq >> (4 * g) & 15, e = sq >> (4 * g) & 15, oa = s->open >> a & 1, oe = s->open >> e & 1, la = TLB(a), le = TLB(e);
+        if (oa | oe) { if (D && PLAY[la][oa][le][oe]) return 2; *ask = oa ? a : e; return 3; }
+        if (la != le) return RBYPEN[la] < RBYPEN[le] ? -1 : 1; X &= ~(15ULL << (4 * g)); }
+    if (!D) return 0; int x = cb & B ? 2 : (sl & B) != 0, y = sb & B ? 2 : (s0 & B) != 0; return x < y ? -1 : 1; }
+/* undo tricks until a rank is asked (0) or the start is on no cycle (1). Here a hand is kept from its end: bit 0 is its last card, q the same way.
+   The pile is taken from the end of the winner's hand, card by card, and every card goes back to the front of the hand it came from. */
+static inline u64 rev64(u64 x) { x = (x >> 1 & 0x5555555555555555ULL) | (x & 0x5555555555555555ULL) << 1; x = (x >> 2 & 0x3333333333333333ULL) | (x & 0x3333333333333333ULL) << 2; x = (x >> 4 & 0x0f0f0f0f0f0f0f0fULL) | (x & 0x0f0f0f0f0f0f0f0fULL) << 4; return __builtin_bswap64(x); }
+static inline u64 rnib(u64 x) { x = __builtin_bswap64(x); return (x >> 4 & 0x0f0f0f0f0f0f0f0fULL) | (x & 0x0f0f0f0f0f0f0f0fULL) << 4; }
+static int twbcmp(const CJ *k, const TW *s, u64 rb, u64 rq, u64 cb, u64 sl, u64 cq, int nc) {    /* as twcmp, words from the end */
+    const int zs = __builtin_popcountll(rb); const u64 s0 = 1ULL << (k->j->N - k->L0), D = (cb ^ rb) | (sl ^ s0), B = D ? 1ULL << (63 - __builtin_clzll(D)) : 0; u64 X; (void)zs; (void)nc;
+    X = cq ^ rq; if (D) { int low = __builtin_popcountll(cb & (B | (B - 1))); X = low < 16 ? X >> (4 * low) << (4 * low) : 0; }
+    while (X) { int g = (63 - __builtin_clzll(X)) >> 2, a = cq >> (4 * g) & 15, e = rq >> (4 * g) & 15, la = TLB(a), le = TLB(e); if ((s->open >> a | s->open >> e) & 1) return 2; if (la != le) return RBYPEN[la] < RBYPEN[le] ? -1 : 1; X &= ~(15ULL << (4 * g)); }
+    if (!D) return 0; int x = cb & B ? 2 : (sl & B) != 0, y = rb & B ? 2 : (s0 & B) != 0; return x < y ? -1 : 1; }
+static int twback(const CJ *k, u64 rb, u64 rq, TW *s) {
+    if (s->st == 2) return 0; if (s->st == 1) { if ((s->open >> s->c & 1) && TLB(s->c) <= s->r) return 0; s->st = 0; }
+    const u64 lb = s->lb; const unsigned open = s->open; const int m0 = k->m0; int w = s->p; u64 X = s->b[w], Y = s->b[w ^ 1], P = s->q[w], Q = s->q[w ^ 1]; int nx = s->n[w], ny = s->n[w ^ 1], cx = s->z[w], cy = s->z[w ^ 1];
+    /* X: the hand of w, the winner; Y: the other hand */
+    for (;;) { const int i = __builtin_ctzll(X); u64 T = X >> i >> 1, PT = P >> 4, U = Y, QU = Q; int nt = nx - i - 1, ct = cx - 1, nu = ny + i, cu = cy, own = 1, c = P & 15, bl;
+        /* T, PT, nt, ct: what is left of X plus the cards given back to it; own = 1: the court c in hand belongs to w */
+        int left = nt;                                     /* cards of T that are not given back */
+        for (;;) {
+            if (own) { T |= 1ULL << nt++; PT |= (u64)c << (4 * ct++); } else { U |= 1ULL << nu++; QU |= (u64)c << (4 * cu++); }
+            int r = TZ(T); if (r >= left) { if (left < i) return 1; bl = left - i; left = i; T >>= bl; nt -= bl; break; }        /* only blanks are left: they follow the last court */
+            int d = PT & 15, l = LB(d);
+            if (r >= l) { if (open >> d & 1) { s->st = 1; s->c = d; s->r = r; goto out; } bl = r - l; T >>= bl; nt -= bl; break; }
+            T >>= r; T >>= 1; PT >>= 4; ct--; nt -= r + 1; left -= r + 1; if (own) nt += r; else nu += r; own ^= 1; c = d; }
+        { int a = (bl + 1) >> 1, b = bl >> 1; if (own) nu += a, nt += b; else nt += a, nu += b; } TWB++;
+        X = T; Y = U; P = PT; Q = QU; nx = nt; ny = nu; cx = ct; cy = cu; if (!(own ^ (bl & 1))) { u64 z = X; X = Y; Y = z; z = P; P = Q; Q = z; int y = nx; nx = ny; ny = y; y = cx; cx = cy; cy = y; w ^= 1; }
+        const int m = nx < ny ? nx : ny; if (m < m0) return 1; if (m > m0) continue;
+        const int z = twbcmp(k, s, rb, rq, X << ny << 1 | Y, 1ULL << ny, qup(P, cy) | Q, 0); if (z < 0) return 1; if (!z) { s->st = 2; goto out; } }
+out: s->p = w; s->b[w] = X; s->b[w ^ 1] = Y; s->q[w] = P; s->q[w ^ 1] = Q; s->n[w] = nx; s->n[w ^ 1] = ny; s->z[w] = cx; s->z[w ^ 1] = cy; return 0; }
+/* play tricks until a rank is asked (0), the path ends (1), or a cycle is found (2) */
+static int twplay(const CJ *k, u64 sb, u64 sq, TW *s) {
+    const int m0 = k->m0; u64 Ab = s->Ab, Bb = s->Bb, Aq = s->Aq, Bq = s->Bq, pb = s->pb, pq = s->pq; const u64 lb = s->lb; const unsigned open = s->open, U = s->U, R = s->R; int An = s->An, Bn = s->Bn, Ac = s->Ac, Bc = s->Bc, np = s->np, pc = s->pc, cur = s->cur, paid = s->paid, t = s->t, stage;
+    switch (s->stage) { case 1: case 5: goto answer; case 2: case 4: goto compare; case 3: goto lead; default: goto trick; }
+answer:
+    for (;;) { int l = LB(cur), need = l - paid, b = TZ(Ab);
+        if (b < need) { Ab >>= b; An -= b; np += b; paid += b; if (An <= m0 && Bn < m0) return 1;
+            int d = Aq & 15; Aq >>= 4; Ab >>= 1; An--; Ac--; pb |= 1ULL << np++; pq |= (u64)d << (4 * pc++); cur = d; paid = 0; SWAP; continue; }
+        if (An < need) return 1; Ab >>= need; An -= need; np += need; paid = l; if (An < m0 && Bn < m0) return 1;
+        if (open >> cur & 1) { stage = 5; goto out; } break; }
+    if (Bc < 16) Bq |= pq << (4 * Bc); Bb |= pb << Bn; Bn += np; Bc += pc; t++; TWF++; SWAP;
+compare:
+    { int m = An < Bn ? An : Bn; if (m < m0) return 1; if (m == m0) { int ask, z = twcmp(k, sb, sq, s, Ab | Bb << (An + 1), 1ULL << An, Aq | qup(Bq, Ac), &ask); if (z < 0) return 1;
+        if (z == 3) { cur = ask; stage = 4; goto out; }
+        if (z == 0) { for (int g = 0, zz = __builtin_popcountll(sb); g < zz; g++) { int e = sq >> (4 * g) & 15; if (open >> e & 1) { cur = e; stage = 4; goto out; } } return 2; } } }
+    if (t > CAP) return 1;
+trick: np = 0; pb = 0; pc = 0; pq = 0;
+lead: { int ix = TZ(Ab), io = TZ(Bb);
+        if (ix <= io) { if (An <= ix || Bn < ix) return 1; Ab >>= ix; An -= ix; Bb >>= ix; Bn -= ix; np += 2 * ix; if (An <= m0 && Bn < m0) return 1; }
+        else { if (An < io + 1 || Bn <= io) return 1; Ab >>= io + 1; An -= io + 1; Bb >>= io; Bn -= io; np += 2 * io + 1; if (Bn <= m0 && An < m0) return 1; SWAP; }
+        pb = 1ULL << np++; pq = cur = Aq & 15; pc = 1; Aq >>= 4; Ab >>= 1; An--; Ac--; paid = 0; SWAP; goto answer; }
+out: PUT(s); s->stage = stage; return 0; }
+static u64 twlay(CJ *k, const CS *c, int stage, int arm, int dry) {   /* dry: measure only */
+    const int TWBIAS = ARMB[arm]; const u64 w0 = TWF + TWB + TWS;
+    static __thread TW st[52]; int ns = 0; Job *j = k->j; const u64 sb = c->sb, sq = c->sq; TW w, *s = &w; int x = stage == 0 || stage == 2 ? c->p : c->x; const u64 lim = BUDGET && !dry ? (BUDGET > j->cnt.pos ? BUDGET - j->cnt.pos : 0) : ~0ULL; u64 pos = 0;
+    s->Ab = c->b[x]; s->Bb = c->b[x ^ 1]; s->Aq = c->q[x]; s->Bq = c->q[x ^ 1]; s->pb = c->pb; s->pq = c->pq; s->lb = c->lb; s->An = c->n[x]; s->Bn = c->n[x ^ 1]; s->Ac = __builtin_popcountll(s->Ab); s->Bc = __builtin_popcountll(s->Bb);
+    s->np = c->np; s->pc = c->pc; s->cur = c->cur; s->paid = c->paid; s->t = c->t; s->open = c->open; s->stage = stage; s->U = s->R = 0; for (int i = 1; i < 5; i++) { s->U |= (unsigned)c->u[i] << SH(i); if (c->r[i] < 0) return 0; s->R |= (unsigned)c->r[i] << SH(i); }
+    const u64 rb = rev64(sb) >> (63 - j->N), rq = rnib(sq);      /* 16 courts */
+    { const int n1 = j->N - k->L0, z1 = __builtin_popcountll(rb & ((1ULL << n1) - 1)); s->b[1] = rb & ((1ULL << n1) - 1); s->b[0] = rb >> n1 >> 1; s->q[1] = qlow(rq, z1); s->q[0] = z1 < 16 ? rq >> (4 * z1) : 0; s->n[0] = k->L0; s->n[1] = n1; s->z[1] = z1; s->z[0] = 16 - z1; s->p = 0; s->st = 0; s->c = s->r = 0; }
+    for (;;) { int r = arm ? twback(k, rb, rq, s) : 0; if (!r) r = twplay(k, sb, sq, s);
+        if (r) { if (r == 2) { FK K = { k, sb, sq, k->m0, k->L0, j->N }; if (RANKS && !fmin_ok(&K, s->lb)) pos++; else if (!dry) { CS q; memset(&q, 0, sizeof q); q.sb = sb; q.sq = sq; q.lb = s->lb; ccycle(k, &q); } } else pos++;
+        next: if (!ns || pos >= lim) { if (!dry) { if (ns) j->trunc = 1; j->cnt.pos += pos; j->cnt.sml += pos; } return TWF + TWB + TWS - w0; } w = st[--ns]; continue; }
+        TWS++; int cq = s->cur; if (s->st == 1) { int mf = s->An < s->Bn ? s->An : s->Bn, mb = s->n[0] < s->n[1] ? s->n[0] : s->n[1]; if (mb <= mf + TWBIAS) cq = s->c; }
+        { int l = TLB(cq); unsigned one = 1u << SH(l); int hi = l < 4 && rfeas(s->U - one + (one >> 8), s->R), ok = (s->R & (0xffu << SH(l))) && rfeas(s->U - one, s->R - one);
+          if (hi && ok) st[ns++] = w; else if (!hi && !ok) goto next;
+          if (hi) { TW *y = ok ? &st[ns - 1] : s; y->U += (one >> 8) - one; y->lb += 1ULL << (4 * cq); }
+          if (ok) { s->U -= one; s->R -= one; s->open &= ~(1u << cq); } } } }
+static void twrun(CJ *k, const CS *c, int stage) { int a = ARM;
+    if (a < 0) { if (++ARMN < 1024) a = 0; else if ((ARMN & (ARMN > 32768 && ARMA == 0 ? 2047 : 127)) == 0) for (int i = 0; i < NARM; i++) ARMW[i] += twlay(k, c, stage, i, 1); a = 0; for (int i = 1; i < NARM; i++) if (ARMW[i] < (a ? ARMW[a] : ARMW[0] / 4 * 3)) a = i; ARMA = a; }
+    __atomic_fetch_add(&ARMU[a], 1, __ATOMIC_RELAXED); if (a) twlay(k, c, stage, a, 0); else full(k, c, stage); }
 static void cfix(CJ *k, CS *s, int c) { if (SEED && coin(k)) { int l = clb(s, c); for (int pe = 4; pe >= l; pe--) { CS y = *s; cset(&y, c, pe); if (cfeas(&y)) crun(k, &y, 2); } return; } for (int pe = clb(s, c); pe <= 4; pe++) { if (pe == 4) { cset(s, c, 4); if (cfeas(s)) crun(k, s, 2); return; } CS y = *s; cset(&y, c, pe); if (cfeas(&y)) crun(k, &y, 2); } }
 static void creveal(CJ *k, CS *s, int h, int i, int stage);
 static void ccourt(CJ *k, CS *s, int h, int i, int stage);
@@ -497,7 +587,7 @@ static inline int inplace(CJ *k, CS *s, int h, int i, int stage) {
     if (can) { CS y = *s; ccourt(k, &y, h, i, stage); if (k->j->trunc) return 0; }
     s->h[h] ^= 1ULL << i; s->sh ^= 1ULL << (k->off[h] + s->pop[h] + i); s->nB--; return !PATAT(k, s, k->off[h] + s->pop[h] + i); }
 static void crun(CJ *k, CS *s, int stage) {
-    if (!SEED && !(s->h[0] | s->h[1])) { full(k, s, stage); return; }
+    if (!SEED && !(s->h[0] | s->h[1])) { if (TWOWAY) twrun(k, s, stage); else full(k, s, stage); return; }
     Job *j = k->j; const int m0 = k->m0; if (BUDGET && j->cnt.pos >= BUDGET) { j->trunc = 1; return; }
     if (stage == 1) goto answer; if (stage == 2) goto compare; if (stage == 3) goto lead;
     for (;;) {
@@ -546,7 +636,7 @@ static void crun(CJ *k, CS *s, int stage) {
 static void compact(Job *j, const St *s) { CJ k; CS c; memset(&c, 0, sizeof c); k.j = j; k.s0 = s; k.m0 = j->m0; k.off[0] = 0; int h = 0, i0 = 0;
     for (int i = 0; i <= j->N; i++) { unsigned char tk = j->start[i]; if (tk == '/') { k.L0 = i; k.off[1] = i + 1; h = 1; i0 = i + 1; continue; } c.n[h]++; int v = res(s, tk); if (v == '-') continue; if (!v) { c.sh |= 1ULL << i; c.h[h] |= 1ULL << (i - i0); continue; }
         int d = c.nid++, l = v == 'H' ? s->lb[tk - 128] : pen((char)v); c.sq |= (u64)d << (4 * __builtin_popcountll(c.sb)); c.sb |= 1ULL << i; c.q[h] |= (u64)d << (4 * __builtin_popcountll(c.b[h])); c.b[h] |= 1ULL << (i - i0); if (v == 'H') c.open |= 1 << d; c.lb |= (u64)l << (4 * d); }
-    c.nB = s->nB; for (int i = 1; i <= 4; i++) c.u[i] = s->u[i]; c.r[1] = s->rJ; c.r[2] = s->rQ; c.r[3] = s->rK; c.r[4] = s->rA; c.p = s->p; sall(&c); patinit(&k); if (!PATALL(&k, &c)) crun(&k, &c, 0); }
+    c.nB = s->nB; for (int i = 1; i <= 4; i++) c.u[i] = s->u[i]; c.r[1] = s->rJ; c.r[2] = s->rQ; c.r[3] = s->rK; c.r[4] = s->rA; c.p = s->p; sall(&c); memset(ARMW, 0, sizeof ARMW); ARMN = 0; ARMA = 0; patinit(&k); if (!PATALL(&k, &c)) crun(&k, &c, 0); }
 int main(int argc, char **argv) {
     if (getenv("SIZES")) szprint();
     int n = atoi(argv[1]); MIDCUT = getenv("NOMIDCUT") == NULL; QSHORT = getenv("NOQSHORT") == NULL; if (getenv("COURTS")) CC = atoi(getenv("COURTS")); LEADCUT = getenv("NOLEADCUT") == NULL;
@@ -561,7 +651,7 @@ int main(int argc, char **argv) {
     if (getenv("SEED")) SEED = strtoull(getenv("SEED"), 0, 10);
     if (SEED && (getenv("SPLIT") || getenv("ITEMS"))) { fprintf(stderr, "SEED does not work with SPLIT or ITEMS\n"); return 1; }
     if (getenv("PATTERNS")) { patload(getenv("PATTERNS")); PART = !(getenv("PART") && atoi(getenv("PART")) == 0); if (PART) ppinit(); }
-    RANKS = getenv("RANKS") ? atoi(getenv("RANKS")) : 1; playtab(); DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? (strpbrk(getenv("BUDGET"), "eE.") ? (u64)atof(getenv("BUDGET")) : strtoull(getenv("BUDGET"), 0, 10)) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
+    if (getenv("TWOWAY")) TWOWAY = atoi(getenv("TWOWAY")); if (J0CUT || J0LEAD) TWOWAY = 0; if (getenv("ARM")) ARM = atoi(getenv("ARM")); RANKS = getenv("RANKS") ? atoi(getenv("RANKS")) : 1; playtab(); DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? (strpbrk(getenv("BUDGET"), "eE.") ? (u64)atof(getenv("BUDGET")) : strtoull(getenv("BUDGET"), 0, 10)) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
     char SKT[2] = {0, 0};
     SKANY = getenv("SKANY") != NULL; if (getenv("SKEL")) { const char *w = getenv("SKEL"); const char *sl = strchr(w, '/'); SKON = 1;
         int l0 = sl - w, l1 = strlen(sl + 1); memcpy(SK[0], w, l0 - 1); SKN[0] = l0 - 1; SKT[0] = w[l0 - 1];
@@ -689,7 +779,7 @@ int main(int argc, char **argv) {
         if (ok) { if (LEADCUT && s.H[0].n <= s.H[1].n) leaf(&j, &s, 1); else if (COMPACT && !upath) compact(&j, &s); else dfs(&j, &s); }
         #pragma omp critical
         {
-            Cnt *T = &tot[x][y]; T->pos += j.cnt.pos; T->cyc += j.cnt.cyc; T->sml += j.cnt.sml; T->end += j.cnt.end; T->cap += j.cnt.cap;
+            TWA[0] += TWF; TWA[1] += TWB; TWA[2] += TWS; TWF = TWB = TWS = 0; Cnt *T = &tot[x][y]; T->pos += j.cnt.pos; T->cyc += j.cnt.cyc; T->sml += j.cnt.sml; T->end += j.cnt.end; T->cap += j.cnt.cap;
             if (j.cycn) { cycall[x][y] = realloc(cycall[x][y], cyclen[x][y] + j.cycn + 1); memcpy(cycall[x][y] + cyclen[x][y], j.cyc, j.cycn + 1); cyclen[x][y] += j.cycn; }
             if (j.cycn) { const char *c = j.cyc; while (*c) { const char *e = strchr(c, '\n'); int L = e ? (int)(e - c) : (int)strlen(c);
                     if (L > 2 && c[0] == 'C' && c[1] == ' ') printf("C %d %.*s\n", q, L - 2, c + 2); c += L + (e ? 1 : 0); } }
@@ -711,6 +801,7 @@ int main(int argc, char **argv) {
         if (cyclen[x][y]) fputs(cycall[x][y], stdout);
         all.pos += T->pos; all.cyc += T->cyc; all.sml += T->sml; all.end += T->end; all.cap += T->cap;
     }
+    if (getenv("PROFILE")) fprintf(stderr, "BACK tricks played %llu undone %llu asked %llu arms %llu %llu %llu %llu %llu\n", TWA[0], TWA[1], TWA[2], ARMU[0], ARMU[1], ARMU[2], ARMU[3], ARMU[4]);
     if (getenv("PROFILE")) fprintf(stderr, "SITE midcut %llu payer %llu tricklow %llu compare %llu\n", STALL[0], STALL[1], STALL[2], STALL[3]);
     if (getenv("PROFILE")) for (int u = 0; u < 5; u++) for (int v = 0; v < 40; v++) if (LTALL[u][v]) fprintf(stderr, "LEAF kind %d tricks %d: %llu\n", u, v, LTALL[u][v]);
     printf("TOTAL n=%d positions %llu cycles %llu smaller %llu end %llu cap %llu; %.1f s\n", n, all.pos, all.cyc, all.sml, all.end, all.cap, omp_get_wtime() - t0);

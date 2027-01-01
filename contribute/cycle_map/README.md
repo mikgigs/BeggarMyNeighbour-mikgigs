@@ -79,7 +79,7 @@ because a neighbour holds cycles, were all empty. So a neighbour is a hint, not 
 
 A light task (L) of the first level at 36 cards takes roughly 20 minutes on one core, and less on more cores. A P task has up to
 four pieces of up to 5,000 million positions, which can mean about 15 minutes a piece on one core, sometimes more. One piece runs on one core.
-The time of an H task depends on its size, which is shown first: 8 cores search roughly 15 million positions a second in these pieces, so 10,000 million take about 10 minutes and 100,000 million about 2 hours.
+The time of an H task depends on its size, which is shown first: 8 cores search roughly 15 million positions a second in these pieces, so 10,000 million take about 10 minutes and 100,000 million about 2 hours. Since 2027-01-01 the program is faster than that in many heavy pieces, mostly in class M, and it then counts fewer positions than the size shown.
 You can stop at any time and continue later.
 
 ## New cycles

@@ -118,7 +118,7 @@ def heavy(task, threads, run):
                 out = ['C %s\n' % y for y in c] + ['P %s %s %s %s\n' % (x, d[0][3], d[0][4], d[0][5])]
                 with open(raw, 'a') as f: f.writelines(out)                                          # C before P: a part counts only with its P line
                 take(out); new.append(int(d[0][3])); pos = sum(v[0] for v in D.values())
-                print('part %d of %d, %s positions%s, %d cycles, %.1f million a second' % (len(D), len(parts), format(pos, ','), ' (%.0f %%)' % (100 * pos / est) if est else '', len(C), sum(new) / 1e6 / max(time.time() - t0, 1e-3)), flush=True)
+                print('part %d of %d, %s positions, %d cycles, %.1f million a second' % (len(D), len(parts), format(pos, ','), len(C), sum(new) / 1e6 / max(time.time() - t0, 1e-3)), flush=True)
     ts = [threading.Thread(target=worker, daemon=True) for _ in range(threads)]; [t.start() for t in ts]
     try:
         while any(t.is_alive() for t in ts): time.sleep(.2)
