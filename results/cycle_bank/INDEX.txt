@@ -23,6 +23,7 @@
 # 10,644,598 distinct cycles after 2027-01-01 (twenty-second batch): + 33 full-pack cycles of 12 or 24 tricks at 45-47 and 55-57 cards (results/court_orders_20261230/tricks_12/) and 18 at 33 cards (results/census_odd_33/): 15 yes, 36 odd
 # 11,121,048 distinct cycles after 2027-01-01: + 476,450 cycles (full pack at odd sizes 35-69: combinations of three known blocks against J-, results/rings_odd_20270101/)
 # 11,166,998 distinct cycles after 2027-01-01 (twenty-fourth batch): + 45,950 full-pack cycles at 35-78 cards, found by moving, adding and removing blanks and exchanging courts in all known cycles: even sizes unknown, the others odd
+# 11,167,656 distinct cycles after 2027-01-01: + 658 cycles (full pack at 57-69 cards, joined from pieces of known cycles with equal state sequences, results/splice_20270101/)
 bank_00.txt.gz 1500000 n=6..32
 bank_01.txt.gz 1500000 n=32..34
 bank_02.txt.gz 1500000 n=34..38
@@ -30,4 +31,4 @@ bank_03.txt.gz 1500000 n=38..40
 bank_04.txt.gz 1500000 n=40..48
 bank_05.txt.gz 1500000 n=48..51
 bank_06.txt.gz 1500000 n=51..53
-bank_07.txt.gz 666998 n=53..78
+bank_07.txt.gz 667656 n=53..78

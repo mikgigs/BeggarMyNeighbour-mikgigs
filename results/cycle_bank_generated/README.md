@@ -35,3 +35,6 @@ Reach `unknown`. This bank now has sizes up to 78.
 
 ## 2026-12-31, twenty-first batch: 5,707,487 cycles (+225)
 rings of the new two-Jack pieces in 22 or more sets of courts, results/two_jack_pieces_20261231/, and 135 full-pack cycles of odd size.
+
+## 2027-01-01, correction: 5,688,000 cycles
+2027-01-01: 19,487 full-pack cycles at 35-70 cards that were in the main bank too are removed from the generated bank; generated 5,688,000.

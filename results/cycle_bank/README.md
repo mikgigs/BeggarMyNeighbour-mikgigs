@@ -164,3 +164,8 @@ full pack at odd sizes 35-69: combinations of three known blocks against J-, res
 
 ## 2027-01-01, twenty-fourth batch: 11,166,998 cycles (+45,950)
 Full pack, 35-78 cards, neighbours of the known cycles (`results/neighbours_20270101/`).
+
+## 2027-01-01, twenty-fifth batch: 11,167,656 cycles (+658)
+full pack at 57-69 cards, joined from pieces of known cycles with equal state sequences, results/splice_20270101/.
+
+12,484 cycles of the twenty-fourth batch now have the label `no`: they were rewound completely earlier, when they were entered in the generated bank.

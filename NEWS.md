@@ -2,40 +2,23 @@
 
 **Last infinite deals found for the standard 52-card pack: 31 December 2026.** [204 new deals](#2026-12-31--204-more-infinite-deals-of-the-standard-52-card-pack) in 2 new cycles of 81 tricks; [9,055 deals](results/standard_pack/deals_52_all.txt) in 273 cycles are known in all.
 
-## 2027-01-01 — More than half a million new infinite cycles in one day
+## 2027-01-01 — Half a million new infinite cycles, and an equal deal for fourteen packs
 
-**522,451 new cycles of the full pack** (four Jacks, Queens, Kings and Aces, with 33 to 78 cards in all). The cycle bank now holds **25,541,760**.
+**503,622 new cycles of the full pack** (four Jacks, Queens, Kings and Aces, with 33 to 78 cards in all), and a rule that makes **every** infinite game longer.
 
-- **A new family with two long hands.** In most known cycles one player is almost out of cards at some moment. In 33 new ones both hands always keep at least 14 cards, and the game repeats after only 12 or 24 tricks.
-- **1,130 new infinite deals with equal hands** come from this family: 690 with 46 cards and 440 with 56. All of them were replayed with a second program.
-- **476,450 cycles at odd sizes**, from 35 to 69 cards, built from pieces we already knew.
-- **45,950 more found right next to the known cycles**, by adding or removing blank cards and exchanging court cards.
-- **18 more at 33 cards**, found by the fast search.
-- None of them has 52 cards: the standard pack keeps its 273 known cycles.
+- **Fourteen packs shuffled together:** 728 cards, 364 for each player, and the game repeats every 78 tricks. Until now no infinite deal with equal hands was
+  known for more than one standard pack.
+- **The rule behind it:** give a player the next round of their own cards in advance, and every trick stays the same. It works for every infinite game.
+- **One full pack with 120 cards, 60 each:** this deal repeats after only four tricks.
+- **A new family with two long hands.** In most known cycles one player is almost out of cards at some moment. In 33 new ones both hands always keep at least
+  14 cards. They bring **1,130 new infinite deals with equal hands**, 690 with 46 cards and 440 with 56.
+- **476,450 cycles at odd sizes**, from 35 to 69 cards, built from pieces we already knew. An odd pack has no equal hands, so nobody had looked there.
+- **26,463 found right next to the known cycles**, by adding or removing blank cards and exchanging court cards, 18 at 33 cards by the fast search, and 658
+  by joining known cycles.
+- None of them has 52 cards: the standard pack keeps its 273 cycles with equal deals.
+- The cycle bank now holds **25,522,931** different cycles.
 
-Details: [the new family](results/court_orders_20261230/tricks_12/README.md) · [odd sizes](results/rings_odd_20270101/README.md) · [neighbours](results/neighbours_20270101/README.md) · [33 cards](results/census_odd_33/README.md)
-
-## 2027-01-01 — Fourteen packs shuffled together: an equal deal that never ends
-
-**728 cards, 364 for each player, and the game repeats every 78 tricks.** Until now no infinite deal with equal hands was known for more than one standard pack.
-
-- It comes from a new rule: **every** infinite game can be made longer. Give a player the next round of their own cards in advance, and every trick stays the same.
-- The rule also works for games in which both hands stay long, such as Long's shortest cycle of six tricks.
-- **One full pack with 120 cards, 60 each:** four of every court and 104 blanks. This deal never ends either, and it repeats after only four tricks.
-- Can it be done with fewer packs? With the pieces known today and this construction, 2 to 13 packs do not work.
-
-[The deal, the rule and its proof](results/several_packs_20270101/README.md)
-
-## 2027-01-01 — 476,450 new infinite cycles of the full pack at odd sizes
-
-Four Jacks, Queens, Kings and Aces, with 35 to 69 cards in all. They are built from pieces we already knew: put any three that fit next to each other,
-add a blank, and the game never ends. More than half of them have **53 cards**, one more than the real pack.
-
-- **Why only now?** An odd pack cannot be dealt into two equal hands, so nobody had combined the pieces there.
-- At even sizes up to 68 cards, the real pack included, the same pieces give nothing new: those lists already hold every combination.
-- The cycle bank now holds **25,495,810** cycles.
-
-[Details](results/rings_odd_20270101/README.md)
+Details: [fourteen packs and the rule](results/several_packs_20270101/README.md) · [the new family](results/court_orders_20261230/tricks_12/README.md) · [odd sizes](results/rings_odd_20270101/README.md) · [neighbours](results/neighbours_20270101/README.md) · [33 cards](results/census_odd_33/README.md) · [joined cycles](results/splice_20270101/README.md)
 
 ## 2026-12-31 — 204 more infinite deals of the standard 52-card pack
 
@@ -87,8 +70,6 @@ infinite deals of the standard pack rise from 8,083 to **8,851**, and the cycles
 - **The two-Jack piece works in packs with fewer courts too:** 1,074 more cycles; every one of the 554 with an even size is reached, by 22,770 equal deals ([details](results/two_jack_reduced_20261230/README.md)).
 
 ## Earlier entries
-
-**2027-01-01** — 45,950 new cycles of the full pack at 35 to 78 cards, found next to the known ones; none at the even sizes up to 54 cards ([details](results/neighbours_20270101/README.md)).
 
 **2027-01-01** — 33 new cycles of the full pack at 45 to 47 and 55 to 57 cards, of a new kind in which both hands stay long, and 1,130 new infinite deals: 690 with 46 cards, 440 with 56 ([details](results/court_orders_20261230/tricks_12/README.md)).
 
