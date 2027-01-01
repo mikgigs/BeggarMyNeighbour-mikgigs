@@ -21,3 +21,10 @@ between the two Jacks, and known one-Jack blocks. Pieces with 12 or more courts 
 **12 courts, 18 blanks: none.** This is the smallest 12-court case that a known block completes to 52 cards (piece with 2 Q, 4 K, 4 A and 2 J, joined with a
 block with one Jack, two Queens and 16 blanks). All 34,650 orders were searched and no piece exists; they are in `orders_searched.txt.gz` too. The other
 12-court cases need 28 to 31 blanks and are open.
+
+**13 courts, 16 blanks: none.** All 138,600 orders (3 Q, 4 K, 4 A, 2 J) were searched.
+
+**14 courts, 14 blanks: none, because the 34-card list is complete.** Such a piece with `--J` and a blank against `J-` would be a full-pack cycle with 34 cards.
+All 603,849 cycles of that size are known from a search without cuts. `lapj.c` (`lapj < KEYS`) cuts cycles at the ends of their laps and counts the Jacks the long
+hand plays in each lap: 578,393 of the cycles visit `J-`, and their laps play one or three Jacks, never two. Control: among the 273 cycles at 52 cards that equal
+deals reach, it finds exactly the 14 with a two-Jack piece. A direct search of 226,076 of the 450,450 orders found none either.

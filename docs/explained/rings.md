@@ -51,7 +51,7 @@ A song that comes back to itself after one or more recordings is called a **peri
 
 Because the head forgets each song before it reads the next, the songs cannot disturb each other. So:
 
-> **Put any periodic songs on the tape, in any order and as many as you like. The game never ends.**
+> **Put any periodic songs on the tape, in any order and as many as you like, and one blank at the end. Against a hand `J-` the game never ends.**
 
 This is the *combination theorem* of paper 3, and it is proved. In the example, all six orders of the three songs give an infinite game. Add a fourth song, and you get a longer one.
 
@@ -60,7 +60,7 @@ How long is the loop? It is like wheels of different sizes on one machine: a son
 ## What it explains
 
 - **Infinite games are built, not only found.** To find new ones we look for new songs, which are short, instead of whole games, which are long.
-- **The standard pack is full of them.** For 52 cards with four Jacks, Queens, Kings and Aces, 625,686 of the known loops are exactly three songs followed by a blank.
+- **The standard pack is full of them.** For 52 cards with four Jacks, Queens, Kings and Aces, 625,686 of the known loops are exactly three songs followed by a blank, each song with one Jack. 14 more are made of two songs, one of them with two Jacks.
 - **There is no largest loop.** Two formulas in the paper give infinitely many songs, and infinite games for every choice of two or more court cards.
 
 ![The size of one hand along two loops](hand_sizes.png)
