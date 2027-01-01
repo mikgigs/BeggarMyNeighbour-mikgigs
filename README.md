@@ -31,7 +31,7 @@ We want to go further and **map every infinite game**:
 Our search does not play deals at random. We search for the loops themselves, then play each loop backwards to the deals that
 reach it. All of this ran as light background jobs on two consumer PCs.
 
-### New here? Two short explanations
+### How it works
 
 - 🧬 **[The grammar of infinite games](docs/explained/grammar.md)**: how a few sentence forms give millions of infinite games.
 - 📼 **[The ring theory](docs/explained/rings.md)**: an infinite game is a loop of tape, and you can put any songs on it.
@@ -132,9 +132,9 @@ It includes the known historical records. **Anyone can improve it:** a game long
   now searched again piece by piece without shortcuts, the most promising pieces first ([map and progress](results/cycle_map/README.md)).
 - ⚡ A **fast search mode that keeps every known cycle**: all 183,336 cycles of the 30-card pack in 26 seconds. It is learned from known cycles,
   so it finds more of their kinds but proves nothing ([details](code/linux/census_lazy/balanced/README.md)).
-- 🧬 A **generative grammar**: frames → patterns → skeletons → cycles → deals ([explained simply](docs/explained/grammar.md)).
+- 🧬 A **generative grammar**: frames → patterns → skeletons → cycles → deals ([introduction](docs/explained/grammar.md)).
 - 🧱 A **combination theorem**: long cycles are built by joining short periodic pieces, cut wherever the state of play is the same on
-  every lap. [Explained simply](docs/explained/rings.md). A direct search for the pieces gave 130,414 new full-pack cycles, 48 of them at 52 cards
+  every lap. See the [introduction](docs/explained/rings.md). A direct search for the pieces gave 130,414 new full-pack cycles, 48 of them at 52 cards
   ([details](code/linux/segments/crossing/README.md)). A piece with two Jacks gave 12 new cycles of the standard pack, reached from 768
   equal deals ([details](results/rings_engines_20261230/two_jack/README.md)), and adding courts one at a time gave 2 more, reached from
   204 ([details](results/court_growth_20261231/README.md)).

@@ -1,6 +1,6 @@
-# The grammar of infinite games, explained simply
+# The grammar of infinite games
 
-*No mathematics needed. The exact version is in [paper 2](../../papers/Georgiev_BMN_generative_grammar_preprint.pdf).*
+*The full description is in [paper 2](../../papers/Georgiev_BMN_generative_grammar_preprint.pdf).*
 
 ## The idea
 
@@ -73,4 +73,4 @@ Almost 133 million infinite deals lead into 4.9 million loops. These come from 9
 python docs/explained/play.py "-----------Q----KQ-K-J----/---K---A-KQQJ-A----AAJ--J-"
 ```
 
-**Next:** [how infinite games are built: the ring theory, explained simply](rings.md) · [back to the main page](../../README.md)
+**Next:** [the ring theory: how infinite games are built](rings.md) · [back to the main page](../../README.md)

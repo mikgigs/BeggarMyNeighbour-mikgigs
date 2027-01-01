@@ -1,6 +1,6 @@
-# How infinite games are built: the ring theory, explained simply
+# The ring theory: how infinite games are built
 
-*No mathematics needed. The exact version is in [paper 3](../../papers/Georgiev_BMN_periodic_blocks_preprint.pdf).*
+*The full theory, with proofs, is in [paper 3](../../papers/Georgiev_BMN_periodic_blocks_preprint.pdf).*
 
 ## The rules in one minute
 
@@ -89,4 +89,4 @@ python docs/explained/play.py "--J--A-K-J--K---J-/J-"
 
 The program plays any hand you type and tells you whether the game ends or repeats.
 
-**Next:** [the grammar of infinite games, explained simply](grammar.md) · [back to the main page](../../README.md)
+**Next:** [the grammar of infinite games](grammar.md) · [back to the main page](../../README.md)
