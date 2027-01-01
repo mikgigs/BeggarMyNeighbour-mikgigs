@@ -38,3 +38,6 @@ rings of the new two-Jack pieces in 22 or more sets of courts, results/two_jack_
 
 ## 2027-01-01, correction: 5,688,000 cycles
 2027-01-01: 19,487 full-pack cycles at 35-70 cards that were in the main bank too are removed from the generated bank; generated 5,688,000.
+
+## 2027-01-01, twenty-sixth batch: 5,688,009 cycles (+9)
+4,961 of the full pack at 59-78 cards and 17 of packs with fewer courts, same course of play with other numbers of blanks, results/blanks_solved_20270101/.

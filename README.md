@@ -80,7 +80,7 @@ One row for each kind of start, one column for each pack; the numbers are infini
 
 ## The cycle bank in numbers
 
-**Newest, 1 January 2027: [half a million new infinite cycles, and an equal deal for fourteen packs](NEWS.md)!** The full pack now has 503,622 more cycles, at 33 to 78 cards.
+**Newest, 1 January 2027: [half a million new infinite cycles, and an equal deal for fourteen packs](NEWS.md)!** The full pack now has 508,583 more cycles, at 33 to 78 cards.
 Among them is a new family in which both hands stay long, and it gives 1,130 new infinite deals with equal hands, at 46 and 56 cards.
 And 14 standard packs shuffled together can be dealt into two equal hands so that the game never ends.
 
@@ -91,7 +91,7 @@ All news: [NEWS.md](NEWS.md).
 | | |
 |---|---:|
 | Infinite decks in the master list, over all packs | **[46,510,566](results/decks)** |
-| Distinct cycles in the cycle bank | **25,522,931** |
+| Distinct cycles in the cycle bank | **25,527,909** |
 | [Packs covered](results/ALL_PACKS.txt) (different sets of courts, 6 to 78 cards) | **400** |
 | Standard pack, 26 cards each: infinite deals | **[9,055](results/standard_pack/deals_52_all.txt)** |
 | Cycles those deals enter | **273** |

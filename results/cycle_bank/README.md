@@ -169,3 +169,6 @@ Full pack, 35-78 cards, neighbours of the known cycles (`results/neighbours_2027
 full pack at 57-69 cards, joined from pieces of known cycles with equal state sequences, results/splice_20270101/.
 
 12,484 cycles of the twenty-fourth batch now have the label `no`: they were rewound completely earlier, when they were entered in the generated bank.
+
+## 2027-01-01, twenty-sixth batch: 11,172,625 cycles (+4,969)
+4,961 of the full pack at 59-78 cards and 17 of packs with fewer courts, same course of play with other numbers of blanks, results/blanks_solved_20270101/.

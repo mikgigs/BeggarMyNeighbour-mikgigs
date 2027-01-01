@@ -51,3 +51,4 @@ generated bank to the main bank). Main 9,805,709, bridge 8,667,265, generated 4,
 2027-01-01: twenty-fourth batch, +45,950 full-pack cycles at 35-78 cards (results/neighbours_20270101/): even sizes unknown, the others odd. Main 11,166,998; all banks 25,541,760.
 2027-01-01: 19,487 full-pack cycles at 35-70 cards that were in the main bank too are removed from the generated bank; generated 5,688,000.
 2027-01-01: twenty-fifth batch, +658 in the main bank, +0 in the generated bank (full pack at 57-69 cards, joined from pieces of known cycles with equal state sequences, results/splice_20270101/). Main 11,167,656; generated 5,688,000; all banks 25,522,931.
+2027-01-01: twenty-sixth batch, +4,969 in the main bank, +9 in the generated bank (4,961 of the full pack at 59-78 cards and 17 of packs with fewer courts, same course of play with other numbers of blanks, results/blanks_solved_20270101/). Main 11,172,625; generated 5,688,009; all banks 25,527,909.

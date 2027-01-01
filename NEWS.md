@@ -4,7 +4,7 @@
 
 ## 2027-01-01 — Half a million new infinite cycles, and an equal deal for fourteen packs
 
-**503,622 new cycles of the full pack** (four Jacks, Queens, Kings and Aces, with 33 to 78 cards in all), and a rule that makes **every** infinite game longer.
+**508,583 new cycles of the full pack** (four Jacks, Queens, Kings and Aces, with 33 to 78 cards in all), and a rule that makes **every** infinite game longer.
 
 - **Fourteen packs shuffled together:** 728 cards, 364 for each player, and the game repeats every 78 tricks. Until now no infinite deal with equal hands was
   known for more than one standard pack.
@@ -13,12 +13,13 @@
 - **A new family with two long hands.** In most known cycles one player is almost out of cards at some moment. In 33 new ones both hands always keep at least
   14 cards. They bring **1,130 new infinite deals with equal hands**, 690 with 46 cards and 440 with 56.
 - **476,450 cycles at odd sizes**, from 35 to 69 cards, built from pieces we already knew. An odd pack has no equal hands, so nobody had looked there.
-- **26,463 found right next to the known cycles**, by adding or removing blank cards and exchanging court cards, 18 at 33 cards by the fast search, and 658
-  by joining known cycles.
+- **26,463 found right next to the known cycles**, by adding or removing blank cards and exchanging court cards, 18 at 33 cards by the fast search, 658
+  by joining known cycles, and 4,961 by solving for the blanks: the play stays the same, only the numbers of blank cards change.
+- **29 cards: all cycles known.** There are exactly 49,968 ([details](results/census_odd_29/README.md)).
 - None of them has 52 cards: the standard pack keeps its 273 cycles with equal deals.
-- The cycle bank now holds **25,522,931** different cycles.
+- The cycle bank now holds **25,527,909** different cycles.
 
-Details: [fourteen packs and the rule](results/several_packs_20270101/README.md) · [the new family](results/court_orders_20261230/tricks_12/README.md) · [odd sizes](results/rings_odd_20270101/README.md) · [neighbours](results/neighbours_20270101/README.md) · [33 cards](results/census_odd_33/README.md) · [joined cycles](results/splice_20270101/README.md)
+Details: [fourteen packs and the rule](results/several_packs_20270101/README.md) · [the new family](results/court_orders_20261230/tricks_12/README.md) · [odd sizes](results/rings_odd_20270101/README.md) · [neighbours](results/neighbours_20270101/README.md) · [33 cards](results/census_odd_33/README.md) · [joined cycles](results/splice_20270101/README.md) · [solved for the blanks](results/blanks_solved_20270101/README.md)
 
 ## 2026-12-31 — 204 more infinite deals of the standard 52-card pack
 
