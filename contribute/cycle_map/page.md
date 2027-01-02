@@ -9,16 +9,18 @@ which pieces are searched. Anyone can take a piece: [how to take part](../../con
 
 Full pack: four Jacks, Queens, Kings and Aces, the rest blanks. *Solved* means that the search without any cut has finished, so every infinite cycle of the deck is known.
 
-| Cards | State | Infinite cycles | |
-|---|---|---:|---|
-| 18, 20, 22 | **solved** | 0 | |
-| 24 | **solved** | 10 | |
-| 26 | **solved** | 20 | |
-| 28 | **solved** | 6,304 | |
-| 30 | **solved** | 183,336 | |
-| 32 | **solved** | 627,272 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_20261215/README.md) |
-| 34 | **solved** | 603,849 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_34_20261227/README.md) |
+| Cards | State | Solved so far | Infinite cycles | |
+|---|---|---|---:|---|
+| 18, 20, 22 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 0 | |
+| 24 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 10 | |
+| 26 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 20 | |
+| 28 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 6,304 | |
+| 30 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 183,336 | |
+| 32 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 627,272 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_20261215/README.md) |
+| 34 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 603,849 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_34_20261227/README.md) |
 @UNSOLVED@
+
+*Solved so far* is the share of the pieces of a deck that were searched to the end without any cut. The light pieces come first, so the share of the work is much smaller.
 
 Odd decks cannot be dealt equally; they have [maps of their own](odd/README.md).
 

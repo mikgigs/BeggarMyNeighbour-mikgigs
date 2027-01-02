@@ -9,24 +9,26 @@ which pieces are searched. Anyone can take a piece: [how to take part](../../con
 
 Full pack: four Jacks, Queens, Kings and Aces, the rest blanks. *Solved* means that the search without any cut has finished, so every infinite cycle of the deck is known.
 
-| Cards | State | Infinite cycles | |
-|---|---|---:|---|
-| 18, 20, 22 | **solved** | 0 | |
-| 24 | **solved** | 10 | |
-| 26 | **solved** | 20 | |
-| 28 | **solved** | 6,304 | |
-| 30 | **solved** | 183,336 | |
-| 32 | **solved** | 627,272 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_20261215/README.md) |
-| 34 | **solved** | 603,849 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_34_20261227/README.md) |
-| 36 | unsolved | 417,833 known | promising pieces solved: 233 of 277 |
-| 38 | unsolved | 696,912 known | promising pieces solved: 133 of 270 |
-| 40 | unsolved | 625,296 known | promising pieces solved: 72 of 246 |
-| 42 | unsolved | 212,494 known | promising pieces solved: 51 of 229 |
-| 44 | unsolved | 32,894 known | promising pieces solved: 32 of 213 |
-| 46 | unsolved | 15,991 known | promising pieces solved: 24 of 206 |
-| 48 | unsolved | 214,895 known | promising pieces solved: 18 of 200 |
-| 50 | unsolved | 677,623 known | promising pieces solved: 14 of 194 |
-| 52 | unsolved | 625,749 known | promising pieces solved: 11 of 193 |
+| Cards | State | Solved so far | Infinite cycles | |
+|---|---|---|---:|---|
+| 18, 20, 22 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 0 | |
+| 24 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 10 | |
+| 26 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 20 | |
+| 28 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 6,304 | |
+| 30 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 183,336 | |
+| 32 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 627,272 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_20261215/README.md) |
+| 34 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 603,849 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_34_20261227/README.md) |
+| 36 | unsolved | <img src="../../docs/readme/bars/proved_36.svg" width="90" height="12" alt="25%">&nbsp;25.0% | 417,833 known | promising pieces solved: 233 of 277 |
+| 38 | unsolved | <img src="../../docs/readme/bars/proved_38.svg" width="90" height="12" alt="23%">&nbsp;23.1% | 696,912 known | promising pieces solved: 133 of 270 |
+| 40 | unsolved | <img src="../../docs/readme/bars/proved_40.svg" width="90" height="12" alt="22%">&nbsp;21.7% | 625,296 known | promising pieces solved: 72 of 246 |
+| 42 | unsolved | <img src="../../docs/readme/bars/proved_42.svg" width="90" height="12" alt="20%">&nbsp;20.5% | 212,494 known | promising pieces solved: 51 of 229 |
+| 44 | unsolved | <img src="../../docs/readme/bars/proved_44.svg" width="90" height="12" alt="19%">&nbsp;19.5% | 32,894 known | promising pieces solved: 32 of 213 |
+| 46 | unsolved | <img src="../../docs/readme/bars/proved_46.svg" width="90" height="12" alt="19%">&nbsp;18.6% | 15,991 known | promising pieces solved: 24 of 206 |
+| 48 | unsolved | <img src="../../docs/readme/bars/proved_48.svg" width="90" height="12" alt="18%">&nbsp;17.8% | 214,895 known | promising pieces solved: 18 of 200 |
+| 50 | unsolved | <img src="../../docs/readme/bars/proved_50.svg" width="90" height="12" alt="17%">&nbsp;17.1% | 677,623 known | promising pieces solved: 14 of 194 |
+| 52 | unsolved | <img src="../../docs/readme/bars/proved_52.svg" width="90" height="12" alt="16%">&nbsp;16.5% | 625,749 known | promising pieces solved: 11 of 193 |
+
+*Solved so far* is the share of the pieces of a deck that were searched to the end without any cut. The light pieces come first, so the share of the work is much smaller.
 
 Odd decks cannot be dealt equally; they have [maps of their own](odd/README.md).
 

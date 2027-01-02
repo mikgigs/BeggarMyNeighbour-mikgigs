@@ -25,6 +25,11 @@ def draw(ax, frac, marks, n):
     ax.axhline(31.5, color='white', lw=2); ax.set_xticks([2, 5, 10, 15, 18] + [v for v in (22, 26) if v <= n // 2]); ax.set_yticks([0, 16, 31, 32.5], ['-----', 'C----', 'CCCCC', 'short'], fontsize=7)
     ax.tick_params(length=0, labelsize=7, colors=MUTED); [s.set_visible(False) for s in ax.spines.values()]; return im
 
+def proved_bar(n, x):
+    """bar of the share of pieces searched without cuts, for the page of the maps"""
+    from front import bar, BLUE, GREEN
+    return bar('proved_%d' % n, x, GREEN if x >= 1 else BLUE).replace('docs/', '../../docs/', 1) + '&nbsp;' + ('100%' if x >= 1 else '%.1f%%' % min(99.9, 100 * x))
+
 def main():
     decks = [int(x) for x in sys.argv[1:]] or DECKS; os.makedirs(RES, exist_ok=True); lines, over = [], []; good = [0, 0]; front = {}; sb = [0, 0]; uns = []
     for n in decks:
@@ -48,7 +53,7 @@ def main():
         fig.suptitle('%d cards: %s pieces' % (n, format(N, ',')), x=.01, ha='left', fontsize=13, color=INK); fig.savefig(os.path.join(RES, 'map_%d.png' % n), dpi=110); plt.close(fig)
         sp = subpieces(n); sb[0] += sum(w in st.subs.get((c, q), {}) or st.proved[c][q] for _, c, q, w, _ in sp); sb[1] += len(sp)
         lines.append('| [%d](#%d-cards)%s | %s | %s | %s | %s | %d of %d | %s |' % (n, n, ' (on hold)' if n in ON_HOLD else '', format(N, ','), pct(P, N), pct(U, N), format(heavy, ','), done, len(pri), format(sum(r[3] for r in pri), ',')))
-        front[n] = (P == N, done, len(pri), sum(r[3] for r in pri)); good[0] += done; good[1] += len(pri); uns.append('| %d | %s | %s known | promising pieces solved: %d of %d |' % (n, '**solved**' if P == N else 'unsolved', format(sum(r[3] for r in pri), ','), done, len(pri)))
+        front[n] = (P == N, done, len(pri), sum(r[3] for r in pri)); good[0] += done; good[1] += len(pri); uns.append('| %d | %s | %s | %s known | promising pieces solved: %d of %d |' % (n, '**solved**' if P == N else 'unsolved', proved_bar(n, P / N), format(sum(r[3] for r in pri), ','), done, len(pri)))
         over.append('## %d cards\n\n![Map of the %d-card pack](map_%d.png)\n' % (n, n, n)); print(lines[-1], flush=True)
     if len(decks) == len(DECKS):
         import cycles; cycles.main()                                                                       # the maps of the cycles
