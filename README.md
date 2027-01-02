@@ -161,7 +161,7 @@ The PDFs are also in [`papers/`](papers/).
    [PDF](papers/Georgiev_BMN_searching_loops_instead_of_deals_preprint.pdf)
 2. M. Georgiev, *A generative grammar for infinite games of Beggar-My-Neighbour: pattern families, skeletons, cycles and equal deals*, preprint, Zenodo, 2026.
    [doi:10.5281/zenodo.25693402](https://doi.org/10.5281/zenodo.25693402) ·
-   [PDF, version 2](papers/Georgiev_BMN_generative_grammar_preprint.pdf)
+   [PDF, version 3](papers/Georgiev_BMN_generative_grammar_preprint.pdf)
 3. M. Georgiev, *Infinite games of Beggar-My-Neighbour from periodic blocks: a combination theorem*, preprint, Zenodo, 2026.
    [doi:10.5281/zenodo.25693775](https://doi.org/10.5281/zenodo.25693775) ·
    [PDF, version 2](papers/Georgiev_BMN_periodic_blocks_preprint.pdf)
