@@ -44,30 +44,30 @@ reach it. All of this ran as light background jobs on two consumer PCs.
 <!-- map status -->
 Full packs of every even size up to 34 cards are **solved**: all their infinite cycles are known. Unsolved: 36, 38, 40, 42, 44, 46, 48, 50, 52 cards. Most promising places searched so far: **588 of 2,028** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).
 
-| Cards | State | Quick search, whole deck | Full search, most promising places | Known cycles |
-|---:|:---:|---|---|---:|
-| **24** | ✅ | <img src="docs/readme/bars/quick_24.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **10** |
-| **26** | ✅ | <img src="docs/readme/bars/quick_26.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_26.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **20** |
-| **28** | ✅ | <img src="docs/readme/bars/quick_28.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_28.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **6,304** |
-| **30** | ✅ | <img src="docs/readme/bars/quick_30.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_30.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **183,336** |
-| **32** | ✅ | <img src="docs/readme/bars/quick_32.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_32.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **627,272** |
-| **34** | ✅ | <img src="docs/readme/bars/quick_34.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_34.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **603,849** |
-| **36** | 🔍 | <img src="docs/readme/bars/quick_36.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_36.svg" width="90" height="12" alt="84%">&nbsp;84%&nbsp;(233&nbsp;of&nbsp;277) | 417,833 |
-| **38** | 🔍 | <img src="docs/readme/bars/quick_38.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_38.svg" width="90" height="12" alt="49%">&nbsp;49%&nbsp;(133&nbsp;of&nbsp;270) | 696,912 |
-| **40** | 🔍 | <img src="docs/readme/bars/quick_40.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_40.svg" width="90" height="12" alt="29%">&nbsp;29%&nbsp;(72&nbsp;of&nbsp;246) | 625,296 |
-| **42** | 🔍 | <img src="docs/readme/bars/quick_42.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_42.svg" width="90" height="12" alt="22%">&nbsp;22%&nbsp;(51&nbsp;of&nbsp;229) | 212,494 |
-| **44** | 🔍 | <img src="docs/readme/bars/quick_44.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_44.svg" width="90" height="12" alt="15%">&nbsp;15%&nbsp;(32&nbsp;of&nbsp;213) | 32,894 |
-| **46** | 🔍 | <img src="docs/readme/bars/quick_46.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_46.svg" width="90" height="12" alt="12%">&nbsp;12%&nbsp;(24&nbsp;of&nbsp;206) | 15,991 |
-| **48** | 🔍 | <img src="docs/readme/bars/quick_48.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_48.svg" width="90" height="12" alt="9%">&nbsp;9%&nbsp;(18&nbsp;of&nbsp;200) | 214,895 |
-| **50** | 🔍 | <img src="docs/readme/bars/quick_50.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_50.svg" width="90" height="12" alt="7%">&nbsp;7%&nbsp;(14&nbsp;of&nbsp;194) | 677,623 |
-| **52** | 🔍 | <img src="docs/readme/bars/quick_52.svg" width="90" height="12" alt="83%">&nbsp;83%,&nbsp;running | <img src="docs/readme/bars/full_52.svg" width="90" height="12" alt="6%">&nbsp;6%&nbsp;(11&nbsp;of&nbsp;193) | 625,749 |
+| Cards | | Solved | Promising | Quick | Cycles |
+|---:|:---:|---|---|---|---:|
+| **24** | ✅ | <img src="docs/readme/bars/proved_24.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/quick_24.svg" width="90" height="12" alt="100%">&nbsp;100% | **10** |
+| **26** | ✅ | <img src="docs/readme/bars/proved_26.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/full_26.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/quick_26.svg" width="90" height="12" alt="100%">&nbsp;100% | **20** |
+| **28** | ✅ | <img src="docs/readme/bars/proved_28.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/full_28.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/quick_28.svg" width="90" height="12" alt="100%">&nbsp;100% | **6,304** |
+| **30** | ✅ | <img src="docs/readme/bars/proved_30.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/full_30.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/quick_30.svg" width="90" height="12" alt="100%">&nbsp;100% | **183,336** |
+| **32** | ✅ | <img src="docs/readme/bars/proved_32.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/full_32.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/quick_32.svg" width="90" height="12" alt="100%">&nbsp;100% | **627,272** |
+| **34** | ✅ | <img src="docs/readme/bars/proved_34.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/full_34.svg" width="90" height="12" alt="100%">&nbsp;100% | <img src="docs/readme/bars/quick_34.svg" width="90" height="12" alt="100%">&nbsp;100% | **603,849** |
+| **36** | 🔍 | <img src="docs/readme/bars/proved_36.svg" width="90" height="12" alt="25%">&nbsp;25% | <img src="docs/readme/bars/full_36.svg" width="90" height="12" alt="84%">&nbsp;233/277 | <img src="docs/readme/bars/quick_36.svg" width="90" height="12" alt="100%">&nbsp;100% | 417,833 |
+| **38** | 🔍 | <img src="docs/readme/bars/proved_38.svg" width="90" height="12" alt="23%">&nbsp;23% | <img src="docs/readme/bars/full_38.svg" width="90" height="12" alt="49%">&nbsp;133/270 | <img src="docs/readme/bars/quick_38.svg" width="90" height="12" alt="100%">&nbsp;100% | 696,912 |
+| **40** | 🔍 | <img src="docs/readme/bars/proved_40.svg" width="90" height="12" alt="22%">&nbsp;22% | <img src="docs/readme/bars/full_40.svg" width="90" height="12" alt="29%">&nbsp;72/246 | <img src="docs/readme/bars/quick_40.svg" width="90" height="12" alt="100%">&nbsp;100% | 625,296 |
+| **42** | 🔍 | <img src="docs/readme/bars/proved_42.svg" width="90" height="12" alt="20%">&nbsp;20% | <img src="docs/readme/bars/full_42.svg" width="90" height="12" alt="22%">&nbsp;51/229 | <img src="docs/readme/bars/quick_42.svg" width="90" height="12" alt="0%">&nbsp;0% | 212,494 |
+| **44** | 🔍 | <img src="docs/readme/bars/proved_44.svg" width="90" height="12" alt="19%">&nbsp;19% | <img src="docs/readme/bars/full_44.svg" width="90" height="12" alt="15%">&nbsp;32/213 | <img src="docs/readme/bars/quick_44.svg" width="90" height="12" alt="0%">&nbsp;0% | 32,894 |
+| **46** | 🔍 | <img src="docs/readme/bars/proved_46.svg" width="90" height="12" alt="19%">&nbsp;19% | <img src="docs/readme/bars/full_46.svg" width="90" height="12" alt="12%">&nbsp;24/206 | <img src="docs/readme/bars/quick_46.svg" width="90" height="12" alt="0%">&nbsp;0% | 15,991 |
+| **48** | 🔍 | <img src="docs/readme/bars/proved_48.svg" width="90" height="12" alt="18%">&nbsp;18% | <img src="docs/readme/bars/full_48.svg" width="90" height="12" alt="9%">&nbsp;18/200 | <img src="docs/readme/bars/quick_48.svg" width="90" height="12" alt="0%">&nbsp;0% | 214,895 |
+| **50** | 🔍 | <img src="docs/readme/bars/proved_50.svg" width="90" height="12" alt="17%">&nbsp;17% | <img src="docs/readme/bars/full_50.svg" width="90" height="12" alt="7%">&nbsp;14/194 | <img src="docs/readme/bars/quick_50.svg" width="90" height="12" alt="0%">&nbsp;0% | 677,623 |
+| **52** | 🔍 | <img src="docs/readme/bars/proved_52.svg" width="90" height="12" alt="16%">&nbsp;16% | <img src="docs/readme/bars/full_52.svg" width="90" height="12" alt="6%">&nbsp;11/193 | <img src="docs/readme/bars/quick_52.svg" width="90" height="12" alt="83%">&nbsp;83% | 625,749 |
 
 ✅ solved · 🔍 open
 
-- **Quick search:** goes through the whole deck fast, by rules learned from the known cycles. It can miss cycles, so it does not solve a deck. In the solved decks the full search covers it.
-- **Full search:** leaves nothing out. In the open decks it starts with the most promising places, because known cycles point to them. A deck counts as solved only when the full search has finished every other place too.
-
-The quick search counts pieces of the deck, and some pieces take much longer than others.
+- **Solved:** pieces of the deck searched to the end, with nothing left out. At 100% the deck is solved. The light pieces come first, so the share of the work is much smaller.
+- **Promising:** the same full search in the most promising pieces, to which the known cycles point.
+- **Quick:** a fast search of the whole deck by rules learned from known cycles. It can miss cycles, so it does not solve a deck.
+- **Cycles:** infinite cycles known; in bold, all that exist.
 <!-- end map status -->
 
 **Solved by length:** all infinite cycles of up to **12 tricks** are known, for the full pack at every size from 16 to 78 cards, so also for every even deck up to 52. No learned rule was used ([details](results/court_orders_20261230/README.md)).

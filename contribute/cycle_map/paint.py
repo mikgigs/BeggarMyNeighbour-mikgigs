@@ -53,7 +53,7 @@ def main():
         fig.suptitle('%d cards: %s pieces' % (n, format(N, ',')), x=.01, ha='left', fontsize=13, color=INK); fig.savefig(os.path.join(RES, 'map_%d.png' % n), dpi=110); plt.close(fig)
         sp = subpieces(n); sb[0] += sum(w in st.subs.get((c, q), {}) or st.proved[c][q] for _, c, q, w, _ in sp); sb[1] += len(sp)
         lines.append('| [%d](#%d-cards)%s | %s | %s | %s | %s | %d of %d | %s |' % (n, n, ' (on hold)' if n in ON_HOLD else '', format(N, ','), pct(P, N), pct(U, N), format(heavy, ','), done, len(pri), format(sum(r[3] for r in pri), ',')))
-        front[n] = (P == N, done, len(pri), sum(r[3] for r in pri)); good[0] += done; good[1] += len(pri); uns.append('| %d | %s | %s | %s known | promising pieces solved: %d of %d |' % (n, '**solved**' if P == N else 'unsolved', proved_bar(n, P / N), format(sum(r[3] for r in pri), ','), done, len(pri)))
+        front[n] = (P == N, done, len(pri), sum(r[3] for r in pri), P / N); good[0] += done; good[1] += len(pri); uns.append('| %d | %s | %s | %s known | promising pieces solved: %d of %d |' % (n, '**solved**' if P == N else 'unsolved', proved_bar(n, P / N), format(sum(r[3] for r in pri), ','), done, len(pri)))
         over.append('## %d cards\n\n![Map of the %d-card pack](map_%d.png)\n' % (n, n, n)); print(lines[-1], flush=True)
     if len(decks) == len(DECKS):
         import cycles; cycles.main()                                                                       # the maps of the cycles
@@ -64,7 +64,7 @@ def main():
             t = 'Full packs of every even size up to 34 cards%s are **solved**: all their infinite cycles are known. Unsolved: %s cards. Promising pieces solved so far: **%s of %s** ([map](results/cycle_map/README.md), [take part](contribute/cycle_map/README.md)).' % (''.join(', %d' % n for n in solved), ', '.join(open_), format(good[0], ','), format(good[1], ','))
             old = {n: sum(int(l.split('\t')[2]) for l in open(os.path.join(RES, 'cycles', '%d.tsv' % n)).read().split('\n')[2:] if l) for n in cycles.SOLVED}; al = cycles.SOLVED + decks; ok = [n for n in al if n in old or front[n][0]]
             from front import deck_table
-            t = t.replace('Promising pieces solved so far', 'Most promising places searched so far') + '\n\n' + deck_table(al, ok, {n: front[n][1:3] for n in decks}, {n: old[n] if n in old else front[n][3] for n in al})
+            t = t.replace('Promising pieces solved so far', 'Most promising places searched so far') + '\n\n' + deck_table(al, ok, {n: front[n][1:3] for n in decks}, {n: old[n] if n in old else front[n][3] for n in al}, {n: front[n][4] for n in decks})
             s = re.sub(r'badge/pack%20sizes%20solved-[^)]*-brightgreen', lambda m: 'badge/pack%%20sizes%%20solved-%d%%20of%%20%d%%20%%28%.0f%%25%%29-brightgreen' % (len(ok), len(al), 100 * len(ok) / len(al)), s)
             open(fn, 'w', encoding='utf-8', newline='\n').write(s[:s.index(a) + len(a)] + '\n' + t + '\n' + s[s.index(b):])
 if __name__ == '__main__': main()
