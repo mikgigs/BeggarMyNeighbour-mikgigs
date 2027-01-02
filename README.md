@@ -217,8 +217,19 @@ For the 52-card search and the reduced packs, open an issue to claim a range, or
 
 **Other repositories**
 
-- [matthewmayer/beggarmypython](https://github.com/matthewmayer/beggarmypython), Python search for long games by M. Mayer
-- [Stypox/beggar-my-neighbour](https://github.com/Stypox/beggar-my-neighbour), an evolutionary search in C++ by F. Giovanazzi
+*Infinite games*
+
+- [long-mathematics/beggar-my-neighbour-period](https://github.com/long-mathematics/beggar-my-neighbour-period), the shortest cycle and explicit long periodic games
+- [Stypox/beggar-my-neighbour](https://github.com/Stypox/beggar-my-neighbour), an evolutionary search for an infinite game in C++ by F. Giovanazzi
+- [mscroggs/beggar-my-neighbour](https://github.com/mscroggs/beggar-my-neighbour), a Mastodon bot that posts a never-ending game
+- [alessandro-gentilini/pelagaletto2](https://github.com/alessandro-gentilini/pelagaletto2), a simulator of Pelagaletto, a similar Italian game, with notes on its infinite games
+
+*Long games and simulators*
+
+- [matthewmayer/beggarmypython](https://github.com/matthewmayer/beggarmypython), a simulator in Python with the record games, by M. Mayer
+- [cybernnal/Beggar-My-Neighbour](https://github.com/cybernnal/Beggar-My-Neighbour), a search for the longest game on graphics cards
+- [acinnes/bmn](https://github.com/acinnes/bmn), a search for the longest game in C++ and CUDA, with notes on speed
+- [oli-sanders/BeggarMyNeighbour](https://github.com/oli-sanders/BeggarMyNeighbour), a distributed search for the longest games
 - [tristan-f-r/beggar-my-neighbour](https://github.com/tristan-f-r/beggar-my-neighbour), the Rust program our fast engine started from
 
 **Dedicated pages**
