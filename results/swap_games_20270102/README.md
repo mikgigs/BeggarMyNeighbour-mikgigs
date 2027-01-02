@@ -5,7 +5,7 @@ In one pass the short hand wins the whole long hand, and now the other player ho
 The games built from periodic blocks (paper 3) are different: there the same player keeps coming back to the short hand.
 
 All finds are in **reduced packs: four Jacks and up to 8 other courts**, 9 to 52 cards. **There is nothing new for the full pack so far.** The full pack has
-swap games at 36, 38 and 40 cards, which were known: all its known cycles with the short hand `J--J-` at 38 (104) and 40 cards (44) are of this kind.
+swap games from 35 to 41 cards, which were known: all its known cycles with the short hand `J--J-` at 38 (104) and 40 cards (44) are of this kind.
 
 | Queens, Kings and Aces | New cycles | Reached from equal deals | New equal deals |
 |---:|---:|---:|---:|
@@ -31,6 +31,8 @@ Packs with four Jacks. The search builds the long hand card by card, follows the
 - The 15 short hands that gave a game with up to 2 courts: up to 3 courts and every number of blanks up to 52 cards.
 - 18 selected short hands (`J--J-`, `QJ-`, `Q-J-`, `J--Q-J-`, `KJ--Q-J-` and others like them) with 5 courts and 16 blanks, and with 6 courts and 14 blanks. `J--J-` also with 4 courts up to 26 blanks and with 5 up to 33.
 - With 7 and 8 courts only parts are done, so more cycles can be expected there.
+- **The full pack, up to 52 cards:** the long hands of its known swap games with `J--J-` have 210 different orders of the courts. `swapo` was run for each of them with every distribution of up to 33 blanks. It gives
+  420 cycles of 35 to 41 cards, all known before, and **none with 42 to 52 cards**. Other orders of the courts are not searched yet.
 
 ## Checks
 All cycles were replayed by a second program (`check_cycles.py`). The deals come from complete backward play, and a second program (`check_deals.py`) replayed each: equal hands, the right
