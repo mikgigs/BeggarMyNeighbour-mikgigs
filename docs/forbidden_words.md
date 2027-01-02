@@ -2,7 +2,7 @@
 
 Some short sequences of cards never turn up in the infinite games of the full pack (four Jacks, Queens, Kings and Aces). In ordinary games they are everywhere. We call them **forbidden words**, and there are **308** of them.
 
-Nobody has proved that they are impossible. They are an observation on 11,583,691 infinite cycles of the full pack, with 24 to 78 cards, and it has **no exception so far**.
+This is an observation and not a proof. It holds for all 11,583,691 infinite cycles of the full pack that we know, with 24 to 78 cards, **without an exception so far**. Only a part is proved: in games whose smallest hand is `J-`, 89 of the words are impossible.
 
 ## How to read a word
 
@@ -43,13 +43,13 @@ A search for infinite games can stop as soon as a forbidden word appears. This t
 
 ## Is it a law?
 
-**No, not for every pack.** Packs with other numbers of courts have infinite games too, and among 14.8 million known cycles of such packs, about one in 16,000 contains a forbidden word. The smallest is easy to play through:
+**No, not for every pack.** Packs with other numbers of courts have infinite games too, and among 14.8 million known cycles of such packs, 1,238, or about one in 12,000, contain a forbidden word. A very small one is easy to play through:
 
 ```
 ---JJ-/JJ-
 ```
 
-So 170 of the 308 words do occur somewhere, only never in the full pack. The other **138 words occur in no infinite game we know, with any pack.** Is there a reason? That is open. A proof, even for a few of them, would make the complete search of the open decks faster: these 138 words alone would cut about half of it at 52 cards.
+So 170 of the 308 words do occur somewhere, only never in the full pack. The other **138 words occur in no infinite game we know, with any pack.** Is there a reason? That is open. A proof, even for a few of them, would make the complete search of the open decks faster: these 138 words alone would cut about 42 % of it at 52 cards.
 
 We use the full list only for the [quick search](../results/cycle_map/README.md), which proves nothing by itself. The complete search never uses it.
 
@@ -67,9 +67,9 @@ We use the full list only for the [quick search](../results/cycle_map/README.md)
 
 ## Words found only in other packs
 
-The example is the shortest cycle we know that contains the word. The first hand leads.
+Each example is a cycle that contains the word. The first hand leads.
 
-| Word | Cycles | Shortest example |
+| Word | Cycles | Example |
 |---|---:|---|
 | `JJc` | 40 | `----J-JJ-/Q-JA-Q--` |
 | `JJJ` | 11 | `------J-/JJJ-` |
