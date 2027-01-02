@@ -16,6 +16,8 @@
 > **Can a game of Beggar-My-Neighbour go on forever?** Yes, and not only once.
 > This repository finds infinite games in bulk. It gives the lists, the programs that made them, and a checker you can run
 > yourself.
+>
+> **[▶ Play an infinite game in your browser](https://mikgigs.github.io/BeggarMyNeighbour-mikgigs/)**
 
 ## The goal
 
