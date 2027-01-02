@@ -107,7 +107,7 @@ The odd decks have the same table on [their page](odd/README.md#the-quick-search
 - **Finished with cuts**: the search skipped positions by rules learned from known cycles. A cycle can still be hidden there.
 - **Marked heavy**: the search without cuts did not finish after a million positions or more, or the piece is estimated above 5,000 million ([sizes](sizes/README.md)). We come back to these with faster
   searches first, and without cuts only where a cycle is likely.
-- **Promising**: the piece holds known cycles, or it lies next to such a piece on this map or on the map of a deck one or two cards away.
+- **Promising**: the piece holds known cycles, or it lies next to such a piece on this map or on the map of a deck one or two cards away, or the same place holds cycles in any other deck.
 - The percentages count pieces, not work: the light pieces finish first and the heavy ones take most of the time.
 
 ## How heavy is each field?

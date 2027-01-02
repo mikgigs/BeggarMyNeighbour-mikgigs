@@ -37,7 +37,7 @@ an L task in 25 % and an H task in 15 % of the cases. The kinds F and R are quic
 
 | Kind | What it does | What it gives |
 |---|---|---|
-| **P** promising | pieces that hold known cycles, or lie next to them, **without cuts** | the best chance of new cycles, and proved pieces |
+| **P** promising | pieces that hold known cycles, or lie next to them, or at a place that holds cycles in another deck, **without cuts** | the best chance of new cycles, and proved pieces |
 | **H** heavy | one subpiece of a heavy promising piece, **without cuts**, on all cores | a look where most known cycles are |
 | **F** fast look | a chunk of the deck with all learned cuts | a quick first look everywhere |
 | **L** light pieces | a chunk of the deck **without cuts**, up to a limit that grows by 4 at every level | the proved area grows from light to heavy |
