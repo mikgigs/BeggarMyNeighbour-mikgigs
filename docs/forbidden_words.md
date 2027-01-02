@@ -2,7 +2,7 @@
 
 Some short sequences of cards never turn up in the infinite games of the full pack (four Jacks, Queens, Kings and Aces). In ordinary games they are everywhere. We call them **forbidden words**, and there are **308** of them.
 
-This is an observation and not a proof. It holds for all 11,583,691 infinite cycles of the full pack that we know, with 24 to 78 cards, **without an exception so far**. Only a part is proved: in games whose smallest hand is `J-`, 89 of the words are impossible.
+This is an observation and not a proof. It holds for all 11,583,691 infinite cycles of the full pack that we know, with 24 to 78 cards, **without an exception so far**. Only a part is proved: 89 of the words are impossible in one large class of infinite games, those built from [blocks](explained/rings.md) with a single Jack each.
 
 ## How to read a word
 
