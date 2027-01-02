@@ -41,3 +41,6 @@ rings of the new two-Jack pieces in 22 or more sets of courts, results/two_jack_
 
 ## 2027-01-01, twenty-sixth batch: 5,688,009 cycles (+9)
 4,961 of the full pack at 59-78 cards and 17 of packs with fewer courts, same course of play with other numbers of blanks, results/blanks_solved_20270101/.
+
+## 2027-01-02, twenty-eighth batch: 5,689,527 cycles (+1,518)
+swap games: four Jacks and up to 8 other courts, the players exchange their hands, results/swap_games_20270102/.

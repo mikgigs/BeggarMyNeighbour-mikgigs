@@ -1,7 +1,7 @@
 # Infinite games in numbers
 
 How long is a loop? Which is the shortest, which is the longest? How many cards can one trick have? This page collects the records and the common
-cases among the **26,406,783** infinite cycles we know, over 400 packs. Of these, 11,583,691 belong to the *full pack*: four Jacks, Queens, Kings and Aces, and any number of
+cases among the **26,410,980** infinite cycles we know, over 400 packs. Of these, 11,583,691 belong to the *full pack*: four Jacks, Queens, Kings and Aces, and any number of
 blanks.
 
 An infinite game always ends up in a **loop** (a *cycle*): a position comes back, and from there everything repeats. Cards are written `J`, `Q`, `K`, `A`, and `-` for a blank; `/` stands

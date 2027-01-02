@@ -2,11 +2,15 @@
 
 **Last infinite deals found for the standard 52-card pack: 31 December 2026.** [204 new deals](#2026-12-31--204-more-infinite-deals-of-the-standard-52-card-pack) in 2 new cycles of 81 tricks; [9,055 deals](results/standard_pack/deals_52_all.txt) in 273 cycles are known in all.
 
-## 2027-01-02 — 878,874 new infinite cycles, and all cycles known with 31 cards or up to 12 tricks
+## 2027-01-02 — A new kind of infinite game with 853,957 new equal deals, 878,874 new cycles of the full pack, and all cycles known with 31 cards or up to 12 tricks
+
+**Swap games**, a kind of infinite game we had not searched for before: one player holds only a very short hand such as `J--J-`, wins the whole long hand of the other in one pass, and then the same happens the other way round.
+Packs with four Jacks and up to 8 other courts give **4,197 new cycles** from 9 to 52 cards. All 2,679 with an even number of cards are reached from equal deals: **853,957 new infinite equal deals**.
+These are reduced packs. For the full pack nothing new was found in this way so far ([details](results/swap_games_20270102/README.md)).
 
 **878,874 new cycles of the full pack**, with 56 to 78 cards and 13 to 218 tricks. We took known cycles, one number of tricks after the other, changed them a little at many places and played on.
 More than 10 thousand million changed games were played from the cycles with 52 cards, half of them with two changes at once, and **none gave a new cycle**. Another 18 thousand million games from the other sizes between 33 and 60 cards gave nothing new either.
-No equal deal leads to any of the new cycles. The cycle bank now holds **26,406,783** different cycles; 2,268,709 of them are reached from equal deals, 137,092 more than we had marked before ([details](results/every_trick_20270102/README.md)).
+No equal deal leads to any of the new cycles. The cycle bank now holds **26,410,980** different cycles; 2,271,388 of them are reached from equal deals. This counts 137,092 older cycles that we had not marked as reached before ([details](results/every_trick_20270102/README.md)).
 
 The full pack with 31 cards has exactly **410,696** infinite cycles. The search without cuts went through 3.45 million million positions and found no others.
 So every size from 19 to 32 cards is now solved, and 34 as well; 33 is next ([details](results/census_odd_31/README.md)).

@@ -177,3 +177,6 @@ full pack at 57-69 cards, joined from pieces of known cycles with equal state se
 878,874 of the full pack at 56-78 cards, found by changing known cycles at every position, for every number of tricks, results/every_trick_20270102/.
 
 2027-01-02: 282 labels changed from `unknown` to `yes`: these cycles contain a position with equal hands, so an equal deal is on the cycle itself.
+
+## 2027-01-02, twenty-eighth batch: 12,054,178 cycles (+2,679)
+swap games: four Jacks and up to 8 other courts, the players exchange their hands, results/swap_games_20270102/.
