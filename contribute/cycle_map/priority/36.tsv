@@ -1,14 +1,14 @@
 row	class	piece	why	known_cycles	score
 0	S	10498	holds	183336	4
 1	S	10902	holds	28419	4
-2	S	5462	holds	25154	4
+2	S	5462	holds	25233	4
 3	S	4758	holds	24060	4
 4	S	10918	holds	14712	4
 5	S	12950	holds	13324	4
 6	S	6806	holds	9151	4
 7	S	5782	holds	9121	4
 8	S	5286	holds	8649	4
-9	S	10582	holds	7318	2
+9	S	10582	holds	7208	2
 10	S	11606	holds	6554	4
 11	M	273125	holds	5864	2
 12	S	1186	holds	4558	2
@@ -32,7 +32,7 @@ row	class	piece	why	known_cycles	score
 30	S	15618	holds	1984	4
 31	S	13478	holds	1848	4
 32	S	5398	holds	1668	4
-33	S	9558	holds	1558	0
+33	S	9558	holds	1638	0
 34	S	7510	holds	1610	4
 35	S	2902	holds	1422	3
 36	S	9494	holds	1230	4
@@ -68,7 +68,7 @@ row	class	piece	why	known_cycles	score
 66	M	432805	holds	102	3
 67	M	480485	holds	98	3
 68	S	4406	holds	74	3
-69	S	2390	holds	119	0
+69	S	2390	holds	70	0
 70	S	8502	holds	70	2
 71	M	460005	holds	68	2
 72	S	15782	holds	66	3

@@ -67,19 +67,41 @@ The same known cycles, sorted by the number of tricks until the same position re
 
 The numbers are in [`lengths.tsv`](cycles/lengths.tsv); [`add_blanks.c`](../../contribute/cycle_map/add_blanks.c) repeats the check.
 
+## The quick search: every deck up to 40 cards
+
+The quick search goes through **all** pieces of a deck, but skips positions by rules learned from known cycles. It is finished for every deck from 24 to 40 cards. It found every known
+cycle and **no new one**. In the decks that are also solved, both searches give the same cycles. It proves nothing by itself: a cycle of an unknown kind could be missed.
+
+| Cards | Positions | Cycles found | Known before | New | Checked by the full search |
+|---:|---:|---:|---:|---:|:---:|
+| 24 | 11,758 | 10 | 10 | 0 | ✅ |
+| 26 | 211,551 | 20 | 20 | 0 | ✅ |
+| 28 | 2,553,414 | 6,304 | 6,304 | 0 | ✅ |
+| 30 | 19,827,320 | 183,336 | 183,336 | 0 | ✅ |
+| 32 | 128,617,847 | 627,272 | 627,272 | 0 | ✅ |
+| 34 | 801,456,439 | 603,849 | 603,849 | 0 | ✅ |
+| 36 | 4,639,662,040 | 417,833 | 417,833 | 0 |  |
+| 38 | 24,176,353,321 | 696,912 | 696,912 | 0 |  |
+| 40 | 649 thousand million * | 625,296 | 625,296 | 0 |  |
+
+\* Run with an earlier version of the rules, which visits more positions.
+
+
+The odd decks have the same table on [their page](odd/README.md#the-quick-search). Decks of 41 to 52 cards follow.
+
 ## The unsolved decks
 
 | Cards | Pieces | Proved | Finished with or without cuts | Marked heavy | Promising pieces proved | Known cycles |
 |---|---:|---:|---:|---:|---:|---:|
-| [36](#36-cards) | 7,340,992 | 0.0031% | 0.13% | 9 | 231 of 240 | 417,833 |
-| [38](#38-cards) | 7,865,344 | 0.0017% | 0.0017% | 97 | 132 of 231 | 696,912 |
-| [40](#40-cards) | 8,389,696 | 0.0007% | 0.0007% | 95 | 55 of 175 | 625,296 |
+| [36](#36-cards) | 7,340,992 | 0.0031% | 100.00% | 9 | 231 of 240 | 417,833 |
+| [38](#38-cards) | 7,865,344 | 0.0017% | 100.00% | 97 | 132 of 231 | 696,912 |
+| [40](#40-cards) | 8,389,696 | 0.0007% | 100.00% | 95 | 55 of 175 | 625,296 |
 | [42](#42-cards) | 8,914,048 | 0.0006% | 0.0006% | 85 | 51 of 136 | 212,494 |
 | [44](#44-cards) | 9,438,400 | 0.0002% | 0.0002% | 61 | 19 of 99 | 32,894 |
 | [46](#46-cards) | 9,962,752 | 0.0001% | 0.0001% | 53 | 8 of 83 | 15,991 |
 | [48](#48-cards) | 10,487,104 | 0.00% | 0.00% | 50 | 0 of 72 | 214,895 |
 | [50](#50-cards) | 11,011,456 | 0.0000% | 0.0000% | 45 | 3 of 59 | 677,623 |
-| [52](#52-cards) | 11,535,808 | 0.0003% | 11.19% | 44 | 1 of 57 | 625,749 |
+| [52](#52-cards) | 11,535,808 | 0.0003% | 36.36% | 44 | 1 of 57 | 625,749 |
 
 - **Proved**: the piece was searched to the end without any cut. All its cycles are known, and it never has to be run again.
 - **Finished with cuts**: the search skipped positions by rules learned from known cycles. A cycle can still be hidden there.

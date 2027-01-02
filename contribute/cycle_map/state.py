@@ -22,6 +22,10 @@ class State:
         s.n = n; s.proved = {c: bytearray(count(n, c)) for c in CLASSES}; s.cuts = {c: bytearray(count(n, c)) for c in CLASSES}
         s.tried, s.cycles, s.files, s.positions = {}, {}, set(), 0
         s.subs = {}                              # (class, piece) -> {word: positions}, finished without cuts
+        q = os.path.join(RES, 'quick_search.tsv')                            # quick searches finished for a whole class or deck
+        for w in (l.rstrip('\n').split('\t') for l in (open(q, encoding='utf-8') if old and os.path.exists(q) else [])):
+            if w[0] == str(n) and w[2] == 'all':
+                for c in (CLASSES if w[1] == 'all' else [{'2': 'S', '3-17': 'M', '18-26': 'B'}[w[1]]]): s.cuts[c] = bytearray(b'\1') * count(n, c)
         for f in sorted(glob.glob(os.path.join(folder or RES, str(n), '*.txt.gz'))): s.read(f, os.path.basename(f)[:-7])
         if old and n == 52:
             for f in glob.glob(os.path.join(ROOT, 'results', 'balanced_hunt_52', 'returned', '*.txt')): s.lines(open(f), 'B', 'learned')

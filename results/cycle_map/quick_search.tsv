@@ -2,6 +2,6 @@
 # cards	smallest hand	finished (all, running, or a number; rough_pass = read from results/rough_pass_<cards>/PROGRESS.md)
 36	all	all
 38	all	all
-40	all	running
+40	all	all
 52	18-26	all
 52	3-17	rough_pass

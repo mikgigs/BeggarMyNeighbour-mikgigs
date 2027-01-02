@@ -8,8 +8,8 @@
 ![Packs](https://img.shields.io/badge/packs%20studied-400-257de0)
 [![Pack sizes solved](https://img.shields.io/badge/pack%20sizes%20solved-6%20of%2015%20%2840%25%29-brightgreen)](#which-decks-are-solved)
 [![52 cards, long hands, full search](https://img.shields.io/badge/52%20cards%2C%20long%20hands%2C%20full%20search-37%20of%204%2C194%2C880%20%28%3C0.1%25%29-orange)](results/balanced_census_52/PROGRESS.md)
-[![52 cards, long hands, quick search](https://img.shields.io/badge/52%20cards%2C%20long%20hands%2C%20quick%20search-1%2C585%2C728%20of%204%2C194%2C880%20%2837.8%25%29-red)](results/balanced_hunt_52/PROGRESS.md)
-[![52 cards, medium hands, quick search](https://img.shields.io/badge/52%20cards%2C%20medium%20hands%2C%20quick%20search-41%20of%207%2C275%2C384%20%28%3C0.1%25%29-red)](results/mid_hunt_52/PROGRESS.md)
+[![52 cards, long hands, quick search](https://img.shields.io/badge/52%20cards%2C%20long%20hands%2C%20quick%20search-done-red)](results/cycle_map/README.md)
+[![52 cards, medium hands, quick search](https://img.shields.io/badge/52%20cards%2C%20medium%20hands%2C%20quick%20search-5%2C342%2C861%20of%207%2C275%2C384%20%2873%25%29-red)](results/rough_pass_52/PROGRESS.md)
 [![Census maps](https://img.shields.io/badge/census%20maps-24%20to%2052%20cards-257de0)](results/cycle_map/README.md)
 ![Volunteers wanted](https://img.shields.io/badge/volunteers-wanted-orange)
 
@@ -54,13 +54,13 @@ Full packs of every even size up to 34 cards are **solved**: all their infinite 
 | **34** | ✅ | <img src="docs/readme/bars/quick_34.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_34.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;whole&nbsp;deck | **603,849** |
 | **36** | 🔍 | <img src="docs/readme/bars/quick_36.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_36.svg" width="90" height="12" alt="96%">&nbsp;96%&nbsp;(231&nbsp;of&nbsp;240) | 417,833 |
 | **38** | 🔍 | <img src="docs/readme/bars/quick_38.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_38.svg" width="90" height="12" alt="57%">&nbsp;57%&nbsp;(132&nbsp;of&nbsp;231) | 696,912 |
-| **40** | 🔍 | <img src="docs/readme/bars/quick_40.svg" width="90" height="12" alt="0%">&nbsp;running | <img src="docs/readme/bars/full_40.svg" width="90" height="12" alt="31%">&nbsp;31%&nbsp;(55&nbsp;of&nbsp;175) | 625,296 |
+| **40** | 🔍 | <img src="docs/readme/bars/quick_40.svg" width="90" height="12" alt="100%">&nbsp;100%,&nbsp;done | <img src="docs/readme/bars/full_40.svg" width="90" height="12" alt="31%">&nbsp;31%&nbsp;(55&nbsp;of&nbsp;175) | 625,296 |
 | **42** | 🔍 | <img src="docs/readme/bars/quick_42.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_42.svg" width="90" height="12" alt="38%">&nbsp;38%&nbsp;(51&nbsp;of&nbsp;136) | 212,494 |
 | **44** | 🔍 | <img src="docs/readme/bars/quick_44.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_44.svg" width="90" height="12" alt="19%">&nbsp;19%&nbsp;(19&nbsp;of&nbsp;99) | 32,894 |
 | **46** | 🔍 | <img src="docs/readme/bars/quick_46.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_46.svg" width="90" height="12" alt="10%">&nbsp;10%&nbsp;(8&nbsp;of&nbsp;83) | 15,991 |
 | **48** | 🔍 | <img src="docs/readme/bars/quick_48.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_48.svg" width="90" height="12" alt="0%">&nbsp;0%&nbsp;(0&nbsp;of&nbsp;72) | 214,895 |
 | **50** | 🔍 | <img src="docs/readme/bars/quick_50.svg" width="90" height="12" alt="0%">&nbsp;0% | <img src="docs/readme/bars/full_50.svg" width="90" height="12" alt="5%">&nbsp;5%&nbsp;(3&nbsp;of&nbsp;59) | 677,623 |
-| **52** | 🔍 | <img src="docs/readme/bars/quick_52.svg" width="90" height="12" alt="82%">&nbsp;82%,&nbsp;running | <img src="docs/readme/bars/full_52.svg" width="90" height="12" alt="2%">&nbsp;2%&nbsp;(1&nbsp;of&nbsp;57) | 625,749 |
+| **52** | 🔍 | <img src="docs/readme/bars/quick_52.svg" width="90" height="12" alt="83%">&nbsp;83%,&nbsp;running | <img src="docs/readme/bars/full_52.svg" width="90" height="12" alt="2%">&nbsp;2%&nbsp;(1&nbsp;of&nbsp;57) | 625,749 |
 
 ✅ solved · 🔍 open
 
