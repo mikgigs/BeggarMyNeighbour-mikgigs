@@ -21,6 +21,8 @@ On [the maps](results/cycle_map/README.md) of the nine unsolved decks, 36 to 52 
 
 **The full pack has an infinite game at every size from 24 cards on, and at no smaller size.** This is now proved: by a formula for the large packs, by one game for each of the smaller sizes, and by complete searches below 24 cards. The two hands may be of different sizes; for equal deals the question is still open beyond the sizes we have searched ([proof and games](results/all_sizes_20270102/README.md)).
 
+**308 forbidden words.** Some short sequences of cards never turn up in the infinite games of the full pack, such as three Jacks in a row where the won pile meets the hand. All of them are now [on one page](docs/forbidden_words.md), with examples from other packs in which 170 of them do occur.
+
 **The quick search is finished for every deck from 24 to 42 cards**, even and odd. It goes through all pieces of a deck by rules learned from known cycles. It found every known cycle and no new one. This is no proof, but it shows how well the known lists hold; 43 to 52 cards follow ([numbers and maps](results/cycle_map/README.md#the-quick-search-every-deck-up-to-42-cards)).
 
 **Paper 2, version 3, is published** ([Zenodo](https://doi.org/10.5281/zenodo.25693402), [PDF](papers/Georgiev_BMN_generative_grammar_preprint.pdf)). New in it: the solved odd sizes, all cycles of up to 12 tricks, a new family of cycles, and how to take part in the search of the open sizes.

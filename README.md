@@ -39,6 +39,7 @@ reach it. All of this ran as light background jobs on two consumer PCs.
 - 🧬 **[The grammar of infinite games](docs/explained/grammar.md)**: how a few sentence forms give millions of infinite games.
 - 📼 **[The ring theory](docs/explained/rings.md)**: an infinite game is a loop of tape, and you can put any songs on it.
 - 📖 **[Glossary](docs/glossary.md)**: the notation, the terms and the abbreviations, with an infinite game of six cards as an example.
+- 🚫 **[Forbidden words](docs/forbidden_words.md)**: 308 short sequences of cards that never turn up in the infinite games of the full pack, though ordinary games are full of them.
 - 📊 **[Infinite games in numbers](results/numbers/README.md)**: the longest and the shortest loop, the common lengths, why 36 cards have 119 million infinite deals, and two sizes where none is known.
 
 ## Which decks are solved?
