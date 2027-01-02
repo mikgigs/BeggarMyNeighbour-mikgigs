@@ -1,5 +1,5 @@
-# 31 cards without cuts (Windows, g55, all classes, no lists, no budget)
+# 31 cards: complete
 
-- 64 chunks, 5784320 pieces, 0 stopped, 3.4537e+12 positions, 0.65 hours
-- against the bank (full pack): found 410696, bank of 31 cards 410696, in the bank 410696, new 0, known missing 0
-- new_cycles.txt: cycles not in the bank; known_missing.txt: bank cycles not found (must be empty)
+The full pack with 31 cards (four of each court, 15 blanks) was searched without cuts on a graphics card: 5,784,320 pieces, 3.45 million million positions,
+no piece stopped. It has exactly **410,696 cycles**, the same that were known before, compared one by one.
+The list is in the [cycle bank](../cycle_bank/README.md); `new_cycles.txt` and `known_missing.txt` are empty.

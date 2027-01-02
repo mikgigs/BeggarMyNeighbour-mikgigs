@@ -2,6 +2,11 @@
 
 **Last infinite deals found for the standard 52-card pack: 31 December 2026.** [204 new deals](#2026-12-31--204-more-infinite-deals-of-the-standard-52-card-pack) in 2 new cycles of 81 tricks; [9,055 deals](results/standard_pack/deals_52_all.txt) in 273 cycles are known in all.
 
+## 2027-01-02 — 31 cards: all infinite cycles known
+
+The full pack with 31 cards has exactly **410,696** infinite cycles. The search without cuts went through 3.45 million million positions and found no others.
+So every size from 19 to 32 cards is now solved, and 34 as well; 33 is next ([details](results/census_odd_31/README.md)).
+
 ## 2027-01-01 — Half a million new infinite cycles, and an equal deal for fourteen packs
 
 **508,583 new cycles of the full pack** (four Jacks, Queens, Kings and Aces, with 33 to 78 cards in all), and a rule that makes **every** infinite game longer.
