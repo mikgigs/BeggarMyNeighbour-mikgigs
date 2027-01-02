@@ -8,7 +8,7 @@
 ![Packs](https://img.shields.io/badge/packs%20studied-400-257de0)
 [![Pack sizes solved](https://img.shields.io/badge/pack%20sizes%20solved-6%20of%2015%20%2840%25%29-brightgreen)](#which-decks-are-solved)
 [![52 cards, long hands, full search](https://img.shields.io/badge/52%20cards%2C%20long%20hands%2C%20full%20search-37%20of%204%2C194%2C880%20%28%3C0.1%25%29-orange)](results/balanced_census_52/PROGRESS.md)
-[![52 cards, long hands, quick search](https://img.shields.io/badge/52%20cards%2C%20long%20hands%2C%20quick%20search-done-red)](results/cycle_map/README.md)
+[![52 cards, long hands, quick search](https://img.shields.io/badge/52%20cards%2C%20long%20hands%2C%20quick%20search-1%2C585%2C728%20of%204%2C194%2C880%20%2837.8%25%29-red)](results/cycle_map/README.md)
 [![52 cards, medium hands, quick search](https://img.shields.io/badge/52%20cards%2C%20medium%20hands%2C%20quick%20search-5%2C342%2C861%20of%207%2C275%2C384%20%2873%25%29-red)](results/rough_pass_52/PROGRESS.md)
 [![Census maps](https://img.shields.io/badge/census%20maps-24%20to%2052%20cards-257de0)](results/cycle_map/README.md)
 ![Volunteers wanted](https://img.shields.io/badge/volunteers-wanted-orange)
