@@ -11,6 +11,8 @@ No equal deal leads to any of the new cycles. The cycle bank now holds **26,406,
 The full pack with 31 cards has exactly **410,696** infinite cycles. The search without cuts went through 3.45 million million positions and found no others.
 So every size from 19 to 32 cards is now solved, and 34 as well; 33 is next ([details](results/census_odd_31/README.md)).
 
+On [the maps](results/cycle_map/README.md) of the nine unsolved decks, 36 to 52 cards, **16.6 million pieces are now proved to hold no infinite cycle**: between 16 and 25 % of each deck, the light ones. The list of promising pieces grew from 1,152 to 2,028, and 588 of them are solved.
+
 **All cycles of up to 12 tricks are known**, for the full pack at every size from 16 to 78 cards. There are 686 of exactly 12 tricks, and the search left nothing out. The 6 new ones among them led to the 33 new cycles reported on 1 January ([details](results/court_orders_20261230/README.md)).
 
 **The quick search is finished for every deck from 24 to 40 cards**, even and odd. It goes through all pieces of a deck by rules learned from known cycles. It found every known cycle and no new one. This is no proof, but it shows how well the known lists hold; 41 to 52 cards follow ([numbers and maps](results/cycle_map/README.md#the-quick-search-every-deck-up-to-40-cards)).

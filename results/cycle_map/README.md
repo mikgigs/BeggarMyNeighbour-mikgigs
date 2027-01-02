@@ -3,7 +3,7 @@
 Every infinite cycle has exactly one start position, and every start position lies in exactly one numbered **piece**. The maps show
 which pieces are searched. Anyone can take a piece: [how to take part](../../contribute/cycle_map/README.md).
 
-**Promising pieces solved: 500 of 1,152.** Promising subpieces of the heavy pieces solved: 0 of 2,930 ([list](subpieces.tsv)).
+**Promising pieces solved: 588 of 2,028.** Promising subpieces of the heavy pieces solved: 0 of 2,930 ([list](subpieces.tsv)).
 
 ## Which decks are solved?
 
@@ -18,15 +18,15 @@ Full pack: four Jacks, Queens, Kings and Aces, the rest blanks. *Solved* means t
 | 30 | **solved** | 183,336 | |
 | 32 | **solved** | 627,272 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_20261215/README.md) |
 | 34 | **solved** | 603,849 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_34_20261227/README.md) |
-| 36 | unsolved | 417,833 known | promising pieces solved: 231 of 240 |
-| 38 | unsolved | 696,912 known | promising pieces solved: 132 of 231 |
-| 40 | unsolved | 625,296 known | promising pieces solved: 55 of 175 |
-| 42 | unsolved | 212,494 known | promising pieces solved: 51 of 136 |
-| 44 | unsolved | 32,894 known | promising pieces solved: 19 of 99 |
-| 46 | unsolved | 15,991 known | promising pieces solved: 8 of 83 |
-| 48 | unsolved | 214,895 known | promising pieces solved: 0 of 72 |
-| 50 | unsolved | 677,623 known | promising pieces solved: 3 of 59 |
-| 52 | unsolved | 625,749 known | promising pieces solved: 1 of 57 |
+| 36 | unsolved | 417,833 known | promising pieces solved: 233 of 277 |
+| 38 | unsolved | 696,912 known | promising pieces solved: 133 of 270 |
+| 40 | unsolved | 625,296 known | promising pieces solved: 72 of 246 |
+| 42 | unsolved | 212,494 known | promising pieces solved: 51 of 229 |
+| 44 | unsolved | 32,894 known | promising pieces solved: 32 of 213 |
+| 46 | unsolved | 15,991 known | promising pieces solved: 24 of 206 |
+| 48 | unsolved | 214,895 known | promising pieces solved: 18 of 200 |
+| 50 | unsolved | 677,623 known | promising pieces solved: 14 of 194 |
+| 52 | unsolved | 625,749 known | promising pieces solved: 11 of 193 |
 
 Odd decks cannot be dealt equally; they have [maps of their own](odd/README.md).
 
@@ -93,15 +93,15 @@ The odd decks have the same table on [their page](odd/README.md#the-quick-search
 
 | Cards | Pieces | Proved | Finished with or without cuts | Marked heavy | Promising pieces proved | Known cycles |
 |---|---:|---:|---:|---:|---:|---:|
-| [36](#36-cards) | 7,340,992 | 0.0031% | 100.00% | 9 | 231 of 240 | 417,833 |
-| [38](#38-cards) | 7,865,344 | 0.0017% | 100.00% | 97 | 132 of 231 | 696,912 |
-| [40](#40-cards) | 8,389,696 | 0.0007% | 100.00% | 95 | 55 of 175 | 625,296 |
-| [42](#42-cards) | 8,914,048 | 0.0006% | 0.0006% | 85 | 51 of 136 | 212,494 |
-| [44](#44-cards) | 9,438,400 | 0.0002% | 0.0002% | 61 | 19 of 99 | 32,894 |
-| [46](#46-cards) | 9,962,752 | 0.0001% | 0.0001% | 53 | 8 of 83 | 15,991 |
-| [48](#48-cards) | 10,487,104 | 0.00% | 0.00% | 50 | 0 of 72 | 214,895 |
-| [50](#50-cards) | 11,011,456 | 0.0000% | 0.0000% | 45 | 3 of 59 | 677,623 |
-| [52](#52-cards) | 11,535,808 | 0.0003% | 36.36% | 44 | 1 of 57 | 625,749 |
+| [36](#36-cards) | 7,340,992 | 25.04% | 100.00% | 15 | 233 of 277 | 417,833 |
+| [38](#38-cards) | 7,865,344 | 23.07% | 100.00% | 107 | 133 of 270 | 696,912 |
+| [40](#40-cards) | 8,389,696 | 21.67% | 100.00% | 155 | 72 of 246 | 625,296 |
+| [42](#42-cards) | 8,914,048 | 20.50% | 20.50% | 171 | 51 of 229 | 212,494 |
+| [44](#44-cards) | 9,438,400 | 19.49% | 19.49% | 178 | 32 of 213 | 32,894 |
+| [46](#46-cards) | 9,962,752 | 18.60% | 18.60% | 178 | 24 of 206 | 15,991 |
+| [48](#48-cards) | 10,487,104 | 17.82% | 17.82% | 180 | 18 of 200 | 214,895 |
+| [50](#50-cards) | 11,011,456 | 17.10% | 17.10% | 180 | 14 of 194 | 677,623 |
+| [52](#52-cards) | 11,535,808 | 16.45% | 46.47% | 181 | 11 of 193 | 625,749 |
 
 - **Proved**: the piece was searched to the end without any cut. All its cycles are known, and it never has to be run again.
 - **Finished with cuts**: the search skipped positions by rules learned from known cycles. A cycle can still be hidden there.
@@ -109,6 +109,13 @@ The odd decks have the same table on [their page](odd/README.md#the-quick-search
   searches first, and without cuts only where a cycle is likely.
 - **Promising**: the piece holds known cycles, or it lies next to such a piece on this map or on the map of a deck one or two cards away, or the same place holds cycles in any other deck.
 - The percentages count pieces, not work: the light pieces finish first and the heavy ones take most of the time.
+
+**What is proved so far.** Every piece of the nine unsolved decks was tried without cuts up to 1,000 positions. Between 16 and 25 % of the pieces of each deck ended within this limit,
+16.6 million pieces in all, and none of them holds an infinite cycle. They hold only a small part of the work. The next pass takes the pieces that did not end and goes on to 10,000 positions.
+
+**Why some pieces are called promising.** Infinite cycles do not spread evenly over the map. They crowd in a few pieces, and the same places hold cycles in deck after deck: at 52 cards all 625,749 known
+cycles start in 22 of the 11.5 million pieces. So three kinds of pieces are searched first: those that hold known cycles, because there may be more in them; their neighbours on the map; and the places
+that hold cycles in any other deck. This is an order of work, not a proof: a deck is solved only when all its other pieces are finished too.
 
 ## How heavy is each field?
 
