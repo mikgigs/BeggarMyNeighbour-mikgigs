@@ -51,6 +51,14 @@ A search for infinite games can stop as soon as a forbidden word appears. This t
 
 So 170 of the 308 words do occur somewhere, only never in the full pack. The other **138 words occur in no infinite game we know, with any pack.** Is there a reason? That is open. A proof, even for a few of them, would make the complete search of the open decks faster: these 138 words alone would cut about 42 % of it at 52 cards.
 
+**It is not the number of courts.** One might guess that too many courts close together always end a game. They do not: on 1,040 cycles of the full pack six courts in a row stand where hand and pile meet, for example on this one with 24 cards:
+
+```
+-AJQ--A-AQ-AJQ--/KKKJKQJ-
+```
+
+Six courts without a Jack, `cccccc`, never occur there. So the order of the cards matters, and not only how many courts there are. We checked this on all 26,410,980 cycles we know.
+
 We use the full list only for the [quick search](../results/cycle_map/README.md), which proves nothing by itself. The complete search never uses it.
 
 ## Words found in no infinite game at all
