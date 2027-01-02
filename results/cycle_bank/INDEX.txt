@@ -25,6 +25,7 @@
 # 11,166,998 distinct cycles after 2027-01-01 (twenty-fourth batch): + 45,950 full-pack cycles at 35-78 cards, found by moving, adding and removing blanks and exchanging courts in all known cycles: even sizes unknown, the others odd
 # 11,167,656 distinct cycles after 2027-01-01: + 658 cycles (full pack at 57-69 cards, joined from pieces of known cycles with equal state sequences, results/splice_20270101/)
 # 11,172,625 distinct cycles after 2027-01-01: + 4,969 cycles (4,961 of the full pack at 59-78 cards and 17 of packs with fewer courts, same course of play with other numbers of blanks, results/blanks_solved_20270101/)
+# 12,051,499 distinct cycles after 2027-01-02: + 878,874 cycles (878,874 of the full pack at 56-78 cards, found by changing known cycles at every position, for every number of tricks, results/every_trick_20270102/)
 bank_00.txt.gz 1500000 n=6..32
 bank_01.txt.gz 1500000 n=32..34
 bank_02.txt.gz 1500000 n=34..38
@@ -32,4 +33,5 @@ bank_03.txt.gz 1500000 n=38..40
 bank_04.txt.gz 1500000 n=40..48
 bank_05.txt.gz 1500000 n=48..51
 bank_06.txt.gz 1500000 n=51..53
-bank_07.txt.gz 672625 n=53..78
+bank_07.txt.gz 1500000 n=53..78
+bank_08.txt.gz 51499 n=78..78

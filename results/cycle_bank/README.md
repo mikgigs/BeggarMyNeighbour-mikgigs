@@ -172,3 +172,6 @@ full pack at 57-69 cards, joined from pieces of known cycles with equal state se
 
 ## 2027-01-01, twenty-sixth batch: 11,172,625 cycles (+4,969)
 4,961 of the full pack at 59-78 cards and 17 of packs with fewer courts, same course of play with other numbers of blanks, results/blanks_solved_20270101/.
+
+## 2027-01-02, twenty-seventh batch: 12,051,499 cycles (+878,874)
+878,874 of the full pack at 56-78 cards, found by changing known cycles at every position, for every number of tricks, results/every_trick_20270102/.
