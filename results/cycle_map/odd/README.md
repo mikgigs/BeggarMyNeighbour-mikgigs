@@ -8,7 +8,7 @@ like those of the [even decks](../README.md).
 
 ## The quick search
 
-The quick search skips positions by rules learned from known cycles, so it does not solve a deck. It is finished for every odd deck from 25 to 39 cards, found every known cycle and **no new one**.
+The quick search skips positions by rules learned from known cycles, so it does not solve a deck. It is finished for every odd deck from 25 to 41 cards, found every known cycle and **no new one**.
 
 | Cards | Positions | Cycles found | Known before | New | Checked by the full search |
 |---:|---:|---:|---:|---:|:---:|
@@ -20,6 +20,7 @@ The quick search skips positions by rules learned from known cycles, so it does 
 | 35 | 1,950,964,860 | 451,977 | 451,977 | 0 |  |
 | 37 | 10,730,943,529 | 515,764 | 515,764 | 0 |  |
 | 39 | not recorded ** | 751,335 | 751,335 | 0 |  |
+| 41 | 238,899,889,287 | 406,390 | 406,390 | 0 |  |
 
 \*\* Finished in two parts with two versions of the rules.
 

@@ -19,7 +19,7 @@ On [the maps](results/cycle_map/README.md) of the nine unsolved decks, 36 to 52 
 
 **All cycles of up to 12 tricks are known**, for the full pack at every size from 16 to 78 cards. There are 686 of exactly 12 tricks, and the search left nothing out. The 6 new ones among them led to the 33 new cycles reported on 1 January ([details](results/court_orders_20261230/README.md)).
 
-**The quick search is finished for every deck from 24 to 40 cards**, even and odd. It goes through all pieces of a deck by rules learned from known cycles. It found every known cycle and no new one. This is no proof, but it shows how well the known lists hold; 41 to 52 cards follow ([numbers and maps](results/cycle_map/README.md#the-quick-search-every-deck-up-to-40-cards)).
+**The quick search is finished for every deck from 24 to 42 cards**, even and odd. It goes through all pieces of a deck by rules learned from known cycles. It found every known cycle and no new one. This is no proof, but it shows how well the known lists hold; 43 to 52 cards follow ([numbers and maps](results/cycle_map/README.md#the-quick-search-every-deck-up-to-42-cards)).
 
 **Paper 2, version 3, is published** ([Zenodo](https://doi.org/10.5281/zenodo.25693402), [PDF](papers/Georgiev_BMN_generative_grammar_preprint.pdf)). New in it: the solved odd sizes, all cycles of up to 12 tricks, a new family of cycles, and how to take part in the search of the open sizes.
 

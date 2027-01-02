@@ -61,9 +61,9 @@ The same known cycles, sorted by the number of tricks until the same position re
 
 The numbers are in [`lengths.tsv`](cycles/lengths.tsv); [`add_blanks.c`](../../contribute/cycle_map/add_blanks.c) repeats the check.
 
-## The quick search: every deck up to 40 cards
+## The quick search: every deck up to 42 cards
 
-The quick search goes through **all** pieces of a deck, but skips positions by rules learned from known cycles. It is finished for every deck from 24 to 40 cards. It found every known
+The quick search goes through **all** pieces of a deck, but skips positions by rules learned from known cycles. It is finished for every deck from 24 to 42 cards. It found every known
 cycle and **no new one**. In the decks that are also solved, both searches give the same cycles. It proves nothing by itself: a cycle of an unknown kind could be missed.
 
 | Cards | Positions | Cycles found | Known before | New | Checked by the full search |
@@ -77,11 +77,12 @@ cycle and **no new one**. In the decks that are also solved, both searches give 
 | 36 | 4,639,662,040 | 417,833 | 417,833 | 0 |  |
 | 38 | 24,176,353,321 | 696,912 | 696,912 | 0 |  |
 | 40 | 649 thousand million * | 625,296 | 625,296 | 0 |  |
+| 42 | 271,455,980,170 | 212,494 | 212,494 | 0 |  |
 
 \* Run with an earlier version of the rules, which visits more positions.
 
 
-The odd decks have the same table on [their page](odd/README.md#the-quick-search). Decks of 41 to 52 cards follow.
+The odd decks have the same table on [their page](odd/README.md#the-quick-search). Decks of 43 to 52 cards follow.
 
 ## The unsolved decks
 

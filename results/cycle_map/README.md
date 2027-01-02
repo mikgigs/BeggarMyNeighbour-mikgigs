@@ -69,9 +69,9 @@ The same known cycles, sorted by the number of tricks until the same position re
 
 The numbers are in [`lengths.tsv`](cycles/lengths.tsv); [`add_blanks.c`](../../contribute/cycle_map/add_blanks.c) repeats the check.
 
-## The quick search: every deck up to 40 cards
+## The quick search: every deck up to 42 cards
 
-The quick search goes through **all** pieces of a deck, but skips positions by rules learned from known cycles. It is finished for every deck from 24 to 40 cards. It found every known
+The quick search goes through **all** pieces of a deck, but skips positions by rules learned from known cycles. It is finished for every deck from 24 to 42 cards. It found every known
 cycle and **no new one**. In the decks that are also solved, both searches give the same cycles. It proves nothing by itself: a cycle of an unknown kind could be missed.
 
 | Cards | Positions | Cycles found | Known before | New | Checked by the full search |
@@ -85,11 +85,12 @@ cycle and **no new one**. In the decks that are also solved, both searches give 
 | 36 | 4,639,662,040 | 417,833 | 417,833 | 0 |  |
 | 38 | 24,176,353,321 | 696,912 | 696,912 | 0 |  |
 | 40 | 649 thousand million * | 625,296 | 625,296 | 0 |  |
+| 42 | 271,455,980,170 | 212,494 | 212,494 | 0 |  |
 
 \* Run with an earlier version of the rules, which visits more positions.
 
 
-The odd decks have the same table on [their page](odd/README.md#the-quick-search). Decks of 41 to 52 cards follow.
+The odd decks have the same table on [their page](odd/README.md#the-quick-search). Decks of 43 to 52 cards follow.
 
 ## The unsolved decks
 
@@ -98,7 +99,7 @@ The odd decks have the same table on [their page](odd/README.md#the-quick-search
 | [36](#36-cards) | 7,340,992 | 25.04% | 100.00% | 15 | 233 of 277 | 417,833 |
 | [38](#38-cards) | 7,865,344 | 23.07% | 100.00% | 107 | 133 of 270 | 696,912 |
 | [40](#40-cards) | 8,389,696 | 21.67% | 100.00% | 155 | 72 of 246 | 625,296 |
-| [42](#42-cards) | 8,914,048 | 20.50% | 20.50% | 171 | 51 of 229 | 212,494 |
+| [42](#42-cards) | 8,914,048 | 20.50% | 100.00% | 171 | 51 of 229 | 212,494 |
 | [44](#44-cards) | 9,438,400 | 19.49% | 19.49% | 178 | 32 of 213 | 32,894 |
 | [46](#46-cards) | 9,962,752 | 18.60% | 18.60% | 178 | 24 of 206 | 15,991 |
 | [48](#48-cards) | 10,487,104 | 17.82% | 17.82% | 180 | 18 of 200 | 214,895 |
