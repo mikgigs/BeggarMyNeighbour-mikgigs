@@ -1,4 +1,5 @@
-# 29 cards: complete
+# 29 cards without cuts (Windows, g55, all classes, no lists, no budget)
 
-The full pack with 29 cards (four of each court, 13 blanks) was searched without cuts with [`lcbal.c`](../../code/linux/census_lazy/balanced/lcbal.c): 4,858,560 pieces,
-169 thousand million positions, no piece stopped. It has exactly **49,968 cycles**, the same that were known before, compared one by one ([`cycles.txt.gz`](cycles.txt.gz), one start each, `-` = blank).
+- 16 chunks, 4858560 pieces, 0 stopped, 1.8673e+11 positions, 0.03 hours
+- against the bank (full pack): found 49968, bank of 29 cards 49968, in the bank 49968, new 0, known missing 0
+- new_cycles.txt: cycles not in the bank; known_missing.txt: bank cycles not found (must be empty)
