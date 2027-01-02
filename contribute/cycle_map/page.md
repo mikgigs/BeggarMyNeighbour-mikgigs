@@ -97,8 +97,8 @@ The odd decks have the same table on [their page](odd/README.md#the-quick-search
 - **Promising**: the piece holds known cycles, or it lies next to such a piece on this map or on the map of a deck one or two cards away, or the same place holds cycles in any other deck.
 - The percentages count pieces, not work: the light pieces finish first and the heavy ones take most of the time.
 
-**What is proved so far.** Every piece of the nine unsolved decks was tried without cuts up to 1,000 positions. Between 16 and 25 % of the pieces of each deck ended within this limit,
-16.6 million pieces in all, and none of them holds an infinite cycle. They hold only a small part of the work. The next pass takes the pieces that did not end and goes on to 10,000 positions.
+**What is proved so far.** Every piece of the nine unsolved decks was tried without cuts up to 10,000 positions. Between 19 and 30 % of the pieces of each deck ended within this limit,
+19.1 million pieces in all, and none of them holds an infinite cycle. They hold only a small part of the work. The next pass estimates the size of every piece that did not end, and searches those that should fit up to 1 million positions.
 
 **Why some pieces are called promising.** Infinite cycles do not spread evenly over the map. They crowd in a few pieces, and the same places hold cycles in deck after deck: at 52 cards all 625,749 known
 cycles start in 22 of the 11.5 million pieces. So three kinds of pieces are searched first: those that hold known cycles, because there may be more in them; their neighbours on the map; and the places

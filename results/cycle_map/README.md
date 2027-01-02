@@ -18,15 +18,15 @@ Full pack: four Jacks, Queens, Kings and Aces, the rest blanks. *Solved* means t
 | 30 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 183,336 | |
 | 32 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 627,272 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_20261215/README.md) |
 | 34 | **solved** | <img src="../../docs/readme/bars/full_24.svg" width="90" height="12" alt="100%">&nbsp;100% | 603,849 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_34_20261227/README.md) |
-| 36 | unsolved | <img src="../../docs/readme/bars/proved_36.svg" width="90" height="12" alt="25%">&nbsp;25.0% | 417,833 known | promising pieces solved: 233 of 277 |
-| 38 | unsolved | <img src="../../docs/readme/bars/proved_38.svg" width="90" height="12" alt="23%">&nbsp;23.1% | 696,912 known | promising pieces solved: 133 of 270 |
-| 40 | unsolved | <img src="../../docs/readme/bars/proved_40.svg" width="90" height="12" alt="22%">&nbsp;21.7% | 625,296 known | promising pieces solved: 72 of 246 |
-| 42 | unsolved | <img src="../../docs/readme/bars/proved_42.svg" width="90" height="12" alt="20%">&nbsp;20.5% | 212,494 known | promising pieces solved: 51 of 229 |
-| 44 | unsolved | <img src="../../docs/readme/bars/proved_44.svg" width="90" height="12" alt="19%">&nbsp;19.5% | 32,894 known | promising pieces solved: 32 of 213 |
-| 46 | unsolved | <img src="../../docs/readme/bars/proved_46.svg" width="90" height="12" alt="19%">&nbsp;18.6% | 15,991 known | promising pieces solved: 24 of 206 |
-| 48 | unsolved | <img src="../../docs/readme/bars/proved_48.svg" width="90" height="12" alt="18%">&nbsp;17.8% | 214,895 known | promising pieces solved: 18 of 200 |
-| 50 | unsolved | <img src="../../docs/readme/bars/proved_50.svg" width="90" height="12" alt="17%">&nbsp;17.1% | 677,623 known | promising pieces solved: 14 of 194 |
-| 52 | unsolved | <img src="../../docs/readme/bars/proved_52.svg" width="90" height="12" alt="16%">&nbsp;16.5% | 625,749 known | promising pieces solved: 11 of 193 |
+| 36 | unsolved | <img src="../../docs/readme/bars/proved_36.svg" width="90" height="12" alt="30%">&nbsp;30.3% | 417,833 known | promising pieces solved: 233 of 277 |
+| 38 | unsolved | <img src="../../docs/readme/bars/proved_38.svg" width="90" height="12" alt="27%">&nbsp;26.8% | 696,912 known | promising pieces solved: 133 of 270 |
+| 40 | unsolved | <img src="../../docs/readme/bars/proved_40.svg" width="90" height="12" alt="25%">&nbsp;24.6% | 625,296 known | promising pieces solved: 72 of 246 |
+| 42 | unsolved | <img src="../../docs/readme/bars/proved_42.svg" width="90" height="12" alt="23%">&nbsp;23.1% | 212,494 known | promising pieces solved: 51 of 229 |
+| 44 | unsolved | <img src="../../docs/readme/bars/proved_44.svg" width="90" height="12" alt="22%">&nbsp;22.0% | 32,894 known | promising pieces solved: 32 of 213 |
+| 46 | unsolved | <img src="../../docs/readme/bars/proved_46.svg" width="90" height="12" alt="21%">&nbsp;21.0% | 15,991 known | promising pieces solved: 24 of 206 |
+| 48 | unsolved | <img src="../../docs/readme/bars/proved_48.svg" width="90" height="12" alt="20%">&nbsp;20.2% | 214,895 known | promising pieces solved: 18 of 200 |
+| 50 | unsolved | <img src="../../docs/readme/bars/proved_50.svg" width="90" height="12" alt="19%">&nbsp;19.5% | 677,623 known | promising pieces solved: 14 of 194 |
+| 52 | unsolved | <img src="../../docs/readme/bars/proved_52.svg" width="90" height="12" alt="19%">&nbsp;18.8% | 625,749 known | promising pieces solved: 11 of 193 |
 
 *Solved so far* is the share of the pieces of a deck that were searched to the end without any cut. The light pieces come first, so the share of the work is much smaller.
 
@@ -96,15 +96,15 @@ The odd decks have the same table on [their page](odd/README.md#the-quick-search
 
 | Cards | Pieces | Proved | Finished with or without cuts | Marked heavy | Promising pieces proved | Known cycles |
 |---|---:|---:|---:|---:|---:|---:|
-| [36](#36-cards) | 7,340,992 | 25.04% | 100.00% | 15 | 233 of 277 | 417,833 |
-| [38](#38-cards) | 7,865,344 | 23.07% | 100.00% | 107 | 133 of 270 | 696,912 |
-| [40](#40-cards) | 8,389,696 | 21.67% | 100.00% | 155 | 72 of 246 | 625,296 |
-| [42](#42-cards) | 8,914,048 | 20.50% | 100.00% | 171 | 51 of 229 | 212,494 |
-| [44](#44-cards) | 9,438,400 | 19.49% | 19.49% | 178 | 32 of 213 | 32,894 |
-| [46](#46-cards) | 9,962,752 | 18.60% | 18.60% | 178 | 24 of 206 | 15,991 |
-| [48](#48-cards) | 10,487,104 | 17.82% | 17.82% | 180 | 18 of 200 | 214,895 |
-| [50](#50-cards) | 11,011,456 | 17.10% | 17.10% | 180 | 14 of 194 | 677,623 |
-| [52](#52-cards) | 11,535,808 | 16.45% | 46.47% | 181 | 11 of 193 | 625,749 |
+| [36](#36-cards) | 7,340,992 | 30.33% | 100.00% | 15 | 233 of 277 | 417,833 |
+| [38](#38-cards) | 7,865,344 | 26.83% | 100.00% | 107 | 133 of 270 | 696,912 |
+| [40](#40-cards) | 8,389,696 | 24.63% | 100.00% | 155 | 72 of 246 | 625,296 |
+| [42](#42-cards) | 8,914,048 | 23.12% | 100.00% | 171 | 51 of 229 | 212,494 |
+| [44](#44-cards) | 9,438,400 | 21.95% | 21.95% | 178 | 32 of 213 | 32,894 |
+| [46](#46-cards) | 9,962,752 | 20.99% | 20.99% | 178 | 24 of 206 | 15,991 |
+| [48](#48-cards) | 10,487,104 | 20.17% | 20.17% | 180 | 18 of 200 | 214,895 |
+| [50](#50-cards) | 11,011,456 | 19.45% | 19.45% | 180 | 14 of 194 | 677,623 |
+| [52](#52-cards) | 11,535,808 | 18.83% | 46.98% | 181 | 11 of 193 | 625,749 |
 
 - **Proved**: the piece was searched to the end without any cut. All its cycles are known, and it never has to be run again.
 - **Finished with cuts**: the search skipped positions by rules learned from known cycles. A cycle can still be hidden there.
@@ -113,8 +113,8 @@ The odd decks have the same table on [their page](odd/README.md#the-quick-search
 - **Promising**: the piece holds known cycles, or it lies next to such a piece on this map or on the map of a deck one or two cards away, or the same place holds cycles in any other deck.
 - The percentages count pieces, not work: the light pieces finish first and the heavy ones take most of the time.
 
-**What is proved so far.** Every piece of the nine unsolved decks was tried without cuts up to 1,000 positions. Between 16 and 25 % of the pieces of each deck ended within this limit,
-16.6 million pieces in all, and none of them holds an infinite cycle. They hold only a small part of the work. The next pass takes the pieces that did not end and goes on to 10,000 positions.
+**What is proved so far.** Every piece of the nine unsolved decks was tried without cuts up to 10,000 positions. Between 19 and 30 % of the pieces of each deck ended within this limit,
+19.1 million pieces in all, and none of them holds an infinite cycle. They hold only a small part of the work. The next pass estimates the size of every piece that did not end, and searches those that should fit up to 1 million positions.
 
 **Why some pieces are called promising.** Infinite cycles do not spread evenly over the map. They crowd in a few pieces, and the same places hold cycles in deck after deck: at 52 cards all 625,749 known
 cycles start in 22 of the 11.5 million pieces. So three kinds of pieces are searched first: those that hold known cycles, because there may be more in them; their neighbours on the map; and the places
