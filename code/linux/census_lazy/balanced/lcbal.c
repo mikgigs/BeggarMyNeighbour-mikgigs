@@ -373,6 +373,17 @@ static void opnload(const char *f) { FILE *h = fopen(f, "r"); char w[32]; static
     OPN = 1; fclose(h); }
 /* 1 = the first cards of the pile are an opening that is never seen, whatever the open ranks are */
 static inline int opnbad(u64 pb, u64 pq, int np, u64 lb, unsigned open) { int L = np < 6 ? np : 6, x = 0; for (u64 m = pb & ((1ULL << L) - 1); m; m &= m - 1) { int i = __builtin_ctzll(m), c = pq & 15, l = lb >> (4 * c) & 15; pq >>= 4; x |= (l > 1 ? 2 : open >> c & 1 ? 3 : 1) << (2 * i); } return FB[L][x]; }
+/* HANDWORDS=file (learned, not exact): every word of HW cards at the end of the winner's hand that holds the join between the old hand and the won pile, as _ (blank), J and c (Q, K or A).
+   A line ends as soon as such a word is not in the file. patterns/handwords_full_8.txt (and _6): all words that occur in the known cycles of the full pack. Only for the full pack. */
+static unsigned char *HWT; static int HW = 0;
+static void hwload(const char *f) { FILE *h = fopen(f, "r"); char w[32]; if (!h) exit(3); while (fscanf(h, "%31s", w) == 1) { int L = strlen(w); if (!HW) { HW = L; HWT = calloc(1 << (2 * L), 1); } if (L != HW || L > 9) exit(3); int x = 0; for (int i = 0; i < L; i++) x |= (w[i] == '_' ? 0 : w[i] == 'J' ? 1 : 2) << (2 * i); HWT[x] = 1; } fclose(h);
+    for (int x = 0; x < 1 << (2 * HW); x++) for (int i = 0; i < HW; i++) if ((x >> (2 * i) & 3) == 3) { HWT[x] = HWT[x ^ (2 << (2 * i))] | HWT[x ^ (1 << (2 * i))]; break; } }       /* 3 = an open rank: J or c */
+/* ob, on, oq, oc: the winner's hand before the pile pb, pq, np is put under it. 1 = a word over the join is not in the file, whatever the open ranks are */
+static inline int hwbad(u64 ob, int on, u64 oq, int oc, u64 pb, u64 pq, int np, u64 lb, unsigned open) { const int V = HW - 1, a = on < V ? on : V, p = np < V ? np : V; if (a + p < HW) return 0; unsigned x = 0;
+    #define KIND(c) ((lb >> (4 * (c)) & 15) > 1 ? 2u : open >> (c) & 1 ? 3u : 1u)
+    unsigned m = (ob >> (on - a)) & ((1u << a) - 1); int z = __builtin_popcount(m); if (z) for (oq >>= 4 * (oc - z); m; m &= m - 1) { x |= KIND(oq & 15) << (2 * __builtin_ctz(m)); oq >>= 4; }
+    for (m = pb & ((1u << p) - 1); m; m &= m - 1) { x |= KIND(pq & 15) << (2 * (a + __builtin_ctz(m))); pq >>= 4; }
+    const unsigned M = (1u << (2 * HW)) - 1; for (int i = 0; i + HW <= a + p; i++) if (!HWT[x >> (2 * i) & M]) return 1; return 0; }
 static int PATW = 0, NLIST = 0, PW[2], PMAX[2]; static u64 (*PATS[2])[25][2][256];      /* [places before the word][place of '/'][ends with the word][bits] */
 static void patload(const char *f, int miss) { int q = NLIST++; FILE *h = fopen(f, "r"); int a, b, c, d; if (!h || fscanf(h, "W %d", &PW[q]) != 1 || PW[q] < 2 || PW[q] > 14) { fprintf(stderr, "cannot read PATTERNS\n"); exit(1); }
     PATW = PW[q]; PMAX[q] = miss; PATS[q] = calloc(24, sizeof *PATS[q]); while (fscanf(h, "%d %d %d %d", &a, &b, &c, &d) == 4) PATS[q][a][b][c][d >> 6] |= 1ULL << (d & 63); fclose(h); }
@@ -462,6 +473,7 @@ answer:
                 U = U1; R = R1; open &= ~(1u << cur); } }
         break; }
     if (OPN && opnbad(pb, pq, np, lb, open)) goto leaf;
+    if (HW && hwbad(Bb, Bn, Bq, Bc, pb, pq, np, lb, open)) goto leaf;
     if (Bc < 16) Bq |= pq << (4 * Bc); Bb |= pb << Bn; Bn += np; Bc += pc; t++; SWAP;       /* B wins the trick and leads: A = leader */
 compare:
     { int m = An < Bn ? An : Bn; if (m < m0) goto leaf;
@@ -551,6 +563,7 @@ answer:
         if (An < need) return 1; Ab >>= need; An -= need; np += need; paid = l; if (An < m0 && Bn < m0) return 1;
         if (open >> cur & 1) { stage = 5; goto out; } break; }
     if (OPN && opnbad(pb, pq, np, lb, open)) return 1;
+    if (HW && hwbad(Bb, Bn, Bq, Bc, pb, pq, np, lb, open)) return 1;
     if (Bc < 16) Bq |= pq << (4 * Bc); Bb |= pb << Bn; Bn += np; Bc += pc; t++; TWF++; SWAP;
 compare:
     { int m = An < Bn ? An : Bn; if (m < m0) return 1; if (m == m0) { int ask, z = twcmp(k, sb, sq, s, Ab | Bb << (An + 1), 1ULL << An, Aq | qup(Bq, Ac), &ask); if (z < 0) return 1;
@@ -606,6 +619,8 @@ static inline int inplace(CJ *k, CS *s, int h, int i, int stage) {
     if (!s->nB) { if (can) ccourt(k, s, h, i, stage); return 0; }
     if (can) { CS y = *s; ccourt(k, &y, h, i, stage); if (k->j->trunc) return 0; }
     s->h[h] ^= 1ULL << i; s->sh ^= 1ULL << (k->off[h] + s->pop[h] + i); s->nB--; return !PATAT(k, s, k->off[h] + s->pop[h] + i); }
+/* the same test in the lazy search: not made while a card near the end of the hand is hidden */
+static inline int HWC(const CS *s, int w) { int a = s->n[w] < HW - 1 ? s->n[w] : HW - 1; if (s->n[w] && s->h[w] >> (s->n[w] - a)) return 0; return hwbad(s->b[w], s->n[w], s->q[w], __builtin_popcountll(s->b[w]), s->pb, s->pq, s->np, s->lb, s->open); }
 static void crun(CJ *k, CS *s, int stage) {
     if (!SEED && !(s->h[0] | s->h[1])) { if (TWOWAY) twrun(k, s, stage); else full(k, s, stage); return; }
     Job *j = k->j; const int m0 = k->m0; if (BUDGET && j->cnt.pos >= BUDGET) { j->trunc = 1; return; }
@@ -625,7 +640,7 @@ static void crun(CJ *k, CS *s, int stage) {
                 if (!op) break;
                 if (l == 4) { cset(s, c, 4); if (!cfeas(s)) return; break; }
                 if (s->n[x] < m0) { s->u[l]--; s->r[l]--; int ok = cfeas(s); s->u[l]++; s->r[l]++; if (ok) cleaf(k); }       /* paid in full: the payer is too short */
-                else { CS y = *s; cset(&y, c, l); if (cfeas(&y) && !(OPN && opnbad(y.pb, y.pq, y.np, y.lb, y.open) && (cleaf(k), 1))) { int w = x ^ 1; y.b[w] |= y.pb << y.n[w]; y.q[w] |= y.pq << (4 * __builtin_popcountll(s->b[w])); y.n[w] += y.np; y.p = w; y.t++; crun(k, &y, 2); } }
+                else { CS y = *s; cset(&y, c, l); if (cfeas(&y) && !(OPN && opnbad(y.pb, y.pq, y.np, y.lb, y.open) && (cleaf(k), 1)) && !(HW && HWC(&y, x ^ 1) && (cleaf(k), 1))) { int w = x ^ 1; y.b[w] |= y.pb << y.n[w]; y.q[w] |= y.pq << (4 * __builtin_popcountll(s->b[w])); y.n[w] += y.np; y.p = w; y.t++; crun(k, &y, 2); } }
                 cup(s, c, l); if (!cfeas(s)) return; if (BUDGET && j->cnt.pos >= BUDGET) { j->trunc = 1; return; } continue; }
             s->b[x] >>= b; s->h[x] >>= b; s->n[x] -= b; s->pop[x] += b; s->np += b; s->paid += b;
             if (s->n[x] - 1 < m0 && s->n[x ^ 1] < m0) { cleaf(k); return; }
@@ -636,6 +651,7 @@ static void crun(CJ *k, CS *s, int stage) {
             if (J0CUT && s->paid == 0 && l == 1 && (!J0LEAD || s->pc == 1)) { if (!op) { cleaf(k); return; } cup(s, c, 1); if (!cfeas(s)) return; }
             int d = s->q[x] & 15; s->q[x] >>= 4; s->b[x] >>= 1; s->h[x] >>= 1; s->n[x]--; s->pop[x]++; s->pb |= 1ULL << s->np++; s->pq |= (u64)d << (4 * s->pc); s->pc++; s->cur = d; s->x = x ^ 1; s->paid = 0; if (OPN && s->np < 12 && opnbad(s->pb, s->pq, s->np, s->lb, s->open)) { cleaf(k); return; } }
         if (OPN && opnbad(s->pb, s->pq, s->np, s->lb, s->open)) { cleaf(k); return; }
+        if (HW && HWC(s, s->x ^ 1)) { cleaf(k); return; }
         { int w = s->x ^ 1; s->q[w] |= s->pq << (4 * __builtin_popcountll(s->b[w])); s->b[w] |= s->pb << s->n[w]; s->n[w] += s->np; s->p = w; s->t++; }
     compare:
         { int m = s->n[0] < s->n[1] ? s->n[0] : s->n[1]; if (m < m0) { cleaf(k); return; }
@@ -671,7 +687,7 @@ int main(int argc, char **argv) {
     NOW = getenv("NOWEIGHT") != NULL; FOLLOW = getenv("FOLLOW"); if (getenv("M0MIN")) M0MIN = atoi(getenv("M0MIN")); TAILJ = getenv("TAILJ") != NULL; PRE3 = getenv("PRE3") != NULL; GRAM = getenv("GRAM") ? atoi(getenv("GRAM")) : 0; if (FOLLOW) fprintf(stderr, "FOLLOW %s\n", FOLLOW);
     if (getenv("SEED")) SEED = strtoull(getenv("SEED"), 0, 10);
     if (SEED && (getenv("SPLIT") || getenv("ITEMS"))) { fprintf(stderr, "SEED does not work with SPLIT or ITEMS\n"); return 1; }
-    if (getenv("OPENINGS")) opnload(getenv("OPENINGS"));
+    if (getenv("OPENINGS")) opnload(getenv("OPENINGS")); if (getenv("HANDWORDS")) hwload(getenv("HANDWORDS"));
     if (getenv("PATTERNS")) { patload(getenv("PATTERNS"), getenv("PMISS") ? atoi(getenv("PMISS")) : 0); if (getenv("PATTERNS2")) patload(getenv("PATTERNS2"), getenv("PMISS2") ? atoi(getenv("PMISS2")) : 0); PART = !(getenv("PART") && atoi(getenv("PART")) == 0); if (PART) ppinit(); }
     if (getenv("TWOWAY")) TWOWAY = atoi(getenv("TWOWAY")); if (J0CUT || J0LEAD) TWOWAY = 0; if (getenv("ARM")) ARM = atoi(getenv("ARM")); RANKS = getenv("RANKS") ? atoi(getenv("RANKS")) : 1; playtab(); DIP = getenv("DIP") ? atoi(getenv("DIP")) : 0; BUDGET = getenv("BUDGET") ? (strpbrk(getenv("BUDGET"), "eE.") ? (u64)atof(getenv("BUDGET")) : strtoull(getenv("BUDGET"), 0, 10)) : 0; SPLIT = getenv("SPLIT") != NULL; int SPLITK = getenv("SPLITK") ? atoi(getenv("SPLITK")) : 0; COMPACT = getenv("NOCOMPACT") == NULL && NOW && !SPLIT && !DIP && !JRUN && !JCC && !CC2 && !JALL && !GRAM && !A3CUT && MIDCUT && QSHORT && !getenv("SKEL") && !getenv("ITEMS") && CC == 4 && n <= 62;
     char SKT[2] = {0, 0};

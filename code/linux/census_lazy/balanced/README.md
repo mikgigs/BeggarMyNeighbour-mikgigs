@@ -94,6 +94,24 @@ numbered start pieces, so that a long search can be shared between machines and 
   - So a new family with two long hands can still be missed. Nothing is proved by it, and it is **not for volunteer tasks**.
   - A heavy piece, M485733 at 36: 36 million positions with strict windows, 20 million in the wide mode, 1.3 million with strict windows and openings; the same 5 cycles. In light pieces and in complete packs the wide mode has more positions than the strict one (8 times at 28).
   - Tests: `patterns/starts.c` (start of each cycle), `patterns/openings_test.c`, `patterns/hidden_family_test.c`.
+- **Words over the join (2027-01-02, learned, not exact): `HANDWORDS=patterns/handwords_full_8.txt`, together with the wide fast mode.** After a trick the won pile goes under the winner's hand. Look at the 8 cards
+  in every position over this join, as blank, `J`, or `c` for Q, K, A: in all known cycles of the full pack only 517 of the 6,561 possible words occur (143 of 729 with 6 cards: `handwords_full_6.txt`). A line ends at any other word.
+  - It makes the heavy pieces much lighter. Positions in the wide mode, the same cycles one by one:
+
+    | | without | 6 cards | 8 cards | cycles |
+    |---|---:|---:|---:|---:|
+    | 28 cards, complete | 3,992,645 | 2,818,501 | 2,553,414 | 6,304 |
+    | 34 cards, complete | 7.8e9 | | 8.0e8 | 603,849 |
+    | 36, M273125 | 448,022 | 311,897 | 147,710 | 5,864 |
+    | 36, M485733 | 13,470,186 | 4,826,528 | 1,817,863 | 5 |
+    | 42, M19173 | 328,451 | 286,228 | 164,226 | 1,552 |
+    | 40, sample of class M | 1.80e7 | 3.87e6 | 1.34e6 | |
+    | 52, sample of class M | 1.50e8 | 6.01e7 | 2.44e7 | |
+
+  - Complete packs of 28, 30, 32 and 34 cards with 8 cards: every known cycle is found, and no others.
+  - **Blind test:** the 878,874 cycles at 56 to 78 cards added on 2027-01-02 were found without any learned rule. The wide mode (`PMISS=6`, openings) keeps all of them; with `PMISS=4` or `2` it would lose 90. Words learned without these cycles keep all of them too.
+  - **Hidden families** (as above, on a sample; the words alone): smallest hand 2: 99.99 % found again with 8 cards, 100 % with 6; 3 to 13: 99.53 % and 99.92 %; 14 and more: 95.50 % and 99.94 %. So 6 cards are safer for unknown kinds, and 8 cards are faster.
+  - Only for the full pack, and **not for volunteer tasks**. New lists: `patterns/starts.c`, then `patterns/handwords_test.c`; `patterns/handwords_hidden_test.c` is the hidden-family test.
 - **How heavy is a piece? `piece_size.c`** estimates the positions of a piece without cuts in seconds, by random probes. Checked on five pieces of known size
   (43 million to 11,000 million positions): all within about 2 % after 20 seconds.
 
