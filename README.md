@@ -37,6 +37,7 @@ reach it. All of this ran as light background jobs on two consumer PCs.
 
 - 🧬 **[The grammar of infinite games](docs/explained/grammar.md)**: how a few sentence forms give millions of infinite games.
 - 📼 **[The ring theory](docs/explained/rings.md)**: an infinite game is a loop of tape, and you can put any songs on it.
+- 📖 **[Glossary](docs/glossary.md)**: the notation, the terms and the abbreviations, with an infinite game of six cards as an example.
 - 📊 **[Infinite games in numbers](results/numbers/README.md)**: the longest and the shortest loop, the common lengths, why 36 cards have 119 million infinite deals, and two sizes where none is known.
 
 ## Which decks are solved?
@@ -212,7 +213,7 @@ For the 52-card search and the reduced packs, open an issue to claim a range, or
 | [`code/`](code/) | the search programs and the checkers ([`code/linux/`](code/linux/), [`code/windows/`](code/windows/), [`code/gpu_bmn/`](code/gpu_bmn/)) |
 | [`papers/`](papers/) | the PDFs of the three papers |
 | [`NEWS.md`](NEWS.md) | news, by date |
-| [`docs/`](docs/) | [known counts](docs/known_counts.md), the [map of open sizes](docs/open_sizes_map.md), the [extension draft](docs/extension/EXTENSION_DRAFT.md), the plot script |
+| [`docs/`](docs/) | the [glossary](docs/glossary.md), [known counts](docs/known_counts.md), the [map of open sizes](docs/open_sizes_map.md), the [extension draft](docs/extension/EXTENSION_DRAFT.md), the plot script |
 | [`contribute/`](contribute/) | how to donate computing power |
 
 ## Links
