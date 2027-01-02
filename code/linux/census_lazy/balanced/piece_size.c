@@ -373,7 +373,7 @@ static inline int clb(const CS *s, int c) { return s->lb >> (4 * c) & 15; }
 static inline void cset(CS *s, int c, int pe) { int l = clb(s, c); s->u[l]--; s->r[pe]--; s->lb += (u64)(pe - l) << (4 * c); s->open &= ~(1 << c); }
 static inline void cup(CS *s, int c, int l) { s->u[l]--; s->u[l + 1]++; s->lb += 1ULL << (4 * c); }                 /* lower bound l -> l + 1 */
 static inline u64 cins(u64 q, int i, int c) { u64 m = (1ULL << (4 * i)) - 1; return (q & m) | (u64)c << (4 * i) | (q & ~m) << 4; }
-static double W, EST, ELAY; static u64 RS = 88172645463325252ULL; static inline double rnd(void) { RS ^= RS << 13; RS ^= RS >> 7; RS ^= RS << 17; return (RS >> 11) * 0x1p-53; }
+static __thread double W, EST, ELAY; static __thread u64 RS = 88172645463325252ULL; static inline double rnd(void) { RS ^= RS << 13; RS ^= RS >> 7; RS ^= RS << 17; return (RS >> 11) * 0x1p-53; }
 static inline void cleaf(CJ *k) { EST += W; k->j->cnt.pos++; k->j->cnt.sml++; }
 static void ccycle(CJ *k, const CS *s) { St t = *k->s0; t.nB = t.rJ = t.rQ = t.rK = t.rA = 0; memset(t.u, 0, sizeof t.u); int c = 0; for (int i = 0; i <= k->j->N; i++) { unsigned char tk = k->j->start[i]; if (tk == '/') continue; int v = '-'; if (s->sb >> i & 1) v = RBYPEN[clb(s, s->sq >> (4 * c++) & 15)]; if (tk >= 128) t.val[tk - 128] = v; } leaf(k->j, &t, 2); }
 static void crun(CJ *k, CS *s, int stage);                                     /* stage 0: new trick, 1: s->x answers s->cur, 2: compare after a trick, 3: inside the lead */
