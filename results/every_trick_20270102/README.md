@@ -13,6 +13,7 @@ was played until it ended or repeated. A game that falls into a different cycle 
 
 - All new cycles have **56 to 78 cards**. 78 was the upper limit of the search, and the last round still found more new cycles than it started from, so many more exist at the large sizes.
 - **Nothing new at 52 cards.** This is no proof that nothing is missing there: a family with no known relative cannot be found in this way.
+- Missing courts added: 135,976 cycles with 15 courts and 48 to 56 cards and 24,071 with 14 courts and 52 cards (`sweepd.cpp`, mode D), 736 million games, **nothing new**.
 - Nothing new with up to 12 tricks, in agreement with the complete search by [order of courts](../court_orders_20261230/README.md).
 - All 445,922 cycles of even size were played backwards completely: **no equal deal leads to any of them.**
 - In the first round, 3.9 million games were still running after 3,000 tricks and were left open.

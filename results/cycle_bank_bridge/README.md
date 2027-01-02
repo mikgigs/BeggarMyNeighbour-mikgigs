@@ -15,3 +15,5 @@ unknown 8,652,998. Built by the same scan as the main bank rebuild of 2026-12-10
 ## 2026-12-28: 8,667,275 cycles (+10)
 +10 cycles of `AAAAJJJKKKKQQQQ` at 54 cards from rings of strict periodic blocks (`results/rings_reduced_20261228/`).
 Reach `unknown`.
+
+2027-01-02: 136,810 labels changed from `unknown` to `yes`: these cycles contain a position with equal hands, so an equal deal is on the cycle itself.

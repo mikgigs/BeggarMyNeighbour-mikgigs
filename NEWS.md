@@ -6,7 +6,7 @@
 
 **878,874 new cycles of the full pack**, with 56 to 78 cards and 13 to 218 tricks. We took known cycles, one number of tricks after the other, changed them a little at many places and played on.
 More than 5 thousand million changed games were played from the cycles with 52 cards, and **none gave a new cycle**: the standard pack keeps its known ones.
-No equal deal leads to any of the new cycles. The cycle bank now holds **26,406,783** different cycles ([details](results/every_trick_20270102/README.md)).
+No equal deal leads to any of the new cycles. The cycle bank now holds **26,406,783** different cycles; 2,268,709 of them are reached from equal deals, 137,092 more than we had marked before ([details](results/every_trick_20270102/README.md)).
 
 The full pack with 31 cards has exactly **410,696** infinite cycles. The search without cuts went through 3.45 million million positions and found no others.
 So every size from 19 to 32 cards is now solved, and 34 as well; 33 is next ([details](results/census_odd_31/README.md)).
