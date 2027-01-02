@@ -261,13 +261,15 @@ For the 52-card search and the reduced packs, open an issue to claim a range, or
 10. C. Long, *"Beggar your neighbor" has infinite loops — maybe*, post to rec.puzzles, 1991, as cited in [1].
 11. C. Long, *The results of the Beggar Your Neighbor contest*, post to rec.puzzles, 1991, as cited in [1].
 12. Long, C. D. (2026). *The unique shortest rank-state cycle in Beggar-My-Neighbour: Six tricks and 38 individual plays*. Hexagon. https://hexagonmath.org/abs/2611.00846v1
-13. R. Mann, *Known historical Beggar-My-Neighbour records*,
+13. C. D. Long, *Long periodic games of Beggar-My-Neighbour: balanced deals and protected queue modules*, manuscript, 2026,
+   <https://github.com/long-mathematics/beggar-my-neighbour-period/tree/HEAD/long_cycles>.
+14. R. Mann, *Known historical Beggar-My-Neighbour records*,
    <https://www.richardpmann.com/beggar-my-neighbour-records.html>.
-14. M. Mayer, *beggarmypython: Beggar-My-Neighbour simulator in Python, with the record games*,
+15. M. Mayer, *beggarmypython: Beggar-My-Neighbour simulator in Python, with the record games*,
    <https://github.com/matthewmayer/beggarmypython>.
-15. M. M. Paulhus, *Beggar my neighbour*, The American Mathematical Monthly 106 (1999), 162–165,
+16. M. M. Paulhus, *Beggar my neighbour*, The American Mathematical Monthly 106 (1999), 162–165,
    [doi:10.2307/2589054](https://doi.org/10.2307/2589054).
-16. M. Z. Spivey, *Cycles in War*, Integers 10 (2010), 747–764.
+17. M. Z. Spivey, *Cycles in War*, Integers 10 (2010), 747–764.
 
 ## Citing this work
 
