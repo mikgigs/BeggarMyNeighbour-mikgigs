@@ -80,9 +80,9 @@ def draw():
         fig.savefig(P(name), dpi=130); plt.close(fig)
     F = [l.rstrip('\n').split('\t') for l in open(P('facts.tsv'))][1:]
     T = {int(r[2]): int(r[3]) for r in F if r[0] == 'full pack' and r[1] == 'tricks in a round'}; top = sorted(sorted(T, key=T.get)[-12:]); rest = sum(T.values()) - sum(T[t] for t in top)
-    bars('lengths.png', top + ['%d other\nlengths' % (len(T) - 12)], [T[t] for t in top] + [rest], 'The most common loop lengths, full pack (M = million)', 'tricks in one round of the loop', 'cycles', {i for i, t in enumerate(top) if t in (30, 33, 36, 60, 66, 72)})
+    bars('lengths.png', top + ['%d other\nlengths' % (len(T) - 12)], [T[t] for t in top] + [rest], 'The most common loop lengths, full pack (M = million)', 'tricks in one round of the loop', 'cycles', {i for i, t in enumerate(top) if t in (30, 33, 36, 60, 66, 72, 78)})
     B = {int(r[2]): int(r[3]) for r in F if r[0] == 'full pack' and r[1] == 'biggest trick'}; x = list(range(10, 26))
-    bars('biggest_trick.png', ['up to\n10'] + x[1:] + ['26 to\n45'], [sum(v for k, v in B.items() if k <= 10)] + [B.get(k, 0) for k in x[1:]] + [sum(v for k, v in B.items() if k > 25)], 'The biggest trick of each loop, full pack (M = million)', 'cards in the biggest trick', 'cycles')
+    bars('biggest_trick.png', ['up to\n10'] + x[1:] + ['26 to\n44', 45], [sum(v for k, v in B.items() if k <= 10)] + [B.get(k, 0) for k in x[1:]] + [sum(v for k, v in B.items() if 25 < k < 45), B[45]], 'The biggest trick of each loop, full pack (M = million)', 'cards in the biggest trick', 'cycles')
     D = [l.split('\t') for l in open(P('deals.tsv'))][1:]; D = [(int(v), int(c)) for k, v, c in D if k == 'tricks before the loop']
     bars('before_the_loop.png', [v for v, _ in D], [c for _, c in D], 'How soon the infinite deals of the standard pack fall into their loop', 'tricks before the loop', 'deals', h=3.4)
     N = []

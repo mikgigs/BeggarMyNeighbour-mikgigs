@@ -1,7 +1,7 @@
 # Infinite games in numbers
 
 How long is a loop? Which is the shortest, which is the longest? How many cards can one trick have? This page collects the records and the common
-cases among the **25,527,909** infinite cycles we know, over 400 packs. Of these, 10,704,817 belong to the *full pack*: four Jacks, Queens, Kings and Aces, and any number of
+cases among the **26,406,783** infinite cycles we know, over 400 packs. Of these, 11,583,691 belong to the *full pack*: four Jacks, Queens, Kings and Aces, and any number of
 blanks.
 
 An infinite game always ends up in a **loop** (a *cycle*): a position comes back, and from there everything repeats. Cards are written `J`, `Q`, `K`, `A`, and `-` for a blank; `/` stands
@@ -18,7 +18,7 @@ between the two hands, and the first hand plays first. The records are records a
 | **Longest loop** | **8,658 tricks**, 76,482 cards played | 36 | `--A-A-A-A-J--J--J-/K-K-K-K-Q-Q-Q-Q-J-` |
 | **Shortest loop**, full pack | **6 tricks**, 38 cards played (proved: none is shorter) | 52 | `----J-K-J--AK-----J----J-/QK-A-----Q---Q-A---QK-A----` |
 | Shortest loop, any pack | 2 tricks, 6 cards played | 6 | `--J-/J-` |
-| Biggest trick, full pack | 45 cards | 70 | `--------------------------------------------J--A-AA-AKKJ--K-KQ-QQQJ-/J-` |
+| Biggest trick, full pack | 45 cards | 70 to 78 | `--------------------------------------------J--A-AA-AKKJ--K-KQ-QQQJ-/J-` |
 | Most courts in one trick | 13 of the 16 | 36 | the longest loop |
 | Most tricks won in a row by one player, full pack | 7 | 36 | the longest loop |
 | Most even hands, full pack | neither hand ever has fewer than 22 of the 52 cards | 52 | the 6-trick loop |
@@ -30,7 +30,7 @@ But those twelve courts have changed places with each other. It takes **18** suc
 
 ![The most common loop lengths](lengths.png)
 
-Six lengths, 30, 33, 36, 60, 66 and 72 tricks, hold **90%** of all known loops of the full pack. All known loops of this pack together have only 126 different lengths.
+Seven lengths, 30, 33, 36, 60, 66, 72 and 78 tricks, hold **88%** of all known loops of the full pack. All known loops of this pack together have only 126 different lengths.
 
 The reason is the same as for the longest loop. In many of these games the places of the Jacks and the blanks repeat after a short lap, for example of 6, 10 or 11 tricks, and the other courts need several laps to
 come home. So the full length is a multiple of a short lap. And because these courts can be given out in very many ways, one short lap gives a great number of loops of the same length.
@@ -39,7 +39,7 @@ come home. So the full length is a multiple of a short lap. And because these co
 
 ![The biggest trick of each loop](biggest_trick.png)
 
-In most loops the biggest trick has 13 to 15 cards, or 21.
+In most loops the biggest trick has 13 to 15 cards, or 21. The record of 45 comes from large packs: in the example above, 43 blanks go down one after another before the first court, a Jack, turns up.
 
 ## How soon a game falls into its loop
 
