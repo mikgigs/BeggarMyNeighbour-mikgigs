@@ -263,6 +263,7 @@ For the 52-card search and the reduced packs, open an issue to claim a range, or
 12. Long, C. D. (2026). *The unique shortest rank-state cycle in Beggar-My-Neighbour: Six tricks and 38 individual plays*. Hexagon. https://hexagonmath.org/abs/2611.00846v1
 13. C. D. Long, *Long periodic games of Beggar-My-Neighbour: balanced deals and protected queue modules*, manuscript, 2026,
    <https://github.com/long-mathematics/beggar-my-neighbour-period/tree/HEAD/long_cycles>.
+   Its construction is similar in part to that of [7], which was found independently; we became aware of this manuscript in January 2027.
 14. R. Mann, *Known historical Beggar-My-Neighbour records*,
    <https://www.richardpmann.com/beggar-my-neighbour-records.html>.
 15. M. Mayer, *beggarmypython: Beggar-My-Neighbour simulator in Python, with the record games*,
