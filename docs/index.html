@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinite games of Beggar-My-Neighbour: can the card game go on forever?</title>
+<meta name="description" content="Can a game of Beggar-My-Neighbour (Strip Jack Naked) go on forever? Yes. Play an infinite deal in the browser, and see the lists, maps, programs and papers on all known infinite games.">
+<link rel="canonical" href="https://mikgigs.github.io/BeggarMyNeighbour-mikgigs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Infinite games of Beggar-My-Neighbour">
+<meta property="og:description" content="Can this simple card game go on forever? Play an infinite deal, and see the maps, lists and papers.">
+<meta property="og:url" content="https://mikgigs.github.io/BeggarMyNeighbour-mikgigs/">
+<meta property="og:image" content="https://mikgigs.github.io/BeggarMyNeighbour-mikgigs/readme/hierarchy.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"Infinite games of Beggar-My-Neighbour: lists, programs and checkers",
+"description":"Lists of infinite (non-terminating) deals and cycles of the card game Beggar-My-Neighbour for the standard 52-card pack and for other packs, with the programs that found them and a checker.",
+"url":"https://mikgigs.github.io/BeggarMyNeighbour-mikgigs/","sameAs":"https://github.com/mikgigs/BeggarMyNeighbour-mikgigs",
+"keywords":["Beggar-My-Neighbour","Beggar-My-Neighbor","Strip Jack Naked","infinite games","non-terminating games","card games","combinatorics","recreational mathematics"],
+"creator":{"@type":"Person","name":"Mihail Georgiev","identifier":"https://orcid.org/0000-0002-9063-4730"},
+"citation":["https://doi.org/10.5281/zenodo.25635177","https://doi.org/10.5281/zenodo.25693402","https://doi.org/10.5281/zenodo.25693775"]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d2330;--soft:#5a6375;--line:#d9dee7;--box:#f5f7fa;--link:#1a5fc4}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--ink:#e6e9ef;--soft:#a3acbb;--line:#333a46;--box:#1d222b;--link:#7fb2ff}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:2rem;line-height:1.2}h2{margin-top:2.4rem;font-size:1.35rem}
+a{color:var(--link)}img{max-width:100%;height:auto;background:#fff;border-radius:6px}
+.soft{color:var(--soft)}.box{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:1rem}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.45rem .6rem;max-width:100%;box-sizing:border-box}
+input{width:100%;font:14px ui-monospace,monospace;margin:.5rem 0}button{cursor:pointer;border-color:var(--link)}
+pre{overflow-x:auto;font:13px/1.5 ui-monospace,monospace;margin:.8rem 0 0}
+</style>
+</head>
+<body><main>
+<h1>Can a game of Beggar-My-Neighbour go on forever?</h1>
+<p><strong>Yes, and not only once.</strong> Beggar-My-Neighbour (also Beggar-My-Neighbor, Strip Jack Naked or Beat Your Neighbour Out of Doors) is a card game for two players without any choices: the deal decides everything. John H. Conway asked whether every game must end. Casella et al. answered in 2024 with one deal that never ends.</p>
+<p>This project maps the infinite games: the loops a game can fall into, the deals that lead to them, and the rules that build them. Today it holds more than 26 million different loops, for the standard 52-card pack and for 399 other packs.</p>
+
+<h2>Play an infinite deal</h2>
+<div class="box">
+<label for="ex">Choose a deal, or type your own:</label>
+<select id="ex">
+<option value="-----------Q----KQ-K-J----/---K---A-KQQJ-A----AAJ--J-">A deal into the first known loop (Casella et al.)</option>
+<option value="-------------JQ-A-J-----KK/Q----AQ-A-A-J--KKQJ-------">An infinite deal from the 81-trick search</option>
+<option value="---AJ--Q---------QAKQJJ-QK/-----A----KJ-K--------A---">The longest known game that ends (R. Nessler)</option>
+</select>
+<input id="deal" spellcheck="false" aria-label="Deal">
+<button id="go">Play</button>
+<p id="res" aria-live="polite"></p>
+<pre id="log"></pre>
+<p class="soft">A, K, Q and J are the cards that demand a payment; <code>-</code> is any other card; <code>/</code> stands between the two hands. The first card of each hand is its top card.</p>
+</div>
+
+<h2>The rules in one minute</h2>
+<p>The players turn over cards in turn onto one pile. When an Ace, King, Queen or Jack appears, the other player must pay 4, 3, 2 or 1 cards. If one of these is again a court card or an Ace, the demand passes back. If not, the player who asked last takes the whole pile, puts it under their hand and leads the next trick. A player without cards loses.</p>
+
+<h2>What is known</h2>
+<ul>
+<li><strong>Solved packs:</strong> for the full pack (four each of Jack, Queen, King and Ace), all infinite loops are known at every even size up to 34 cards.</li>
+<li><strong>Solved by length:</strong> all loops of up to 12 tricks are known, from 16 to 78 cards.</li>
+<li><strong>The standard 52-card pack:</strong> 9,055 infinite deals with 26 cards each are known, in 273 loops. The search goes on.</li>
+<li><strong>Two gaps:</strong> with three of each court card, no infinite deal is known at 42 and at 50 cards. Whether there is one is an open question.</li>
+</ul>
+<p><img src="readme/hierarchy.png" width="1350" height="510" alt="From infinite deals to loops, skeletons, patterns and 33 frames" loading="lazy"></p>
+
+<h2>Read more</h2>
+<ul>
+<li><a href="https://github.com/mikgigs/BeggarMyNeighbour-mikgigs">The repository</a>: all lists, programs and a checker</li>
+<li><a href="https://github.com/mikgigs/BeggarMyNeighbour-mikgigs/blob/main/docs/explained/grammar.md">The grammar of infinite games</a>: how a few forms give millions of games</li>
+<li><a href="https://github.com/mikgigs/BeggarMyNeighbour-mikgigs/blob/main/docs/explained/rings.md">The ring theory</a>: an infinite game as a loop of tape</li>
+<li><a href="https://github.com/mikgigs/BeggarMyNeighbour-mikgigs/blob/main/results/numbers/README.md">Infinite games in numbers</a>: the longest and the shortest loop, and why 36 cards are special</li>
+<li><a href="https://github.com/mikgigs/BeggarMyNeighbour-mikgigs/blob/main/results/cycle_map/README.md">The maps</a>: what is solved and what is open</li>
+<li><a href="https://github.com/mikgigs/BeggarMyNeighbour-mikgigs/blob/main/contribute/cycle_map/README.md">Take part</a>: search an open place with your own computer</li>
+<li><a href="https://github.com/mikgigs/BeggarMyNeighbour-mikgigs/blob/main/NEWS.md">News</a></li>
+</ul>
+
+<h2>Papers</h2>
+<p>M. Georgiev, preprints on Zenodo:</p>
+<ol>
+<li><a href="https://doi.org/10.5281/zenodo.25635177">Infinite games of Beggar-My-Neighbor: searching loops instead of deals</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.25693402">A generative grammar for infinite games of Beggar-My-Neighbour: pattern families, skeletons, cycles and equal deals</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.25693775">Infinite games of Beggar-My-Neighbour from periodic blocks: a combination theorem</a></li>
+</ol>
+</main>
+<script>
+const PAY = {J: 1, Q: 2, K: 3, A: 4};
+/* one trick: [hands, winner, pile], or null when a player runs out of cards */
+function trick(hands, who) {
+  const h = [...hands]; let pile = '', owner = -1, debt = 0;
+  for (;;) {
+    if (!h[who]) return {lost: who, n: pile.length};
+    const c = h[who][0]; h[who] = h[who].slice(1); pile += c;
+    if (PAY[c]) { owner = who; debt = PAY[c]; who = 1 - who; }
+    else if (owner < 0) who = 1 - who;
+    else if (--debt === 0) { h[owner] += pile; return {h, owner, pile}; }
+  }
+}
+function play(deal) {
+  let h = deal.split('/'), who = 0, cards = 0; const seen = new Map(), log = [];
+  for (let t = 0; t < 200000; t++) {
+    const key = h[0] + '/' + h[1] + who;
+    if (seen.has(key)) return {infinite: true, first: seen.get(key), period: t - seen.get(key), log};
+    seen.set(key, t);
+    const r = trick(h, who);
+    if (!r.h) return {infinite: false, tricks: t, cards: cards + r.n, loser: r.lost + 1, log};
+    if (log.length < 12) log.push(String(t + 1).padStart(3) + '  player ' + (r.owner + 1) + ' wins  ' + r.pile);
+    cards += r.pile.length; h = r.h; who = r.owner;
+    if (!h[1 - who]) return {infinite: false, tricks: t + 1, cards, loser: 2 - who, log};
+  }
+  return null;
+}
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id), fmt = n => n.toLocaleString('en');
+  const run = () => {
+    const d = $('deal').value.trim().toUpperCase(); $('log').textContent = '';
+    if (!/^[-JQKA]+\/[-JQKA]+$/.test(d) || d.length > 400) { $('res').textContent = 'Please use only - J Q K A, and one / between the two hands.'; return; }
+    const r = play(d);
+    if (!r) { $('res').textContent = 'No end and no repetition within 200,000 tricks.'; return; }
+    $('res').textContent = r.infinite
+      ? 'This game never ends. After ' + fmt(r.first) + ' tricks it enters a loop, and the same position comes back every ' + fmt(r.period) + ' tricks.'
+      : 'This game ends: player ' + r.loser + ' runs out of cards after ' + fmt(r.cards) + ' cards.';
+    $('log').textContent = 'The first tricks:\n' + r.log.join('\n');
+  };
+  $('ex').onchange = () => { $('deal').value = $('ex').value; run(); };
+  $('go').onclick = run; $('deal').onkeydown = e => { if (e.key === 'Enter') run(); };
+  $('deal').value = $('ex').value; run();
+}
+</script>
+</body></html>
