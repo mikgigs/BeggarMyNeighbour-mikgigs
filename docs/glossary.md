@@ -85,7 +85,7 @@ The theory of periodic blocks explains cycles as chains of independent parts ([e
 - **Promising piece:** a piece that contains known cycles, lies next to one that does, or has cycles at the same place in another deck.
 - **Light and heavy pieces:** pieces that need little or much work.
 - **Positions:** the unit of work, the number of game states that a search visits.
-- **Card-year:** the work of one graphics card in one year. Here *card* means the graphics card, not a playing card.
+- **GPU-year:** the work of one graphics processor (GPU) in one year.
 
 ## Abbreviations
 
@@ -103,5 +103,5 @@ The theory of periodic blocks explains cycles as chains of independent parts ([e
 | key | the start position that names a cycle in the lists |
 | reach `yes`, `no`, `unknown` | in the lists: an equal deal leads into the cycle; none does; not yet examined |
 | `odd` | in the same column: odd number of cards, so there is no equal deal |
-| CPU, GPU | processor, graphics card |
+| CPU, GPU | processor, graphics processor |
 | DOI | permanent link to a published paper |
