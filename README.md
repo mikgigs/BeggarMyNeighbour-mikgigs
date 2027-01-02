@@ -68,7 +68,7 @@ Full packs of every even size up to 34 cards are **solved**: all their infinite 
 The quick search counts pieces of the deck, and some pieces take much longer than others.
 <!-- end map status -->
 
-**Solved by length:** all infinite cycles of up to **12 tricks** are known, for the full pack at every size from 16 to 78 cards, so also for every even deck up to 52. No learned rule was used. The search for 13 tricks is next ([details](results/court_orders_20261230/README.md)).
+**Solved by length:** all infinite cycles of up to **12 tricks** are known, for the full pack at every size from 16 to 78 cards, so also for every even deck up to 52. No learned rule was used ([details](results/court_orders_20261230/README.md)).
 
 **Two gaps:** with one, two, three or four of each Jack, Queen, King and Ace, every even size up to 52 cards is settled: it has an infinite deal with equal hands, or it is proved to have none. Only two sizes are missing: **three of each, with 42 and with 50 cards**. No infinite deal is known there. Whether they are really empty is an open question, and a harder one than finding a deal ([more](results/numbers/README.md#two-missing-sizes-three-of-each-court-with-42-and-50-cards)).
 

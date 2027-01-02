@@ -15,7 +15,7 @@ No learned cut is used. Program: [`code/linux/court_orders/`](../../code/linux/c
 | 11 | 472 at 34 to 47 cards, all known | none |
 | 12 | 686 at 35 to 59 cards, **6 of them new** at 45, 47, 55 and 57; 33 new with their relatives ([details](tricks_12/README.md)) | none |
 
-Complete for 1 to 12 tricks. 13 tricks is next.
+Complete for 1 to 12 tricks.
 
 "Players exchanged": after these tricks each player holds the hand the other had, so the full period is twice as long.
 
