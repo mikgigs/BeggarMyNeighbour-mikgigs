@@ -28,7 +28,7 @@ Full pack: four Jacks, Queens, Kings and Aces, the rest blanks. *Solved* means t
 | 50 | unsolved | 677,623 known | promising pieces solved: 3 of 59 |
 | 52 | unsolved | 625,749 known | promising pieces solved: 1 of 57 |
 
-Odd decks are not listed: they cannot be dealt equally.
+Odd decks cannot be dealt equally; they have [maps of their own](odd/README.md).
 
 ## Where the cycles are
 

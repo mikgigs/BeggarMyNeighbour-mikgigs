@@ -20,7 +20,7 @@ Full pack: four Jacks, Queens, Kings and Aces, the rest blanks. *Solved* means t
 | 34 | **solved** | 603,849 | [smallest hand 2](../census_nj0_20261211/), [3 or more](../census_nj0m3_34_20261227/README.md) |
 @UNSOLVED@
 
-Odd decks are not listed: they cannot be dealt equally.
+Odd decks cannot be dealt equally; they have [maps of their own](odd/README.md).
 
 ## Where the cycles are
 

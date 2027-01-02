@@ -55,23 +55,25 @@ def lengths(least=1000):
     ax.set_ylabel('tricks in one round of the cycle', fontsize=8, color=MUTED); ax.set_title('How long the infinite cycles are: pack size and number of known cycles', loc='left', fontsize=12, color=INK, pad=10)
     fig.savefig(os.path.join(OUTD, 'lengths.png'), dpi=120); plt.close(fig); return {n: sum(v for m, _, v in T if m == n) for n in N}
 
+def draw_map(n, F, hit, pieces):
+    W = n // 2 - 1
+    there = np.zeros((ROWS, W)); num = np.zeros((ROWS, W))
+    for c in CLASSES:
+        if table(n, c)[1]: r, k = cells(n, c); there[r, k] = 1
+    for r, m, v in F: num[r, m - 2] = v
+    fig, ax = plt.subplots(figsize=(9, 5.4), layout='constrained'); ext = (1.5, n // 2 + .5, ROWS - .5, -.5); norm = LogNorm(1, 1e6)
+    ax.imshow(np.ma.masked_equal(there, 0), cmap=LinearSegmentedColormap.from_list('o', [OPEN, OPEN]), aspect='auto', interpolation='nearest', extent=ext)
+    im = ax.imshow(np.ma.masked_equal(num, 0), cmap=CM, norm=norm, aspect='auto', interpolation='nearest', extent=ext)
+    for r, m, v in F: ax.text(m, r, format(v, ','), ha='center', va='center_baseline', fontsize=6 if v > 99999 and n > 38 else 7, color='white' if v >= 100 else INK)
+    ax.axhline(31.5, color='white', lw=2); rows = sorted({r for r, _, _ in F} | {0, 16, 31}); rows = [r for r in rows if r in {x for x, _, _ in F} or all(abs(r - x) > 1 for x, _, _ in F)]
+    ax.set_xticks(range(2, n // 2 + 1)); ax.set_yticks(rows + [32.5], [name(r) for r in rows] + ['short'], fontsize=7, family='monospace'); ax.tick_params(length=0, labelsize=7, colors=MUTED); [s.set_visible(False) for s in ax.spines.values()]
+    ax.set_xlabel('smallest hand of the cycle (cards)', fontsize=8, color=MUTED); ax.set_ylabel('first five cards of the longer hand (C = court)', fontsize=8, color=MUTED)
+    cyc = sum(v for _, _, v in F); ax.set_title('%d cards, %s cycles' % (n, ('solved: %s' if n in SOLVED else 'open: %s known') % format(cyc, ',')) + (', in %d of %s pieces' % (hit, format(pieces, ',')) if pieces else ''), loc='left', fontsize=12, color=INK)
+    cb = fig.colorbar(im, ax=ax, shrink=.6, ticks=[1, 10, 100, 1000, 10000, 100000, 1000000], format=lambda v, _: format(int(v), ',')); cb.ax.minorticks_off(); cb.outline.set_visible(False); cb.ax.tick_params(length=0, labelsize=7, colors=MUTED); cb.set_label('cycles in the field (grey: %s)' % ('searched, none exists' if n in SOLVED else 'none known yet'), fontsize=8, color=MUTED)
+    fig.savefig(os.path.join(OUTD, 'map_%d.png' % n), dpi=110); plt.close(fig); print(n, cyc, hit, pieces)
+
 def main():
     L = lengths()
     D = {n: load(n) for n in SOLVED + DECKS}; overview(D); print('decks whose two totals differ:', {n: (L[n], sum(v for _, _, v in D[n][0])) for n in D if L[n] != sum(v for _, _, v in D[n][0])})
-    for n, (F, hit, pieces) in D.items():
-        W = n // 2 - 1
-        there = np.zeros((ROWS, W)); num = np.zeros((ROWS, W))
-        for c in CLASSES:
-            if table(n, c)[1]: r, k = cells(n, c); there[r, k] = 1
-        for r, m, v in F: num[r, m - 2] = v
-        fig, ax = plt.subplots(figsize=(9, 5.4), layout='constrained'); ext = (1.5, n // 2 + .5, ROWS - .5, -.5); norm = LogNorm(1, 1e6)
-        ax.imshow(np.ma.masked_equal(there, 0), cmap=LinearSegmentedColormap.from_list('o', [OPEN, OPEN]), aspect='auto', interpolation='nearest', extent=ext)
-        im = ax.imshow(np.ma.masked_equal(num, 0), cmap=CM, norm=norm, aspect='auto', interpolation='nearest', extent=ext)
-        for r, m, v in F: ax.text(m, r, format(v, ','), ha='center', va='center_baseline', fontsize=6 if v > 99999 and n > 38 else 7, color='white' if v >= 100 else INK)
-        ax.axhline(31.5, color='white', lw=2); rows = sorted({r for r, _, _ in F} | {0, 16, 31}); rows = [r for r in rows if r in {x for x, _, _ in F} or all(abs(r - x) > 1 for x, _, _ in F)]
-        ax.set_xticks(range(2, n // 2 + 1)); ax.set_yticks(rows + [32.5], [name(r) for r in rows] + ['short'], fontsize=7, family='monospace'); ax.tick_params(length=0, labelsize=7, colors=MUTED); [s.set_visible(False) for s in ax.spines.values()]
-        ax.set_xlabel('smallest hand of the cycle (cards)', fontsize=8, color=MUTED); ax.set_ylabel('first five cards of the longer hand (C = court)', fontsize=8, color=MUTED)
-        cyc = sum(v for _, _, v in F); ax.set_title('%d cards, %s cycles, in %d of %s pieces' % (n, ('solved: %s' if n in SOLVED else 'open: %s known') % format(cyc, ','), hit, format(pieces, ',')), loc='left', fontsize=12, color=INK)
-        cb = fig.colorbar(im, ax=ax, shrink=.6, ticks=[1, 10, 100, 1000, 10000, 100000, 1000000], format=lambda v, _: format(int(v), ',')); cb.ax.minorticks_off(); cb.outline.set_visible(False); cb.ax.tick_params(length=0, labelsize=7, colors=MUTED); cb.set_label('cycles in the field (grey: %s)' % ('searched, none exists' if n in SOLVED else 'none known yet'), fontsize=8, color=MUTED)
-        fig.savefig(os.path.join(OUTD, 'map_%d.png' % n), dpi=110); plt.close(fig); print(n, cyc, hit, pieces)
+    for n, d in D.items(): draw_map(n, *d)
 if __name__ == '__main__': main()
