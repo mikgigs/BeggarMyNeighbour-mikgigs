@@ -1,6 +1,6 @@
 # 12 tricks: 33 new cycles, 1,130 new infinite deals
 
-The search by order of courts for cycles of 12 tricks is still running. So far one order of courts gave 6 cycles at 45, 47, 55 and 57 cards.
+The search by order of courts for cycles of 12 tricks is complete: 686 cycles at 35 to 59 cards ([list](../cycles_12_tricks.txt)). One order of courts gave 6 new ones, at 45, 47, 55 and 57 cards; all others were known.
 Exchanging courts and moving blanks, repeated until nothing new appeared, gives **33 cycles in all**. Every one has four Jacks, Queens, Kings and Aces.
 
 | Cards | Cycles | Tricks | Smallest hand | Infinite equal deals |

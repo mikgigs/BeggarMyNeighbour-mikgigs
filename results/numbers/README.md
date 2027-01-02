@@ -122,7 +122,7 @@ Millions of loops are built from a few forms, as sentences are built from a few 
 ## What is known completely
 
 - **By size:** all loops of the full pack with 19 to 32 cards, and with 34 ([map](../cycle_map/README.md)).
-- **By length:** all loops of up to **11 tricks** of the full pack, at every size from 16 to 78 cards, so also for the standard pack. The search for 12 tricks is nearly finished ([details](../court_orders_20261230/README.md)).
+- **By length:** all loops of up to **12 tricks** of the full pack, at every size from 16 to 78 cards, so also for the standard pack. The search for 13 tricks is next ([details](../court_orders_20261230/README.md)).
 
 ## Files
 

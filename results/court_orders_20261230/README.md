@@ -13,7 +13,9 @@ No learned cut is used. Program: [`code/linux/court_orders/`](../../code/linux/c
 | 9 | none | 34: 30 known at 42 cards, **4 new** at 64, 68, 68 and 72 |
 | 10 | 480 at 28 to 43 cards, **8 new** at 40 to 43 | none |
 | 11 | 472 at 34 to 47 cards, all known | none |
-| 12 (running) | so far **6 new** at 45, 47, 55 and 57; 33 with their relatives ([details](tricks_12/README.md)) | none |
+| 12 | 686 at 35 to 59 cards, **6 of them new** at 45, 47, 55 and 57; 33 new with their relatives ([details](tricks_12/README.md)) | none |
+
+Complete for 1 to 12 tricks. 13 tricks is next.
 
 "Players exchanged": after these tricks each player holds the hand the other had, so the full period is twice as long.
 
@@ -30,6 +32,6 @@ equal deals: [`batch15_2026-12-30`](../../code/linux/bank_sync/batch15_2026-12-3
 ## Files
 
 - `new_cycles.txt`: the 12 new cycles (`size cycle`).
-- `cycles_9_tricks_exchanged.txt`, `cycles_10_tricks.txt`, `cycles_11_tricks.txt`: complete lists (`size cycle tricks`).
+- `cycles_9_tricks_exchanged.txt`, `cycles_10_tricks.txt`, `cycles_11_tricks.txt`, `cycles_12_tricks.txt`: complete lists (`size cycle tricks`).
 
 A cycle is written `P/Q` from its smallest position; `P` moves first.
