@@ -34,7 +34,7 @@ bars(deals, 'Infinite deals with equal hands, by pack size', 'infinite deals (lo
 bars(cycles, 'Known cycles of the full pack, by pack size', 'cycles (log scale)', 'cycles_by_size.png', [24, 38, 52])
 
 # the hierarchy: how much each level compresses the one below (full pack, 24-52 cards)
-lv = [('infinite deals', 132957058), ('cycles', 4940341), ('skeletons', 9165), ('patterns', 179), ('frames', 32)]
+lv = [('infinite deals', 132960199), ('cycles', 4940478), ('skeletons', 9264), ('patterns', 190), ('frames', 33)]
 fig, ax = plt.subplots(figsize=(9, 3.4), dpi=150)
 y = list(range(len(lv)))[::-1]
 ax.barh(y, [v for _, v in lv], height=0.62, color=BLUE, edgecolor='white', linewidth=2, zorder=3)
@@ -42,7 +42,7 @@ ax.set_xscale('log'); ax.set_yticks(y); ax.set_yticklabels([n for n, _ in lv], c
 ax.grid(axis='x', color=GRID, zorder=0); ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: fmt(v)))
 for yy, (_, v) in zip(y, lv):
     ax.text(v * 1.25, yy, f'{v:,}', va='center', color=TXT, fontsize=10)
-ax.set_xlim(10, 132957058 * 30)
+ax.set_xlim(10, 132960199 * 30)
 ax.set_title('From deals to a grammar: the full pack, 24 to 52 cards', loc='left', color=TXT, fontsize=13, pad=12)
 fig.tight_layout(); fig.savefig(os.path.join(O, 'hierarchy.png')); plt.close(fig)
 

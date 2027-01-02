@@ -7,6 +7,17 @@ authors:
     orcid: "https://orcid.org/0000-0002-9063-4730"
 repository-code: "https://github.com/mikgigs/BeggarMyNeighbour-mikgigs"
 license: MIT
+keywords:
+  - Beggar-My-Neighbour
+  - Beggar-My-Neighbor
+  - infinite games
+  - non-terminating games
+  - card games
+  - combinatorics
+  - recreational mathematics
+  - discrete dynamical systems
+  - exhaustive search
+  - John H. Conway
 type: software
 preferred-citation:
   type: article

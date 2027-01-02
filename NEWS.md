@@ -7,6 +7,8 @@
 The full pack with 31 cards has exactly **410,696** infinite cycles. The search without cuts went through 3.45 million million positions and found no others.
 So every size from 19 to 32 cards is now solved, and 34 as well; 33 is next ([details](results/census_odd_31/README.md)).
 
+**New page: [infinite games in numbers](results/numbers/README.md).** The longest and the shortest loop, the common lengths, why the 36-card pack has 119 million infinite deals, and two sizes where nobody knows whether an infinite deal exists.
+
 ## 2027-01-01 — Half a million new infinite cycles, and an equal deal for fourteen packs
 
 **508,583 new cycles of the full pack** (four Jacks, Queens, Kings and Aces, with 33 to 78 cards in all), and a rule that makes **every** infinite game longer.

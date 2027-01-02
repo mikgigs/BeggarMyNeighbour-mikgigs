@@ -53,7 +53,7 @@ Such a card can be exchanged for another one without changing the game. In the l
 
 *The full pack (four Jacks, Queens, Kings and Aces) with 24 to 52 cards.*
 
-Almost 133 million infinite deals lead into 4.9 million loops. These come from 9,165 skeletons, 179 patterns and just **32 frames**.
+Almost 133 million infinite deals lead into 4.9 million loops. These come from 9,264 skeletons, 190 patterns and just **33 frames** ([more numbers](../../results/numbers/README.md)).
 
 ## Where infinite deals are found
 

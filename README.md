@@ -4,7 +4,7 @@
 [![Paper 2 DOI](https://img.shields.io/badge/paper%202-10.5281%2Fzenodo.25693402-blue)](https://doi.org/10.5281/zenodo.25693402)
 [![Paper 3 DOI](https://img.shields.io/badge/paper%203-10.5281%2Fzenodo.25693775-blue)](https://doi.org/10.5281/zenodo.25693775)
 ![Infinite decks](https://img.shields.io/badge/infinite%20decks-46%2C510%2C566-257de0)
-![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-25%2C019%2C309-257de0)
+![Distinct cycles](https://img.shields.io/badge/distinct%20cycles-25%2C527%2C909-257de0)
 ![Packs](https://img.shields.io/badge/packs%20studied-400-257de0)
 [![Pack sizes solved](https://img.shields.io/badge/pack%20sizes%20solved-6%20of%2015%20%2840%25%29-brightgreen)](#which-decks-are-solved)
 [![52 cards, long hands, full search](https://img.shields.io/badge/52%20cards%2C%20long%20hands%2C%20full%20search-37%20of%204%2C194%2C880%20%28%3C0.1%25%29-orange)](results/balanced_census_52/PROGRESS.md)
@@ -19,7 +19,7 @@
 
 ## The goal
 
-Beggar-My-Neighbour is a two-player card game with no choices: the deal decides everything. John H. Conway asked whether
+Beggar-My-Neighbour (also Beggar-My-Neighbor, Strip Jack Naked or Beat Your Neighbour Out of Doors) is a two-player card game with no choices: the deal decides everything. John H. Conway asked whether
 every game must end. Casella et al. answered him in 2024 with one deal that never ends.
 
 We want to go further and **map every infinite game**:
@@ -35,6 +35,7 @@ reach it. All of this ran as light background jobs on two consumer PCs.
 
 - 🧬 **[The grammar of infinite games](docs/explained/grammar.md)**: how a few sentence forms give millions of infinite games.
 - 📼 **[The ring theory](docs/explained/rings.md)**: an infinite game is a loop of tape, and you can put any songs on it.
+- 📊 **[Infinite games in numbers](results/numbers/README.md)**: the longest and the shortest loop, the common lengths, why 36 cards have 119 million infinite deals, and two sizes where none is known.
 
 ## Which decks are solved?
 
@@ -67,6 +68,10 @@ Full packs of every even size up to 34 cards are **solved**: all their infinite 
 The quick search counts pieces of the deck, and some pieces take much longer than others.
 <!-- end map status -->
 
+**Solved by length:** all infinite cycles of up to **11 tricks** are known, for the full pack at every size from 16 to 78 cards, so also for every even deck up to 52. The search for 12 tricks is nearly finished ([details](results/court_orders_20261230/README.md)).
+
+**Two gaps:** with one, two, three or four of each Jack, Queen, King and Ace, every even size up to 52 cards is settled: it has an infinite deal with equal hands, or it is proved to have none. Only two sizes are missing: **three of each, with 42 and with 50 cards**. No infinite deal is known there. Whether they are really empty is an open question, and a harder one than finding a deal ([more](results/numbers/README.md#two-missing-sizes-three-of-each-court-with-42-and-50-cards)).
+
 **[➡ The census maps: what is solved, what is open, and where the cycles are](results/cycle_map/README.md)**
 
 [![Where the infinite cycles start, all decks](results/cycle_map/cycles/all_decks.png)](results/cycle_map/README.md)
@@ -96,18 +101,18 @@ All news: [NEWS.md](NEWS.md).
 | [Packs covered](results/ALL_PACKS.txt) (different sets of courts, 6 to 78 cards) | **400** |
 | Standard pack, 26 cards each: infinite deals | **[9,055](results/standard_pack/deals_52_all.txt)** |
 | Cycles those deals enter | **273** |
-| Full-pack census, 24 to 52 cards: infinite deals | **132,957,748** |
-| … cycles found by the census | **4,940,341** |
-| … reduced to skeletons → patterns → frames | **9,165 → 179 → 32** |
+| Full-pack census, 24 to 52 cards: infinite deals | **132,960,199** |
+| … cycles found by the census | **4,940,478** |
+| … reduced to skeletons → patterns → frames | **9,264 → 190 → 33** |
 | Packs with one, two or three court ranks: searched exhaustively at every even size from 24 to 52 cards | **42 of 56** (75%) |
 | … [exhaustive searches](results/brute_exact_20261223/README.md) of these packs, one for each pack and even size from 4 to 52 cards | **1,187 of 1,350** (88%) |
 
-### From millions of deals to a grammar of 32 frames
+### From millions of deals to a grammar of 33 frames
 
 ![From deals to a grammar](docs/readme/hierarchy.png)
 
-Each level of the hierarchy compresses the one above it. The 179 patterns and their 32 frames generate every cycle of
-the full pack in the census.
+Each level of the hierarchy compresses the one above it. The 190 patterns and their 33 frames cover every known cycle of
+the full pack with 24 to 52 cards, even sizes.
 
 ### Infinite deals by pack size
 

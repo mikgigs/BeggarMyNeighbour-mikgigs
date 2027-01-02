@@ -1,0 +1,451 @@
+pack	fact	value	cycles	cards	tricks	example
+all packs	cycles		25527909			
+full pack	cycles		10704817			
+all packs	most tricks in a round	8658	7974	36	8658	--A-A-A-A-A-J--J--K-K-K-J-/K-Q-Q-Q-J-
+all packs	fewest tricks in a round	2	201	6	2	--J-/J-
+all packs	most cards played in a round	76482	7974	36	8658	--A-A-A-A-A-J--J--K-K-K-J-/K-Q-Q-Q-J-
+all packs	fewest cards played in a round	6	4	6	2	--J-/J-
+all packs	biggest trick, cards	46	2	50	48	---------------------------------------------J-/-J-
+all packs	most courts in one trick	13	34512	36	8658	--A-A-A-A-A-J--J--K-K-K-J-/K-Q-Q-Q-J-
+all packs	largest smallest hand, 1/100 percent of the pack	4444	5	36	8	-----J----J--Q---Q--/-Q---Q---J----J-
+all packs	most tricks won in a row	10	2	40	142	----------------------J-----QQ-Q-J-/---J-
+all packs	largest smallest hand, cards	25	1	72	18	---------------J-----J--A-----K-A-Q-----K---/K------J--J---A--K-Q-A-Q-Q--
+full pack	most tricks in a round	8658	1398	36	8658	--A-A-A-A-J--J--J-/K-K-K-K-Q-Q-Q-Q-J-
+full pack	fewest tricks in a round	6	1	52	6	----J-K-J--AK-----J----J-/QK-A-----Q---Q-A---QK-A----
+full pack	most cards played in a round	76482	1398	36	8658	--A-A-A-A-J--J--J-/K-K-K-K-Q-Q-Q-Q-J-
+full pack	fewest cards played in a round	38	1	52	6	----J-K-J--AK-----J----J-/QK-A-----Q---Q-A---QK-A----
+full pack	biggest trick, cards	45	6294	70	78	--------------------------------------------J--A-AA-AKKJ--K-KQ-QQQJ-/J-
+full pack	most courts in one trick	13	5928	36	8658	--A-A-A-A-J--J--J-/K-K-K-K-Q-Q-Q-Q-J-
+full pack	largest smallest hand, 1/100 percent of the pack	4230	1	52	6	----J-K-J--AK-----J----J-/QK-A-----Q---Q-A---QK-A----
+full pack	most tricks won in a row	7	2454	36	8658	--A-A-A-A-J--J--J-/K-K-K-K-Q-Q-Q-Q-J-
+full pack	largest smallest hand, cards	25	1	72	18	---------------J-----J--A-----K-A-Q-----K---/K------J--J---A--K-Q-A-Q-Q--
+all packs	biggest trick	3	4			
+all packs	biggest trick	4	4			
+all packs	biggest trick	5	14			
+all packs	biggest trick	6	549			
+all packs	biggest trick	7	3878			
+all packs	biggest trick	8	6435			
+all packs	biggest trick	9	24901			
+all packs	biggest trick	10	18686			
+all packs	biggest trick	11	166257			
+all packs	biggest trick	12	1300701			
+all packs	biggest trick	13	4215022			
+all packs	biggest trick	14	5994418			
+all packs	biggest trick	15	4321038			
+all packs	biggest trick	16	1882262			
+all packs	biggest trick	17	797843			
+all packs	biggest trick	18	412634			
+all packs	biggest trick	19	1113024			
+all packs	biggest trick	20	764115			
+all packs	biggest trick	21	3592248			
+all packs	biggest trick	22	15716			
+all packs	biggest trick	23	38151			
+all packs	biggest trick	24	94130			
+all packs	biggest trick	25	104633			
+all packs	biggest trick	26	123			
+all packs	biggest trick	27	34588			
+all packs	biggest trick	28	36			
+all packs	biggest trick	29	50			
+all packs	biggest trick	30	61			
+all packs	biggest trick	31	59			
+all packs	biggest trick	32	39			
+all packs	biggest trick	33	38			
+all packs	biggest trick	34	162627			
+all packs	biggest trick	35	35			
+all packs	biggest trick	36	40			
+all packs	biggest trick	37	20			
+all packs	biggest trick	38	30			
+all packs	biggest trick	39	24			
+all packs	biggest trick	40	23			
+all packs	biggest trick	41	18			
+all packs	biggest trick	42	17			
+all packs	biggest trick	43	242671			
+all packs	biggest trick	44	134909			
+all packs	biggest trick	45	85836			
+all packs	biggest trick	46	2			
+all packs	most courts in one trick	1	2537			
+all packs	most courts in one trick	2	1063			
+all packs	most courts in one trick	3	121372			
+all packs	most courts in one trick	4	64095			
+all packs	most courts in one trick	5	122063			
+all packs	most courts in one trick	6	3166			
+all packs	most courts in one trick	7	24443422			
+all packs	most courts in one trick	8	8680			
+all packs	most courts in one trick	9	518484			
+all packs	most courts in one trick	10	66597			
+all packs	most courts in one trick	11	34964			
+all packs	most courts in one trick	12	106954			
+all packs	most courts in one trick	13	34512			
+all packs	tricks in a round	2	201			
+all packs	tricks in a round	3	341			
+all packs	tricks in a round	4	422			
+all packs	tricks in a round	5	451			
+all packs	tricks in a round	6	10848			
+all packs	tricks in a round	7	1192			
+all packs	tricks in a round	8	2567			
+all packs	tricks in a round	9	4188			
+all packs	tricks in a round	10	15877			
+all packs	tricks in a round	11	7035			
+all packs	tricks in a round	12	60251			
+all packs	tricks in a round	13	10997			
+all packs	tricks in a round	14	12726			
+all packs	tricks in a round	15	9267			
+all packs	tricks in a round	16	9267			
+all packs	tricks in a round	17	8595			
+all packs	tricks in a round	18	20970			
+all packs	tricks in a round	19	7806			
+all packs	tricks in a round	20	385296			
+all packs	tricks in a round	21	36497			
+all packs	tricks in a round	22	36137			
+all packs	tricks in a round	23	7236			
+all packs	tricks in a round	24	361284			
+all packs	tricks in a round	25	18741			
+all packs	tricks in a round	26	66219			
+all packs	tricks in a round	27	106946			
+all packs	tricks in a round	28	25043			
+all packs	tricks in a round	29	4682			
+all packs	tricks in a round	30	2150818			
+all packs	tricks in a round	31	2102			
+all packs	tricks in a round	32	26467			
+all packs	tricks in a round	33	753613			
+all packs	tricks in a round	34	4323			
+all packs	tricks in a round	35	128857			
+all packs	tricks in a round	36	823384			
+all packs	tricks in a round	37	250			
+all packs	tricks in a round	38	10584			
+all packs	tricks in a round	39	116898			
+all packs	tricks in a round	40	4740			
+all packs	tricks in a round	41	203762			
+all packs	tricks in a round	42	91886			
+all packs	tricks in a round	43	2513			
+all packs	tricks in a round	44	9377			
+all packs	tricks in a round	45	29073			
+all packs	tricks in a round	46	674			
+all packs	tricks in a round	47	18643			
+all packs	tricks in a round	48	1294924			
+all packs	tricks in a round	49	1478			
+all packs	tricks in a round	50	288			
+all packs	tricks in a round	51	33687			
+all packs	tricks in a round	52	12398			
+all packs	tricks in a round	53	5410			
+all packs	tricks in a round	54	195460			
+all packs	tricks in a round	55	4588			
+all packs	tricks in a round	56	1702			
+all packs	tricks in a round	57	34791			
+all packs	tricks in a round	58	1624			
+all packs	tricks in a round	59	1092			
+all packs	tricks in a round	60	9181070			
+all packs	tricks in a round	61	109			
+all packs	tricks in a round	62	1337			
+all packs	tricks in a round	63	350674			
+all packs	tricks in a round	64	22965			
+all packs	tricks in a round	65	6			
+all packs	tricks in a round	66	2967129			
+all packs	tricks in a round	67	195			
+all packs	tricks in a round	68	276			
+all packs	tricks in a round	69	61202			
+all packs	tricks in a round	70	426658			
+all packs	tricks in a round	72	3261866			
+all packs	tricks in a round	73	109156			
+all packs	tricks in a round	74	86			
+all packs	tricks in a round	75	341121			
+all packs	tricks in a round	76	9374			
+all packs	tricks in a round	77	648			
+all packs	tricks in a round	78	277746			
+all packs	tricks in a round	79	940			
+all packs	tricks in a round	80	118801			
+all packs	tricks in a round	81	88676			
+all packs	tricks in a round	82	247871			
+all packs	tricks in a round	84	54324			
+all packs	tricks in a round	85	534			
+all packs	tricks in a round	86	6			
+all packs	tricks in a round	87	14703			
+all packs	tricks in a round	88	1109			
+all packs	tricks in a round	90	12553			
+all packs	tricks in a round	91	26			
+all packs	tricks in a round	92	1			
+all packs	tricks in a round	93	243			
+all packs	tricks in a round	94	2969			
+all packs	tricks in a round	96	159			
+all packs	tricks in a round	97	170			
+all packs	tricks in a round	98	35			
+all packs	tricks in a round	99	41			
+all packs	tricks in a round	100	100			
+all packs	tricks in a round	101	26			
+all packs	tricks in a round	102	41711			
+all packs	tricks in a round	103	48			
+all packs	tricks in a round	104	6			
+all packs	tricks in a round	105	16			
+all packs	tricks in a round	106	28			
+all packs	tricks in a round	107	6			
+all packs	tricks in a round	108	45900			
+all packs	tricks in a round	109	26			
+all packs	tricks in a round	110	2			
+all packs	tricks in a round	111	9			
+all packs	tricks in a round	112	2			
+all packs	tricks in a round	114	10599			
+all packs	tricks in a round	117	10602			
+all packs	tricks in a round	120	3784			
+all packs	tricks in a round	123	4702			
+all packs	tricks in a round	125	2			
+all packs	tricks in a round	126	19832			
+all packs	tricks in a round	128	6			
+all packs	tricks in a round	129	3254			
+all packs	tricks in a round	130	31			
+all packs	tricks in a round	131	1			
+all packs	tricks in a round	132	9411			
+all packs	tricks in a round	135	24			
+all packs	tricks in a round	137	1			
+all packs	tricks in a round	138	1752			
+all packs	tricks in a round	140	36			
+all packs	tricks in a round	141	18391			
+all packs	tricks in a round	142	2			
+all packs	tricks in a round	144	7057			
+all packs	tricks in a round	146	6			
+all packs	tricks in a round	147	8491			
+all packs	tricks in a round	148	1			
+all packs	tricks in a round	149	4			
+all packs	tricks in a round	150	655			
+all packs	tricks in a round	152	14			
+all packs	tricks in a round	153	165476			
+all packs	tricks in a round	154	7			
+all packs	tricks in a round	155	2			
+all packs	tricks in a round	156	3590			
+all packs	tricks in a round	158	12			
+all packs	tricks in a round	159	96688			
+all packs	tricks in a round	160	8			
+all packs	tricks in a round	161	2			
+all packs	tricks in a round	162	14			
+all packs	tricks in a round	164	306			
+all packs	tricks in a round	165	63238			
+all packs	tricks in a round	168	1775			
+all packs	tricks in a round	170	12			
+all packs	tricks in a round	171	15604			
+all packs	tricks in a round	173	16			
+all packs	tricks in a round	174	12			
+all packs	tricks in a round	176	101			
+all packs	tricks in a round	177	22522			
+all packs	tricks in a round	180	951			
+all packs	tricks in a round	182	14			
+all packs	tricks in a round	183	68			
+all packs	tricks in a round	184	12			
+all packs	tricks in a round	186	82			
+all packs	tricks in a round	188	112			
+all packs	tricks in a round	189	34			
+all packs	tricks in a round	192	31			
+all packs	tricks in a round	194	168			
+all packs	tricks in a round	195	17			
+all packs	tricks in a round	196	12			
+all packs	tricks in a round	198	18			
+all packs	tricks in a round	200	374			
+all packs	tricks in a round	204	32			
+all packs	tricks in a round	206	46			
+all packs	tricks in a round	208	48			
+all packs	tricks in a round	210	34			
+all packs	tricks in a round	212	78			
+all packs	tricks in a round	214	21			
+all packs	tricks in a round	216	16			
+all packs	tricks in a round	218	26			
+all packs	tricks in a round	220	27			
+all packs	tricks in a round	226	1			
+all packs	tricks in a round	231	624			
+all packs	tricks in a round	240	15258			
+all packs	tricks in a round	252	6300			
+all packs	tricks in a round	260	156			
+all packs	tricks in a round	270	10			
+all packs	tricks in a round	300	48973			
+all packs	tricks in a round	306	25			
+all packs	tricks in a round	308	18			
+all packs	tricks in a round	309	1			
+all packs	tricks in a round	330	27			
+all packs	tricks in a round	335	16			
+all packs	tricks in a round	336	597			
+all packs	tricks in a round	360	19620			
+all packs	tricks in a round	378	72			
+all packs	tricks in a round	390	138			
+all packs	tricks in a round	420	19620			
+all packs	tricks in a round	469	318			
+all packs	tricks in a round	481	1			
+all packs	tricks in a round	540	1910			
+all packs	tricks in a round	564	6			
+all packs	tricks in a round	567	1686			
+all packs	tricks in a round	612	42			
+all packs	tricks in a round	616	42			
+all packs	tricks in a round	644	1			
+all packs	tricks in a round	660	369			
+all packs	tricks in a round	670	151			
+all packs	tricks in a round	780	798			
+all packs	tricks in a round	846	6			
+all packs	tricks in a round	938	1044			
+all packs	tricks in a round	1134	32628			
+all packs	tricks in a round	1320	24930			
+all packs	tricks in a round	1443	12			
+all packs	tricks in a round	1692	12			
+all packs	tricks in a round	1876	6576			
+all packs	tricks in a round	2163	870			
+all packs	tricks in a round	2886	18			
+all packs	tricks in a round	3220	20142			
+all packs	tricks in a round	4326	1140			
+all packs	tricks in a round	4329	6366			
+all packs	tricks in a round	8658	7974			
+full pack	biggest trick	7	34			
+full pack	biggest trick	8	532			
+full pack	biggest trick	9	8770			
+full pack	biggest trick	10	7217			
+full pack	biggest trick	11	31080			
+full pack	biggest trick	12	350019			
+full pack	biggest trick	13	1483225			
+full pack	biggest trick	14	2300194			
+full pack	biggest trick	15	1654641			
+full pack	biggest trick	16	714054			
+full pack	biggest trick	17	267488			
+full pack	biggest trick	18	117330			
+full pack	biggest trick	19	224462			
+full pack	biggest trick	20	236674			
+full pack	biggest trick	21	3226183			
+full pack	biggest trick	22	5414			
+full pack	biggest trick	23	17341			
+full pack	biggest trick	24	9493			
+full pack	biggest trick	25	20542			
+full pack	biggest trick	26	36			
+full pack	biggest trick	27	5928			
+full pack	biggest trick	34	5			
+full pack	biggest trick	43	17013			
+full pack	biggest trick	44	848			
+full pack	biggest trick	45	6294			
+full pack	most courts in one trick	3	43095			
+full pack	most courts in one trick	4	48340			
+full pack	most courts in one trick	5	16983			
+full pack	most courts in one trick	6	548			
+full pack	most courts in one trick	7	10513081			
+full pack	most courts in one trick	9	23670			
+full pack	most courts in one trick	10	17376			
+full pack	most courts in one trick	11	12578			
+full pack	most courts in one trick	12	23218			
+full pack	most courts in one trick	13	5928			
+full pack	tricks in a round	6	1			
+full pack	tricks in a round	10	480			
+full pack	tricks in a round	11	472			
+full pack	tricks in a round	12	686			
+full pack	tricks in a round	13	108			
+full pack	tricks in a round	14	388			
+full pack	tricks in a round	15	16			
+full pack	tricks in a round	16	134			
+full pack	tricks in a round	17	1872			
+full pack	tricks in a round	18	3386			
+full pack	tricks in a round	19	2987			
+full pack	tricks in a round	20	9010			
+full pack	tricks in a round	21	960			
+full pack	tricks in a round	22	10921			
+full pack	tricks in a round	23	12			
+full pack	tricks in a round	24	9425			
+full pack	tricks in a round	25	7276			
+full pack	tricks in a round	26	35568			
+full pack	tricks in a round	27	148			
+full pack	tricks in a round	28	19730			
+full pack	tricks in a round	29	972			
+full pack	tricks in a round	30	601832			
+full pack	tricks in a round	31	232			
+full pack	tricks in a round	32	208			
+full pack	tricks in a round	33	601242			
+full pack	tricks in a round	34	3588			
+full pack	tricks in a round	35	28			
+full pack	tricks in a round	36	606327			
+full pack	tricks in a round	37	18			
+full pack	tricks in a round	38	1048			
+full pack	tricks in a round	39	14170			
+full pack	tricks in a round	40	564			
+full pack	tricks in a round	41	174818			
+full pack	tricks in a round	42	19473			
+full pack	tricks in a round	43	2004			
+full pack	tricks in a round	44	4479			
+full pack	tricks in a round	45	9980			
+full pack	tricks in a round	46	162			
+full pack	tricks in a round	47	10886			
+full pack	tricks in a round	48	5924			
+full pack	tricks in a round	49	27			
+full pack	tricks in a round	50	80			
+full pack	tricks in a round	51	24116			
+full pack	tricks in a round	52	1224			
+full pack	tricks in a round	53	16			
+full pack	tricks in a round	54	25005			
+full pack	tricks in a round	56	906			
+full pack	tricks in a round	57	3622			
+full pack	tricks in a round	58	632			
+full pack	tricks in a round	59	396			
+full pack	tricks in a round	60	2552332			
+full pack	tricks in a round	62	632			
+full pack	tricks in a round	63	15125			
+full pack	tricks in a round	64	752			
+full pack	tricks in a round	66	2555281			
+full pack	tricks in a round	68	160			
+full pack	tricks in a round	69	60			
+full pack	tricks in a round	70	84			
+full pack	tricks in a round	72	2670230			
+full pack	tricks in a round	75	166600			
+full pack	tricks in a round	77	240			
+full pack	tricks in a round	78	96161			
+full pack	tricks in a round	80	34458			
+full pack	tricks in a round	81	76			
+full pack	tricks in a round	82	164492			
+full pack	tricks in a round	84	23134			
+full pack	tricks in a round	87	2032			
+full pack	tricks in a round	88	84			
+full pack	tricks in a round	90	4209			
+full pack	tricks in a round	91	18			
+full pack	tricks in a round	93	8			
+full pack	tricks in a round	94	2946			
+full pack	tricks in a round	96	92			
+full pack	tricks in a round	99	37			
+full pack	tricks in a round	100	84			
+full pack	tricks in a round	101	24			
+full pack	tricks in a round	102	41690			
+full pack	tricks in a round	105	12			
+full pack	tricks in a round	106	16			
+full pack	tricks in a round	108	45035			
+full pack	tricks in a round	109	14			
+full pack	tricks in a round	111	9			
+full pack	tricks in a round	114	10596			
+full pack	tricks in a round	120	888			
+full pack	tricks in a round	126	19832			
+full pack	tricks in a round	132	6426			
+full pack	tricks in a round	138	1746			
+full pack	tricks in a round	144	1726			
+full pack	tricks in a round	150	168			
+full pack	tricks in a round	156	2589			
+full pack	tricks in a round	162	12			
+full pack	tricks in a round	164	60			
+full pack	tricks in a round	168	1750			
+full pack	tricks in a round	174	12			
+full pack	tricks in a round	176	78			
+full pack	tricks in a round	177	17460			
+full pack	tricks in a round	180	915			
+full pack	tricks in a round	186	12			
+full pack	tricks in a round	188	78			
+full pack	tricks in a round	192	24			
+full pack	tricks in a round	194	24			
+full pack	tricks in a round	195	5			
+full pack	tricks in a round	198	16			
+full pack	tricks in a round	200	314			
+full pack	tricks in a round	208	36			
+full pack	tricks in a round	210	28			
+full pack	tricks in a round	216	12			
+full pack	tricks in a round	218	20			
+full pack	tricks in a round	231	240			
+full pack	tricks in a round	240	2646			
+full pack	tricks in a round	300	14336			
+full pack	tricks in a round	330	3			
+full pack	tricks in a round	360	5760			
+full pack	tricks in a round	378	18			
+full pack	tricks in a round	420	5760			
+full pack	tricks in a round	469	30			
+full pack	tricks in a round	567	270			
+full pack	tricks in a round	660	57			
+full pack	tricks in a round	938	180			
+full pack	tricks in a round	1134	5634			
+full pack	tricks in a round	1320	4302			
+full pack	tricks in a round	1876	1140			
+full pack	tricks in a round	2886	6			
+full pack	tricks in a round	3220	3474			
+full pack	tricks in a round	4329	1050			
+full pack	tricks in a round	8658	1398			

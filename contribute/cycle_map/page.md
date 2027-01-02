@@ -22,6 +22,10 @@ Full pack: four Jacks, Queens, Kings and Aces, the rest blanks. *Solved* means t
 
 Odd decks cannot be dealt equally; they have [maps of their own](odd/README.md).
 
+## Solved by length
+
+All infinite cycles of up to **11 tricks** are known, for the full pack at every size from 16 to 78 cards at once. This search goes by the order of the courts, not by pieces, and uses no learned rule. The search for 12 tricks is nearly finished ([details](../court_orders_20261230/README.md)).
+
 ## Where the cycles are
 
 ![Where the infinite cycles start, all decks](cycles/all_decks.png)
